@@ -1,48 +1,30 @@
-<!DOCTYPE html><html lang="pt-BR"><head><meta charset="utf-8"><meta http-equiv="Cache-Control" content="no-cache, no-store, must-revalidate"><meta name="viewport" content="width=device-width, initial-scale=1">
-<title>Artigos — Thiago Alessandro</title>
-<meta name="description" content="AI-native engineering in practice: guardrails, cost, metrics and technical decisions with a number at the end.">
-<meta property="og:title" content="Artigos — Thiago Alessandro"><meta property="og:description" content="AI-native engineering in practice."><meta property="og:image" content="https://talessandro.github.io/img/guardrail.webp">
-<style>
-:root{--bg:#fff;--text:#1c2430;--muted:#6b7280;--accent:#2563eb;--line:#e8e6e1}
-*{box-sizing:border-box}body{margin:0;font-family:Georgia,'Times New Roman',serif;background:var(--bg);color:var(--text);line-height:1.6}
-main{max-width:760px;margin:0 auto;padding:56px 22px 72px}
-.kicker{font-family:-apple-system,sans-serif;font-size:.8rem;font-weight:700;letter-spacing:.14em;text-transform:uppercase;color:var(--accent)}
-h1{font-size:2.6rem;line-height:1.12;margin:10px 0 12px}
-.sub{color:var(--muted);font-size:1.15rem;margin:0 0 28px}
-.byline{display:flex;gap:12px;align-items:center;border-top:1px solid var(--line);border-bottom:1px solid var(--line);padding:16px 0;margin-bottom:8px;font-family:-apple-system,sans-serif;font-size:.92rem}
-.avatar{width:44px;height:44px;border-radius:50%;background:var(--accent);color:#fff;display:flex;align-items:center;justify-content:center;font-weight:700}
-.post{display:grid;grid-template-columns:1fr 180px;gap:24px;padding:28px 0;border-bottom:1px solid var(--line);text-decoration:none;color:inherit}
-.post img{width:180px;height:120px;object-fit:cover;border-radius:8px}
-.post h2{font-size:1.45rem;line-height:1.25;margin:0 0 8px}
-.post p{color:var(--muted);margin:0 0 10px}
-.meta{font-family:-apple-system,sans-serif;font-size:.85rem;color:var(--muted)}
-.tag{font-family:-apple-system,sans-serif;font-size:.72rem;font-weight:700;letter-spacing:.1em;text-transform:uppercase;color:var(--accent)}
-@media(max-width:640px){.post{grid-template-columns:1fr}.post img{width:100%;height:180px}h1{font-size:2.1rem}}
-footer{margin-top:40px;color:var(--muted);font-family:-apple-system,sans-serif;font-size:.9rem}
-a{color:var(--accent)}
-</style></head>
-<body><main><div style="display:block;text-align:right;font-family:-apple-system,sans-serif;font-size:.95rem;margin:0 0 16px;padding:10px 0;border-bottom:1px solid #e6e2da"><a href="../../artigos/index.html" style="color:var(--accent);text-decoration:none">EN</a> · <strong>PT-BR</strong></div>
-<div class="kicker">Articles</div>
-<h1>Engenharia AI-native, sem romantismo</h1>
-<p class="sub">What works in production, what it costs, and where the guardrail must be deterministic. Technical decisions with a number at the end.</p>
-<div class="byline"><div class="avatar">TA</div><div><strong>Thiago Alessandro</strong><br><span style="color:var(--muted)">Staff Engineer · 0-to-1 products · agents in production</span></div></div>
-<div style="display:flex;flex-wrap:wrap;gap:8px;margin:20px 0 4px;font-family:-apple-system,sans-serif;font-size:.85rem">
-<span style="border:1px solid var(--line);border-radius:999px;padding:6px 12px">AI in production</span>
-<span style="border:1px solid var(--line);border-radius:999px;padding:6px 12px">Product &amp; business</span>
-<span style="border:1px solid var(--line);border-radius:999px;padding:6px 12px">Architecture &amp; systems</span>
-<span style="border:1px solid var(--line);border-radius:999px;padding:6px 12px">Leadership &amp; people</span>
-<span style="border:1px solid var(--line);border-radius:999px;padding:6px 12px">Career &amp; seniority</span>
-<span style="border:1px solid var(--line);border-radius:999px;padding:6px 12px">Reading notes</span>
-</div>
-<a class="post" href="guardrail.html"><div><div class="tag">AI in production</div><h2>The guardrail is the rule, not the AI</h2><p>Quality is not optional for speed.</p><div class="meta">Thiago Alessandro · 3 min de leitura</div></div><img src="../../img/guardrail.webp" alt=""></a>
-<a class="post" href="metrica-norte.html"><div><div class="tag">Product & business</div><h2>North-star metric down to cost</h2><p>How to decide where to invest in AI, without opinions.</p><div class="meta">Thiago Alessandro · 3 min de leitura</div></div><img src="../../img/metrica-norte.webp" alt=""></a>
-<a class="post" href="dois-guardrails.html"><div><div class="tag">Evals</div><h2>The two guardrails</h2><p>Technical metric and business metric, never just one.</p><div class="meta">Thiago Alessandro · 3 min de leitura</div></div><img src="../../img/dois-guardrails.webp" alt=""></a>
-<a class="post" href="autonomia-agente.html"><div><div class="tag">AI safety</div><h2>Agent autonomy is defined per agent</h2><p>A person decides what an agent may write.</p><div class="meta">Thiago Alessandro · 3 min de leitura</div></div><img src="../../img/autonomia-agente.webp" alt=""></a>
-<a class="post" href="sem-heroi.html"><div><div class="tag">Operating model</div><h2>If it only works with you, it's not a model — it's a dependency</h2><p>An operating model that survives without the hero.</p><div class="meta">Thiago Alessandro · 3 min de leitura</div></div><img src="../../img/sem-heroi.webp" alt=""></a>
-<a class="post" href="eval-antes.html"><div><div class="tag">Evals</div><h2>The eval I run before shipping AI</h2><p>Cost, latency and accuracy on the same cases, before the user.</p><div class="meta">Thiago Alessandro · 3 min de leitura</div></div><img src="../../img/eval-antes.webp" alt=""></a>
-<a class="post" href="senioridade.html"><div><div class="tag">Career & seniority</div><h2>Seniority is problems solved, not code written</h2><p>The identity shift every engineer eventually makes.</p><div class="meta">Thiago Alessandro · 3 min de leitura</div></div><img src="../../img/senioridade.webp" alt=""></a>
-<a class="post" href="arquitetura-escrita.html"><div><div class="tag">Architecture & systems</div><h2>Architecture is a written decision, not taste</h2><p>Debug your thinking before you debug the system.</p><div class="meta">Thiago Alessandro · 3 min de leitura</div></div><img src="../../img/arquitetura-escrita.webp" alt=""></a>
-<a class="post" href="contrato-primeiro.html"><div><div class="tag">Architecture & systems</div><h2>Contract first: the API that doesn't break the partner</h2><p>Protocols matter less than the contract you keep.</p><div class="meta">Thiago Alessandro · 3 min de leitura</div></div><img src="../../img/contrato-primeiro.webp" alt=""></a>
-<a class="post" href="fluxo.html"><div><div class="tag">Leadership & flow</div><h2>I didn't ask anyone to run faster</h2><p>Throughput and lead time by fixing the system, not the people.</p><div class="meta">Thiago Alessandro · 3 min de leitura</div></div><img src="../../img/fluxo.webp" alt=""></a>
-<footer><a href="../index.html">← Portfólio</a> · thiago.alessandro@gmail.com · +55 11 93227-5995</footer>
-</main></body></html>
+<!DOCTYPE html><html lang="pt-BR"><head><meta charset="utf-8"><meta http-equiv="Cache-Control" content="no-cache"><meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Artigos — Thiago Alessandro</title><style>body{margin:0;background:#fff;color:#222;font-family:Georgia,serif;line-height:1.7;font-size:18px}
+main{max-width:760px;margin:0 auto;padding:40px 22px 72px}
+.top{display:flex;justify-content:space-between;font-family:-apple-system,sans-serif;font-size:14px;color:#666;border-bottom:1px solid #e6e6e6;padding-bottom:14px;margin-bottom:32px}.top a{color:#222;text-decoration:none}
+h1{font-family:-apple-system,sans-serif;font-weight:650;font-size:38px;line-height:1.15;letter-spacing:-.02em;margin:0 0 10px}
+.sub{color:#666;font-size:19px;margin:0 0 20px;text-align:justify}
+.byline{display:flex;align-items:center;gap:12px;font-family:-apple-system,sans-serif;font-size:14px;color:#666;margin-bottom:24px}
+.avatar{width:52px;height:52px;border-radius:50%;object-fit:cover;margin:0}
+.filters{display:flex;flex-wrap:wrap;gap:8px;align-items:center;font-family:-apple-system,sans-serif;font-size:14px;margin:18px 0}
+.filters button{border:1px solid #ddd;background:#fff;border-radius:999px;padding:6px 12px;cursor:pointer;font:inherit}
+.filters button.active{background:#222;color:#fff;border-color:#222}
+.filters select{margin-left:auto;font:inherit;padding:6px;border:1px solid #ddd;border-radius:6px;background:#fff}
+.post{display:grid;grid-template-columns:1fr 180px;gap:24px;text-decoration:none;color:inherit;padding:24px 0;border-bottom:1px solid #e6e6e6}
+.post img{width:180px;height:120px;object-fit:cover;border-radius:6px;margin:0}
+.post h2{font-family:-apple-system,sans-serif;font-weight:650;font-size:23px;line-height:1.25;margin:4px 0 6px}
+.post p{color:#666;margin:0 0 8px;text-align:justify}.meta{font-family:-apple-system,sans-serif;font-size:14px;color:#888}
+.tag{font-family:-apple-system,sans-serif;font-size:12px;font-weight:650;letter-spacing:.08em;text-transform:uppercase;color:#888}
+@media(max-width:640px){.post{grid-template-columns:1fr}.post img{width:100%;height:180px}}
+footer{border-top:1px solid #e6e6e6;margin-top:40px;padding-top:18px;font-family:-apple-system,sans-serif;font-size:14px;color:#666}</style></head><body><main>
+<div class="top"><a href="../index.html">← Portfólio</a><span><a href=../../artigos/index.html>EN</a> · <strong>PT-BR</strong></span></div>
+<h1>Engenharia AI-native, sem romantismo</h1><p class="sub">O que funciona em produção, o que custa e onde o guardrail precisa ser determinístico.</p>
+<div class="byline"><img class="avatar" src="../../img/thiago.png" alt="Thiago Alessandro"><div><strong>Thiago Alessandro</strong><br>Staff Engineer · produtos 0 a 1 · agentes em produção</div></div>
+<div class="filters"><button data-filter="all" class="active">Todos</button><button data-filter="ai" class="">IA em produção</button><button data-filter="evals" class="">Evals</button><button data-filter="product" class="">Produto e negócio</button><button data-filter="architecture" class="">Arquitetura e sistemas</button><button data-filter="leadership" class="">Liderança e fluxo</button><button data-filter="career" class="">Carreira e senioridade</button><select id="sort" aria-label="Sort"><option value="newest">Mais recentes</option><option value="oldest">Mais antigos</option><option value="title">Título A–Z</option></select></div>
+<div id="list"><a class="post" href="autonomia-agente.html" data-cat="ai" data-date="2026-12-15" data-title="Autonomia de agente se define por agente"><div><div class="tag">IA em produção</div><h2>Autonomia de agente se define por agente</h2><p>Quem decide o que o agente pode escrever — limite por agente, exemplos e runbook.</p><div class="meta">Thiago Alessandro · 4 min de leitura</div></div><img src="../../img/autonomia-agente.webp" alt=""></a><a class="post" href="guardrail.html" data-cat="ai" data-date="2026-12-14" data-title="O guardrail é a regra, não a IA"><div><div class="tag">IA em produção</div><h2>O guardrail é a regra, não a IA</h2><p>Qualidade não é opcional pela velocidade.</p><div class="meta">Thiago Alessandro · 9 min de leitura</div></div><img src="../../img/guardrail.webp" alt=""></a><a class="post" href="eval-antes.html" data-cat="evals" data-date="2026-12-13" data-title="O eval que eu rodo antes de lançar IA"><div><div class="tag">Evals</div><h2>O eval que eu rodo antes de lançar IA</h2><p>Custo, latência e assertividade nos mesmos casos, antes do usuário.</p><div class="meta">Thiago Alessandro · 9 min de leitura</div></div><img src="../../img/eval-antes.webp" alt=""></a><a class="post" href="metrica-norte.html" data-cat="product" data-date="2026-12-12" data-title="Métrica norte até o custo"><div><div class="tag">Produto e negócio</div><h2>Métrica norte até o custo</h2><p>Como decidir onde investir em IA, sem opinião.</p><div class="meta">Thiago Alessandro · 9 min de leitura</div></div><img src="../../img/metrica-norte.webp" alt=""></a><a class="post" href="dois-guardrails.html" data-cat="evals" data-date="2026-12-11" data-title="Os dois guardrails"><div><div class="tag">Evals</div><h2>Os dois guardrails</h2><p>Métrica técnica e métrica de negócio, nunca só uma.</p><div class="meta">Thiago Alessandro · 9 min de leitura</div></div><img src="../../img/dois-guardrails.webp" alt=""></a><a class="post" href="sem-heroi.html" data-cat="leadership" data-date="2026-12-10" data-title="Se só funciona com você, não é modelo"><div><div class="tag">Liderança e fluxo</div><h2>Se só funciona com você, não é modelo</h2><p>Operating model que sobrevive sem o herói.</p><div class="meta">Thiago Alessandro · 9 min de leitura</div></div><img src="../../img/sem-heroi.webp" alt=""></a><a class="post" href="senioridade.html" data-cat="career" data-date="2026-12-09" data-title="Senioridade é problema resolvido, não código escrito"><div><div class="tag">Carreira e senioridade</div><h2>Senioridade é problema resolvido, não código escrito</h2><p>A mudança de identidade de todo engenheiro.</p><div class="meta">Thiago Alessandro · 9 min de leitura</div></div><img src="../../img/senioridade.webp" alt=""></a><a class="post" href="arquitetura-escrita.html" data-cat="architecture" data-date="2026-12-08" data-title="Arquitetura é decisão escrita, não gosto"><div><div class="tag">Arquitetura e sistemas</div><h2>Arquitetura é decisão escrita, não gosto</h2><p>Debugue seu pensamento antes de debugar o sistema.</p><div class="meta">Thiago Alessandro · 9 min de leitura</div></div><img src="../../img/arquitetura-escrita.webp" alt=""></a><a class="post" href="contrato-primeiro.html" data-cat="architecture" data-date="2026-12-07" data-title="Contrato primeiro: a API que não quebra o parceiro"><div><div class="tag">Arquitetura e sistemas</div><h2>Contrato primeiro: a API que não quebra o parceiro</h2><p>Protocolo importa menos que o contrato que você mantém.</p><div class="meta">Thiago Alessandro · 9 min de leitura</div></div><img src="../../img/contrato-primeiro.webp" alt=""></a><a class="post" href="fluxo.html" data-cat="leadership" data-date="2026-12-06" data-title="Não pedi para ninguém correr mais"><div><div class="tag">Liderança e fluxo</div><h2>Não pedi para ninguém correr mais</h2><p>Throughput e lead time corrigindo o sistema, não as pessoas.</p><div class="meta">Thiago Alessandro · 9 min de leitura</div></div><img src="../../img/fluxo.webp" alt=""></a></div>
+<footer>Thiago Alessandro · thiago.alessandro@gmail.com · +55 11 93227-5995</footer>
+</main><script>
+const list=document.getElementById('list');
+document.querySelectorAll('[data-filter]').forEach(b=>b.onclick=()=>{document.querySelectorAll('[data-filter]').forEach(x=>x.classList.remove('active'));b.classList.add('active');const f=b.dataset.filter;document.querySelectorAll('.post').forEach(p=>p.style.display=(f==='all'||p.dataset.cat===f)?'grid':'none')});
+document.getElementById('sort').onchange=e=>{const v=e.target.value;const items=[...document.querySelectorAll('.post')];items.sort((a,b)=>v==='title'?a.dataset.title.localeCompare(b.dataset.title):v==='oldest'?a.dataset.date.localeCompare(b.dataset.date):b.dataset.date.localeCompare(a.dataset.date));items.forEach(i=>list.appendChild(i))};
+</script></body></html>
