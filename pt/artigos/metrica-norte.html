@@ -1,0 +1,34 @@
+<!DOCTYPE html><html lang="pt-BR"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Métrica norte até o custo — Thiago Alessandro</title><meta name="description" content="How to decide where to invest in AI, without opinions.">
+<meta property="og:type" content="article"><meta property="og:title" content="North-star metric down to cost"><meta property="og:description" content="How to decide where to invest in AI, without opinions."><meta property="og:image" content="https://talessandro.github.io/img/metrica-norte.webp">
+<style>:root{--bg:#faf9f7;--card:#fff;--text:#1c2430;--muted:#5b6779;--accent:#2563eb;--line:#e6e2da}
+*{box-sizing:border-box}body{margin:0;font-family:-apple-system,BlinkMacSystemFont,"Segoe UI",Roboto,Helvetica,Arial,sans-serif;background:var(--bg);color:var(--text);line-height:1.65}
+main{max-width:880px;margin:0 auto;padding:56px 22px 72px}
+h1{font-size:2.5rem;font-weight:750;letter-spacing:-.02em;margin:0 0 8px;line-height:1.12}
+h2{font-size:.85rem;text-transform:uppercase;letter-spacing:.14em;margin:48px 0 16px;color:var(--accent)}
+.sub{color:var(--muted);font-size:1.08rem;margin:0 0 20px}
+.links a,.back{color:var(--accent);text-decoration:none;margin-right:20px;font-weight:600}
+.grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(240px,1fr));gap:14px}
+.card{background:var(--card);border:1px solid var(--line);border-radius:16px;padding:20px;box-shadow:0 1px 3px rgba(28,36,48,.04);transition:transform .15s,box-shadow .15s}
+a.card{display:block;color:inherit;text-decoration:none}
+a.card:hover{transform:translateY(-3px);box-shadow:0 8px 24px rgba(28,36,48,.08)}
+.card img{width:100%;height:150px;object-fit:cover;border-radius:10px;margin-bottom:14px}
+.card h3{margin:0 0 6px;font-size:1.02rem}.card p{margin:0;color:var(--muted);font-size:.94rem}
+.tag{font-size:.75rem;font-weight:700;text-transform:uppercase;letter-spacing:.1em;color:var(--accent);margin-bottom:8px}
+.hero{width:100%;border-radius:18px;margin:24px 0}
+article p{font-size:1.06rem}article h2{font-size:1.25rem;text-transform:none;letter-spacing:0;color:var(--text);margin:36px 0 10px}
+blockquote{border-left:3px solid var(--accent);margin:28px 0;padding:4px 0 4px 18px;font-size:1.15rem;font-weight:600}
+ul{color:var(--muted);padding-left:18px}
+footer{margin-top:56px;color:var(--muted);font-size:.9rem;border-top:1px solid var(--line);padding-top:20px}
+</style></head>
+<body><main><div style="text-align:right;font-family:-apple-system,sans-serif;font-size:.9rem;margin-bottom:12px"><a href="../../artigos/metrica-norte.html" style="color:var(--accent);text-decoration:none">EN</a> · <strong>PT-BR</strong></div><a class="back" href="index.html">← Artigos</a>
+<article><div class="tag" style="margin-top:24px">Product & business</div><h1>Métrica norte até o custo</h1><p class="sub">Como decidir onde investir em IA, sem opinião.</p><div style="background:#f3f6ff;border:1px solid #dbe4ff;border-radius:14px;padding:16px 18px;margin:18px 0"><strong>TL;DR</strong><br>One idea, one example from production, and what I would do again. Referências at the end.</div>
+<img class="hero" src="../../img/metrica-norte.webp" alt="">
+<h2>The problem</h2><p>Without a shared metric, every AI initiative becomes an opinion. Business asks for justification, engineering answers with technology, and nobody can compare investments.</p>
+<h2>The method</h2><p>I start from the business north-star — revenue, base growth, EBITDA — and drill down to what moves it: production time, operating cost, team size needed. The hypothesis is fixed: if I cut production time, I cut cost and free capacity without growing the team. Only after validating that chain do I decide where AI fits.</p>
+<h2>One example</h2><p>In billing, the north-star was the cost of billing. I mapped manual effort in hours, per process, and chose three investments, each tied to a cost drop: document capture through a new channel, LLM reading, and exception automation. Every number pointed back to the north-star, and freed hours went to new products.</p>
+<h2>How I present it</h2><p>I don't present 'we used AI'. I present: this cuts cost, which frees capacity, which sustains growth. Revenue and ROI justify the investment — but only if the path between the technical metric and the business metric is explicit.</p>
+<div style="background:#fff;border:1px solid var(--line);border-radius:14px;padding:16px 18px;margin:24px 0"><strong>Exemplo de produção</strong><br>Spec before code, tests as guardrails, human review before merge, and a metric tied to cost. That pattern repeats across the cases in this series.</div><blockquote>That is what I present to a board: not the technology, but the chain between cost, capacity and growth.</blockquote>
+<h2>Referências</h2><ul><li><a href="https://mauricioaniche.com/conteudo">Maurício Aniche — Agente Zero</a></li><li><a href="https://www.lennysnewsletter.com">Lenny's Newsletter</a></li><li><a href="https://blog.systemdesign.one">Neo Kim — System Design One</a></li><li><a href="https://newsletter.pragmaticengineer.com">The Pragmatic Engineer</a></li><li><a href="https://www.architecture-weekly.com">Architecture Weekly — Oskar Dudycz</a></li></ul><p style="color:var(--muted)">Style inspired by the authors above: direct language, concrete examples, visuals, and references — the experience and conclusions are mine.</p></article>
+<footer>Thiago Alessandro · Staff Engineer · <a href="mailto:thiago.alessandro@gmail.com">thiago.alessandro@gmail.com</a> · +55 11 93227-5995</footer>
+</main></body></html>
