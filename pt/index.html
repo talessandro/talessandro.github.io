@@ -1,105 +1,416 @@
-<!DOCTYPE html><html lang="pt-BR"><head><meta charset="utf-8"><meta http-equiv="Cache-Control" content="no-cache"><meta name="viewport" content="width=device-width, initial-scale=1">
-<title>Thiago Alessandro — Staff Engineer | AI-native engineering</title>
-<meta name="description" content="Staff Engineer: 0-to-1 products, agents in production, platforms at scale. Technical, product and leadership.">
-<meta property="og:title" content="Thiago Alessandro — Staff Engineer"><meta property="og:description" content="AI-native engineering, 0-to-1 products and platforms at scale."><meta property="og:image" content="https://talessandro.github.io/img/guardrail.webp">
+<!doctype html>
+<html lang="pt-BR">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="color-scheme" content="light">
+<link rel="icon" href="data:,">
+<title>Thiago Alessandro — Staff Engineer | Engenharia AI-native</title>
+<meta name="description" content="Staff Engineer: produtos 0→1, agentes em produção, plataformas em escala. Técnico, produto e liderança.">
+<meta property="og:title" content="Thiago Alessandro — Staff Engineer">
+<meta property="og:description" content="Engenharia AI-native, produtos 0→1 e plataformas em escala.">
+<meta property="og:image" content="https://talessandro.github.io/img/guardrail.webp">
 <style>
-body{margin:0;background:#fff;color:#222;font-family:Georgia,'Times New Roman',serif;line-height:1.75;font-size:19px}
-main{max-width:680px;margin:0 auto;padding:40px 22px 72px}
-.top{display:flex;justify-content:space-between;font-family:-apple-system,BlinkMacSystemFont,sans-serif;font-size:14px;color:#666;border-bottom:1px solid #e6e6e6;padding-bottom:14px;margin-bottom:36px}
-.top a{color:#222;text-decoration:none}
-h1{font-family:-apple-system,BlinkMacSystemFont,sans-serif;font-weight:650;font-size:40px;line-height:1.15;letter-spacing:-.02em;margin:0 0 12px}
-h2{font-family:-apple-system,BlinkMacSystemFont,sans-serif;font-weight:650;font-size:24px;margin:40px 0 12px}
-h3{font-family:-apple-system,BlinkMacSystemFont,sans-serif;font-weight:650;font-size:19px;margin:28px 0 8px}
-.sub{color:#666;font-size:20px;margin:0 0 24px}
-.byline{font-family:-apple-system,sans-serif;font-size:14px;color:#666;margin-bottom:28px}
-p{margin:0 0 20px}img{width:100%;border-radius:6px;margin:8px 0 28px}
-ol,ul{margin:0 0 20px;padding-left:24px}li{margin-bottom:10px}
-code{font-family:ui-monospace,Menlo,monospace;font-size:16px;background:#f5f5f5;padding:2px 6px;border-radius:4px}
-pre{background:#f7f7f7;border:1px solid #e6e6e6;border-radius:6px;padding:16px;overflow:auto;font-size:15px;line-height:1.5}
-blockquote{border-left:3px solid #222;margin:32px 0;padding:2px 0 2px 18px;font-style:italic}
-a{color:#222}
-.post{display:block;text-decoration:none;padding:24px 0;border-bottom:1px solid #e6e6e6}
-.post h2{margin:0 0 6px;font-size:24px}.post p{color:#666;margin:0 0 8px}.meta{font-family:-apple-system,sans-serif;font-size:14px;color:#888}
-.tag{font-family:-apple-system,sans-serif;font-size:12px;font-weight:650;letter-spacing:.08em;text-transform:uppercase;color:#888}
-.profile{border:1px solid #e6e6e6;border-radius:8px;padding:20px;margin:28px 0;cursor:pointer;background:#fff;text-align:left;width:100%;font:inherit}
-.profile:hover{border-color:#bbb}
-.modal{display:none;position:fixed;inset:0;background:rgba(0,0,0,.45);z-index:10}
-.modal-box{background:#fff;max-width:640px;margin:6vh auto;padding:32px;border-radius:10px;max-height:82vh;overflow:auto;font-size:17px}
-.close{float:right;border:0;background:none;font-size:24px;cursor:pointer}
-footer{border-top:1px solid #e6e6e6;margin-top:48px;padding-top:20px;font-family:-apple-system,sans-serif;font-size:14px;color:#666}
-table{border-collapse:collapse;width:100%;font-size:16px;margin:0 0 20px}td,th{border:1px solid #e6e6e6;padding:8px 10px;text-align:left}
-.fronts{display:grid;grid-template-columns:repeat(auto-fit,minmax(190px,1fr));gap:14px;margin:20px 0 8px}
-.front{border:1px solid #e6e6e6;border-radius:10px;padding:20px;background:#fff}
-.front h3{margin:0 0 8px}.front p{color:#555;font-size:16px;margin:0}
-.cases{display:grid;grid-template-columns:repeat(auto-fit,minmax(280px,1fr));gap:14px;margin:20px 0}
-.case{border:1px solid #e6e6e6;border-radius:10px;padding:20px;background:#fff}
-.case summary{cursor:pointer;font-family:-apple-system,sans-serif;font-weight:650;font-size:18px;list-style:none}
-.case summary::-webkit-details-marker{display:none}
-.case .tag{display:block;margin-bottom:6px}
-.case p{font-size:16px;color:#444;margin:12px 0 0;text-align:justify}
-.case .result{font-family:-apple-system,sans-serif;font-weight:650;color:#222}
-</style></head><body><main>
-<div class="top"><span>Thiago Alessandro</span><span><a href="../index.html">EN</a> · <strong>PT-BR</strong></span></div>
-<img src="data:image/jpeg;base64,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" alt="Thiago Alessandro" style="width:96px;height:96px;border-radius:50%;object-fit:cover;margin:0 0 16px"><h1>Thiago Alessandro</h1>
-<p class="sub">Staff Engineer · Engenharia AI-native, produtos 0 a 1 e plataformas em escala<br>Barueri, SP · Brasil</p>
-<p><a href="https://br.linkedin.com/in/thiagoalessandro">LinkedIn</a> · <a href="mailto:thiago.alessandro@gmail.com">thiago.alessandro@gmail.com</a></p>
-<button class="profile" onclick="document.getElementById('profileModal').style.display='block'">
-<strong>Perfil — clique para detalhes</strong><br>
-Construo produtos do zero, opero engenharia com agentes de IA e modernizo sistemas críticos sem parar a operação. Mais de 20 anos equilibrando decisão técnica, produto e liderança — com número no fim de cada história.
+*{box-sizing:border-box}
+:root{--ink:#222;--mut:#666;--line:#e6e6e6;--acc:#1458a6;--accbg:#f5f5f5;--soft:#f5f5f5;--sans:-apple-system,BlinkMacSystemFont,"Segoe UI",Helvetica,Arial,sans-serif;--serif:Georgia,"Times New Roman",serif}
+html{scroll-behavior:smooth}
+body{margin:0;background:#fff;color:var(--ink);font-family:var(--serif);font-weight:400;line-height:1.75;padding-bottom:max(env(safe-area-inset-bottom,0px),var(--bottom-padding,0px))}
+button{min-height:40px;font-family:var(--sans);cursor:pointer}
+.wrap{max-width:880px;margin:0 auto;padding:0 22px}
+h1,h2,h3{font-family:var(--sans);font-weight:500;letter-spacing:-.01em;line-height:1.15;margin:0}
+h2{font-size:clamp(28px,5vw,40px);margin-bottom:8px}
+.lead{color:var(--mut);max-width:640px;margin:0 0 28px}
+section{padding:56px 0 8px}
+.kicker{font-family:var(--sans);font-size:12px;letter-spacing:.18em;text-transform:uppercase;color:var(--acc);font-weight:500;margin-bottom:12px}
+/* nav */
+nav{position:sticky;top:0;background:rgba(255,255,255,.94);backdrop-filter:blur(8px);border-bottom:1px solid var(--line);z-index:20}
+nav .wrap{display:flex;gap:4px;flex-wrap:wrap;padding-top:8px;padding-bottom:8px}
+nav a{font-family:var(--sans);color:var(--mut);text-decoration:none;font-size:14px;padding:8px 12px;border-radius:999px;white-space:nowrap}
+nav a:hover,nav a.on{color:var(--ink);background:var(--soft)}
+nav .tag{margin-left:auto;align-self:center;font-size:11px;letter-spacing:.14em;text-transform:uppercase;color:var(--acc);border:1px solid var(--line);border-radius:999px;padding:4px 10px;white-space:nowrap}
+/* hero */
+.hero{padding:52px 0 8px}
+.profile{display:flex;gap:22px;align-items:center;background:none;border:0;text-align:left;padding:0;color:inherit}
+.profile img{width:92px;height:92px;border-radius:50%;object-fit:cover;flex:none}
+.profile h1{font-size:clamp(34px,6vw,52px)}
+.profile .role{font-family:var(--sans);color:var(--mut);font-size:15px;margin-top:4px;max-width:520px}
+.profile .hint{font-family:var(--sans);font-size:12px;color:var(--acc);margin-top:6px}
+.statement{font-family:var(--serif);font-size:clamp(22px,4vw,30px);line-height:1.4;margin:36px 0 10px;max-width:720px}
+.statement em{color:var(--acc);font-style:italic}
+.three{display:grid;grid-template-columns:repeat(3,1fr);gap:0;border-top:1px solid var(--line);margin-top:28px}
+.three div{padding:18px 18px 18px 0}
+.three b{font-family:var(--sans);font-size:34px;font-weight:400;color:var(--acc);display:block}
+.three p{margin:4px 0 0;font-size:14px;color:var(--mut)}
+.contact{display:flex;gap:10px;flex-wrap:wrap;margin-top:26px}
+.contact a{font-family:var(--sans);color:var(--ink);text-decoration:none;border:1px solid var(--line);border-radius:999px;padding:9px 18px;font-size:14px}
+.contact a:hover{border-color:var(--acc);color:var(--acc)}
+/* results */
+.results{display:grid;grid-template-columns:repeat(4,1fr);border:1px solid var(--line);border-radius:18px;overflow:hidden;margin-top:8px}
+.results div{padding:22px 18px;border-right:1px solid var(--line);border-bottom:1px solid var(--line)}
+.results b{font-family:var(--sans);font-size:clamp(26px,4.5vw,38px);font-weight:400;display:block;line-height:1.1}
+.results span{font-family:var(--sans);font-size:13px;color:var(--mut)}
+/* tabs frentes */
+.tabs{display:flex;gap:8px;flex-wrap:wrap;margin-bottom:22px}
+.tabs button{border:1px solid var(--line);background:#fff;border-radius:999px;padding:9px 20px;font-size:15px;color:var(--mut)}
+.tabs button.on{background:var(--ink);color:#fff;border-color:var(--ink)}
+.panel{display:none}.panel.on{display:block;animation:fade .35s ease}
+@keyframes fade{from{opacity:0;transform:translateY(6px)}to{opacity:1}}
+@media(prefers-reduced-motion:reduce){.panel.on{animation:none}html{scroll-behavior:auto}}
+.panel h3{font-size:28px;margin-bottom:6px}
+.panel .what{font-size:17px;max-width:680px;text-align:justify}
+.cols{display:grid;grid-template-columns:1fr 1fr;gap:28px;margin-top:22px}
+.cols h4{font-family:var(--sans);font-size:12px;letter-spacing:.16em;text-transform:uppercase;color:var(--mut);font-weight:500;margin:0 0 10px}
+.cols ul{margin:0;padding-left:18px}.cols li{margin-bottom:8px;font-size:15px}
+.decide{background:var(--accbg);border-radius:14px;padding:18px 20px;font-size:15px}
+.decide b{color:var(--acc);font-weight:500}
+.chips{display:flex;gap:8px;flex-wrap:wrap;margin-top:22px}
+.chips span{font-family:var(--sans);background:var(--soft);border:1px solid var(--line);border-radius:999px;padding:6px 14px;font-size:14px}
+.chips b{color:var(--acc);font-weight:500}
+/* cases */
+.filters{display:flex;gap:8px;flex-wrap:wrap;margin-bottom:18px}
+.filters button{border:1px solid var(--line);background:#fff;border-radius:999px;padding:8px 16px;font-size:14px;color:var(--mut)}
+.filters button.on{border-color:var(--acc);color:var(--acc);background:var(--accbg)}
+.case{border-top:1px solid var(--line)}
+.case:last-child{border-bottom:1px solid var(--line)}
+.case>button{width:100%;background:none;border:0;display:flex;align-items:center;gap:16px;text-align:left;padding:20px 4px;color:inherit}
+.case .num{font-family:var(--sans);color:#c9c9c9;font-size:20px;width:28px;flex:none}
+.case .tt{flex:1}.case .tt b{font-family:var(--sans);font-size:21px;font-weight:500;display:block;line-height:1.25}
+.case .tt span{font-family:var(--sans);font-size:13px;color:var(--mut)}
+.case .big{font-family:var(--sans);font-size:clamp(22px,4vw,32px);color:var(--acc);white-space:nowrap}
+.case .chev{color:var(--mut);transition:transform .3s;flex:none}
+.case.open .chev{transform:rotate(180deg)}
+.case .body{display:none;padding:2px 4px 26px 48px}
+.case.open .body{display:block;animation:fade .35s ease}
+.case .body p{text-align:justify;margin:0 0 12px;font-size:15.5px;max-width:700px}
+.case .body b.lbl{color:var(--acc);font-weight:500}
+.learn{font-family:var(--serif);font-style:italic;font-size:18px!important;color:#333}
+.art{font-family:var(--sans);font-size:13px;color:var(--mut)}
+/* timeline */
+.tl{border-left:1px solid var(--line);margin-left:6px}
+.tl button{display:block;width:100%;background:none;border:0;text-align:left;padding:14px 0 14px 26px;position:relative;color:inherit}
+.tl button::before{content:"";position:absolute;left:-5px;top:24px;width:9px;height:9px;border-radius:50%;background:#fff;border:2px solid #ccc}
+.tl button.on::before{border-color:var(--acc);background:var(--acc)}
+.tl b{font-family:var(--sans);font-size:20px;font-weight:500}
+.tl span{display:block;font-family:var(--sans);font-size:14px;color:var(--mut)}
+.tl .detail{display:none;padding:4px 0 16px 26px;font-size:15px;max-width:640px;text-align:justify}
+.tl .item.on .detail{display:block;animation:fade .3s ease}
+/* skills */
+.skill{border:1px solid var(--line);border-radius:16px;padding:20px 22px;margin-bottom:12px}
+.skill h3{font-size:21px;margin-bottom:6px}
+.skill p{margin:0;font-size:15px;color:#333}
+.skill .proof{font-family:var(--sans);margin-top:10px;font-size:13.5px;color:var(--mut)}
+.skill .proof button{background:none;border:0;color:var(--acc);padding:2px 4px;min-height:32px;text-decoration:underline;text-underline-offset:3px}
+/* principles */
+.prins{display:grid;grid-template-columns:1fr 1fr;gap:0 36px}
+.prins div{border-top:1px solid var(--line);padding:18px 0}
+.prins b{font-family:var(--sans);font-size:21px;font-weight:500;display:block}
+.prins span{font-family:var(--sans);font-size:14px;color:var(--mut)}
+/* decisions */
+.dec{background:var(--soft);border:1px solid var(--line);border-radius:18px;padding:26px}
+.dec .q{padding:16px 0;border-bottom:1px solid var(--line)}
+.dec .q:last-of-type{border-bottom:0}
+.dec .q p{margin:0 0 10px;font-weight:400}
+.opts{display:flex;gap:8px;flex-wrap:wrap}
+.opts button{border:1px solid var(--line);background:#fff;border-radius:999px;padding:8px 16px;font-size:14px;color:var(--mut)}
+.opts button.on{background:var(--ink);border-color:var(--ink);color:#fff}
+.copy{margin-top:20px;background:var(--ink);color:#fff;border:0;border-radius:999px;padding:12px 26px;font-size:15px}
+.copy:disabled{opacity:.35;cursor:default}
+#copied{font-size:14px;color:var(--acc);margin-left:12px}
+footer{font-family:var(--sans);border-top:1px solid var(--line);margin-top:64px;padding:28px 0 48px;color:var(--mut);font-size:14px;display:flex;gap:18px;flex-wrap:wrap}
+footer a{color:var(--acc)}
+/* modal */
+.overlay{display:none;position:fixed;inset:0;background:rgba(20,20,20,.45);z-index:50;align-items:flex-end;justify-content:center}
+.overlay.on{display:flex}
+.sheet{background:#fff;border-radius:22px 22px 0 0;max-width:640px;width:100%;max-height:86vh;overflow:auto;padding:30px 28px calc(30px + max(env(safe-area-inset-bottom,0px),var(--bottom-padding,0px)))}
+@media(min-width:700px){.overlay{align-items:center}.sheet{border-radius:22px}}
+.sheet .close{float:right;background:var(--soft);border:1px solid var(--line);border-radius:50%;width:40px;height:40px;font-size:17px}
+.sheet img{width:72px;height:72px;border-radius:50%;object-fit:cover}
+.sheet h3{font-size:28px;margin:12px 0 4px}
+.sheet ul{padding-left:18px}.sheet li{margin-bottom:8px;font-size:15px}
+@media(max-width:640px){
+ .three{grid-template-columns:1fr}.three div{padding:14px 0;border-bottom:1px solid var(--line)}
+ .results{grid-template-columns:1fr 1fr}
+ .cols,.prins{grid-template-columns:1fr}
+ .case .body{padding-left:4px}
+ .case .num{display:none}
+ .profile img{width:72px;height:72px}
+}
+
+.post{display:flex;gap:22px;justify-content:space-between;padding:24px 0;border-top:1px solid var(--line);text-decoration:none;color:inherit}
+.post h3{font-size:24px;margin:4px 0 6px}.post p{margin:0;color:var(--mut);font-size:15px}
+.post .tag{font-family:var(--sans);font-size:12px;letter-spacing:.14em;text-transform:uppercase;color:var(--acc)}
+.post .meta{font-family:var(--sans);font-size:13px;color:var(--mut);margin-top:8px}
+.post img{width:150px;height:100px;object-fit:cover;border-radius:10px;flex:none}
+@media(max-width:640px){.post img{width:96px;height:72px}}
+.seeall{font-family:var(--sans);color:var(--acc);text-decoration:none;font-size:15px}
+</style>
+</head>
+<body>
+<nav><div class="wrap">
+<a href="#resultados">Resultados</a><a href="#frentes">Frentes</a><a href="#cases">Cases</a><a href="#skills">Skills</a><a href="artigos/index.html">Artigos</a>
+<span class="tag"><a href="../" style="padding:0">EN</a> · <b>PT-BR</b></span>
+</div></nav>
+
+<div class="wrap">
+<header class="hero">
+<button class="profile" id="openModal" aria-haspopup="dialog">
+<img src="../img/thiago.png" alt="Foto de Thiago Alessandro">
+<span>
+<h1>Thiago Alessandro</h1>
+<span class="role">Staff Engineer · Engenharia AI-native, produtos 0→1 e liderança de engenharia</span>
+<span class="hint">Toque no perfil para ver a trajetória por setor →</span>
+</span>
 </button>
-<h2>Três frentes</h2>
-<div class="fronts">
-<section class="front"><h3>Técnico</h3><p>Arquitetura distribuída, confiabilidade e IA com guardrails determinísticos. Decisão técnica traduzida em risco e custo.</p></section>
-<section class="front"><h3>Produto</h3><p>Discovery, métrica norte até o custo e POC antes do roadmap. Produto que vira receita, não só entrega.</p></section>
-<section class="front"><h3>Liderança</h3><p>Liderança de líderes, contratação objetiva e influência sem autoridade formal.</p></section>
+<p class="statement">Transformo engenharia e IA em <em>resultado de negócio medido</em> — produto novo, operação confiável e time que entrega sem depender de mim.</p>
+<div class="three">
+<div><b>0→1</b><p>Constrói produto do zero e coloca IA em produção com custo medido.</p></div>
+<div><b>Escala</b><p>Já operou em escala nacional e ambiente regulado, sem parar a operação.</p></div>
+<div><b>Times</b><p>Forma times e líderes — e o time entrega sem depender dele.</p></div>
 </div>
-<h2>Cases — clique para detalhes</h2>
-<div class="cases">
-<details class="case"><summary><span class="tag">IA em produção</span>Squad 100% de agentes</summary><p><strong>Problema:</strong> entregar semanalmente com agentes sem perder qualidade nem controle.</p><p><strong>Decisão:</strong> spec antes do código, testes como guardrails, revisão humana, autonomia por agente.</p><p class="result">Resultado: modelo adotado por todo o prodtech; throughput +85%, lead time -48%.</p></details>
-<details class="case"><summary><span class="tag">Produto 0 a 1</span>Produtos financeiros</summary><p><strong>Problema:</strong> criar novas linhas de receita do zero — carteira, cartão com cobrança automática, extração com LLM.</p><p><strong>Decisão:</strong> POC antes do roadmap, eval de custo, latência e assertividade antes de escalar.</p><p class="result">Resultado: completude até 92,5%, custo por documento -35%, faturamento automático 45% → 85%.</p></details>
-<details class="case"><summary><span class="tag">Confiabilidade</span>Incidentes sob controle</summary><p><strong>Problema:</strong> volume de incidentes e tempo de resolução afetando operação e suporte.</p><p><strong>Decisão:</strong> classificação por impacto, agente de triagem, SLI/SLO e postmortems.</p><p class="result">Resultado: incidentes ~-95%, MTTR P1 ~-94%, suporte -52%.</p></details>
-<details class="case"><summary><span class="tag">Modernização</span>Legado sem ruptura</summary><p><strong>Problema:</strong> monolito crítico atendendo milhares de lojas, impossível parar.</p><p><strong>Decisão:</strong> desativar em ondas, fidelidade em escala nacional, sem big-bang.</p><p class="result">Resultado: legado aposentado sem parar a operação.</p></details>
-<details class="case"><summary><span class="tag">Pagamentos</span>Pix, cartão e crédito</summary><p><strong>Problema:</strong> crédito digital e pagamentos com risco de fraude em banco mobile.</p><p><strong>Decisão:</strong> gateway interno, antifraude e capacity planning para picos.</p><p class="result">Resultado: pagamentos e crédito operando em escala, com confiabilidade.</p></details>
-<details class="case"><summary><span class="tag">Escala</span>Pico extremo</summary><p><strong>Problema:</strong> evento online em pico extremo, falha seria pública.</p><p><strong>Decisão:</strong> capacity planning e COE transversal de performance.</p><p class="result">Resultado: pico sustentado, disponibilidade protegida.</p></details>
+<div class="contact">
+<a href="mailto:thiago.alessandro@gmail.com">thiago.alessandro@gmail.com</a>
+<a href="https://br.linkedin.com/in/thiagoalessandro" target="_blank" rel="noopener">LinkedIn</a>
 </div>
-<h2>Resultados, em %</h2>
-<ul>
-<li>Incidents down ~95% · P1 MTTR down ~94%</li>
-<li>Automatic billing 45% → 85% · support -52%</li>
-<li>Throughput +85% · lead time -48%</li>
-<li>LLM extraction completeness up to 92.5% · cost per document -35%</li>
-</ul>
-<h2>Artigos mais recentes</h2>
-<a class="post" href="artigos/autonomia-agente.html"><div class="tag">AI in production</div><h2>Agent autonomy is defined per agent</h2><p>A person decides what an agent may write.</p><div class="meta">Thiago Alessandro · 4 min read</div></a><a class="post" href="artigos/guardrail.html"><div class="tag">AI in production</div><h2>The guardrail is the rule, not the AI</h2><p>Quality is not optional for speed.</p><div class="meta">Thiago Alessandro · 4 min read</div></a><a class="post" href="artigos/eval-antes.html"><div class="tag">Evals</div><h2>The eval I run before shipping AI</h2><p>Cost, latency and accuracy on the same cases, before the user.</p><div class="meta">Thiago Alessandro · 4 min read</div></a>
-<p><a href="artigos/index.html"><strong>Ver todos os artigos →</strong></a></p>
-<h2>Referências que uso</h2>
-<ul>
-<li>AI-native engineering: Claude Code, spec-driven development, agent orchestration and evals</li>
-<li>Flow and delivery: DORA, Flow Metrics, theory of constraints and Kanban/KMM</li>
-<li>Reliability: SLI/SLO, Golden Signals, postmortems and incident management</li>
-<li>Product: discovery, assumption mapping, service blueprint and field contracts</li>
-</ul>
-<footer>Thiago Alessandro · Staff Engineer · Barueri, SP · thiago.alessandro@gmail.com</footer>
-</main>
-<div class="modal" id="profileModal" onclick="if(event.target===this)this.style.display='none'">
-<div class="modal-box"><button class="close" onclick="document.getElementById('profileModal').style.display='none'">×</button>
-<img src="data:image/jpeg;base64,/9j/4AAQSkZJRgABAQAAAQABAAD/2wBDAAYEBAUEBAYFBQUGBgYHCQ4JCQgICRINDQoOFRIWFhUSFBQXGiEcFxgfGRQUHScdHyIjJSUlFhwpLCgkKyEkJST/2wBDAQYGBgkICREJCREkGBQYJCQkJCQkJCQkJCQkJCQkJCQkJCQkJCQkJCQkJCQkJCQkJCQkJCQkJCQkJCQkJCQkJCT/wAARCADwAPADASIAAhEBAxEB/8QAHAAAAQUBAQEAAAAAAAAAAAAABgIDBAUHAQAI/8QAShAAAgEDAgMFAwkFBQUHBQAAAQIDAAQRBSEGEjEHE0FRYSJxgQgUMlKRlLHB4hUYQnShIyc3ddEWM2Jy8ENUZGWC4fE0U3Oy0v/EABoBAAIDAQEAAAAAAAAAAAAAAAEEAAIDBQb/xAAqEQACAgEEAgIBBAMBAQAAAAAAAQIRAwQSITETUSJBBSMyQmEUcaGB8P/aAAwDAQACEQMRAD8AxzgjgXWOP9XGm6TEvsDnmuJNo4E82P4Abmt20v5L3DcEK/tPV9TvJse0YeSJM+gwT/Wr75PugwaR2b2V2kYFxqbvcyvjdhzFVHuAH9TWk4p/HiVWxLJld0jKV+TXwKo3/a7e+6H/APNd/dt4E+rq33v9NarjNd5a08cfRn5JezKh8m3gT6mrfe/017923gP6mrfe/wBNapy17lqeOPoHkl7Ms/dt4D+pq33v9Ne/ds4D+rq33v8ATWpYOa6OtTxx9E8kvZlg+TZwF9XVvvf6a8fk2cB/V1b73+mtUxXsVPHD0TyS9mV/u2cB/V1b73+mvfu2cB/U1b73+mtWpKsH+jv45FTxx9E8kvZlR+TbwH9TVvvf6a4fk3cB/U1b73+mtWOM4NDnF3Heg8GWYuNUuvbfPd28I55ZCPJR+JwKjhBK2gKc26TAs/Jv4F+pqv3v9NJPycOBR/Bqv3v9NVsfbZf6y5ubW/4d0OwQguL1Zbm4VScAlY8KMn1zV/P2rJaWcd3BPpWvoRzPDZO1rchPF0imP9oPc2ffQXjf0Wl5V2yAfk5cDeCar97/AE0n93Pgb6mq/e/00b8M8baHxYJI9PuuW7iUNNZzr3c8YPiVPUeoyPWrsitFjg/ozeTIu2ZYfk68Dj+DVfvX6a5+7twP9TVPvX6a1Eik1bxQ9FfLP2Zcfk78EfV1T71+mkn5PHBAH0NU+9fprUmFIIzVlih6J5Z+zMP3euCPq6p96/TSf3euCfq6n96/TWnkUkireHH6B5p+zMj8nvgn6up/ev00n93zgofw6n96/TWnEZNJIqeHH6J5p+zMj8n7gr6up/ev/am3+T7wa30Tqi+65H5rWoFaQVo+HH6J5p+zGda+TlpkkDto2r3cE4HspdASIx8iQAR796xXXdC1DhrVJtM1O3MFzCdx1DDwYHxB86+z2Wsc+UZocMmi6brSoBPBP82ZsblGBIB9xX+ppfUaeO3dE2wZ5OW2RqvZGnJ2ZcNgf9yU/aSaLutCnZMuezPhr+Qj/Oi3lNVj0gy7ZwDFKAFeApQFGytCcVzFOYNc6eFSyUI5a9y0uvYHU7CjYBGKzfjbt44V4PaS2iZ9TvV27uBgEB9XPl6A0N9rfa6s9vdaBwxqUCsDyXF2gdmGD7SqQMAdPaz6Cvm7VNWkaYlL6a9mxjvWyVTzxzeP/QpXJqOaiN4tLa3TNf1b5SnFV3BJ81tdP06ItlJe7ZnZd9gC3u3oEvu13ii7VVk1i+cLzFQZSijPgAp/OgM8znMjsT5sM0ksx9kjnX08Kwc5PtjEYRj0gim47164Vo5dVvCrjDZlY59+dzVPNqNxIeYyu+evMxOffUZUyPH3Gu9y6rzLsDsD4ZqtotTFrPz9Thh4HcVP0/X9U0yVZLW9uIWQEcobKgHr7J2IqvVOYZA9odVPjT6r7I591UbN44/1qb66JtvsvNI4y1DSQhiw8sYBtbnmKy2jZzmNxvy5Jyhypz0r6b7Ie1614+thpt+Ug1yFMso2W5UDd08j5r4dRt0+RpCIzzoNv409fMe+p2najLp13HfWNxJb3ELLKjoxDKQeoIrbHmcWY5cCmj7zIpBGKzjsa7Vm48sn0/VQqaxbKGZ1GFuI+gYDwYeI+NaUy10YTUlaOZODi6Y1SSKcYYpB2q5QQRSWpw70jFWTIIxXjSsV4irAGiK4RTmKQetEgg1mvygUB7PWP1byE/8A7VphrNvlAD+7uX+cg/E1nm/YzTF+9B/2SL/djwyf/AR/nRYRQr2Rf4Y8M/yEf50XctIxfCGpLkRivbeVLC14rRsrQmvYzXeWvctSwUcxWW9oPHDT6xHw3BMtnYyZW5uTOsck4wQY4gQSRnq2DsDRXx7xFDothFafPbO1nvmKBrifugsY+k2eo8sjzr5z431I6PaapeXsxXVNRLQp3QRV7skZcMGZjkDGS22TgCldRmr4ob02C/nID+Oe0LUNXJ0m3kKWNuTGB3rMGx5knce4CgVndzuwIG2ANqlTI00pLoFJ+hGq7AVL/YtwsQkeBwpA9pc7fCllJRQ5tlIqQpBypB+PWnVGBsOvhVnFoVxNnu0Eo9OtK/2fu4d2hdc+BBwaDyx9llhl6IsI8WJ9nrnBI/CraOx7/lMcaosowQchHPqT9E0xHpdx3gI5lx9bcf1FX+maY/WNChYYkKjAK+RU7Ee4iscmRLmzbHifTQOXmkNCBIgbu98kjBG+4qNJC7nIBDKNjjY1plnw5JJbPDLE8sJOVUD2o2+O/wBv/wAwrjgmaEF3jPtDKnG2fX7KzjqV9l5aV9ozhoivgcEVyNCjKvhjf0ovu+HDE5TkPN1bboTVNc6TJE+OQ8p2zimYZkxeeFovOz/W5OH9Xt71JChtyX5h1DbcoyegJ2PoT519laXqMOsabbahbhxFcRiRQ64Zc+BHgR0r4u4TGmrrlmmrzrFaPMGl5kLZAPTH+tfZ+jXMd3p8EsbIySrzoUII5T06bdK6elk2mcrWRSaH2FIK0+y702RTiYiNYrlO4pJWrWAbK14illa5ipZBsikstOEb1wirJgGSuKzX5QP+HUv85B+JrTiM1mnyhFx2cy/zkH4mqZX8GaYv3oPuyIZ7MOGf5CP86L8UI9kP+GHDP8hH+dF9JLobl2cxXa9mugVAHsUiWVIFZ5WVI1GSxOAB6+VOCgvtZ4lXh/haaJOcz3gMS92cMq4yzZ8NtvjVZz2xcmWhBzkooy3jbiZNX4iee70+01K3dlbT3UxENAV9pWV1Y5yucAZ61kHG+ojUddiHcwi0tFz3MaqqFj/CvKAMAAD3hulPS30lrPfNc3EypbKQFErESzE52XcdOp8h4da7w5pVzxtqitLbx29qjmQomcMT1JJ6k+NcyU/5s62PHzsic4L4Pm1i7N5PGFQtkL4Y8vdWnrwXZtGI3xjHgAKudL0SDSbYKoGVHlsKe70FvIVy805N2zt6fDGKpFFFwNpu5khDEdD0IqWvCdiqcpBZfJt6ukIIHTFPZG2ADSzkxpYo+geHA+mT49gj18qkW/BNhC2QBgbbAbj86v0C+VOqoG46VNzJ4okO30i3twO6jAIGM03caWkoKsgINWoO21Idh47VWw7ED0nC1q7OwRMucnmFU2qcAW0kbNEuWxRsTk5pwQiRcA01hkxbNjVcnzNxVpDaHqHdzxMoPRvI/Ci3se7QbzhPX4dPmuy2n3BIeA/WI2I+OPftVh22aC620WoRrnuzyuQPCsx0K6e1vYbi3Km6hJ5OcZBB2Ax8TvXa0uR9nn9XiVtH3RC5mgjlKMhdQxVuq58D615hTekiX9kWPzh2km+bxmR2GCzcoySPPNPtXZTOA0NYrhFOYrmKtYBvlrhG1OYrhXNSwDOK5inSlcK0bINYrNPlDDHZxL/OQfia07FZn8ogf3bS/wA5B+JquV/Bl8X70HXZCP7r+GP5CP8AOi/lNCvZAn913C5/8vj/ADouK0pF8DbXI3ymlAUrlNd5cdaNgOAZrMe3FGOnWnLBI4JbmcbKvlnzz5elaiBWZdtRe4tLWzEjBQGlMYP0iOmR5etK6uX6TGdIv1UfLvENqBfQ2kPtkj22A37zOHBOBnGMVrfZ3oiadpiSMgDsM0C/sz55xGp5FVGIZQgw2Dvkj161rdlAbe2jRWOFHjXKyStJHb08OWzt7MVyARjPSq95CGGDT1wxZtt985qKwak8nZ1MSJsExNSI5Tk5qDbqQdtxUtY2J8DS7QySkk2zmnlnwBgiovJyrjFczjcnahRCb85GPWmmm5j1qI8hOw8KaLSbFWHpUohZJLuPKplu2T1qoikbbNT7aT2sk7Uxi4Yvm6BrtUtzPwxdbAjGa+cbFu6ugT0VuYYOM+nvr6h4xt1v9CuIiNipr5mu7JrS+eNgQA+MHof/AHrp6aXLRxNXHpn27wTqX7a4P0i+H/a2sefeBj8qtytA3YPcfOOzaxTvFbuXkjC5yUGcgH7aPWWu9CVpHmpxqTQ0VrhFOEVwir2VobxXsUvlrhFGwUIxSeWnMVwrUslDRFZj8olcdmsp/wDGQfia1IrWX/KLGOzSX+dg/E1XI/iy2NfNGh9jsWeyvhY+enx/nRgsIJwaEext8dlXCw/8vj/Oi8tnrSCbH2kO8kSeVNShG6VzmFe2NRKgOVqjyRrgljgDcnyrK+02fTNT5pLOaG+ZgIHYSDlgGckY9f8Arwox7QdTuNI4Uu7i1IEzYjXmGRv1H2ZrINMQX9pPL7UT80a92BkFywxv4efwrn6zPz4jq6HRSeJ6n6Toq+HeG3+dz63ckHn2jUgdM4yPSiWXleIcm2OtTeIUj0w2umoxLRxqhfrjG5yffQrretSLAYLIYc9XFKtj+PhKiXJyl8FlHpS47dWHgfjQJPa6/cKTFeQox8QM599UN5JxjpJErXLOFORyNkUs47n2OLJt+jYEjCZ2xvtXVl5GOelZpoXHet84ivkV1JwHIwc0W2+ux3CB2wrEbjyrKUWuGbwyqQSiZWG9eIQ+6qJNRDHCt/pT8d6/0S1A0LFwngTmk8oNV0t8se8j8o86izcZaRZP3c0+H8qKA5Jdl8sJ6gGno2KPiqSHjvQDygXqZJ6E9KsodX0+7P8AYTBjnw3rSFoXnJPol3sZmtJEUDJU4FfPXFNiyavL7B51bIGPXfNfRLOo6kYZaybtC0z5txBFIoOLgZUqNyfKnsHEjl6pXE3rsetYLfs70l4YkjaWLmflXGTkjPrRgwqJw7pq6Tw9p1iqcggto05fL2RU1hXfi6R5ifLbG+WuEGnMVwir7im0RikkU5XNqO4FDeK4RmnCBSStGyUIxWX/ACjR/dnL/Owfia1LlrLvlHjHZnL/ADsH4mqzfxZbGvkg+7HD/dXwt/l8f50Y7Gg3sd/ws4W/y+P86Mc0oNs7tXhScV3FQBTcZ6Y+rcN3cEYy6gSKPPl3I+zNZ1wFZo108cijl5lf6Od1zj8K2EAHY9PGgHRtJ/Zmq6orqyhH5Ix/CxOd/sIrla7F+pHJ/wCHd/HalrTZMH+n/wDf8ALtEuZIdSaYFiWU7Dw3rNDxEtg0ssyyzOR7EaKSx+Fa3x/ZRSasbdQO7ijCADz6k/bQPdaHuWi9hvMUnJ0+R7HDdFUAcvaSYnHLZOufBsioc/arMeZDpPPvy/T6/wBKJL7h9xIWmsVlGc95GN/s/wBKr30vTFBEtoh26PDhh8aieL7RJQzfT/4UicUWt5JmSCWycnAbquaItIuJ7xuVZAcbhl8RUZdBttQEcKW7GFcgKuQoHx6UR6BoMemqscSEAeJOcelZ5HD+JthjO/kX2laPNNHkt60jUYp9POWUkZ6iiPSGCRhSNqVq0YljyVGB4Vg7HKM31TWed+7Act5VQ3GkxanKO+BXPrUvivSNTbUZGs5VgiYZ5j1PuoY1DhXVp2SSzvZQwT2zJcEYbxI6bUxignzdCOabX8bCuy7P9MJVppZicZADbVfw8PQ2Kc1peTx8pB5QcdKzixtONLJCLa9lm3GzOHH9aJNPvOJoxy6hAjx4wzJ9IfCrSjJfyszjKL/jRoVjfTS26iV8uNsnxqFxTAbnU+HpwxAR2JIGSSCuB78moOhSTMBzo+CfEYo64d0B+Idf0lCmYLPmnlbyGRgfEjFbYJNvjsyzxio/Lo1yBZRbQifeUIofH1sb14rUl1yaaK16BSPKNWMla5y06R6VwrVtwKGilcKbU4QK4RUslDXL6VwrTmKSaNgoQRWW/KQH92Uv87B+JrU8Vl3ykRjsxl/nYPxNCT4YYrlB72NqD2VcLf5fH+dGPIKD+xv/AAq4V/y+P86MsUrY3QnkFeC12u4obibUeC5qj1WSOO+PJgHIeT1IG39MVfqcdaBL6/8Anst0+SsYdlDA/S3xSmqn8UhvSQuTYJ6nave6hPcEErliT6ZqlkjR3IUbUXaw6waOeUKC55cgdPShGIjmyd652R0j0GlVjLWHOcKKQdEib2nUZ9asWuY4VzkHHhQ/qvERjZljIz5Uux9IXdwWtswQsoJ6AeNeiCIMKMCqzS4JL3N1MxdpDtnwFWndFGwRnAqyiUb9E+wYht/CrUKs6YIBqHZW2UB5TUpmWEbCoo2CToqtR0WK4BDICvh6UOT8LOGJikIX1GaJdV1Y2Vt35U8iEc3uJxUm1mgvYw6EZO+KDVEUd3LA6PQZ0PKZTjyAxU220JU8C2+5NFJs0Y4xvTsVsqYBB9aKRWUUkVFrpiQ8rY5fStR7NrJI9JmusDvJJOQnxAXw+0mgO7CIuKM+zK+BS/tnbcMsir6EYNdHR8TON+R5x8Boy0gqfKnTKgG9JNxHiupuZwNqGivpXClee5QdK4s4Y9KtbK0hLR0koafDA+FcZlXrU3h2EcoaSUNSF5H6V4oKm8GwjchrLPlJqR2YSk/99t/xNa0VANZV8pgAdl0u+/z63/E1HKwqPIddjKg9lPCv+Xx/nRlgUG9jX+FPCv8Al8f50ZE0u2MJHMCvVyvVWw0dyApJwMVlMeoqbe9kk5lUXBxG53x51qkue6fBIPKelfOt3rklvqN9ZSMymSYsef6Q32z60pqn0PaJcsv+JdWWS2iijbZR0z0ob+fCPxxUa9u2lI9r3VUX00kcT42Pma5uRnbwfFD+q65LJILW1HPcP0UeHqaZh0AojTXNwZZ2GTg7ChObiqHRhyxcr3Epy8jHJ6/0FLtOM7q5ZgFzjc+gFFY3Vlv8iLdFnNxdNoUJiW0ed1OAAcZ+NXvDHFVvrsZflaORSOeJ/pL/AKignUtblKh5YAqykYGP6VXWt9e2WqfOrK3lZSOUqo238DWiimirzc8G+21/CECAYB8ai6pq9hZx95cTxRhdyXYAVmEvH91Zxd38zkkn6KCcKD6mqlb2DXeeTVyZJFBYBnwq7+Aqqg12XlmiaXqmqWWq6PcR2sqSvMhVeU5qs4d1JoMWzthk2pvh7TbKwtFeNgA4G+dvhStVs0SQXVuRzocNjxFUkbRlXIaWt6HTzPnUpZgR1oS0zUVeIYberP557Gc/CqpknVE67l7wqPEVfdnFwP8AaWeA9WtSwPjswzQqJSxBJBq77L7uOXji/tsgstoHG3rvv4da6Gll80zi65fps1goT414wLjOaWwFJNdXccFQGGjUHrS4+QdaUUU0gxrR3WTbTHHlVR7OKZdhJ1Ne5BSSgqKkF2xQwg2NNvOR410p61woKKa+yrT+hlrhjWWfKPZ27M5eY7fPYPxNauY1rLPlJLjsxl/nYPxNW3ICi7DrsbvYF7LOF0LgMunxg/1ox+ewE45xWCdm9zLHwVoYEjqotE6GiS4vpUIMc7g+jVm8Lf2X8tfRqcmoW8bBTIoJ9acF1Cf4xWQNqMkrAvM5YdCT0qQupXQwRdPt/wAVDwf2Tzf0awZ4yCOcV8t9qM0mlcSzkEKzv3gJGxBz0PvP9K1BNWvRIGNxIfj1rJO1+4d7wSuU5Iz7T/WJ8PgAP6UpqsTjtse0eS2yq0bidZm7q5IUISObwGDRJMsM9hLKcEcvMPPFY3Fe8hd0JB9o7/xZx1Hwom0HigtH/bzYGccrb9Bkf1rm5sD7R1sOoT4ZAj4VOta3dK8jxojE8y9COo/GrU6RqnD4CWclvNGw3Lx4b4kdaXwhqaXXEc5wU71SAmNiAKNr23SZDzKNxVXkkmovo2w44NbkCXe3t4ifPdOjmVTzew+4Pxq7tdSSKNI5LQRoOgdfzFdij7thy+dXNtLb+z3sHOvpVnTOhjhFqyruk0W7QpLawkHf2mNUEvC+jrJI6XndhhgKW6UdrHpx9pbcDHhgU29rZTqw7iNzj+IZxQSJPDFq2BN7arbWMht9VgLKn0Wblzjy9aGtL41uYLru5ZGeIsd8ZyMYrQ5eELCaXvpraMhd1HKOtCPFGi20l0oHIgjX2wowQPTz/wDainHpiObG1zFhVpZ76JZ4ThJN9ulXsQYAA74qu4dgVNKgVuU8qADl6GrKSeC1UNIyqPAZ60t9ml8ckgyLBCZZCAqjJJog7CbMXl5rGvSiYSSOYY+dfZKZ8D71/wCs1lOscVTSmeBSoKnlRfEn19MYrQOz7iddE4TtrZZGQZZ8e8muposdu2cf8jlSjSN0Zl8xSCy+YrKH7QJyDySMaizdo9xjCyHNdLavZx9/9Gvl0H8QptriNerrWQvxzfzJ/ZzEVXrxVql3MUe6dV9DR2r2TebUb2Dp3i1w3cOM864rGzqEufav5cjw56RNxPLHGYxcyM2Njmg6X2FM1IcT2Z1A2fOOcDOKmS6raxqSZBt61hQ1kpcfOGlbvD453q5XiaBogC7M5G+TUVPoLaRo83GemQsVa4jBHrWZdvvFVhrHZ3La20yPJ88gbAPgCapL147mdnVsEnwoR7QY+XhxzzZ/tk/OrNwXF8lL/oNuC9Zki4N0eJIyeS2VatTqs38YxmqLg7VLS24N0lXA5xbqDUibUop2LDAA6Uhl1XO00UPssJpLpxzJtmm1uL9McxNRP24YxyjlwPGnodX+co3KpLAeVVjnddE2Isf2hcLGCc5ql42sV1zQwZSI3LFVwuS5Az0A8MD4U2mp3bXBjKHA8x0q2W7QaFqFw0PM0ER55CQMAnBUE7bjI+NZ5skmqZvpklPg+cpQYGfn9nYrgbH0qOJTIVZpCAByAYwTVpxFamG5jkkZT3yqwjxug8CcDFUZlJLEgOc7elMRW5WbSe10EGj6t8w1aKVOZVUkYzudt61/Tr1NSsk5di6ZzWAQyskvP1YHz6Vo/CvEg06OIPMX54yGZ/DelNVh6aHtHn5aZezzXUJkUEyODskanYeHuqBLxBqdnIqyIQC3LjPpRCuprcorpG3fOcLtTt1bw3UTpJFASgyT5HG1KKVdnRd9xZRWfF8siKxTmLHYCirRdQF7hmQAYzkeNVek2FpamMSWiqkoG+AAD40R2MWnWrFYAsbsclR4nzoSfotFyfbHLwhYmbOMj7KzbicoNQR3k5hEfpAgEiifiriJbeJ4rZ8tgkt9THnWQ6tq5upFklmLMBuw8fL41fDjc2YanNGKoNLXi8wg9wXLYHIPSoFzrtzfXc4WWVeWQH2T0Gw/rQdHqLQNkSHlby/oKmR3BhjJwBzjmJ8aZ/x0uRJ6lyVFnq113FzLIc5kBHLzYbFHXZ5rsXElpNZXLKtxbLlMbc6dPtFZPf3CypNdyE+1hUwc/GpfBWsPo2sW90DkBsOM/SU9RXQ0+NqLS7OZqpb2b9Ha2/dldsgdajWelQz3DFiMCo2ja1puskvBcoreMLHDg+7x+FPSaza2V0pY5AO4FK5NTLHLa1yYRgnTHpreK3YrjAqsu7iOENyNvRTqWtabeaapVADjqRQk1nDqtxyQvv44oR1UZdmuSCX7StTUy8/KSc1d6fDbTKzSv7flml/sfTdPHNMQWHnUEzWL3XsOB/Sg9fik6iZLG12eMKvdd2vidqmPpvc452qn1G+WyuVli3A8aem1xLq3EvN7QHSqSzzkk49FlFLsdu7cxZKSZY9BQpxxDcLw87ytkd8m321c207X02EfFVPaFOw0UQFs4kQ1rinLckwNIZ0C6k/ZFpEznkEYqexlYZjZsD1qFoVoW0ezflb2ogRRBp/D1/IqT3QFpaucK0oIL/8AKvU1o+ZPaVSZTjUJY3wxJFHmgOJLFWjtmOR9Nhyr9p2oZ4sueH+BYFkvI5L3VWAaGxkwqj/ikAJIHpnJrObjiifiO6n1LiK5ZrWFeZLOH2BK3RYxjovmfIVaWl8safBaK2vk21byC41JNLsY0vb6U4PcHmigHiZJB7Ix9UHJpztDubXhiwt9KjeKMSlWupyB7R64APXy9Mk1B7Kbj5po0VxdNG11dgSCOMAJboRlI1HQAKc+9t6Bu23Ve+1+BpkEypk8jZAO21WhpoQVRNouqYntN0hLOxsZERlwnK3M2SWO4G2RgDHj8Kyy4RozzZxjH20Zy8RXPFNsI5BGksEeI4VIPNjAX3YB/pQjf20tvKY5FxjYA+XnWeBOPxZvnal8kR4yxKsTt4Zq2tLsrEq7ewBygdTvVTMpjjUYZSOhx1rtvM8Uqtk5XGa2nG0ZQntYd2PEEimMvKzSrglebGQPAeVFCcQwvDhioLpkHO2TtWUfPHhlCqxzvk+pqWupMgUNuyHf30lPTfaH8errs1b9urZKLaUBlDDGN8dM5/rVLrHEhs5Wkt5XfGwPN09M0IXPEDznDOVA+FVl7e5/iPKc4Gem9UhpnfJees44LDVtenvJGDyEs2RzA45vHBqidzIcN1XqKaeQd4STnBz7s0gcwQ9euKehjUVSOdPK5u2SRJuOYZQHw8aeE0tziOBXLHwUZNR8csKFVJGdz4gg+PpRXwfYNAJdYu0iS3i5nAZfHr+HQUMklBbmHHFzltRS8RQtYR2Wmv8A79E7ybfox6D4YqNaHuyG8qavr+XWNWub+XczSFvcPCnUOBtTGFNJWYZWnJ10Theyq3OjlWG+Qd6uLftH1K2lQagltexHGTIgEmB5MN6GC2PGot4eZVPiK1k1JcoySNRs+1PTbxltp7Ca2jfYOr83L8CBmj7hm1iEfzuKVZY5N1cHYivnKyIIAPQ9av8ARuM9S0KRfm95JEV2Kn2kf3iktRoI5cbjB7Wy6nTtmxcQsveMA5zQ5BYXd3KWhB5V8aijtX0y4sI1nsHmuxvKVTCn3Hr/AEos4Y4t0LWLTksXMN0RvDKME+49D+NczLp82kx3Fbv9FuJvlgvq0lxjuO7JceQqBp0F/dSm3SNgfXwrQbeOz+cPJcoC1J/aGnWkrNFGoPnWK/JbY7Ywth8du7B/T+GdWhkVg4GetQe0DR3suH2mmfml75B1881dXPEl2speI5XwAoT4z1iXUdLKyMf94pxU0+bUZM0XKqtElGKXAYaVx3ofCPBmkpbRRXGrNaqzGQArEfzNV79oK6Zp8vEN+5vdWuAVtI5cERf8ePD0rJu9ORzEkDYVHvbmS4YF3ZsDAyelekUIxXBmpHdR1O61m/lvLyZ5p5WLO7HJJpMn9o8UWfZ8aahXBzT0a5kd/IYFWQDTezPXHBa05j7J5sk+B8BVJ2pzi41nOSeVcVT8Mas2jarDcg4TPK//ACmp3HLiW65wVZT9Eg5z76DXJa/jQL6Pqcmk6rDPGRgsFcHoy53FGet8NC6kbUYZx81f6TOpJXPh5f1xgVn84wwNaXwtqKapofzO4f2cYwTkHby+zekNS3BqaHtNFZIuDM9uT3szBB9LPtE56eX/AMU2w5ACArcw386IuIuG5bGUTRQM1ugwuDkkk+P+tD0pcy8rAZXbGMYrWE1JWjCcHF0xv2w5fOAWwc+J9K7E3NKnM2xOW+3pSZJHEuBvjIXfrTRyDzDfHjVzNuiQJuUkuMsTt7q48vNuT9g2/wCutRy5AwfOvZOFOMg9KKQNxIRkbPMSAf8AWnQ0YTDq3N0yu23nTCJzADBKk7jxNEnD2gXN0iyhFKdQ0g8PLBHSs8k1BWzTFjlN0h3hbhJ9QuhLcf8A0R3DL/F7h5VO7Qdaiht49GssKgADcvkPOr3UdTt9D04rGFTlXArL5Z5NQvJLiQkljnelMO7Pk3y6Q9m26fHsj2zsEfKop7OK4RivGuocoSxqNdt7C++pDVEu/wCEe+oQetMhB7q7IMsTXrfZN645xV0VYuFiuSNialQX0tlMJYWKn0qJGdga6G3qyIHel9pNwIe51K0+eoBjnD8si/8Aq8fjVtp+qadr7COxvO6mP/YXJCn4N0PxxWZCTlGRS7XlaYSMWVEOWKnFYZNJiyctckUmjaLSwEClZWiLHbAkVjn4Gh7jazt4tEaSMjn71RihHVuL77UG5FKxW6gBIgo2A6ZPn60yNfnvtONlcO0hVgyljuMfjSa/HRhNThLovvtU0VsjYJqO27U9Nsx99NY2p9gQobCn4RiP/mNMdBTouoEVVL8uBjcUUAeHsin57h7qBI39poxgHxI8qgNqFsg/3mfQCos+qO3swKV/4j1otoA7cRjlOcA+tWXDV49ldJESRzDmFDcqyN7bMWPrVkjy3NsLkupCEKwVsMp8Djr4dRWGSKnFpm2LI4SUka7aXEGoQFJFVuZQGGOtUurcF2rc01orI7H2lB2I+Puoc4e4na3mSC9bGThZvD/1f61punTrcRjcHNcXJHJglwdzHLHqI8mOX+kX1mDHJC6ruAMb/A1XrauyqqKxJ6HHSt+m0a3vFxLEHHTemIuFLGEnu7OIA+a5rWOv45RjL8bb4Zg6Wk7brAxXP1TVrY8L6nfp7Nu6KMgAjYVs3+ztorBxbRqQcjAxT0WmrH/AAB0oS/INr4oMfxqT+TAHh7gwW+J7oc0i/R8OUfn8avr147KJyMKoGdthVhr2q2ehWhlu5QgP0VH0nPkBWUcQcUXmuTFVzBajpGDu3/MfGqY8eTUSt9F8mTFpo0uyLxDrMmsXWELCFThR5+tR4YxGg86iXMhtwnJgOfMeFKj1BiMSpt5iuzCEYLajiZMjnLcyY3nmkZPjSFuYX6SAHyO1KLr9dftrQocJqNcbyKvpT5miXrIvwNRywluCw3XwNQhJTZBTbnO1OZwtNmigMcTZa90rg6CuE4o2SjjttUmIBIwp6D2j76hj2pBnoN6kTPiMDxO5o3wQSX5mJNP2yjn5sb4qMgyRUmBh3gXxwT7qF8AZ6Ye3j40kLtUl0Dj1poxMPCqhTG6bkUHwFPGN/BTSTE5/hNQJFaIeQpPdgHpUowv9Q/ZSTBIf4G+ygQZ7sMpFReUxyFegNWKwyDqhpq4tJH3WNialEGEkKjD74o04L4rNlJHZ3cmbcnEch6xnyPp+FCAt5iu8Tg48qWtjPHFzgqT15c71nkxKcdrNMWV45bkfRmnzCRAGxVmqKRWTcA8Z9zD8x1aXuu6GYppNgV+qT5jwo+i4z0Lkw2rWYP8A+SuJk00oyqj0GLVQnFSst5VVeoFCvF/Gdnw1AY8LNeuMpCD09W8h+NQuL+0a1sbXutHkS8u5Bs67pEPM+Z9KyC7lvb64kmn72SSQ8zO25JrfTaLd8p9C2q1yh8Ycsd1jWLnV7tru+naSRunko8gPAVWNchfoqMjxNLe1mPSN/spK2MxO8TD4V1kklSONKTk7YhQ9zIHkOcbVIaNeXGKeS2dF+gfspLQyn/s2+yrAIvcqT0rvcp5VJ+byfUb7K983k+ofsqAI3dKPAUuFctTht5f/ALbfZSoreQDdGFQh4kYNNnenmhkOwQ/ZSe4k+o32USHkHs0lzTohcL9A0hoJT0RvsqEEQjmPv2r0zF5CB7qehhkVhlCMelNxQSlizIw38RUYBQPdR5PhTtmhLF26kUk20kkigjCDfJ86logRcCoRs//Z" alt="Thiago Alessandro" style="width:72px;height:72px;border-radius:50%;object-fit:cover;margin:0 0 12px"><h2>Thiago Alessandro — profile</h2>
-<p>Staff Engineer with 20+ years in technology, working across technical decisions, product and leadership. I build 0-to-1 products, run engineering with AI agents in production, and modernize critical systems without stopping the operation.</p>
-<h3>Trajectory, by sector</h3>
-<ul>
-<li><strong>Energy / distributed generation:</strong> built a team from scratch, led a new mobile app migration, ran a 100% AI-agent squad shipping weekly. Results: incidents down ~95%, P1 MTTR down ~94%, automatic billing 45% → 85%, throughput +85%, lead time -48%, support -52%.</li>
-<li><strong>Retail / loyalty at national scale:</strong> leading leaders across multiple squads, loyalty engine for tens of millions of participants, legacy monolith retired in waves without stopping stores.</li>
-<li><strong>Digital banking / payments:</strong> digital credit, card, Pix and anti-fraud; capacity planning for extreme peaks.</li>
-<li><strong>E-commerce and platforms:</strong> platform migrations, performance and reliability at scale.</li>
-</ul>
-<h3>AI in production, with numbers</h3>
-<ul>
-<li>LLM document extraction: critical-field completeness up to 92.5%, cost per document -35%, eval comparing models on cost, latency and accuracy.</li>
-<li>AI operating model adopted by the whole prodtech team — developers and PMs.</li>
-<li>Guardrails: spec before code, tests, human review, autonomy defined per agent.</li>
-</ul>
-<h3>How I work</h3>
-<p>North-star metric down to cost. POC before roadmap. Written decisions. Evidence over activity — a number at the end of every story.</p>
-<p><a href="mailto:thiago.alessandro@gmail.com">thiago.alessandro@gmail.com</a> · Barueri, SP, Brazil</p>
-</div></div>
-</body></html>
+<p style="font-size:13.5px;color:var(--mut);margin:14px 0 0">Detalhes completos? Me chame para conversarmos.</p>
+</header>
+
+<section id="resultados">
+<div class="kicker">Resultados</div>
+<h2>Números antes de adjetivos</h2>
+<p class="lead">Só resultado relativo, arredondado. Sem nome de empresa e sem detalhe interno — quem quiser detalhe, pede o CV.</p>
+<div class="results" id="results"></div>
+</section>
+
+<section id="frentes">
+<div class="kicker">Três frentes</div>
+<h2>O que eu faço, como decido, onde provei</h2>
+<p class="lead">Não é cartão superficial: cada frente abre com evidência e resultado.</p>
+<div class="tabs" role="tablist">
+<button class="on" data-tab="tec">Técnica</button>
+<button data-tab="prod">Produto</button>
+<button data-tab="lid">Liderança</button>
+</div>
+<div id="panels"></div>
+</section>
+
+<section id="cases">
+<div class="kicker">Cases</div>
+<h2>Dez histórias, um padrão: decisão medida</h2>
+<p class="lead">Toque num case para abrir problema, decisão, resultado e aprendizado. Filtre pela frente que te interessa.</p>
+<div class="filters">
+<button class="on" data-f="all">Todos</button>
+<button data-f="tec">Técnica / IA</button>
+<button data-f="prod">Produto</button>
+<button data-f="lid">Liderança</button>
+</div>
+<div id="caseList"></div>
+</section>
+
+
+<section id="skills">
+<div class="kicker">Skills</div>
+<h2>Capacidade agrupada, com prova</h2>
+<p class="lead">Cada grupo aponta o case onde foi provado — clique e o case abre.</p>
+<div id="skillList"></div>
+</section>
+
+<section id="principios">
+<div class="kicker">Como trabalho</div>
+<h2>Princípios que viram artigo</h2>
+<div class="prins">
+<div><b><a href="artigos/guardrail.html" style="color:inherit;text-decoration:none">O guardrail é a regra, não a IA</a></b><span>Autonomia com limite escrito e humano confirmando escrita.</span></div>
+<div><b><a href="artigos/metrica-norte.html" style="color:inherit;text-decoration:none">Métrica norte até o custo</a></b><span>Se não liga em receita ou custo, é vaidade.</span></div>
+<div><b><a href="artigos/autonomia-agente.html" style="color:inherit;text-decoration:none">Autonomia definida por agente</a></b><span>Pode, não pode, humano confirma — antes de codar.</span></div>
+<div><b><a href="artigos/sem-heroi.html" style="color:inherit;text-decoration:none">Se só funciona comigo, não é modelo</a></b><span>Time dono ponta a ponta, gestão consultiva.</span></div>
+<div><b><a href="artigos/arquitetura-escrita.html" style="color:inherit;text-decoration:none">Arquitetura é decisão escrita</a></b><span>RFC/ADR, contrato primeiro, onda medida.</span></div>
+<div><b><a href="artigos/eval-antes.html" style="color:inherit;text-decoration:none">Eval antes de escalar modelo</a></b><span>Custo, latência e assertividade decidem — não hype.</span></div>
+</div>
+</section>
+
+
+<section id="artigos"><div class="kicker">Artigos</div><h2>Artigos recentes</h2><a class="post" href="artigos/autonomia-agente.html" data-date="2026-12-15"><div><div class="tag">IA em produção</div><h3>Autonomia de agente se define por agente</h3><p>Quem decide o que o agente pode escrever — limite por agente, exemplos e runbook.</p><div class="meta">Thiago Alessandro · <time datetime="2026-12-15">15 dez 2026</time> · 4 min de leitura</div></div><img src="../img/autonomia-agente.webp" alt=""></a><a class="post" href="artigos/guardrail.html" data-date="2026-12-08"><div><div class="tag">IA em produção</div><h3>O guardrail é a regra, não a IA</h3><p>Qualidade não é opcional pela velocidade.</p><div class="meta">Thiago Alessandro · <time datetime="2026-12-08">8 dez 2026</time> · 4 min de leitura</div></div><img src="../img/guardrail.webp" alt=""></a><a class="post" href="artigos/eval-antes.html" data-date="2026-12-01"><div><div class="tag">Evals</div><h3>O eval que eu rodo antes de lançar IA</h3><p>Custo, latência e assertividade nos mesmos casos, antes do usuário.</p><div class="meta">Thiago Alessandro · <time datetime="2026-12-01">1 dez 2026</time> · 4 min de leitura</div></div><img src="../img/eval-antes.webp" alt=""></a><p style="margin-top:18px"><a class="seeall" href="artigos/index.html">Ver todos os artigos →</a></p></section>
+<footer>
+<span>Thiago Alessandro</span>
+<a href="mailto:thiago.alessandro@gmail.com">E-mail</a>
+<a href="https://br.linkedin.com/in/thiagoalessandro" target="_blank" rel="noopener">LinkedIn</a>
+<span>Detalhes completos? Me chame para conversarmos.</span><a href="../">EN</a><span><b>PT-BR</b></span>
+</footer>
+</div>
+
+<div class="overlay" id="overlay" role="dialog" aria-modal="true" aria-label="Trajetória por setor">
+<div class="sheet">
+<button class="close" id="closeModal" aria-label="Fechar">✕</button>
+<img src="../img/thiago.png" alt="Foto de Thiago Alessandro">
+<h3>Thiago Alessandro</h3>
+<p style="color:var(--mut);margin:0">Staff Engineer · produtos 0→1, IA em produção e liderança de engenharia.</p>
+<ul id="modalList"></ul>
+<p style="font-size:14px;color:var(--mut)">Formação em Sistemas de Informação e Processamento de Dados. Português nativo, inglês avançado, espanhol técnico.</p>
+</div>
+</div>
+
+<script>
+var ARTLBL='Artigo relacionado →';
+var RESULTS=[
+["~-95%","incidentes"],["~-90%","tempo de resolução de P1"],
+["+80%+","throughput"],["~-50%","lead time"],
+["~90%","completude na extração com LLM"],["-35%","custo da extração"],
+["+30%","conversão em canal conversacional"],["-80%","custo de legado"],
+["-90%","bugs e incidentes em rollout"],["-50%","fraude em banco digital"],
+["-50%","demanda de suporte"],["quase 2x","faturamento automático"]
+];
+document.getElementById('results').innerHTML=RESULTS.map(function(r){
+ return '<div><b>'+r[0]+'</b><span>'+r[1]+'</span></div>'}).join('');
+
+var FRENTES={
+tec:{t:"Técnica — Staff, arquitetura e confiabilidade",
+ what:"Direção técnica entre squads, modernização incremental sem parar a operação, IA em produção com guardrails e confiabilidade com SLI/SLO.",
+ decide:"<b>Como decido:</b> decisão escrita (RFC/ADR), contrato primeiro, eval antes de escalar modelo e autonomia por agente com confirmação humana antes de qualquer escrita.",
+ ev:["Squad de agentes em produção: desenvolvimento, review e deploy com testes determinísticos e revisão humana — entregas semanais.",
+ "Plataforma de agentes (contribuição Staff): identidade delegada, menor privilégio, segredos isolados, auditoria por sessão, agente sem acesso direto ao banco.",
+ "Extração de documentos com LLM, de POC a produto: eval comparando modelos por custo, latência e assertividade.",
+ "Migração de app para React Native com BFF por domínios, feature flags e rollback.",
+ "Scorecard de dívida técnica com aderência de ~90% nos serviços novos."],
+ chips:[["incidentes","~-95%"],["tempo de P1","~-90%"],["suporte","-50%"],["completude LLM","~90%"],["custo da extração","-35%"]]},
+prod:{t:"Produto — 0→1, negócio e métrica",
+ what:"Dono de Value Stream em parceria com Produto: discovery, POC até a decisão de escalar ou encerrar, e rollout controlado com critério de parada.",
+ decide:"<b>Como decido:</b> métrica norte ligada a receita ou custo, dois guardrails (técnico + negócio) e experimento com critério de parada definido antes.",
+ ev:["Produtos 0→1 em energia: cobrança automática, carteira digital adotada por grande parte da base ativa, programa de indicação como nova linha de conversão e inteligência de consumo freemium em produção.",
+ "Canal conversacional de vendas: +30% de conversão e NPS alto.",
+ "Pagamentos digitais com crescimento forte de participação e de receita do canal.",
+ "Migração da base inteira de uma aquisição sem perda de margem, com precificação desacoplada."],
+ chips:[["faturamento automático","quase 2x"],["receita","~+10%"],["conversão","~+10%"],["ativações","~+25%"]]},
+lid:{t:"Liderança — pessoas, fluxo e escala",
+ what:"Liderança de líderes, montagem de squads do zero, contratação, carreira/PDI, chapters e guildas, e fluxo com Kanban/KMM e Teoria das Restrições.",
+ decide:"<b>Como decido:</b> autonomia com accountability — time dono ponta a ponta, gestão consultiva; limite de WIP antes de pedir velocidade a qualquer pessoa.",
+ ev:["Liderança de líderes em várias squads, com Tech Leads e Tech Managers preparados para o próximo nível.",
+ "Time de geração distribuída construído do zero; processo de contratação redesenhado, com ofertas convertendo.",
+ "Contratação em escala no varejo, com turnover baixo e meses sem nenhuma saída.",
+ "Operating model de IA adotado por todo o time de prodtech (devs e PMs), inclusive por quem não reportava a ele."],
+ chips:[["throughput","+80%+"],["lead time","~-50%"],["cycle time de bugs","~-50%"],["bugs no rollout","-90%"]]}
+};
+document.getElementById('panels').innerHTML=Object.keys(FRENTES).map(function(k,i){
+ var f=FRENTES[k];
+ return '<div class="panel'+(i===0?' on':'')+'" id="panel-'+k+'"><h3>'+f.t+'</h3><p class="what">'+f.what+'</p>'
+ +'<div class="cols"><div><h4>Evidências</h4><ul>'+f.ev.map(function(e){return '<li>'+e+'</li>'}).join('')+'</ul></div>'
+ +'<div><h4>Decisão</h4><div class="decide">'+f.decide+'</div></div></div>'
+ +'<div class="chips">'+f.chips.map(function(c){return '<span>'+c[0]+' <b>'+c[1]+'</b></span>'}).join('')+'</div></div>';
+}).join('');
+document.querySelectorAll('.tabs button').forEach(function(b){
+ b.onclick=function(){
+  document.querySelectorAll('.tabs button').forEach(function(x){x.classList.remove('on')});
+  document.querySelectorAll('.panel').forEach(function(x){x.classList.remove('on')});
+  b.classList.add('on');document.getElementById('panel-'+b.dataset.tab).classList.add('on');
+ };
+});
+
+var CASES=[
+{f:"tec",t:"IA em produção com custo medido — extração de documentos",s:"Energia · LLM · de POC a produto",big:"~90%",
+ p:"Captura manual de faturas, com campos críticos quase vazios.",
+ d:"POC com eval comparando modelos por custo, latência e assertividade; validação por regra determinística; modelo forte apenas como reserva.",
+ r:"Completude de <b>~90%</b> e custo da extração <b>-35%</b>. Virou produto e hoje alimenta faturamento e inteligência de consumo.",
+ l:"Modelo se escolhe por eval, não por hype.",a:"eval-antes"},
+{f:"tec",t:"Squad de agentes em produção",s:"Energia · operating model AI-native",big:"semanal",
+ p:"Entregar produto novo com time enxuto, sem perder qualidade nem controle.",
+ d:"Autonomia definida por agente (pode / não pode / humano confirma), testes como guardrail e merge sempre humano.",
+ r:"Entregas <b>semanais</b>, do discovery à produção. O operating model foi adotado por todo o time de prodtech, devs e PMs.",
+ l:"O guardrail é a regra, não a IA.",a:"autonomia-agente"},
+{f:"lid",t:"Sair da operação reativa",s:"Varejo · fluxo e confiabilidade",big:"~-95%",
+ p:"Incidentes em volume alto e P1 levando muito tempo para resolver. O time só apagava incêndio.",
+ d:"Triagem, observabilidade, limites de WIP e fluxo antes de velocidade — ninguém foi pedido para correr mais.",
+ r:"Incidentes <b>~-95%</b>, tempo de resolução de P1 <b>~-90%</b>, suporte <b>-50%</b>, throughput <b>+80%+</b> e lead time <b>~-50%</b>.",
+ l:"Não pedi para ninguém correr mais. Tirei o trabalho que não devia existir.",a:"fluxo"},
+{f:"prod",t:"Produtos 0→1 em energia",s:"Energia · frentes novas de produto",big:"quase 2x",
+ p:"Receita e retenção dependiam de operação manual, com inadimplência pressionando o negócio.",
+ d:"Frentes 0→1 com métrica e rollout controlado: cobrança automática, carteira digital, indicação e inteligência de consumo freemium.",
+ r:"Carteira adotada por <b>grande parte da base ativa</b>, inteligência de consumo em produção e faturamento automático <b>quase dobrando</b>.",
+ l:"Produto novo nasce com métrica norte e critério de escala — ou não nasce.",a:""},
+{f:"tec",t:"Modernização sem parar a operação",s:"Varejo · legado em escala nacional",big:"-80%",
+ p:"Monolito crítico atendendo uma rede nacional de lojas e consultoras. Parar não era opção.",
+ d:"Desativação em ondas medidas, rollout com gatilhos quantitativos de rollback e time dono ponta a ponta.",
+ r:"Custo de legado <b>-80%</b>, ativações <b>~+25%</b>, receita e conversão <b>~+10%</b>; rollout front/BFF com <b>-90%</b> de bugs e incidentes.",
+ l:"Migração é decisão escrita e onda medida.",a:"arquitetura-escrita"},
+{f:"prod",t:"Canal conversacional + pagamentos",s:"Varejo digital · canal conversacional",big:"+30%",
+ p:"A loja digital precisava de um canal novo, e o pagamento digital ainda era baixo.",
+ d:"Canal conversacional com IA, primeiro cliente do gateway interno de pagamentos e parceiro para cartão e boleto.",
+ r:"Conversão <b>+30%</b> no canal, NPS alto e crescimento forte dos pagamentos digitais.",
+ l:"Canal novo só escala com pagamento e contrato estáveis.",a:"contrato-primeiro"},
+{f:"prod",t:"Banco digital: crescer sem deixar a fraude crescer",s:"Banco digital · aquisição e antifraude",big:"-50% fraude",
+ p:"Aquisição e onboarding com fraude alta e atrito para quem era cliente de verdade.",
+ d:"Squads de aquisição, onboarding e antifraude, mais liderança de agilidade; capacity preparada para o pico de vendas.",
+ r:"Base <b>~+15%</b>, tempo de cadastro <b>-30%</b>, fraude <b>-50%</b>, bugs <b>-50%</b>, custo de cloud <b>-20%</b> e capacidade multiplicada no pico.",
+ l:"Crescimento e risco se medem juntos — dois guardrails.",a:""},
+{f:"tec",t:"Escala e confiabilidade em investimentos",s:"Investimentos · ambiente regulado (SOX)",big:"alta",
+ p:"Evento online gigante sobre plataforma regulada, onde evidência e disponibilidade não são negociáveis.",
+ d:"COE de capacity planning e performance como padrão transversal, modelo único de evidências SOX e automação de testes.",
+ r:"Disponibilidade <b>alta</b> no evento, automação em <b>quase todos</b> os repositórios, cobertura de testes alta e CI/CD como padrão.",
+ l:"Padrão transversal vence heroísmo local.",a:"sem-heroi"},
+{f:"prod",t:"Fidelidade em escala nacional",s:"Varejo · programa de pontos",big:"escala nacional",
+ p:"Programa de fidelidade com base nacional de participantes precisava evoluir sem quebrar a experiência de clientes, lojas e consultoras.",
+ d:"Motor de pontos novo com rollout em ondas medidas, contrato estável entre canais e monitoramento antes de cada avanço.",
+ r:"Rollout concluído em <b>escala nacional</b>, sem interromper a operação dos canais.",
+ l:"Em escala, a onda medida vale mais que a data prometida.",a:""},
+{f:"prod",t:"Migração de base de aquisição sem perda de margem",s:"Energia · integração pós-aquisição",big:"sem perda",
+ p:"Base vinda de uma aquisição precisava migrar de plataforma sem perder cliente nem margem.",
+ d:"Precificação desacoplada da migração, ondas controladas e conferência de margem a cada etapa antes de avançar.",
+ r:"Base inteira migrada, <b>sem perda de margem</b>.",
+ l:"Migração boa é a que o negócio nem percebe — só o resultado percebe.",a:""}
+];
+function renderCases(f){
+ document.getElementById('caseList').innerHTML=CASES.map(function(c,i){
+  if(f!=='all'&&c.f!==f)return '';
+  return '<div class="case" id="case-'+i+'"><button aria-expanded="false"><span class="num">0'+(i+1)+'</span>'
+  +'<span class="tt"><b>'+c.t+'</b><span>'+c.s+'</span></span><span class="big">'+c.big+'</span><span class="chev">▾</span></button>'
+  +'<div class="body"><p><b class="lbl">Problema.</b> '+c.p+'</p><p><b class="lbl">Decisão.</b> '+c.d+'</p>'
+  +'<p><b class="lbl">Resultado.</b> '+c.r+'</p><p class="learn">“'+c.l+'”</p>'
+  +(c.a?'<p class="art"><a href="artigos/'+c.a+'.html" style="color:var(--acc)">'+ARTLBL+'</a></p>':'')+'</div></div>';
+ }).join('');
+ document.querySelectorAll('.case>button').forEach(function(b){
+  b.onclick=function(){var el=b.parentElement,open=el.classList.contains('open');
+   document.querySelectorAll('.case').forEach(function(x){x.classList.remove('open');x.querySelector('button').setAttribute('aria-expanded','false')});
+   if(!open){el.classList.add('open');b.setAttribute('aria-expanded','true')}};
+ });
+}
+renderCases('all');
+document.querySelectorAll('.filters button').forEach(function(b){
+ b.onclick=function(){document.querySelectorAll('.filters button').forEach(function(x){x.classList.remove('on')});
+  b.classList.add('on');renderCases(b.dataset.f)};
+});
+function openCase(i){
+ document.querySelectorAll('.filters button').forEach(function(x){x.classList.toggle('on',x.dataset.f==='all')});
+ renderCases('all');
+ var el=document.getElementById('case-'+i);el.classList.add('open');
+ el.scrollIntoView({behavior:'smooth',block:'center'});
+}
+
+var TRAJ=[
+["Energia e geração distribuída","Tech Manager + Staff AI Engineer","Produtos 0→1, squad de agentes e IA em produção com custo medido. Time construído do zero."],
+["Varejo omnichannel e fidelidade","Liderança de líderes","Várias squads, modernização de legado em escala nacional, fidelidade e canal conversacional."],
+["Banco digital e pagamentos","Gerência sênior","Aquisição, onboarding e antifraude crescendo juntos, com capacidade para pico."],
+["Investimentos digitais","Squad e liderança técnica","App, cartão, evento online em escala e COE de performance em ambiente regulado."],
+["E-commerce","Liderança técnica","Omnichannel, migração de plataforma e times LATAM."],
+["Saúde regulada","Liderança de qualidade e engenharia","Time grande, SOX e automação como padrão."],
+["Qualidade de software","Origem em QA","A base do rigor de testes que aparece em todos os cases acima."]
+];
+document.getElementById('modalList').innerHTML=TRAJ.map(function(t){
+ return '<li><b>'+t[0]+'</b> — '+t[1]+'. '+t[2]+'</li>'}).join('');
+
+var SKILLS=[
+["IA em produção","Agentes e squads agênticas, spec-driven development, evals de custo/latência/assertividade, guardrails, governança de custo de token, RAG e pipelines de extração com LLM.",[0,1]],
+["Arquitetura e sistemas distribuídos","DDD, Clean Architecture, BFF, Outbox, eventos, APIs e contratos, idempotência, RFC/ADR, Node/TypeScript e React/React Native.",[4,5,7]],
+["Confiabilidade e qualidade","SLI/SLO, Golden Signals, gestão de incidentes, observabilidade, capacity planning, TDD/BDD/contrato, DORA e Flow Metrics, scorecard de dívida técnica.",[2,7]],
+["Produto e negócio","Value Stream, discovery, POC até decisão, feature flags e rollout, métrica norte, OKRs, Teoria das Restrições, Kanban/Scrum/KMM.",[3,5,6,8,9]],
+["Liderança e pessoas","Liderança de líderes, montagem de squads, contratação técnica, PDI e carreira, 1:1 e feedback, chapters e guildas, mentoria, headcount e orçamento.",[2,4]],
+["Cloud, segurança e conformidade","AWS/GCP, Kubernetes, Lambda, IaC, FinOps, DevSecOps, LGPD, SOX, gestão de fornecedores e risco.",[5,6,7]]
+];
+document.getElementById('skillList').innerHTML=SKILLS.map(function(s){
+ return '<div class="skill"><h3>'+s[0]+'</h3><p>'+s[1]+'</p><div class="proof">Provou em: '
+ +s[2].map(function(i){return '<button onclick="openCase('+i+')">case 0'+(i+1)+'</button>'}).join(' · ')+'</div></div>'}).join('');
+
+var ov=document.getElementById('overlay');
+document.getElementById('openModal').onclick=function(){ov.classList.add('on')};
+document.getElementById('closeModal').onclick=function(){ov.classList.remove('on')};
+ov.onclick=function(e){if(e.target===ov)ov.classList.remove('on')};
+document.addEventListener('keydown',function(e){if(e.key==='Escape')ov.classList.remove('on')});
+</script>
+</body>
+</html>
