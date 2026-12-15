@@ -1,160 +1,100 @@
-<!DOCTYPE html><html lang="en"><head><meta charset="utf-8"><meta http-equiv="Cache-Control" content="no-cache"><meta name="viewport" content="width=device-width, initial-scale=1">
-<title>Agent autonomy is defined per agent — Thiago Alessandro</title><meta name="description" content="A person decides what an agent may write.">
-<meta property="og:title" content="Agent autonomy is defined per agent"><meta property="og:description" content="A person decides what an agent may write."><meta property="og:image" content="https://talessandro.github.io/img/autonomia-agente.webp">
-<style>
-body{margin:0;background:#fff;color:#222;font-family:Georgia,'Times New Roman',serif;line-height:1.75;font-size:19px}
-main{max-width:680px;margin:0 auto;padding:40px 22px 72px}
-.top{display:flex;justify-content:space-between;font-family:-apple-system,BlinkMacSystemFont,sans-serif;font-size:14px;color:#666;border-bottom:1px solid #e6e6e6;padding-bottom:14px;margin-bottom:36px}
+<!DOCTYPE html><html lang="en"><head><meta charset="utf-8"><meta http-equiv="Cache-Control" content="no-cache, no-store, must-revalidate"><meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Agent autonomy is defined per agent — Thiago Alessandro</title>
+<meta name="description" content="A person decides what an agent may write.">
+<meta property="og:type" content="article"><meta property="og:title" content="Agent autonomy is defined per agent"><meta property="og:image" content="https://talessandro.github.io/img/autonomia-agente.webp">
+<style>body{margin:0;background:#fff;color:#222;font-family:Georgia,serif;line-height:1.75;font-size:19px}
+main{max-width:680px;margin:0 auto;padding:48px 22px 72px}
+.top{display:flex;justify-content:space-between;font-family:-apple-system,sans-serif;font-size:14px;color:#666;border-bottom:1px solid #e6e6e6;padding-bottom:14px;margin-bottom:36px}
 .top a{color:#222;text-decoration:none}
-h1{font-family:-apple-system,BlinkMacSystemFont,sans-serif;font-weight:650;font-size:40px;line-height:1.15;letter-spacing:-.02em;margin:0 0 12px}
-h2{font-family:-apple-system,BlinkMacSystemFont,sans-serif;font-weight:650;font-size:24px;margin:40px 0 12px}
-h3{font-family:-apple-system,BlinkMacSystemFont,sans-serif;font-weight:650;font-size:19px;margin:28px 0 8px}
-.sub{color:#666;font-size:20px;margin:0 0 24px}
-.byline{font-family:-apple-system,sans-serif;font-size:14px;color:#666;margin-bottom:28px}
+h1{font-family:-apple-system,sans-serif;font-weight:650;font-size:40px;line-height:1.15;letter-spacing:-.02em}
+h2{font-family:-apple-system,sans-serif;font-weight:650;font-size:24px;margin:40px 0 12px}
 p{margin:0 0 20px}img{width:100%;border-radius:6px;margin:8px 0 28px}
-ol,ul{margin:0 0 20px;padding-left:24px}li{margin-bottom:10px}
-code{font-family:ui-monospace,Menlo,monospace;font-size:16px;background:#f5f5f5;padding:2px 6px;border-radius:4px}
-pre{background:#f7f7f7;border:1px solid #e6e6e6;border-radius:6px;padding:16px;overflow:auto;font-size:15px;line-height:1.5}
-blockquote{border-left:3px solid #222;margin:32px 0;padding:2px 0 2px 18px;font-style:italic}
-a{color:#222}
-.post{display:block;text-decoration:none;padding:24px 0;border-bottom:1px solid #e6e6e6}
-.post h2{margin:0 0 6px;font-size:24px}.post p{color:#666;margin:0 0 8px}.meta{font-family:-apple-system,sans-serif;font-size:14px;color:#888}
-.tag{font-family:-apple-system,sans-serif;font-size:12px;font-weight:650;letter-spacing:.08em;text-transform:uppercase;color:#888}
-.profile{border:1px solid #e6e6e6;border-radius:8px;padding:20px;margin:28px 0;cursor:pointer;background:#fff;text-align:left;width:100%;font:inherit}
-.profile:hover{border-color:#bbb}
-.modal{display:none;position:fixed;inset:0;background:rgba(0,0,0,.45);z-index:10}
-.modal-box{background:#fff;max-width:640px;margin:6vh auto;padding:32px;border-radius:10px;max-height:82vh;overflow:auto;font-size:17px}
-.close{float:right;border:0;background:none;font-size:24px;cursor:pointer}
-footer{border-top:1px solid #e6e6e6;margin-top:48px;padding-top:20px;font-family:-apple-system,sans-serif;font-size:14px;color:#666}
-table{border-collapse:collapse;width:100%;font-size:16px;margin:0 0 20px}td,th{border:1px solid #e6e6e6;padding:8px 10px;text-align:left}
-</style></head><body><main>
+table{width:100%;border-collapse:collapse;font-family:-apple-system,sans-serif;font-size:15px;margin:20px 0}
+th,td{border-bottom:1px solid #e6e6e6;padding:10px;text-align:left}th{font-weight:650}
+blockquote{border-left:3px solid #222;margin:28px 0;padding:2px 0 2px 18px}
+hr{border:0;border-top:1px solid #e6e6e6;margin:36px 0}
+code{background:#f5f5f5;padding:2px 6px;border-radius:4px;font-size:16px}
+footer{border-top:1px solid #e6e6e6;margin-top:48px;padding-top:20px;font-family:-apple-system,sans-serif;font-size:14px;color:#666}</style></head><body><main>
 <div class="top"><a href="index.html">← Articles</a><span><strong>EN</strong> · <a href="../pt/artigos/autonomia-agente.html">PT-BR</a></span></div>
-<div class="tag">AI in production</div><h1>Agent autonomy is defined per agent</h1><p class="sub">A person decides what an agent may write.</p>
-<div class="byline">Thiago Alessandro · Staff Engineer · 9 min read</div>
-<img src="../img/autonomia-agente.webp" alt="">
-<p>A pull request lands in your queue. The author is an agent. The diff touches billing logic, the tests are green, and the description is beautifully written — context, root cause, what changed, how it was validated.</p>
-<p>Do you merge it?</p>
-<p>That question is the whole article. Because the honest answer is not yes or no. The honest answer is: it depends on what that agent was allowed to do in the first place.</p>
-<p>And in most teams I talk to, nobody wrote that down.</p>
-<p>The agent can read the repository. It can open pull requests. Maybe it can approve. Maybe it can merge. Maybe it has a token with access to production because, at some point, someone needed it to &quot;just check something&quot; and the permission stayed.</p>
-<p>Then one day the agent does exactly what its access allows, and the team acts surprised.</p>
-<p>That is not an AI problem. That is a design problem we already knew how to solve before agents existed. We just forgot to apply it.</p>
-<h2>The common mistake: one general level of autonomy</h2>
-<p>The mistake has a name in every roadmap I see: &quot;the agent is autonomous.&quot;</p>
-<p>Autonomous to do what?</p>
-<p>Read? Draft? Write? Merge? Deploy? Message a customer? Change a price?</p>
-<p>Those are completely different actions, with completely different costs of error. Treating them as one level is where incidents are born.</p>
-<p>Reading wrong costs minutes. You notice, you correct the context, you move on.</p>
-<p>Drafting wrong costs a review. Someone reads the proposal, rejects it, and the system learns nothing bad happened.</p>
-<p>Writing wrong costs more. Now there is code, configuration, or data that other people and systems depend on.</p>
-<p>Merging wrong costs an incident, a rollback, and something harder to recover: the team&#x27;s trust in every agent that comes after that one.</p>
-<p>I have seen teams lose months of adoption because of one bad autonomous action. Not because the technology was bad. Because the boundary was never defined, so the first visible failure defined it for them — in the worst possible way.</p>
-<p>Autonomy is not a dial you turn up as the model gets better. Autonomy is a set of permissions you design, per agent, per action, based on the cost of being wrong.</p>
-<h2>How it works in practice</h2><img src="../diagramas/autonomia-agente.svg" alt="Diagram: Agent autonomy is defined per agent">
-<p>When I ran a squad made entirely of AI agents, shipping to production every week, every agent had an explicit boundary written in one sentence. Not in a slide. In the operating model the team actually used.</p>
-<p>Three examples explain the whole idea.</p>
-<h3>1. The incident agent: proposes, never acts alone</h3>
-<p>This agent reads logs, metrics, and recent deploys. When something breaks, it correlates signals, builds a timeline, and proposes a diagnosis with evidence: what changed, when it started, which customers are affected, and what it recommends doing.</p>
-<p>What it does not do: act on production by itself.</p>
-<p>A human confirms before any write, rollback, feature-flag change, or customer-facing action. The agent makes the human faster. It does not replace the human decision at the exact moment when the cost of error is highest.</p>
-<p>That distinction matters. During an incident, speed is valuable, but a wrong automatic action creates a second incident on top of the first. I want the agent to compress diagnosis from hours to minutes. I do not want it improvising remediation while everyone is still understanding the problem.</p>
-<h3>2. The error-analysis agent: draft PRs, never merge</h3>
-<p>This agent watches recurring errors, groups them, finds likely root causes in the code, and opens draft pull requests with a proposed fix and tests.</p>
-<p>Draft. Always draft.</p>
-<p>It never merges. It never approves its own work. It never marks its own PR as ready and hopes nobody notices.</p>
-<p>A human reviews, asks for changes, or closes it. Sometimes the fix is right and the review is fast. Sometimes the agent found the symptom, not the cause, and the human redirects it. Either way, the decision to put code into the main branch belongs to a person whose name is on that decision.</p>
-<p>This is also how the team learns to trust the agent. Every merged PR passed human review. Trust accumulates from evidence, not from a demo.</p>
-<h3>3. The quality gate: evaluates, writes nothing</h3>
-<p>This agent reviews code against our standards — architecture patterns, test coverage, observability, security rules — and reports what it finds.</p>
-<p>It writes nothing. No commits, no comments pretending to be approval, no automatic fixes.</p>
-<p>That sounds limited until you realize how valuable a consistent, tireless reviewer is. Humans are great at judgment and terrible at checking the same fourteen things on every PR at 6 p.m. on a Friday. The gate does the repetitive checking. Humans do the judgment.</p>
-<p>Three agents. Three different boundaries. Same underlying technology, completely different autonomy — because the risk is different.</p>
-<h3>The contract: can, cannot, human</h3>
-<p>For every agent, I write the contract in the simplest format I know:</p>
-<pre>
-agent: error-analysis
-can: read repo, open draft PR, add tests
-cannot: merge, approve, deploy, change billing rules
-human: reviews, decides, merges
-</pre>
-<pre>
-agent: incident
-can: read logs/metrics, build timeline, propose action
-cannot: write to production, message customers
-human: confirms every action before it runs
-</pre>
-<pre>
-agent: quality-gate
-can: read diff, evaluate standards, report findings
-cannot: commit, approve, block without a human rule
-human: decides what blocks the merge
-</pre>
-<p>If you cannot fill in those three lines, the agent is not ready. Not &quot;ready with caution.&quot; Not ready.</p>
-<p>The contract also makes conversations with product, security, and leadership much easier. Nobody has to debate &quot;AI autonomy&quot; in the abstract. We debate a specific line: should this agent be able to open PRs in this repository? Should it ever touch this service? Who confirms?</p>
-<p>Concrete questions get concrete answers.</p>
-<h3>The boundary is enforced by access, not by prompt</h3>
-<p>Here is the part people skip: the boundary is not a prompt.</p>
-<p>Writing &quot;please never merge&quot; in the system prompt is not a control. It is a suggestion to a probabilistic system. Controls are deterministic:</p>
-<ul>
-<li><strong>Least-privilege tokens.</strong> Each agent gets its own credential, scoped to exactly what its contract allows. The quality gate&#x27;s token cannot write code because it physically cannot write code.</li>
-<li><strong>Branch protection.</strong> The main branch requires human review and passing checks. No agent identity can bypass it.</li>
-<li><strong>Required human review.</strong> The person who merges is accountable for the merge. That accountability cannot be delegated to a model.</li>
-<li><strong>Confirmation before any write.</strong> Production writes, customer messages, and irreversible actions stop and wait for a human yes.</li>
-<li><strong>Audit trail.</strong> Every agent action is logged with the agent identity, the input, and the human decision that followed. When something goes wrong, we reconstruct facts instead of opinions.</li>
-</ul>
-<p>If the agent <em>can</em> merge, sooner or later it will. Maybe not today. Maybe not in the demo. But access that exists eventually gets used — by the agent, by a prompt injection, by a misconfiguration, or by a well-meaning engineer who copies the token somewhere it should not be.</p>
-<p>Design for that day, not for the demo day.</p>
-<h3>Step by step: an agent PR, from open to merge</h3>
-<p>So what does the flow look like when it works?</p>
-<ol>
-<li><strong>Detection.</strong> The error-analysis agent groups a recurring error, finds the likely cause, and checks recent changes in that area.</li>
-<li><strong>Proposal.</strong> It opens a draft PR: the fix, new or updated tests, and a description with evidence — error samples, the hypothesis, and what it deliberately did not change.</li>
-<li><strong>Automatic checks.</strong> CI runs. The quality gate evaluates the diff against our standards and reports findings on the PR.</li>
-<li><strong>Human review.</strong> An engineer reads the evidence first, then the diff. If the hypothesis is wrong, the PR is closed with a comment that becomes context for the next attempt.</li>
-<li><strong>Decision.</strong> The human approves and merges, or asks for changes. The merge commit carries a human decision, not an agent&#x27;s confidence score.</li>
-<li><strong>Follow-up.</strong> After deploy, we watch the error rate the PR was supposed to fix. If it did not move, we say so — and the agent&#x27;s next proposal starts from that fact.</li>
-</ol>
-<p>Notice what the agent accelerated: detection, grouping, first draft, test writing, evidence gathering. Notice what it did not replace: the decision.</p>
-<p>That is the trade I want. Machines compress the time to a good proposal. Humans keep the decision where the cost of error lives.</p>
-<h2>A real case, without the sensitive parts</h2>
-<p>Let me walk through a generic version of a case that happened more than once.</p>
-<p>An alert fires: a billing-related job starts failing for a subset of customers. Not everyone — a subset, which is usually worse, because the pattern hides in the average.</p>
-<p>The incident agent builds the timeline in minutes: first failure, deploy history, which integration changed, and the exact error signature. Its diagnosis points to a partner integration returning a new response format that our parser did not expect.</p>
-<p>A human reads the evidence and confirms the diagnosis. Only then do we act: a targeted fix with a contract test for the new format, reviewed by a person, deployed with monitoring on the affected subset.</p>
-<p>Total human time went where it should: confirming the diagnosis and reviewing the fix. The agent did the correlation work that used to eat the first hour of every incident.</p>
-<p>Could the agent have &quot;fixed it alone&quot;? Maybe. It also could have patched the parser in a way that silently dropped fields — and in billing, silently dropping fields is how you create a much larger problem that surfaces weeks later, in reconciliation, with customers attached.</p>
-<p>The boundary is what made the speed safe to use.</p>
+<h1>Agent autonomy is defined per agent</h1>
+<p><em>A person decides what an agent may write.</em></p>
+<p><strong>Thiago Alessandro · Staff Engineer · 4 min read</strong></p>
+<p><img src="../img/autonomia-agente.webp" alt="Cover"></p>
+<blockquote><strong>TL;DR</strong><br>Autonomy is not a level. It is a limit per agent.<br>Read, draft, write and merge have different costs of error.<br>Enforce the limit with access, not with a prompt.</blockquote>
+<hr>
+<p>A PR lands in your queue.</p>
+<p>Author: an agent.<br>Diff: billing logic.<br>Tests: green.<br>Description: beautiful.</p>
+<p><strong>Do you merge it?</strong></p>
+<p>That question is the whole article.</p>
+<hr>
+<h2>The common mistake</h2>
+<p>One general level:</p>
+<blockquote>&quot;The agent is autonomous.&quot;</blockquote>
+<p>Reading, drafting, writing and merging treated as the same action.</p>
+<p>They are not.</p>
+<p><img src="../diagramas-visuais/03-custo-do-erro.svg" alt="Cost of error"></p>
+<p>Read wrong → minutes.<br>Merge wrong → incident, rollback, lost trust.</p>
+<hr>
+<h2>Why teams get this wrong</h2>
+<p>The demo always works.</p>
+<p>Clean input. Happy path. No partner changing a field at 2 a.m.</p>
+<p>So the team grants autonomy based on the demo —<br>and production collects the difference.</p>
+<p>I learned to ask a different question:</p>
+<p>Not &quot;how smart is the model?&quot;<br>But &quot;what is the worst thing this agent can do alone?&quot;</p>
+<p>If that answer scares you, the limit is wrong.<br>Fix the limit. Then ship.</p>
+<h2>How it works in practice</h2>
+<p>Every agent gets a limit.<br>Written in one sentence.</p>
+<p><img src="../diagramas-visuais/01-limites-agentes.svg" alt="3 agents, 3 limits"></p>
+<table><thead><tr><th>Agent</th><th>Can</th><th>Cannot</th></tr></thead><tbody><tr><td>Incident</td><td>read logs, propose diagnosis</td><td>act alone</td></tr><tr><td>Error-analysis</td><td>open draft PR</td><td>merge</td></tr><tr><td>Quality gate</td><td>evaluate, report</td><td>write anything</td></tr></tbody></table>
+<hr>
+<h2>The limit is not a prompt</h2>
+<p>&quot;Please don&#x27;t merge&quot; is not a control.</p>
+<p>The limit lives in access:</p>
+<ul><li>least-privilege token</li><li>branch protection</li><li>required human review</li><li>confirmation before any write</li></ul>
+<p>If the agent <strong>can</strong> merge, one day it will.</p>
+<hr>
+<h2>An agent PR, step by step</h2>
+<p><img src="../diagramas-visuais/02-fluxo-pr-agente.svg" alt="Agent PR flow"></p>
+<ol><li><strong>Spec</strong> — human defines the problem</li><li><strong>Draft PR</strong> — agent writes</li><li><strong>Tests</strong> — deterministic guardrail</li><li><strong>Review</strong> — human decides</li><li><strong>Merge</strong> — human only</li></ol>
+<p>The agent stops at step 2.<br>Everything after is guardrail.</p>
+<hr>
+<h2>Did it slow us down?</h2>
+<p>No. The opposite.</p>
+<p><img src="../diagramas-visuais/05-resultados.svg" alt="Results in %"></p>
+<p><strong>-95%</strong> incidents · <strong>-94%</strong> MTTR P1 · <strong>+85%</strong> throughput</p>
+<p>Weekly deliveries.<br>Human review on every merge.</p>
+<p>Speed with a guardrail.<br>Not speed despite it.</p>
+<hr>
+<h2>Before you ship an agent</h2>
+<p><img src="../diagramas-visuais/04-checklist.svg" alt="Checklist"></p>
+<ul><li>☐ What may it read?</li><li>☐ What may it draft?</li><li>☐ What may it write — and who confirms first?</li><li>☐ What must it never do?</li><li>☐ Can you say the limit in <strong>one sentence</strong>?</li></ul>
+<p>If not, it&#x27;s not ready for production.</p>
+<hr>
+<h2>A real night, in 4 frames</h2>
+<p><strong>02:00</strong> — alert fires. Error rate climbing.</p>
+<p><strong>02:03</strong> — incident agent reads logs.<br>Proposes: a partner changed a field format.<br>Evidence attached. No action taken.</p>
+<p><strong>02:05</strong> — human confirms the diagnosis.<br>Agent drafts the fix as a PR.<br>Contract test included.</p>
+<p><strong>02:40</strong> — human reviews, merges, watches the graph.<br>Error rate back to normal.</p>
+<p>What the agent did: read, diagnose, draft.<br>What it never did: decide, deploy, merge.</p>
+<p>That division is the product.</p>
+<hr>
 <h2>Trade-offs, honestly</h2>
-<p>This model is not free, and pretending otherwise would make this article useless.</p>
-<p><strong>It is slower at the decision point.</strong> Human confirmation adds minutes. In exchange, you avoid the class of failures that costs days and trust. I will take that trade in production every time — and I will not take it for low-risk drafts, where the agent should move fast without asking.</p>
-<p><strong>It requires real engineering work.</strong> Scoped tokens, branch protection, audit logs, contract tests, evals. Teams that skip this work and go straight to &quot;autonomous agent&quot; are not moving faster. They are borrowing speed against a future incident.</p>
-<p><strong>It can create review bottlenecks.</strong> If agents open more PRs than humans can review, you have built a queue, not a system. The fix is not removing review. The fix is limiting agent throughput to review capacity, prioritizing by impact, and improving proposal quality until review gets faster.</p>
-<p><strong>It frustrates people who want the demo.</strong> A bounded agent looks less magical than an unbounded one. It also survives contact with production, auditors, and customers. I know which one I would rather defend in a board meeting.</p>
-<h2>A checklist before you ship an agent</h2>
-<p>Five questions. If any answer is vague, stop and fix that first.</p>
-<ol>
-<li><strong>What can this agent read, draft, write, and never do</strong> — in one sentence each?</li>
-<li><strong>Is the boundary enforced by access</strong>, or only requested in a prompt?</li>
-<li><strong>Who is the human</strong> who confirms writes and owns the merge decision?</li>
-<li><strong>What is the cost of the worst wrong action</strong> this agent can physically take today?</li>
-<li><strong>How will we know it worked</strong> — which metric, technical and business, proves value after launch?</li>
-</ol>
-<p>Question four is my favorite. Do not evaluate the agent by what it is supposed to do. Evaluate it by the worst thing its current access allows. That number is your real risk.</p>
+<table><thead><tr><th>More autonomy</th><th>Less autonomy</th></tr></thead><tbody><tr><td>faster on routine work</td><td>safer on irreversible work</td></tr><tr><td>fewer human queues</td><td>human stays in the loop</td></tr><tr><td>risk: silent wrong merge</td><td>risk: review bottleneck</td></tr></tbody></table>
+<p>My split:</p>
+<p><strong>Routine and reversible</strong> → agent drafts, human approves fast.<br><strong>Irreversible or money-moving</strong> → human confirms before any write.</p>
+<p>Autonomy follows reversibility.<br>Not model confidence.</p>
+<hr>
 <h2>What I would do differently today</h2>
-<p>Three things.</p>
-<p>First, I would write the contract before building the agent, not alongside it. The contract is a product decision — it defines the job. Building first and bounding later means the boundary gets negotiated against something that already exists and already has fans.</p>
-<p>Second, I would instrument trust explicitly: acceptance rate of agent proposals, review time, defects that escaped, incidents where the agent helped or hurt. Autonomy can expand, but it should expand on evidence. An agent that earns draft PRs this quarter can earn more next quarter — with data, not enthusiasm.</p>
-<p>Third, I would involve security and the people who own the affected process from day one. Not as approvers at the end, but as co-authors of the contract. The fastest way to kill an agent program is to surprise the team that owns the risk.</p>
+<p>Start with the contract, not the agent.</p>
+<p>Write <code>can / cannot / human</code> first.<br>Then pick the model.<br>Then write the prompt.</p>
+<p>Most teams do it backwards —<br>and discover the limit during the incident.</p>
+<hr>
 <h2>The rule I keep</h2>
-<p>Define what each agent may read, draft, write, and never do. Enforce it with access, not prompts. Keep a human on the decision where the cost of error lives.</p>
-<p>Then let the agent run as fast as it wants inside that boundary.</p>
-<blockquote>Autonomy is not trust in the model. It is a boundary a person designed.</blockquote>
+<p>Define what each agent may read, draft, write, and never do.</p>
+<blockquote>Autonomy is not trust in the model.<br>It is a boundary a person designed.</blockquote>
+<hr>
 <h2>References</h2>
-<ul>
-<li><a href="https://mauricioaniche.com/conteudo">Maurício Aniche — Agente Zero / quality in the age of coding agents</a></li>
-<li><a href="https://owasp.org/www-project-top-10-for-large-language-model-applications/">OWASP — Top 10 for LLM Applications</a></li>
-<li><a href="https://www.nist.gov/itl/ai-risk-management-framework">NIST — AI Risk Management Framework</a></li>
-</ul>
+<ul><li><a href="https://mauricioaniche.com/conteudo">Maurício Aniche — Agente Zero / quality in the age of coding agents</a></li><li><a href="https://owasp.org/www-project-top-10-for-large-language-model-applications/">OWASP — Top 10 for LLM Applications</a></li><li><a href="https://www.nist.gov/itl/ai-risk-management-framework">NIST — AI Risk Management Framework</a></li></ul>
 <p><em>Topic references — the experience and conclusions are mine.</em></p>
-<footer>Thiago Alessandro · Staff Engineer · <a href="mailto:thiago.alessandro@gmail.com">thiago.alessandro@gmail.com</a> · +55 11 93227-5995</footer>
+<footer>Thiago Alessandro · Staff Engineer · thiago.alessandro@gmail.com · +55 11 93227-5995</footer>
 </main></body></html>

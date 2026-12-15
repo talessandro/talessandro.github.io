@@ -1,0 +1,10 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="720" height="340" viewBox="0 0 720 340" font-family="-apple-system,BlinkMacSystemFont,Segoe UI,sans-serif">
+<rect width="720" height="340" fill="#fff"/><text x="360" y="36" text-anchor="middle" font-size="19" font-weight="650" fill="#222">3 agents. 3 limits. Written down.</text>
+<g font-size="15" fill="#222">
+<rect x="25" y="65" width="210" height="190" rx="10" fill="#f7f7f7" stroke="#ddd"/><text x="130" y="95" text-anchor="middle" font-weight="650">Incident agent</text>
+<text x="130" y="135" text-anchor="middle">✓ reads logs</text><text x="130" y="165" text-anchor="middle">✓ proposes diagnosis</text><text x="130" y="205" text-anchor="middle" fill="#b42318" font-weight="650">✕ never acts alone</text>
+<rect x="255" y="65" width="210" height="190" rx="10" fill="#f7f7f7" stroke="#ddd"/><text x="360" y="95" text-anchor="middle" font-weight="650">Error-analysis</text>
+<text x="360" y="135" text-anchor="middle">✓ opens draft PR</text><text x="360" y="165" text-anchor="middle">✓ proposes fix</text><text x="360" y="205" text-anchor="middle" fill="#b42318" font-weight="650">✕ never merges</text>
+<rect x="485" y="65" width="210" height="190" rx="10" fill="#f7f7f7" stroke="#ddd"/><text x="590" y="95" text-anchor="middle" font-weight="650">Quality gate</text>
+<text x="590" y="135" text-anchor="middle">✓ evaluates code</text><text x="590" y="165" text-anchor="middle">✓ reports</text><text x="590" y="205" text-anchor="middle" fill="#b42318" font-weight="650">✕ writes nothing</text></g>
+<rect x="210" y="280" width="300" height="38" rx="19" fill="#222"/><text x="360" y="304" text-anchor="middle" font-size="15" fill="#fff">Human confirms · reviews · merges</text></svg>
