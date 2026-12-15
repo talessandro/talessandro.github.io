@@ -1,34 +1,125 @@
 <!DOCTYPE html><html lang="pt-BR"><head><meta charset="utf-8"><meta http-equiv="Cache-Control" content="no-cache, no-store, must-revalidate"><meta name="viewport" content="width=device-width, initial-scale=1">
-<title>O eval que eu rodo antes de lançar IA — Thiago Alessandro</title><meta name="description" content="Cost, latency and accuracy on the same cases, before the user.">
-<meta property="og:type" content="article"><meta property="og:title" content="The eval I run before shipping AI"><meta property="og:description" content="Cost, latency and accuracy on the same cases, before the user."><meta property="og:image" content="https://talessandro.github.io/img/eval-antes.webp">
-<style>:root{--bg:#faf9f7;--card:#fff;--text:#1c2430;--muted:#5b6779;--accent:#2563eb;--line:#e6e2da}
-*{box-sizing:border-box}body{margin:0;font-family:-apple-system,BlinkMacSystemFont,"Segoe UI",Roboto,Helvetica,Arial,sans-serif;background:var(--bg);color:var(--text);line-height:1.65}
-main{max-width:880px;margin:0 auto;padding:56px 22px 72px}
-h1{font-size:2.5rem;font-weight:750;letter-spacing:-.02em;margin:0 0 8px;line-height:1.12}
-h2{font-size:.85rem;text-transform:uppercase;letter-spacing:.14em;margin:48px 0 16px;color:var(--accent)}
-.sub{color:var(--muted);font-size:1.08rem;margin:0 0 20px}
-.links a,.back{color:var(--accent);text-decoration:none;margin-right:20px;font-weight:600}
-.grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(240px,1fr));gap:14px}
-.card{background:var(--card);border:1px solid var(--line);border-radius:16px;padding:20px;box-shadow:0 1px 3px rgba(28,36,48,.04);transition:transform .15s,box-shadow .15s}
-a.card{display:block;color:inherit;text-decoration:none}
-a.card:hover{transform:translateY(-3px);box-shadow:0 8px 24px rgba(28,36,48,.08)}
-.card img{width:100%;height:150px;object-fit:cover;border-radius:10px;margin-bottom:14px}
-.card h3{margin:0 0 6px;font-size:1.02rem}.card p{margin:0;color:var(--muted);font-size:.94rem}
-.tag{font-size:.75rem;font-weight:700;text-transform:uppercase;letter-spacing:.1em;color:var(--accent);margin-bottom:8px}
-.hero{width:100%;border-radius:18px;margin:24px 0}
-article p{font-size:1.06rem}article h2{font-size:1.25rem;text-transform:none;letter-spacing:0;color:var(--text);margin:36px 0 10px}
-blockquote{border-left:3px solid var(--accent);margin:28px 0;padding:4px 0 4px 18px;font-size:1.15rem;font-weight:600}
-ul{color:var(--muted);padding-left:18px}
-footer{margin-top:56px;color:var(--muted);font-size:.9rem;border-top:1px solid var(--line);padding-top:20px}
-</style></head>
-<body><main><div style="display:block;text-align:right;font-family:-apple-system,sans-serif;font-size:.95rem;margin:0 0 16px;padding:10px 0;border-bottom:1px solid #e6e2da"><a href="../../artigos/eval-antes.html" style="color:var(--accent);text-decoration:none">EN</a> · <strong>PT-BR</strong></div><a class="back" href="index.html">← Artigos</a>
-<article><div class="tag" style="margin-top:24px">Evals</div><h1>O eval que eu rodo antes de lançar IA</h1><p class="sub">Custo, latência e assertividade nos mesmos casos, antes do usuário.</p><div style="background:#f3f6ff;border:1px solid #dbe4ff;border-radius:14px;padding:16px 18px;margin:18px 0"><strong>TL;DR</strong><br>One idea, one example from production, and what I would do again. Referências at the end.</div>
-<img class="hero" src="../../img/eval-antes.webp" alt="">
-<h2>Antes do lançamento</h2><p>Feature de IA não se lança por demo. Se lança por eval: mesmos casos reais em cada modelo, medindo custo, latência e assertividade.</p>
-<h2>O que o eval revela</h2><p>Modelo caro nem sempre acerta mais. Modelo barato às vezes preenche por inferência. Sem medir, você paga pelo nome.</p>
-<h2>A combinação</h2><p>Modelo principal de baixo custo, validação determinística e modelo forte como reserva onde o erro custa caro.</p>
-<h2>Depois do lançamento</h2><p>O eval continua: custo por operação e completude, ligados à métrica de negócio.</p>
-<div style="background:#fff;border:1px solid var(--line);border-radius:14px;padding:16px 18px;margin:24px 0"><strong>Exemplo de produção</strong><br>Spec antes do código, testes como guardrails, revisão humana antes do merge e métrica ligada ao custo. Esse padrão se repete nos cases desta série.</div><blockquote>A demo convinces a meeting. An eval convinces production.</blockquote>
-<h2>Referências</h2><ul><li><a href="https://www.news.aakashg.com">Aakash Gupta — Product Growth, AI evals</a></li><li><a href="https://www.lennysnewsletter.com">Lenny — How I AI</a></li><li><a href="https://blog.systemdesign.one">Neo Kim — 16 AI engineering concepts</a></li></ul><p style="color:var(--muted)">Referências do tema — a experiência e as conclusões são minhas.</p></article>
-<footer>Thiago Alessandro · Staff Engineer · <a href="mailto:thiago.alessandro@gmail.com">thiago.alessandro@gmail.com</a> · +55 11 93227-5995</footer>
+<title>O eval que eu rodo antes de lançar IA — Thiago Alessandro</title>
+<meta name="description" content="Antes de lançar IA: casos reais congelados, mesma rodada para todo modelo, custo por resultado correto.">
+<meta property="og:type" content="article"><meta property="og:title" content="O eval que eu rodo antes de lançar IA"><meta property="og:image" content="https://talessandro.github.io/img/eval-antes.webp">
+<style>body{margin:0;background:#fff;color:#222;font-family:Georgia,serif;line-height:1.75;font-size:19px}
+main{max-width:680px;margin:0 auto;padding:48px 22px 72px}
+.top{display:flex;justify-content:space-between;font-family:-apple-system,sans-serif;font-size:14px;color:#666;border-bottom:1px solid #e6e6e6;padding-bottom:14px;margin-bottom:36px}
+.top a{color:#222;text-decoration:none}
+h1{font-family:-apple-system,sans-serif;font-weight:650;font-size:40px;line-height:1.15;letter-spacing:-.02em}
+h2{font-family:-apple-system,sans-serif;font-weight:650;font-size:24px;margin:40px 0 12px}
+p{margin:0 0 20px;text-align:justify;text-justify:inter-word}li{text-align:justify}img{width:100%;border-radius:6px;margin:8px 0 28px}
+table{width:100%;border-collapse:collapse;font-family:-apple-system,sans-serif;font-size:15px;margin:20px 0}
+th,td{border-bottom:1px solid #e6e6e6;padding:10px;text-align:left}th{font-weight:650}
+blockquote{border-left:3px solid #222;margin:28px 0;padding:2px 0 2px 18px}
+hr{border:0;border-top:1px solid #e6e6e6;margin:36px 0}
+code{background:#f5f5f5;padding:2px 6px;border-radius:4px;font-size:16px}
+footer{border-top:1px solid #e6e6e6;margin-top:48px;padding-top:20px;font-family:-apple-system,sans-serif;font-size:14px;color:#666}</style></head><body><main>
+<div class="top"><a href="index.html">← Artigos</a><span><a href="../../artigos/eval-antes.html">EN</a> · <strong>PT-BR</strong></span></div>
+<h1>O eval que eu rodo antes de lançar IA</h1>
+<p><em>Mesmos casos, todo modelo, três números: custo, latência, acurácia. Se você não consegue comparar, não está escolhendo — está chutando.</em></p>
+<p><strong>Thiago Alessandro · Staff Engineer · 4 min de leitura</strong></p>
+<p><img src="../../img/eval-antes.webp" alt="Capa"></p>
+
+<blockquote><strong>TL;DR — Pyramid Principle</strong><br><strong>Conclusão:</strong> rode os mesmos casos reais e congelados em todo modelo antes de lançar — decida por uma tabela, não por uma demo.<br><strong>Por quê:</strong> 1) demo e leaderboard medem os casos dos outros; 2) custo por resultado correto, por campo, é o número que decide; 3) na prática, apontou para um desenho em camadas com completude até 92,5% e custo por documento -35%.</blockquote>
+<hr>
+<p>A demo foi perfeita.</p>
+<p>Fatura limpa. Colunas alinhadas.<br>Total exatamente onde um total deve estar.<br>Extraído em segundos.</p>
+<p>Alguém disse a frase que deveria assustar qualquer engenheiro:</p>
+<blockquote>"Funciona. Vamos lançar."</blockquote>
+<p>Funciona no quê, exatamente?<br>Com que frequência? A que custo?<br>E quando erra — um detalhe de formatação, ou um valor com um zero a mais?</p>
+<p>Ninguém sabia. Tínhamos uma demo, não evidência.</p>
+<hr>
+<h2>O erro comum</h2>
+<p>Escolher o modelo pela vibe. Ele usa três fantasias:</p>
+<p><strong>A demo:</strong> cinco casos felizes, o modelo mais forte vence.<br><strong>O leaderboard:</strong> topo do benchmark, casos dos outros.<br><strong>O preço:</strong> chamada mais barata, acurácia caindo em silêncio.</p>
+<p>Barato por chamada pode ser caro por resposta correta.<br>Essa é a única unidade que importa.</p>
+<p><img src="../../diagramas-visuais/eval-antes-01-demo-vs-eval.svg" alt="Demo versus eval"></p>
+<p>Eval não é pesquisa. É ferramenta de decisão.<br>"Por que esse modelo, a esse custo, para esse trabalho?" — responda com uma tabela.</p>
+<hr>
+<h2>Como funciona na prática</h2>
+<p>O eval que eu rodo é deliberadamente chato.<br>Chato significa repetível. Repetível significa comparável.</p>
+<p><strong>1. Casos reais, feios e congelados.</strong><br>Entradas de verdade, anonimizadas. Imagens escaneadas, fotos tortas, total em três lugares, campos às vezes ausentes — e ausente tem que ser reportado como ausente, nunca inventado.</p>
+<p>Saídas esperadas verificadas por um humano, campo a campo.<br>Depois congele e versione o conjunto, como código.</p>
+<p>Dezenas bem escolhidos ganham de milhares sem verificação.</p>
+<p><img src="../../diagramas-visuais/eval-antes-02-tres-numeros.svg" alt="Três números"></p>
+<table><thead><tr><th>Número</th><th>Como</th><th>Por quê</th></tr></thead><tbody>
+<tr><td><strong>Acurácia</strong></td><td>por campo, campos de risco separados</td><td>o valor é onde está o dinheiro</td></tr>
+<tr><td><strong>Latência</strong></td><td>mediana e cauda</td><td>o usuário sente a cauda</td></tr>
+<tr><td><strong>Custo</strong></td><td>por documento e por documento correto</td><td>o número que decide</td></tr></tbody></table>
+<p>Todo candidato: casos idênticos, prompt idêntico, schema idêntico.<br>Sem ajuste por modelo na primeira rodada.</p>
+<p>Você está comparando modelos, não sua resistência em prompt.</p>
+<hr>
+<h2>O desenho que a tabela aponta</h2>
+<p>Raramente "o modelo mais forte para tudo".<br>Normalmente um desenho em camadas:</p>
+<p><img src="../../diagramas-visuais/eval-antes-03-camadas.svg" alt="Desenho em camadas"></p>
+<ol><li><strong>Modelo barato primeiro</strong> — a maioria limpa já é acurada o bastante.</li>
+<li><strong>Validação em código</strong> — valor é número, data é real, itens somam o total.</li>
+<li><strong>Fallback para o modelo forte</strong> — pague premium só na minoria difícil.</li>
+<li><strong>Humano por último</strong> — campos pré-preenchidos, corrigir em vez de transcrever.</li></ol>
+<p>Com dados por campo, os limites vêm da evidência.</p>
+<hr>
+<h2>Situações práticas</h2>
+<p><strong>Situação 1 — "e se usarmos o modelo mais barato?"</strong> Produto perguntou e recebeu uma tabela em minutos: mesmos casos, custo, latência e acurácia lado a lado. A discussão terminou com números.</p>
+<p><strong>Situação 2 — a mudança de prompt que "parecia melhor".</strong> Engenharia rodou o conjunto congelado de novo e leu o diff em números. Um campo melhorou, outro regrediu. O eval pegou o trade antes dos clientes.</p>
+<p><strong>Situação 3 — um formato de parceiro começa a falhar.</strong> Layout novo, erros de extração em produção. Não debatemos: aqueles casos entraram na próxima versão do eval, a validação foi ajustada, a rodada repetiu. A falha virou teste.</p>
+<hr>
+<h2>O que isso entregou</h2>
+<p><img src="../../diagramas-visuais/eval-antes-04-resultados.svg" alt="Resultados em porcentagem"></p>
+<p><strong>92,5%</strong> de completude, até · <strong>-35%</strong> custo por documento · completude de faturamento <strong>45% → 85%</strong></p>
+<p>Custo proporcional à dificuldade.<br>Acurácia nos campos de dinheiro protegida por validação e fallback — não por esperança.</p>
+<hr>
+<h2>Antes de lançar IA</h2>
+<p><img src="../../diagramas-visuais/eval-antes-05-checklist.svg" alt="Checklist"></p>
+<ul><li>☐ Casos congelados e versionados, de entradas reais, verificados por humano?</li>
+<li>☐ Todo candidato rodou o conjunto <strong>idêntico</strong>?</li>
+<li>☐ Acurácia por campo, campos de risco separados?</li>
+<li>☐ Custo por resultado <strong>correto</strong> conhecido?</li>
+<li>☐ Validação em código + fallback definido?</li>
+<li>☐ Nova rodada planejada a cada mudança de modelo, prompt ou formato?</li></ul>
+<p>Se não, você não tem uma funcionalidade de IA.<br>Tem uma demo com usuários.</p>
+<hr>
+<h2>Trade-offs, honestamente</h2>
+<table><thead><tr><th>Rodar o eval</th><th>Pular o eval</th></tr></thead><tbody>
+<tr><td>verificação de casos lenta e manual no começo</td><td>o mesmo trabalho depois, em produção, com clientes</td></tr>
+<tr><td>conjunto congelado mede os dados de ontem</td><td>sem baseline: toda mudança é chute</td></tr>
+<tr><td>desenho em camadas adiciona peças móveis</td><td>uma chamada, preço premium também nos casos fáceis</td></tr>
+<tr><td>uma tabela encerra a discussão de modelo</td><td>a opinião mais alta vence — geralmente com uma demo</td></tr></tbody></table>
+<p>Às vezes a tabela diz: volume baixo, custo de erro baixo, use logo o modelo forte.<br>Tudo bem. Agora é decisão, não padrão.</p>
+<hr>
+<h2>O que eu faria diferente hoje</h2>
+<p>Construir o eval antes da prova de conceito, não depois que ela impressiona.<br>Trazer suporte e operações para a escolha de casos no dia um — eles conhecem as entradas feias.<br>Acompanhar os resultados do eval ao longo do tempo, ao lado de entrega e incidentes.</p>
+<hr>
+<h2>A regra que eu mantenho</h2>
+<p>Mesmos casos. Todo modelo.<br>Custo, latência, acurácia — por campo, por resultado correto.</p>
+<blockquote>Uma demo mostra o que um modelo faz uma vez.<br>Um eval mostra o que seu produto vai fazer todo dia.</blockquote>
+<hr>
+<h2>Runbook: aplique no seu time</h2>
+<p><strong>Pré-requisitos</strong></p>
+<ul><li>Entradas reais de produção, suporte ou parceiros, anonimizadas</li><li>Um humano que verifica as saídas esperadas campo a campo</li><li>Um prompt + um schema de saída, compartilhados por todos os candidatos</li><li>Orçamento para rodar todo candidato no conjunto inteiro</li></ul>
+<p><strong>Passos</strong></p>
+<ol><li><strong>Colete casos reais</strong> — inclua os feios de propósito.</li>
+<li><strong>Verifique as saídas esperadas na mão.</strong> Marque campo ausente como ausente.</li>
+<li><strong>Congele e versione</strong> o conjunto. Mudança cria versão nova.</li>
+<li><strong>Rode todo candidato de forma idêntica.</strong> Registre acurácia por campo, latência mediana + cauda, custo por resultado correto.</li>
+<li><strong>Leia as falhas,</strong> não só as notas. Padrões desenham sua validação.</li>
+<li><strong>Desenhe as camadas</strong> a partir da tabela: barato primeiro, validação, fallback forte, humano por último.</li>
+<li><strong>Rode de novo a cada mudança</strong> — modelo, prompt ou formato de parceiro.</li></ol>
+<p><strong>Verifique se funciona</strong></p>
+<ul><li>Mude uma linha do prompt: a tabela se mexe, ou não — de qualquer forma você sabe</li>
+<li>Alimente um documento sabidamente ruim: a validação tem que pegar e mandar para o fallback</li>
+<li>Estime o custo por documento pela tabela antes de qualquer cliente tocar</li></ul>
+<p><strong>Se der errado — como voltar atrás</strong></p>
+<ul><li>Números regrediram: mantenha modelo/prompt anterior; o eval é o gate</li>
+<li>Falha em produção: adicione o caso à próxima versão antes de corrigir</li>
+<li>Acurácia caiu num campo de risco: mande esse campo para o modelo forte ou humano</li>
+<li>Nunca edite o conjunto congelado para fazer um modelo parecer melhor</li></ul>
+<hr>
+<h2>Referências</h2>
+<ul><li><a href="https://www.lennysnewsletter.com/">Lenny Rachitsky — Lenny's Newsletter / How I AI</a></li>
+<li><a href="https://www.aakashg.com/">Aakash Gupta — Product Growth</a></li>
+<li><a href="https://systemdesign.one/">Neo Kim — System Design One</a></li></ul>
+<p><em>Referências do tema — a experiência e as conclusões são minhas.</em></p>
+
+<footer>Thiago Alessandro · Staff Engineer · thiago.alessandro@gmail.com · +55 11 93227-5995</footer>
 </main></body></html>

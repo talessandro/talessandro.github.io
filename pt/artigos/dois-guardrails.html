@@ -1,34 +1,87 @@
 <!DOCTYPE html><html lang="pt-BR"><head><meta charset="utf-8"><meta http-equiv="Cache-Control" content="no-cache, no-store, must-revalidate"><meta name="viewport" content="width=device-width, initial-scale=1">
-<title>Os dois guardrails — Thiago Alessandro</title><meta name="description" content="Technical metric and business metric, never just one.">
-<meta property="og:type" content="article"><meta property="og:title" content="The two guardrails"><meta property="og:description" content="Technical metric and business metric, never just one."><meta property="og:image" content="https://talessandro.github.io/img/dois-guardrails.webp">
-<style>:root{--bg:#faf9f7;--card:#fff;--text:#1c2430;--muted:#5b6779;--accent:#2563eb;--line:#e6e2da}
-*{box-sizing:border-box}body{margin:0;font-family:-apple-system,BlinkMacSystemFont,"Segoe UI",Roboto,Helvetica,Arial,sans-serif;background:var(--bg);color:var(--text);line-height:1.65}
-main{max-width:880px;margin:0 auto;padding:56px 22px 72px}
-h1{font-size:2.5rem;font-weight:750;letter-spacing:-.02em;margin:0 0 8px;line-height:1.12}
-h2{font-size:.85rem;text-transform:uppercase;letter-spacing:.14em;margin:48px 0 16px;color:var(--accent)}
-.sub{color:var(--muted);font-size:1.08rem;margin:0 0 20px}
-.links a,.back{color:var(--accent);text-decoration:none;margin-right:20px;font-weight:600}
-.grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(240px,1fr));gap:14px}
-.card{background:var(--card);border:1px solid var(--line);border-radius:16px;padding:20px;box-shadow:0 1px 3px rgba(28,36,48,.04);transition:transform .15s,box-shadow .15s}
-a.card{display:block;color:inherit;text-decoration:none}
-a.card:hover{transform:translateY(-3px);box-shadow:0 8px 24px rgba(28,36,48,.08)}
-.card img{width:100%;height:150px;object-fit:cover;border-radius:10px;margin-bottom:14px}
-.card h3{margin:0 0 6px;font-size:1.02rem}.card p{margin:0;color:var(--muted);font-size:.94rem}
-.tag{font-size:.75rem;font-weight:700;text-transform:uppercase;letter-spacing:.1em;color:var(--accent);margin-bottom:8px}
-.hero{width:100%;border-radius:18px;margin:24px 0}
-article p{font-size:1.06rem}article h2{font-size:1.25rem;text-transform:none;letter-spacing:0;color:var(--text);margin:36px 0 10px}
-blockquote{border-left:3px solid var(--accent);margin:28px 0;padding:4px 0 4px 18px;font-size:1.15rem;font-weight:600}
-ul{color:var(--muted);padding-left:18px}
-footer{margin-top:56px;color:var(--muted);font-size:.9rem;border-top:1px solid var(--line);padding-top:20px}
-</style></head>
-<body><main><div style="display:block;text-align:right;font-family:-apple-system,sans-serif;font-size:.95rem;margin:0 0 16px;padding:10px 0;border-bottom:1px solid #e6e2da"><a href="../../artigos/dois-guardrails.html" style="color:var(--accent);text-decoration:none">EN</a> · <strong>PT-BR</strong></div><a class="back" href="index.html">← Artigos</a>
-<article><div class="tag" style="margin-top:24px">Evals</div><h1>Os dois guardrails</h1><p class="sub">Métrica técnica e métrica de negócio, nunca só uma.</p><div style="background:#f3f6ff;border:1px solid #dbe4ff;border-radius:14px;padding:16px 18px;margin:18px 0"><strong>TL;DR</strong><br>One idea, one example from production, and what I would do again. Referências at the end.</div>
-<img class="hero" src="../../img/dois-guardrails.webp" alt="">
-<h2>Dois riscos ao mesmo tempo</h2><p>Toda iniciativa de IA em produção corre dois riscos: virar experimento que nunca prova valor, ou virar software em produção cheio de erro que ninguém mede.</p>
-<h2>Guardrail técnico</h2><p>Eval com os mesmos casos comparando custo, latência e assertividade. Validação determinística nos campos sensíveis e modelo forte como reserva só onde o erro é caro.</p>
-<h2>Guardrail de negócio</h2><p>Custo por operação e completude do processo, ligados à entrega. Sem isso, não sei se valeu o investimento.</p>
-<h2>O que o eval ensina</h2><p>Modelo caro nem sempre acerta mais; modelo barato às vezes preenche por inferência. A combinação certa só aparece medindo os dois lados.</p>
-<div style="background:#fff;border:1px solid var(--line);border-radius:14px;padding:16px 18px;margin:24px 0"><strong>Exemplo de produção</strong><br>Spec antes do código, testes como guardrails, revisão humana antes do merge e métrica ligada ao custo. Esse padrão se repete nos cases desta série.</div><blockquote>Without a technical metric, you stop to fix bugs AI put in production. Without a business metric, you don't know if the investment was worth it. Both together, always.</blockquote>
-<h2>Referências</h2><ul><li><a href="https://www.news.aakashg.com">Aakash Gupta — How to measure AI features</a></li><li><a href="https://www.lennysnewsletter.com">Lenny — How I AI</a></li><li><a href="https://blog.systemdesign.one">Neo Kim — System Design One, AI concepts</a></li></ul><p style="color:var(--muted)">Referências do tema — a experiência e as conclusões são minhas.</p></article>
-<footer>Thiago Alessandro · Staff Engineer · <a href="mailto:thiago.alessandro@gmail.com">thiago.alessandro@gmail.com</a> · +55 11 93227-5995</footer>
+<title>Os dois guardrails — Thiago Alessandro</title>
+<meta name="description" content="Métrica técnica e métrica de negócio, nunca só uma.">
+<meta property="og:type" content="article"><meta property="og:title" content="Os dois guardrails"><meta property="og:image" content="https://talessandro.github.io/img/dois-guardrails.webp">
+<style>body{margin:0;background:#fff;color:#222;font-family:Georgia,serif;line-height:1.75;font-size:19px}
+main{max-width:680px;margin:0 auto;padding:48px 22px 72px}
+.top{display:flex;justify-content:space-between;font-family:-apple-system,sans-serif;font-size:14px;color:#666;border-bottom:1px solid #e6e6e6;padding-bottom:14px;margin-bottom:36px}
+.top a{color:#222;text-decoration:none}
+h1{font-family:-apple-system,sans-serif;font-weight:650;font-size:40px;line-height:1.15;letter-spacing:-.02em}
+h2{font-family:-apple-system,sans-serif;font-weight:650;font-size:24px;margin:40px 0 12px}
+p{margin:0 0 20px;text-align:justify;text-justify:inter-word}li{text-align:justify}img{width:100%;border-radius:6px;margin:8px 0 28px}
+table{width:100%;border-collapse:collapse;font-family:-apple-system,sans-serif;font-size:15px;margin:20px 0}
+th,td{border-bottom:1px solid #e6e6e6;padding:10px;text-align:left}th{font-weight:650}
+blockquote{border-left:3px solid #222;margin:28px 0;padding:2px 0 2px 18px}
+hr{border:0;border-top:1px solid #e6e6e6;margin:36px 0}
+code{background:#f5f5f5;padding:2px 6px;border-radius:4px;font-size:16px}
+footer{border-top:1px solid #e6e6e6;margin-top:48px;padding-top:20px;font-family:-apple-system,sans-serif;font-size:14px;color:#666}</style></head><body><main>
+<div class="top"><a href="index.html">← Artigos</a><span><a href="../../artigos/dois-guardrails.html">EN</a> · <strong>PT-BR</strong></span></div>
+<h1>Os dois guardrails</h1>
+<p><em>Métrica técnica e métrica de negócio, nunca só uma.</em></p>
+<p><strong>Thiago Alessandro · Staff Engineer · 4 min de leitura</strong></p>
+<p><img src="../../img/dois-guardrails.webp" alt="Cover"></p>
+<blockquote><strong>TL;DR — Pyramid Principle</strong><br><strong>Conclusão:</strong> toda feature de IA precisa de dois guardrails juntos — uma métrica técnica e uma métrica de negócio, nunca só uma.<br><strong>Por quê:</strong> 1) só a técnica prova que funciona, não que vale a pena; 2) só a de negócio pode bater o custo degradando a qualidade em silêncio; 3) na prática: completude de extração até 92,5%, custo por documento -35%, faturamento automático 45% → 85%.</blockquote>
+<hr>
+<p>O dashboard está verde.</p>
+<p>Acurácia subindo. Latência caindo. Time orgulhoso.<br>Na revisão de negócio, alguém pergunta:</p>
+<blockquote>"Ótimo. O que isso nos economizou?"</blockquote>
+<p>Silêncio. A feature funciona.<br>Ninguém sabe dizer quanto ela vale.</p>
+<p>Agora a sala oposta: um business case lindo, custo caindo no slide — e erros entrando em produção sem ninguém medir.</p>
+<hr>
+<h2>O erro comum</h2>
+<p>Medir só a metade que você controla.</p>
+<p>Engenharia mede acurácia, latência, uptime.<br>Negócio mede custo, receita, capacidade.<br>As duas metades parecem bem. A iniciativa falha no vão entre elas.</p>
+<p><img src="../../diagramas-visuais/dois-guardrails-01-dois.svg" alt="Two guardrails"></p>
+<p><strong>Sem métrica técnica, você para para corrigir bugs que a IA colocou em produção.<br>Sem métrica de negócio, você não sabe se o investimento valeu a pena.</strong></p>
+<hr>
+<h2>Como funciona na prática</h2>
+<p>Pense em extrair dados estruturados de documentos não estruturados.<br>Alguns campos são baratos de errar. Outros são muito caros.</p>
+<p><strong>Guardrail um — a métrica técnica.</strong> Um eval, não uma sensação. Modelos candidatos rodam nos mesmos casos com cara de produção, comparados em custo, latência e acurácia juntos. Só acurácia coroa o modelo mais caro. Só custo coroa o que chuta.</p>
+<p><img src="../../diagramas-visuais/dois-guardrails-02-eval.svg" alt="Eval: cost, latency, accuracy"></p>
+<p>Os casos precisam incluir os feios: scans ruins, campos ausentes, documentos que devem ser rejeitados. A pontuação é por campo, ponderada pelo custo do erro. Data errada e valor errado não são a mesma falha.</p>
+<p><strong>Validação determinística por cima.</strong> O modelo propõe; as regras dispõem. Valores reconciliam, datas são válidas, identificadores passam nos dígitos verificadores. Campo obrigatório ausente → fila humana, nunca preenchido em silêncio. Modelo mais forte só como fallback onde o erro é caro — não em tudo.</p>
+<p><strong>Guardrail dois — a métrica de negócio.</strong> Custo por operação: custo total de uma unidade — modelo, infraestrutura e tempo humano nas exceções — dividido pelas operações concluídas corretamente. Junto com a completude. Rápido mas faltando campos obrigatórios é trabalho manual adiado com dashboard verde.</p>
+<hr>
+<h2>Os dois guardrails, passo a passo</h2>
+<ol><li><strong>Baseline</strong> — custo por operação, volume, taxas de erro e exceção de hoje</li><li><strong>Eval antes do modelo</strong> — casos com cara de produção, pontuação ponderada, casos de "campo ausente"</li><li><strong>Comparar</strong> — custo, latência e acurácia juntos, não um ranking só</li><li><strong>Validar</strong> — regras determinísticas nos campos sensíveis, fila humana para falhas</li><li><strong>Lançar atrás dos dois</strong> — custo e completude ao lado de acurácia e latência, mesma tela</li><li><strong>Revisar juntos</strong> — deriva técnica e deriva de negócio, mesma cadência</li></ol>
+<p>Guardrails primeiro, modelo depois.<br>Os guardrails são o ativo durável. O modelo é inquilino.</p>
+<hr>
+<h2>Situações práticas</h2>
+<p><strong>Situação 1 — o modelo barato inventa.</strong> Um modelo de baixo custo preenche campos ausentes por inferência: um valor plausível em vez de admitir que o campo não está lá. Invisível se você mede "campos preenchidos". Óbvio quando o eval inclui casos "não presente" e pontua uma invenção confiante como o erro caro que ela é. Virou regra de validação, não incidente em produção.</p>
+<p><strong>Situação 2 — caro não é melhor.</strong> O eval mostrou um modelo mais barato, com validação determinística, empatando com o caro nos campos que importavam — e vencendo no custo por operação. O modelo caro manteve um papel estreito: fallback para casos ambíguos e de alto valor.</p>
+<p><strong>Situação 3 — deriva pega cedo, duas vezes.</strong> Um tipo novo de documento chegou e a acurácia caiu: o guardrail técnico viu antes de a operação sentir. Depois, o volume de exceções subiu e ameaçou a economia: o guardrail de negócio mostrou enquanto ainda era problema de ajuste, não de orçamento.</p>
+<hr>
+<h2>O que os dois guardrails produziram</h2>
+<p><img src="../../diagramas-visuais/dois-guardrails-03-resultados.svg" alt="Results in %"></p>
+<p><strong>92,5%</strong> completude de extração · <strong>-35%</strong> custo por documento · <strong>45% → 85%</strong> faturamento automático</p>
+<p>Nenhum guardrail sozinho pegaria as duas derivas.<br>Esse é o ponto inteiro.</p>
+<hr>
+<h2>Antes de lançar uma feature de IA</h2>
+<p><img src="../../diagramas-visuais/dois-guardrails-04-checklist.svg" alt="Checklist"></p>
+<ul><li>☐ Eval em casos com cara de produção, custo + latência + acurácia?</li><li>☐ Campos sensíveis protegidos por validação determinística?</li><li>☐ Fallback forte só onde o erro é caro?</li><li>☐ Baseline de custo por operação, incluindo tempo humano?</li><li>☐ Os dois guardrails checados juntos, com cadência?</li></ul>
+<p>Só os três primeiros: um experimento. Só os dois últimos: um slide. Os cinco: um produto.</p>
+<hr>
+<h2>Trade-offs, honestamente</h2>
+<table><thead><tr><th>Dois guardrails</th><th>Um guardrail</th></tr></thead><tbody><tr><td>evals custam esforço real e contínuo</td><td>mais barato de construir, cego em produção</td></tr><tr><td>os dois às vezes vão discordar</td><td>discordância escondida, não resolvida</td></tr><tr><td>custo precisa incluir a fila humana</td><td>custo maquiado empurrando trabalho para outro lugar</td></tr></tbody></table>
+<p>Escale o peso pelo custo de errar.<br>Um assistente de rascunho não é movimentação de dinheiro.</p>
+<hr>
+<h2>A regra que eu mantenho</h2>
+<p>Meça se funciona.<br>Meça se valeu a pena.<br>Mesma feature, mesmo dashboard, mesma revisão.</p>
+<blockquote>Acurácia diz que o modelo é bom.<br>Custo por operação diz que o produto é.</blockquote>
+<hr>
+<h2>Runbook: aplique no seu time</h2>
+<p><strong>Pré-requisitos</strong></p>
+<ul><li>Uma operação definida de ponta a ponta, com volume e taxas de erro</li><li>Casos com cara de produção, incluindo os feios e os "ausentes"</li><li>Lista de campos sensíveis e seu custo de erro</li><li>Baseline de custo por operação, tempo humano incluído</li></ul>
+<p><strong>Passos</strong></p>
+<ol><li><strong>Baseline primeiro:</strong> custo por operação e completude de hoje.</li><li><strong>Construa o eval</strong> antes de escolher qualquer modelo.</li><li><strong>Compare candidatos</strong> em custo, latência e acurácia juntos.</li><li><strong>Adicione validação:</strong> regras nos campos sensíveis, fila humana, fallback estreito.</li><li><strong>Lance num dashboard só:</strong> métricas técnicas e de negócio lado a lado.</li><li><strong>Revise os dois</strong> com cadência fixa, engenharia e operação juntas.</li></ol>
+<p><strong>Verifique se funciona</strong></p>
+<ul><li>Envie um caso de campo ausente: não pode inventar valor</li><li>Quebre um campo sensível: a validação tem que mandar para um humano</li><li>Confira custo por operação e completude contra o baseline, em %</li></ul>
+<p><strong>Se der errado — como voltar atrás</strong></p>
+<ul><li>Se a acurácia cair, mande mais para a fila humana; não baixe a régua</li><li>Se o custo subir, cheque o volume de exceções antes de culpar o modelo</li><li>Todo erro que escapa vira caso de eval e, se preciso, regra</li><li>Nunca resolva a tensão tirando uma métrica do dashboard</li></ul>
+<hr>
+<h2>Referências</h2>
+<ul><li><a href="https://www.news.aakashg.com">Aakash Gupta — Product Growth / medindo features de IA</a></li><li><a href="https://www.lennysnewsletter.com/listen">Lenny's Newsletter — How I AI</a></li><li><a href="https://blog.systemdesign.one">Neo Kim — System Design One</a></li></ul>
+<p><em>Referências do tema — a experiência e as conclusões são minhas.</em></p>
+
+<footer>Thiago Alessandro · Staff Engineer · thiago.alessandro@gmail.com · +55 11 93227-5995</footer>
 </main></body></html>

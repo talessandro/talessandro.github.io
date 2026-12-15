@@ -1,34 +1,130 @@
 <!DOCTYPE html><html lang="pt-BR"><head><meta charset="utf-8"><meta http-equiv="Cache-Control" content="no-cache, no-store, must-revalidate"><meta name="viewport" content="width=device-width, initial-scale=1">
-<title>Se só funciona com você, não é modelo, é dependência — Thiago Alessandro</title><meta name="description" content="An operating model that survives without the hero.">
-<meta property="og:type" content="article"><meta property="og:title" content="If it only works with you, it's not a model — it's a dependency"><meta property="og:description" content="An operating model that survives without the hero."><meta property="og:image" content="https://talessandro.github.io/img/sem-heroi.webp">
-<style>:root{--bg:#faf9f7;--card:#fff;--text:#1c2430;--muted:#5b6779;--accent:#2563eb;--line:#e6e2da}
-*{box-sizing:border-box}body{margin:0;font-family:-apple-system,BlinkMacSystemFont,"Segoe UI",Roboto,Helvetica,Arial,sans-serif;background:var(--bg);color:var(--text);line-height:1.65}
-main{max-width:880px;margin:0 auto;padding:56px 22px 72px}
-h1{font-size:2.5rem;font-weight:750;letter-spacing:-.02em;margin:0 0 8px;line-height:1.12}
-h2{font-size:.85rem;text-transform:uppercase;letter-spacing:.14em;margin:48px 0 16px;color:var(--accent)}
-.sub{color:var(--muted);font-size:1.08rem;margin:0 0 20px}
-.links a,.back{color:var(--accent);text-decoration:none;margin-right:20px;font-weight:600}
-.grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(240px,1fr));gap:14px}
-.card{background:var(--card);border:1px solid var(--line);border-radius:16px;padding:20px;box-shadow:0 1px 3px rgba(28,36,48,.04);transition:transform .15s,box-shadow .15s}
-a.card{display:block;color:inherit;text-decoration:none}
-a.card:hover{transform:translateY(-3px);box-shadow:0 8px 24px rgba(28,36,48,.08)}
-.card img{width:100%;height:150px;object-fit:cover;border-radius:10px;margin-bottom:14px}
-.card h3{margin:0 0 6px;font-size:1.02rem}.card p{margin:0;color:var(--muted);font-size:.94rem}
-.tag{font-size:.75rem;font-weight:700;text-transform:uppercase;letter-spacing:.1em;color:var(--accent);margin-bottom:8px}
-.hero{width:100%;border-radius:18px;margin:24px 0}
-article p{font-size:1.06rem}article h2{font-size:1.25rem;text-transform:none;letter-spacing:0;color:var(--text);margin:36px 0 10px}
-blockquote{border-left:3px solid var(--accent);margin:28px 0;padding:4px 0 4px 18px;font-size:1.15rem;font-weight:600}
-ul{color:var(--muted);padding-left:18px}
-footer{margin-top:56px;color:var(--muted);font-size:.9rem;border-top:1px solid var(--line);padding-top:20px}
-</style></head>
-<body><main><div style="display:block;text-align:right;font-family:-apple-system,sans-serif;font-size:.95rem;margin:0 0 16px;padding:10px 0;border-bottom:1px solid #e6e2da"><a href="../../artigos/sem-heroi.html" style="color:var(--accent);text-decoration:none">EN</a> · <strong>PT-BR</strong></div><a class="back" href="index.html">← Artigos</a>
-<article><div class="tag" style="margin-top:24px">Operating model</div><h1>Se só funciona com você, não é modelo, é dependência</h1><p class="sub">Operating model que sobrevive sem o herói.</p><div style="background:#f3f6ff;border:1px solid #dbe4ff;border-radius:14px;padding:16px 18px;margin:18px 0"><strong>TL;DR</strong><br>One idea, one example from production, and what I would do again. Referências at the end.</div>
-<img class="hero" src="../../img/sem-heroi.webp" alt="">
-<h2>O teste</h2><p>Modelo só existe quando outra pessoa opera sem você na sala. Se depende do herói, é uma pessoa cansada sustentando o sistema.</p>
-<h2>O que eu fiz</h2><p>Padronizei o uso de IA: spec antes do código, teste como guardrail, revisão humana e eval para decidir. Documentei, ensinei e deixei rodando em squads que não reportavam a mim.</p>
-<h2>O sinal</h2><p>O sinal não foi eu entregar mais. Foi todo o prodtech adotar — devs e PMs — sem eu empurrar cada uso.</p>
-<h2>A regra</h2><p>Construa para a sua ausência: padrão escrito, exemplo vivo e métrica visível.</p>
-<div style="background:#fff;border:1px solid var(--line);border-radius:14px;padding:16px 18px;margin:24px 0"><strong>Exemplo de produção</strong><br>Spec antes do código, testes como guardrails, revisão humana antes do merge e métrica ligada ao custo. Esse padrão se repete nos cases desta série.</div><blockquote>If it only works with you, it's not a model. It's a dependency with a nice name.</blockquote>
-<h2>Referências</h2><ul><li><a href="https://seattledataguy.substack.com">SeattleDataGuy — Your data strategy is not a single person</a></li><li><a href="https://teamtopologies.com">Team Topologies</a></li><li><a href="https://cutlefish.substack.com">John Cutler — The Beautiful Mess</a></li></ul><p style="color:var(--muted)">Referências do tema — a experiência e as conclusões são minhas.</p></article>
-<footer>Thiago Alessandro · Staff Engineer · <a href="mailto:thiago.alessandro@gmail.com">thiago.alessandro@gmail.com</a> · +55 11 93227-5995</footer>
+<title>Se só funciona com você, não é modelo, é dependência — Thiago Alessandro</title>
+<meta name="description" content="Modelo é o que sobrevive à sua ausência: padrão escrito, exemplo vivo, métrica visível.">
+<meta property="og:type" content="article"><meta property="og:title" content="Se só funciona com você, não é modelo, é dependência"><meta property="og:image" content="https://talessandro.github.io/img/sem-heroi.webp">
+<style>body{margin:0;background:#fff;color:#222;font-family:Georgia,serif;line-height:1.75;font-size:19px}
+main{max-width:680px;margin:0 auto;padding:48px 22px 72px}
+.top{display:flex;justify-content:space-between;font-family:-apple-system,sans-serif;font-size:14px;color:#666;border-bottom:1px solid #e6e6e6;padding-bottom:14px;margin-bottom:36px}
+.top a{color:#222;text-decoration:none}
+h1{font-family:-apple-system,sans-serif;font-weight:650;font-size:40px;line-height:1.15;letter-spacing:-.02em}
+h2{font-family:-apple-system,sans-serif;font-weight:650;font-size:24px;margin:40px 0 12px}
+p{margin:0 0 20px;text-align:justify;text-justify:inter-word}li{text-align:justify}img{width:100%;border-radius:6px;margin:8px 0 28px}
+table{width:100%;border-collapse:collapse;font-family:-apple-system,sans-serif;font-size:15px;margin:20px 0}
+th,td{border-bottom:1px solid #e6e6e6;padding:10px;text-align:left}th{font-weight:650}
+blockquote{border-left:3px solid #222;margin:28px 0;padding:2px 0 2px 18px}
+hr{border:0;border-top:1px solid #e6e6e6;margin:36px 0}
+code{background:#f5f5f5;padding:2px 6px;border-radius:4px;font-size:16px}
+footer{border-top:1px solid #e6e6e6;margin-top:48px;padding-top:20px;font-family:-apple-system,sans-serif;font-size:14px;color:#666}</style></head><body><main>
+<div class="top"><a href="index.html">← Artigos</a><span><a href="../../artigos/sem-heroi.html">EN</a> · <strong>PT-BR</strong></span></div>
+<h1>Se só funciona com você, não é modelo, é dependência</h1>
+<p><em>Um jeito de trabalhar que depende de uma pessoa na sala não é modelo operacional. É dependência com branding bonito.</em></p>
+<p><strong>Thiago Alessandro · Staff Engineer · 4 min de leitura</strong></p>
+<p><img src="../../img/sem-heroi.webp" alt="Capa"></p>
+
+<blockquote><strong>TL;DR — Pyramid Principle</strong><br><strong>Conclusão:</strong> se só funciona com você na sala, não é modelo — construa o sistema que sobrevive à sua ausência.<br><strong>Por quê:</strong> 1) o herói vira gargalo, depois infraestrutura invisível, depois ponto único de falha; 2) adoção precisa de três pernas juntas: padrão escrito, exemplo vivo, métrica visível; 3) na prática, a squad entregou toda semana, inclusive nas minhas férias, com throughput +85% e lead time -48%.</blockquote>
+<hr>
+<p>Tirei uma semana de férias.</p>
+<p>Quando voltei, a squad tinha entregue.<br>Funcionalidades reais. Produção. Revisadas, testadas, deployadas.</p>
+<p>A squad era formada só por agentes de IA.<br>Eu era o humano tocando ela sozinho.</p>
+<p>Aquela semana me ensinou mais que os meses anteriores.<br>Por meses, <strong>eu</strong> tinha sido o sistema.</p>
+<p><strong>O que sobrevive à sua ausência é o seu trabalho de verdade.</strong></p>
+<hr>
+<h2>O erro comum</h2>
+<p>Confundir performance com sistema.</p>
+<blockquote>"Funciona. Pergunta pra ela, ela sabe."</blockquote>
+<p>Alguém excelente segura o contexto.<br>Por que a arquitetura é assim. Qual exceção importa. Qual passo do deploy não pode pular.</p>
+<p>O time performa. A liderança fica feliz.<br>Ninguém escreve nada.</p>
+<p>Escrever parece mais lento que perguntar.</p>
+<p><img src="../../diagramas-visuais/sem-heroi-01-heroi-vs-modelo.svg" alt="Herói versus modelo"></p>
+<hr>
+<h2>Aí três coisas acontecem</h2>
+<p><strong>1. O herói vira o gargalo.</strong><br>Toda decisão entra na fila de uma agenda só. O throughput real é a disponibilidade de uma pessoa.</p>
+<p><strong>2. O herói vira infraestrutura invisível.</strong><br>O julgamento dele nunca é testado nem compartilhado. Quem chega aprende a escalar, não a decidir.</p>
+<p><strong>3. O herói sai.</strong><br>Promoção, doença, burnout, pedido de demissão. O "jeito de trabalhar" era uma pessoa. A cabeça foi embora.</p>
+<p>Com agentes, piora: o herói é quem sabe promptar.</p>
+<p>Os dois resultados são falha de design do herói.<br>Digo isso tendo sido esse herói.</p>
+<hr>
+<h2>Como funciona na prática</h2>
+<p>Nosso modelo operacional de agentes se espalhou por todo o time de produto e tecnologia — devs e PMs.</p>
+<p>Não foi por causa de uma apresentação.<br>Apresentação não muda a terça-feira à tarde.</p>
+<p>Se espalhou porque três coisas existiam ao mesmo tempo.</p>
+<p><img src="../../diagramas-visuais/sem-heroi-02-tres-pernas.svg" alt="As três pernas de um modelo"></p>
+<table><thead><tr><th>Perna</th><th>O que é</th><th>O que ela mata</th></tr></thead><tbody>
+<tr><td><strong>Padrão escrito</strong></td><td>uma página, decisões com motivos</td><td>"pergunta pro herói"</td></tr>
+<tr><td><strong>Exemplo vivo</strong></td><td>repositório real, PRs reais, em produção</td><td>template apodrecendo</td></tr>
+<tr><td><strong>Métrica visível</strong></td><td>qualquer um vê, inclusive semana ruim</td><td>narrativa de reunião de status</td></tr></tbody></table>
+<p>O padrão responde só o que trava o trabalho:<br>quais agentes existem, o que cada um pode ler, rascunhar, escrever e nunca fazer; o que significa "pronto"; como uma mudança chega em produção; o que fazer quando quebra.</p>
+<p>Com motivos, engenheiros julgam exceções. Sem, só obedecem.</p>
+<hr>
+<h2>De herói a modelo, passo a passo</h2>
+<p><img src="../../diagramas-visuais/sem-heroi-03-fluxo.svg" alt="Fluxo de herói a modelo"></p>
+<ol><li><strong>Escolha um time, um fluxo.</strong> Estreito ganha de ambicioso.</li>
+<li><strong>Extraia as últimas 20 decisões</strong> do herói. Elas são o padrão.</li>
+<li><strong>Abra o exemplo.</strong> Repositório, PRs, contratos, dashboards. Convide a copiar.</li>
+<li><strong>Publique a métrica</strong> onde o trabalho acontece. Mesmo lugar, toda semana.</li>
+<li><strong>Remova o herói de propósito.</strong> Férias ou rodízio. Observe o que quebra.</li>
+<li><strong>Deixe o segundo time adaptar.</strong> Adaptação é sucesso, não desvio.</li></ol>
+<p>O passo 5 é o único teste honesto.</p>
+<hr>
+<h2>Situações práticas</h2>
+<p><strong>Situação 1 — o teste das férias.</strong> Saí por uma semana e a squad de agentes entregou mesmo assim. Não foi sorte: o padrão dizia o que cada agente podia fazer, o exemplo mostrava como era o bom e a métrica mostrava se funcionou. Ninguém precisou dos meus prompts, porque o julgamento estava escrito.</p>
+<p><strong>Situação 2 — os engenheiros prontos que só escalavam.</strong> Construindo um produto financeiro do zero, dois engenheiros estavam prontos para assumir e não assumiam. Escalar para mim era mais rápido que decidir. Escrevemos minhas decisões recorrentes num padrão com motivos, e escalar virou julgar.</p>
+<p><strong>Situação 3 — o segundo time copia.</strong> Outra squad adotou o modelo e mudou partes para o contexto dela. Roubamos as melhorias de volta. Adoção com evidência, não plano de rollout.</p>
+<hr>
+<h2>O sistema entregou?</h2>
+<p><img src="../../diagramas-visuais/sem-heroi-04-resultados.svg" alt="Resultados em porcentagem"></p>
+<p><strong>+85%</strong> throughput · <strong>-48%</strong> lead time · <strong>-95%</strong> incidentes</p>
+<p>Entregas semanais.<br>As pessoas adotaram porque podiam ler, copiar e conferir — sem mim no circuito.</p>
+<hr>
+<h2>Antes de chamar de modelo</h2>
+<p><img src="../../diagramas-visuais/sem-heroi-05-checklist.svg" alt="Checklist"></p>
+<ul><li>☐ Uma pessoa nova age certo com uma página + um exemplo real?</li>
+<li>☐ As decisões estão escritas <strong>com motivos</strong>?</li>
+<li>☐ O exemplo está vivo em produção — não é um template?</li>
+<li>☐ Qualquer um vê a métrica, inclusive nas semanas ruins?</li>
+<li>☐ O herói já saiu de verdade por uma semana?</li></ul>
+<p>Se a pergunta 5 nunca foi testada, você tem uma hipótese e uma pessoa.</p>
+<hr>
+<h2>Trade-offs, honestamente</h2>
+<table><thead><tr><th>Construir o modelo</th><th>Continuar herói</th></tr></thead><tbody>
+<tr><td>mais lento nesta semana: escrever, limpar o exemplo</td><td>mais rápido hoje: é só perguntar, é só decidir</td></tr>
+<tr><td>semanas ruins visíveis para todo mundo</td><td>a narrativa fica sob seu controle</td></tr>
+<tr><td>o padrão pode endurecer e virar burocracia</td><td>o julgamento nunca vira do time</td></tr>
+<tr><td>parece apagar o seu valor</td><td>valor limitado à sua agenda</td></tr></tbody></table>
+<p>Soltar parece perda. É trabalho de staff.</p>
+<hr>
+<h2>O que eu faria diferente hoje</h2>
+<p>Começar o padrão no dia um, quando capturar decisão é barato.<br>Fazer rodízio do papel de herói antes de o modelo parecer pronto.<br>Medir a própria adoção: quem adaptou o quê, e por quê.</p>
+<hr>
+<h2>A regra que eu mantenho</h2>
+<p>Escreva o padrão. Mostre um exemplo vivo. Publique a métrica.<br>Depois saia da sala e veja o que acontece.</p>
+<blockquote>Se só funciona com você, não é modelo.<br>É dependência — e dependência é o que a boa engenharia remove.</blockquote>
+<hr>
+<h2>Runbook: aplique no seu time</h2>
+<p><strong>Pré-requisitos</strong></p>
+<ul><li>Um time e um fluxo da ideia até produção</li><li>O herói disponível para duas sessões de extração</li><li>Um repositório real que você pode abrir internamente</li><li>Uma métrica que você topa mostrar nas semanas ruins</li></ul>
+<p><strong>Passos</strong></p>
+<ol><li><strong>Extraia:</strong> liste as últimas 20 decisões do herói. Escreva cada uma com o motivo.</li>
+<li><strong>Escreva uma página:</strong> <code>pode / não pode / humano</code>, definição de pronto, caminho até produção, o que fazer quando quebra.</li>
+<li><strong>Abra o exemplo:</strong> PRs recentes com evidência, testes, revisão e a métrica conferida depois do deploy.</li>
+<li><strong>Publique a métrica:</strong> mesmo lugar, mesmo dia, toda semana — inclusive nas ruins.</li>
+<li><strong>Saia:</strong> uma semana de férias ou rodízio em silêncio. Registre cada quebra.</li>
+<li><strong>Corrija o sistema:</strong> cada quebra vira uma linha no padrão ou uma peça do exemplo.</li></ol>
+<p><strong>Verifique se funciona</strong></p>
+<ul><li>Uma pessoa nova entrega uma mudança pequena usando só a página + o exemplo</li>
+<li>Decisões acontecem sem o herói e batem com os motivos do padrão</li>
+<li>A métrica é conferida por quem não a construiu</li></ul>
+<p><strong>Se der errado — como voltar atrás</strong></p>
+<ul><li>O herói volta só para o incidente; registre o que faltou</li>
+<li>Não culpe quem travou — corrija a página</li>
+<li>Se o padrão contradiz a realidade, edite em público e diga por quê</li>
+<li>Repita o teste de ausência menor: um dia, depois três, depois uma semana</li></ul>
+<hr>
+<h2>Referências</h2>
+<ul><li><a href="https://teamtopologies.com/">Matthew Skelton &amp; Manuel Pais — Team Topologies</a></li>
+<li><a href="https://cutlefish.substack.com/">John Cutler — The Beautiful Mess</a></li>
+<li><a href="https://www.seattledataguy.com/">Ben Rogojan — construindo times que escalam</a></li></ul>
+<p><em>Referências do tema — a experiência e as conclusões são minhas.</em></p>
+
+<footer>Thiago Alessandro · Staff Engineer · thiago.alessandro@gmail.com · +55 11 93227-5995</footer>
 </main></body></html>

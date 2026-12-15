@@ -1,34 +1,91 @@
 <!DOCTYPE html><html lang="pt-BR"><head><meta charset="utf-8"><meta http-equiv="Cache-Control" content="no-cache, no-store, must-revalidate"><meta name="viewport" content="width=device-width, initial-scale=1">
-<title>Métrica norte até o custo — Thiago Alessandro</title><meta name="description" content="How to decide where to invest in AI, without opinions.">
-<meta property="og:type" content="article"><meta property="og:title" content="North-star metric down to cost"><meta property="og:description" content="How to decide where to invest in AI, without opinions."><meta property="og:image" content="https://talessandro.github.io/img/metrica-norte.webp">
-<style>:root{--bg:#faf9f7;--card:#fff;--text:#1c2430;--muted:#5b6779;--accent:#2563eb;--line:#e6e2da}
-*{box-sizing:border-box}body{margin:0;font-family:-apple-system,BlinkMacSystemFont,"Segoe UI",Roboto,Helvetica,Arial,sans-serif;background:var(--bg);color:var(--text);line-height:1.65}
-main{max-width:880px;margin:0 auto;padding:56px 22px 72px}
-h1{font-size:2.5rem;font-weight:750;letter-spacing:-.02em;margin:0 0 8px;line-height:1.12}
-h2{font-size:.85rem;text-transform:uppercase;letter-spacing:.14em;margin:48px 0 16px;color:var(--accent)}
-.sub{color:var(--muted);font-size:1.08rem;margin:0 0 20px}
-.links a,.back{color:var(--accent);text-decoration:none;margin-right:20px;font-weight:600}
-.grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(240px,1fr));gap:14px}
-.card{background:var(--card);border:1px solid var(--line);border-radius:16px;padding:20px;box-shadow:0 1px 3px rgba(28,36,48,.04);transition:transform .15s,box-shadow .15s}
-a.card{display:block;color:inherit;text-decoration:none}
-a.card:hover{transform:translateY(-3px);box-shadow:0 8px 24px rgba(28,36,48,.08)}
-.card img{width:100%;height:150px;object-fit:cover;border-radius:10px;margin-bottom:14px}
-.card h3{margin:0 0 6px;font-size:1.02rem}.card p{margin:0;color:var(--muted);font-size:.94rem}
-.tag{font-size:.75rem;font-weight:700;text-transform:uppercase;letter-spacing:.1em;color:var(--accent);margin-bottom:8px}
-.hero{width:100%;border-radius:18px;margin:24px 0}
-article p{font-size:1.06rem}article h2{font-size:1.25rem;text-transform:none;letter-spacing:0;color:var(--text);margin:36px 0 10px}
-blockquote{border-left:3px solid var(--accent);margin:28px 0;padding:4px 0 4px 18px;font-size:1.15rem;font-weight:600}
-ul{color:var(--muted);padding-left:18px}
-footer{margin-top:56px;color:var(--muted);font-size:.9rem;border-top:1px solid var(--line);padding-top:20px}
-</style></head>
-<body><main><div style="display:block;text-align:right;font-family:-apple-system,sans-serif;font-size:.95rem;margin:0 0 16px;padding:10px 0;border-bottom:1px solid #e6e2da"><a href="../../artigos/metrica-norte.html" style="color:var(--accent);text-decoration:none">EN</a> · <strong>PT-BR</strong></div><a class="back" href="index.html">← Artigos</a>
-<article><div class="tag" style="margin-top:24px">Product & business</div><h1>Métrica norte até o custo</h1><p class="sub">Como decidir onde investir em IA, sem opinião.</p><div style="background:#f3f6ff;border:1px solid #dbe4ff;border-radius:14px;padding:16px 18px;margin:18px 0"><strong>TL;DR</strong><br>One idea, one example from production, and what I would do again. Referências at the end.</div>
-<img class="hero" src="../../img/metrica-norte.webp" alt="">
-<h2>O problema</h2><p>Sem métrica em comum, cada iniciativa de IA vira opinião. Time de negócio pede justificativa, engenharia responde com tecnologia, e ninguém consegue comparar investimento.</p>
-<h2>O método</h2><p>Eu parto da métrica norte do negócio — receita, crescimento de base, EBITDA — e faço drill-down até o que move essa métrica: tempo de produção, custo de operação, tamanho do time necessário. Só depois de validar essa cadeia decido onde a IA entra.</p>
-<h2>Um exemplo</h2><p>No faturamento, a métrica norte era o custo de faturar. Mapeei o esforço manual em horas, por processo, e escolhi três investimentos ligados a queda de custo: captura por canal novo, leitura com LLM e automação das exceções.</p>
-<h2>Como apresento</h2><p>Não apresento 'usamos IA'. Apresento: isso reduz custo, libera capacidade e sustenta crescimento.</p>
-<div style="background:#fff;border:1px solid var(--line);border-radius:14px;padding:16px 18px;margin:24px 0"><strong>Exemplo de produção</strong><br>Spec antes do código, testes como guardrails, revisão humana antes do merge e métrica ligada ao custo. Esse padrão se repete nos cases desta série.</div><blockquote>That is what I present to a board: not the technology, but the chain between cost, capacity and growth.</blockquote>
-<h2>Referências</h2><ul><li><a href="https://www.lennysnewsletter.com">Lenny's Newsletter — product metrics</a></li><li><a href="https://jeffgothelf.com">Jeff Gothelf — Lean UX / Sense & Respond</a></li><li><a href="https://cutlefish.substack.com">John Cutler — The Beautiful Mess</a></li></ul><p style="color:var(--muted)">Referências do tema — a experiência e as conclusões são minhas.</p></article>
-<footer>Thiago Alessandro · Staff Engineer · <a href="mailto:thiago.alessandro@gmail.com">thiago.alessandro@gmail.com</a> · +55 11 93227-5995</footer>
+<title>Métrica norte até o custo — Thiago Alessandro</title>
+<meta name="description" content="Comece pela métrica do negócio, desça até o custo e escolha a tecnologia por último.">
+<meta property="og:type" content="article"><meta property="og:title" content="Métrica norte até o custo"><meta property="og:image" content="https://talessandro.github.io/img/metrica-norte.webp">
+<style>body{margin:0;background:#fff;color:#222;font-family:Georgia,serif;line-height:1.75;font-size:19px}
+main{max-width:680px;margin:0 auto;padding:48px 22px 72px}
+.top{display:flex;justify-content:space-between;font-family:-apple-system,sans-serif;font-size:14px;color:#666;border-bottom:1px solid #e6e6e6;padding-bottom:14px;margin-bottom:36px}
+.top a{color:#222;text-decoration:none}
+h1{font-family:-apple-system,sans-serif;font-weight:650;font-size:40px;line-height:1.15;letter-spacing:-.02em}
+h2{font-family:-apple-system,sans-serif;font-weight:650;font-size:24px;margin:40px 0 12px}
+p{margin:0 0 20px;text-align:justify;text-justify:inter-word}li{text-align:justify}img{width:100%;border-radius:6px;margin:8px 0 28px}
+table{width:100%;border-collapse:collapse;font-family:-apple-system,sans-serif;font-size:15px;margin:20px 0}
+th,td{border-bottom:1px solid #e6e6e6;padding:10px;text-align:left}th{font-weight:650}
+blockquote{border-left:3px solid #222;margin:28px 0;padding:2px 0 2px 18px}
+hr{border:0;border-top:1px solid #e6e6e6;margin:36px 0}
+code{background:#f5f5f5;padding:2px 6px;border-radius:4px;font-size:16px}
+footer{border-top:1px solid #e6e6e6;margin-top:48px;padding-top:20px;font-family:-apple-system,sans-serif;font-size:14px;color:#666}</style></head><body><main>
+<div class="top"><a href="index.html">← Artigos</a><span><a href="../../artigos/metrica-norte.html">EN</a> · <strong>PT-BR</strong></span></div>
+<h1>Métrica norte até o custo</h1>
+<p><em>Comece pela métrica do negócio, desça até o custo e só então escolha a tecnologia.</em></p>
+<p><strong>Thiago Alessandro · Staff Engineer · 4 min de leitura</strong></p>
+<p><img src="../../img/metrica-norte.webp" alt="Cover"></p>
+<blockquote><strong>TL;DR — Pyramid Principle</strong><br><strong>Conclusão:</strong> decida investimento em IA da métrica norte até o custo — tecnologia por último, nunca primeiro.<br><strong>Por quê:</strong> 1) sem uma cadeia até um número do negócio, toda iniciativa vira disputa de opinião; 2) a descida mostra onde as horas realmente vão, e muitas vezes a solução não é IA; 3) na prática: faturamento automático 45% → 85%, custo por documento -35%, suporte -52%.</blockquote>
+<hr>
+<p>A reunião começa do jeito de sempre.</p>
+<p>Um slide com nome de modelo.<br>Engenharia fala de capacidades.<br>O negócio faz a única pergunta que importa:</p>
+<blockquote>"E o que isso faz por nós?"</blockquote>
+<p>Silêncio. Depois, opiniões.</p>
+<p>Ninguém conectou o investimento a uma métrica que o negócio já acompanha.</p>
+<hr>
+<h2>O erro comum</h2>
+<p>Começar pela tecnologia.</p>
+<blockquote>"Devemos usar IA nisso. Todo mundo está usando."</blockquote>
+<p>Todo mundo usar não é tese de investimento.<br>Nota em benchmark não é business case.</p>
+<p>Dois trimestres depois, ninguém sabe se se pagou.<br>Não porque falhou.<br>Porque ninguém definiu como seria se pagar.</p>
+<p><img src="../../diagramas-visuais/metrica-norte-01-cadeia.svg" alt="The chain"></p>
+<p><strong>Não apresente "usamos IA".<br>Apresente a cadeia: isso corta custo, que libera capacidade, que sustenta o crescimento.</strong></p>
+<hr>
+<h2>Como funciona na prática</h2>
+<p>Quatro movimentos. Nenhum cita modelo até o último.</p>
+<p><strong>1. Nomeie a métrica norte, nas palavras do negócio.</strong> Receita, margem, clientes ativos, custo de faturar. Um número, com dono no negócio. Se a engenharia inventa a sua, a conversa acabou.</p>
+<p><strong>2. Desça nível a nível.</strong> O que move esse número? Pergunte de novo. E de novo. Até chegar ao que um time consegue mudar.</p>
+<p><img src="../../diagramas-visuais/metrica-norte-02-arvore.svg" alt="Drill-down tree"></p>
+<p>Às vezes o maior direcionador é processo ou qualidade de dados, não tecnologia. Descobrir isso é o método funcionando. Você acabou de evitar comprar um modelo para automatizar um problema que devia ter sido eliminado.</p>
+<p><strong>3. Hipótese como cadeia, baseline medido.</strong> "Se cortarmos o tempo de produção, cortamos custo e liberamos capacidade, sem crescer o time." Pode estar errada — é isso que a torna útil. Meça horas e custo de hoje, mesmo aproximadamente. Sem baseline, melhoria é storytelling.</p>
+<p><strong>4. Só agora, escolha onde a IA entra.</strong> Por etapa: mudança de processo, regras, modelo ou nada. Se uma iniciativa não sabe nomear seu direcionador, não recebe verba.</p>
+<hr>
+<h2>Da métrica norte ao investimento, passo a passo</h2>
+<ol><li><strong>Nomear</strong> a métrica norte com o dono no negócio</li><li><strong>Desenhar</strong> a árvore de descida, nível a nível</li><li><strong>Medir</strong> o baseline: horas, custo, volume, erros</li><li><strong>Escrever</strong> a hipótese de um jeito que possa estar errada</li><li><strong>Ordenar</strong> investimentos pelo tamanho do direcionador, não pela novidade</li><li><strong>Escolher</strong> a tecnologia por último, por etapa</li><li><strong>Financiar</strong> com data de checagem — e destino para a capacidade liberada</li></ol>
+<p>"Entregamos IA" ganha um ciclo de orçamento.<br>"O custo caiu, aqui está o baseline" mantém você investindo.</p>
+<hr>
+<h2>Situações práticas</h2>
+<p><strong>Situação 1 — o faturamento cresce, o time cresce junto.</strong> Volume sobe, contratação sobe na proporção. Crescimento com teto. A descida mostrou três pilhas de horas: documentos chegando por canais que forçavam tratamento manual, humanos transcrevendo documentos não estruturados e exceções recorrentes. Três pilhas, três investimentos diferentes — só um era IA no sentido da manchete.</p>
+<p><strong>Situação 2 — o ganho mais barato não é um modelo.</strong> As faturas chegavam num formato que humanos precisavam redigitar. Mudar como elas chegam venceu automatizar a redigitação. Começando pelo custo, a mudança de canal veio primeiro; o modelo ganhou seu lugar onde a entrada era genuinamente não estruturada.</p>
+<p><strong>Situação 3 — exceções divididas em duas.</strong> Exceções recorrentes, com cara de regra, foram automatizadas. Julgamento de verdade continuou humano, mas chegando pré-analisado, com contexto. Mesmo time, mais volume, sem contratação proporcional.</p>
+<hr>
+<h2>O que a cadeia produziu</h2>
+<p><img src="../../diagramas-visuais/metrica-norte-03-resultados.svg" alt="Results in %"></p>
+<p><strong>45% → 85%</strong> faturamento automático · <strong>-35%</strong> custo por documento · <strong>-52%</strong> demanda de suporte · completude de extração até <strong>92,5%</strong></p>
+<p>As horas liberadas não evaporaram.<br>Foram para produtos novos.</p>
+<p>Cortar custo é metade da história.<br>O que a capacidade liberada produz é a metade que a liderança acompanha.</p>
+<hr>
+<h2>Antes de financiar uma iniciativa de IA</h2>
+<p><img src="../../diagramas-visuais/metrica-norte-04-checklist.svg" alt="Checklist"></p>
+<ul><li>☐ Qual é a métrica norte — e quem é dono desse número?</li><li>☐ A cadeia de descida está desenhada, não implícita?</li><li>☐ Qual é o baseline: horas, custo, volume, erros?</li><li>☐ A hipótese pode estar errada?</li><li>☐ Por que IA — o que processo, regras ou eliminação não resolveram?</li><li>☐ Quando checamos, e para onde vai a capacidade liberada?</li></ul>
+<p>Se a segunda pergunta não tem desenho, você não está pronto para discutir modelos. Vá sentar com a operação.</p>
+<hr>
+<h2>Trade-offs, honestamente</h2>
+<table><thead><tr><th>Descer primeiro</th><th>Começar pela tecnologia</th></tr></thead><tbody><tr><td>dias de mapeamento antes de entregar</td><td>demo nesta semana</td></tr><tr><td>baseline pode ser aproximado, em faixas</td><td>resultado que ninguém prova</td></tr><tr><td>a lente de custo precisa de qualidade ao lado</td><td>capacidade comprada, resultado desconhecido</td></tr></tbody></table>
+<p>Barato e errado sai caro em retrabalho.<br>Custo anda com qualidade, ou não conta.</p>
+<hr>
+<h2>A regra que eu mantenho</h2>
+<p>Comece pela métrica norte. Desça até o custo.<br>Escreva a hipótese como cadeia. Escolha a tecnologia por último.</p>
+<blockquote>Se você não consegue desenhar o caminho do modelo até a métrica,<br>não está investindo. Está torcendo.</blockquote>
+<hr>
+<h2>Runbook: aplique no seu time</h2>
+<p><strong>Pré-requisitos</strong></p>
+<ul><li>Uma métrica norte com dono nomeado no negócio</li><li>Acesso à operação: horas, volumes e taxas de exceção reais</li><li>Um processo para descer, de ponta a ponta</li><li>Data de checagem combinada antes de financiar</li></ul>
+<p><strong>Passos</strong></p>
+<ol><li><strong>Nomeiem a métrica norte</strong> juntos, nas palavras do negócio.</li><li><strong>Desenhe a árvore:</strong> o que a move, até etapas que um time muda.</li><li><strong>Meça o baseline:</strong> horas e custo por etapa, da operação real.</li><li><strong>Escreva a hipótese</strong> como alavanca → custo/capacidade → métrica norte.</li><li><strong>Ordene pelo tamanho da pilha:</strong> maior custo primeiro, novidade por último.</li><li><strong>Escolha a tecnologia por etapa</strong> e financie com baseline + data de checagem.</li></ol>
+<p><strong>Verifique se funciona</strong></p>
+<ul><li>Na data combinada, compare direcionador e métrica norte com o baseline</li><li>Reporte os erros em voz alta e realoque — isso constrói credibilidade</li><li>Confirme que a capacidade liberada foi para o destino combinado</li></ul>
+<p><strong>Se der errado — como voltar atrás</strong></p>
+<ul><li>Se o direcionador não se moveu, pare de financiar aquela etapa; guarde o baseline</li><li>Desça de novo: o gargalo pode estar antes de onde você investiu</li><li>Nunca defenda a escolha do modelo — defenda a cadeia, ou mude a cadeia</li><li>Se a qualidade caiu, a economia não conta: restaure a qualidade primeiro</li></ul>
+<hr>
+<h2>Referências</h2>
+<ul><li><a href="https://www.lennysnewsletter.com">Lenny's Newsletter — métricas de produto e crescimento</a></li><li><a href="https://jeffgothelf.com">Jeff Gothelf — Lean UX / Sense &amp; Respond</a></li><li><a href="https://cutlefish.substack.com">John Cutler — The Beautiful Mess</a></li></ul>
+<p><em>Referências do tema — a experiência e as conclusões são minhas.</em></p>
+
+<footer>Thiago Alessandro · Staff Engineer · thiago.alessandro@gmail.com · +55 11 93227-5995</footer>
 </main></body></html>

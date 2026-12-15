@@ -1,153 +1,59 @@
-<!DOCTYPE html><html lang="en"><head><meta charset="utf-8"><meta http-equiv="Cache-Control" content="no-cache"><meta name="viewport" content="width=device-width, initial-scale=1">
-<title>Contract first: the API that doesn't break the partner — Thiago Alessandro</title><meta name="description" content="Protocols matter less than the contract you keep.">
-<meta property="og:title" content="Contract first: the API that doesn't break the partner"><meta property="og:description" content="Protocols matter less than the contract you keep."><meta property="og:image" content="https://talessandro.github.io/img/contrato-primeiro.webp">
-<style>
-body{margin:0;background:#fff;color:#222;font-family:Georgia,'Times New Roman',serif;line-height:1.75;font-size:19px}
-main{max-width:680px;margin:0 auto;padding:40px 22px 72px}
-.top{display:flex;justify-content:space-between;font-family:-apple-system,BlinkMacSystemFont,sans-serif;font-size:14px;color:#666;border-bottom:1px solid #e6e6e6;padding-bottom:14px;margin-bottom:36px}
+<!DOCTYPE html><html lang="en"><head><meta charset="utf-8"><meta http-equiv="Cache-Control" content="no-cache, no-store, must-revalidate"><meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Contract first: the API that doesn&#x27;t break the partner — Thiago Alessandro</title>
+<meta name="description" content="An API is a promise. The contract writes down exactly what you promised.">
+<meta property="og:type" content="article"><meta property="og:title" content="Contract first: the API that doesn&#x27;t break the partner"><meta property="og:image" content="https://talessandro.github.io/img/contrato-primeiro.webp">
+<style>body{margin:0;background:#fff;color:#222;font-family:Georgia,serif;line-height:1.75;font-size:19px}
+main{max-width:680px;margin:0 auto;padding:48px 22px 72px}
+.top{display:flex;justify-content:space-between;font-family:-apple-system,sans-serif;font-size:14px;color:#666;border-bottom:1px solid #e6e6e6;padding-bottom:14px;margin-bottom:36px}
 .top a{color:#222;text-decoration:none}
-h1{font-family:-apple-system,BlinkMacSystemFont,sans-serif;font-weight:650;font-size:40px;line-height:1.15;letter-spacing:-.02em;margin:0 0 12px}
-h2{font-family:-apple-system,BlinkMacSystemFont,sans-serif;font-weight:650;font-size:24px;margin:40px 0 12px}
-h3{font-family:-apple-system,BlinkMacSystemFont,sans-serif;font-weight:650;font-size:19px;margin:28px 0 8px}
-.sub{color:#666;font-size:20px;margin:0 0 24px}
-.byline{font-family:-apple-system,sans-serif;font-size:14px;color:#666;margin-bottom:28px}
-p{margin:0 0 20px}img{width:100%;border-radius:6px;margin:8px 0 28px}
-ol,ul{margin:0 0 20px;padding-left:24px}li{margin-bottom:10px}
-code{font-family:ui-monospace,Menlo,monospace;font-size:16px;background:#f5f5f5;padding:2px 6px;border-radius:4px}
-pre{background:#f7f7f7;border:1px solid #e6e6e6;border-radius:6px;padding:16px;overflow:auto;font-size:15px;line-height:1.5}
-blockquote{border-left:3px solid #222;margin:32px 0;padding:2px 0 2px 18px;font-style:italic}
-a{color:#222}
-.post{display:block;text-decoration:none;padding:24px 0;border-bottom:1px solid #e6e6e6}
-.post h2{margin:0 0 6px;font-size:24px}.post p{color:#666;margin:0 0 8px}.meta{font-family:-apple-system,sans-serif;font-size:14px;color:#888}
-.tag{font-family:-apple-system,sans-serif;font-size:12px;font-weight:650;letter-spacing:.08em;text-transform:uppercase;color:#888}
-.profile{border:1px solid #e6e6e6;border-radius:8px;padding:20px;margin:28px 0;cursor:pointer;background:#fff;text-align:left;width:100%;font:inherit}
-.profile:hover{border-color:#bbb}
-.modal{display:none;position:fixed;inset:0;background:rgba(0,0,0,.45);z-index:10}
-.modal-box{background:#fff;max-width:640px;margin:6vh auto;padding:32px;border-radius:10px;max-height:82vh;overflow:auto;font-size:17px}
-.close{float:right;border:0;background:none;font-size:24px;cursor:pointer}
-footer{border-top:1px solid #e6e6e6;margin-top:48px;padding-top:20px;font-family:-apple-system,sans-serif;font-size:14px;color:#666}
-table{border-collapse:collapse;width:100%;font-size:16px;margin:0 0 20px}td,th{border:1px solid #e6e6e6;padding:8px 10px;text-align:left}
-</style></head><body><main>
+h1{font-family:-apple-system,sans-serif;font-weight:650;font-size:40px;line-height:1.15;letter-spacing:-.02em}
+h2{font-family:-apple-system,sans-serif;font-weight:650;font-size:24px;margin:40px 0 12px}
+p{margin:0 0 20px;text-align:justify;text-justify:inter-word}li{text-align:justify}img{width:100%;border-radius:6px;margin:8px 0 28px}
+table{width:100%;border-collapse:collapse;font-family:-apple-system,sans-serif;font-size:15px;margin:20px 0}
+th,td{border-bottom:1px solid #e6e6e6;padding:10px;text-align:left}th{font-weight:650}
+blockquote{border-left:3px solid #222;margin:28px 0;padding:2px 0 2px 18px}
+hr{border:0;border-top:1px solid #e6e6e6;margin:36px 0}
+code{background:#f5f5f5;padding:2px 6px;border-radius:4px;font-size:16px}
+footer{border-top:1px solid #e6e6e6;margin-top:48px;padding-top:20px;font-family:-apple-system,sans-serif;font-size:14px;color:#666}</style></head><body><main>
 <div class="top"><a href="index.html">← Articles</a><span><strong>EN</strong> · <a href="../pt/artigos/contrato-primeiro.html">PT-BR</a></span></div>
-<div class="tag">Architecture & systems</div><h1>Contract first: the API that doesn't break the partner</h1><p class="sub">Protocols matter less than the contract you keep.</p>
-<div class="byline">Thiago Alessandro · Staff Engineer · 9 min read</div>
-<img src="../img/contrato-primeiro.webp" alt="">
-<p><em>An API is a promise. The contract is where you write down exactly what you promised — fields, meaning, and what happens when things go wrong.</em></p>
-<p>Thiago Alessandro · Staff Engineer · 9 min read</p>
-<p>The integration worked in staging.</p>
-<p>It worked in the demo. It worked for the first weeks in production. Then the partner shipped a small change — a field that used to be a number became a string, or a status that used to exist quietly disappeared — and our side started failing in ways nobody could explain from the documentation.</p>
-<p>Because there was no documentation. There was a payload someone pasted into a chat, a happy-path example, and a shared assumption that nothing would change.</p>
-<p>Something always changes.</p>
-<p>I have built financial products from zero and integrated with partners whose systems I did not control, could not deploy, and sometimes could not even observe. In that world, the API is not a technical detail. It is the relationship. And relationships break at the exact point where expectations were never written.</p>
-<p>Contract first means deciding the promise before writing the code that keeps it.</p>
-<h2>The common mistake: documenting the payload, forgetting the contract</h2>
-<p>Most teams think a contract is a list of fields. Name, type, required or optional. That is the smallest part of it.</p>
-<p>A real contract has three layers, and integrations break on the two nobody writes.</p>
-<p><strong>Fields</strong> are the shape: names, types, formats, limits. This is what schemas describe well.</p>
-<p><strong>Semantics</strong> are the meaning: what does <code>status: approved</code> actually guarantee? Approved by whom, for what, reversible or final? Is <code>amount</code> in cents or in currency units? Whose timezone is <code>created_at</code> in? What does an empty list mean versus a missing field versus null? Every one of those questions has broken a real integration I have seen.</p>
-<p><strong>Errors</strong> are the behavior under failure: which errors exist, which are retryable, which mean &quot;stop, a human must look,&quot; what the partner should do with a timeout, and whether repeating a request is safe. If errors are not in the contract, each side invents its own recovery — and the two inventions collide in production, usually as duplicates or lost money.</p>
-<p>The common mistake is shipping the fields and negotiating semantics and errors later, in incident calls. Later is the most expensive place to negotiate anything.</p>
-<p>There is a second mistake, just as common: treating the contract as documentation you write after the implementation. Then the contract describes whatever the code happens to do today, including its accidents. Contract first reverses that. The contract is the decision; the code is one way of honoring it.</p>
-<h2>How it works in practice</h2><img src="../diagramas/contrato-primeiro.svg" alt="Diagram: Contract first: the API that doesn&#x27;t break the partner">
-<h3>1. Write the contract before the endpoint</h3>
-<p>Before code, I want one page — or one schema file — that both sides can point to. For an HTTP API, that is usually OpenAPI. For events, a schema with the same discipline. The format matters less than the content:</p>
-<pre>
-POST /payments
-Request:
-  idempotency_key: string, required, unique per intended payment
-  amount_cents: integer, required, &gt; 0, smallest currency unit
-  currency: string, required, ISO 4217
-  payer_id: string, required
-Response 201:
-  payment_id: string
-  status: enum [pending, approved, rejected]  # pending is not final
-Errors:
-  400 validation_error    -&gt; do not retry, fix the request
-  409 duplicate_key       -&gt; safe: returns the original payment
-  422 business_rejected   -&gt; do not retry, reason_code explains
-  429 rate_limited        -&gt; retry after Retry-After
-  503 unavailable         -&gt; retry with backoff, same idempotency_key
-Semantics:
-  - approved is final. rejected is final. pending resolves via webhook.
-  - Repeating a request with the same key never creates a second payment.
-  - Amounts are always integer cents. No floats, ever.
-</pre>
-<p>Look at what that page decides: money representation, finality, retry safety, duplicate behavior. Those are product decisions wearing technical clothes. Making them explicitly, before code, is the whole game.</p>
-<p>Three details I never leave implicit:</p>
-<ul>
-<li><strong>Idempotency.</strong> Any operation that moves money, creates an obligation, or messages a customer must be safe to repeat. Networks time out after the other side succeeded. That is not an edge case; it is Tuesday.</li>
-<li><strong>Time.</strong> Timezones, clock ownership, and what a timestamp means — event time or processing time. Write it.</li>
-<li><strong>Ordering and duplication.</strong> If events can arrive twice or out of order, say so, and say how the consumer must handle it. Silence here becomes data corruption later.</li>
-</ul>
-<h3>2. Contract tests: make the promise executable</h3>
-<p>A written contract that nothing verifies is a wish. Contract tests turn the promise into a check that runs on every change.</p>
-<p>The idea is simple. The consumer writes tests describing what it depends on: these fields, these meanings, these error behaviors. The provider runs those tests against its implementation before deploying. If a change would break a consumer, the provider&#x27;s pipeline goes red — before production, before the partner finds out from customers.</p>
-<p>Tools like Pact implement this consumer-driven model well. But the tool is not the point. The point is the direction of the guarantee: the provider proves it still honors what consumers actually use, not what the provider imagines they use.</p>
-<p>In practice, my minimum bar is:</p>
-<ul>
-<li><strong>Schema validation on both sides.</strong> Requests and responses validated against the published schema in tests, and defensively in production at the boundary.</li>
-<li><strong>Contract tests for the critical paths.</strong> Money movement, status transitions, error cases. Not every field — the ones whose breakage hurts.</li>
-<li><strong>Examples as fixtures.</strong> The exact payloads from the contract page live in the test suite. If the example and the implementation diverge, a test fails, not a partner.</li>
-</ul>
-<p>This is also where AI agents fit, with guardrails. In the agent squad I ran, agents could propose integration code and tests quickly — but the contract and its tests were the boundary they could not cross. An agent can generate a client in minutes. Only the contract decides whether that client is correct. When our operating model spread across the product and engineering team, contract tests were one of the practices that traveled with it, because they make speed safe.</p>
-<h3>3. Versioning: change without breaking</h3>
-<p>Contracts evolve. The question is whether evolution is a planned migration or a surprise.</p>
-<p>My rules are boring on purpose:</p>
-<ul>
-<li><strong>Additive changes are safe.</strong> New optional fields, new enum values only if consumers are told to handle unknown values gracefully — and that tolerance must be in the contract from day one.</li>
-<li><strong>Breaking changes get a new version.</strong> Removing or renaming a field, changing a meaning, tightening validation: new version, migration window, and a deprecation date communicated before anyone is forced to move.</li>
-<li><strong>Meaning never changes silently.</strong> The most dangerous change keeps the same field name and changes what it means. That is a breaking change pretending to be a patch. Version it or do not ship it.</li>
-<li><strong>Deprecation is a product commitment.</strong> Announce early, measure who still calls the old version, help the last partners migrate, then remove. A version nobody can leave is a hostage situation, not an API.</li>
-</ul>
-<p>Versioning is where partner trust is built or spent. Partners plan roadmaps around your API. Every surprise break teaches them to build defensively against you — slower integrations, more support tickets, less willingness to adopt what you ship next.</p>
-<h3>4. Treat partners as users of a product</h3>
-<p>The last practice is organizational. Someone owns the contract the way a product manager owns a feature: changelog, migration guides, a sandbox that behaves like production, and error messages a human can act on.</p>
-<p>An error that says <code>invalid_request</code> teaches nothing. An error that says which field, what rule, and what to do next saves a support cycle on both sides. Multiply that by every integration, every month, and the contract stops looking like engineering overhead. It is the cheapest support team you will ever build.</p>
-<h3>Step by step: a new partner integration</h3>
-<ol>
-<li><strong>Start with the business events.</strong> What must be true when this works? Payment approved, document received, balance updated. Design from outcomes, not tables.</li>
-<li><strong>Draft the contract page together.</strong> Fields, semantics, errors, idempotency, ordering. Both sides review the same artifact, not separate interpretations.</li>
-<li><strong>Agree on failure behavior before success behavior.</strong> Retries, timeouts, duplicates, reconciliation. Happy paths design themselves; failure paths need decisions.</li>
-<li><strong>Build against a mock from the contract.</strong> Both sides develop in parallel against the same examples. Disagreements surface in week one, not at go-live.</li>
-<li><strong>Add contract tests to both pipelines.</strong> The promise becomes executable before the first production call.</li>
-<li><strong>Launch with observability on the contract.</strong> Log contract violations explicitly — unknown fields, invalid enums, duplicate keys. You cannot fix what you classify as generic errors.</li>
-<li><strong>Version and deprecate in the open.</strong> Changelog, notice period, migration support. No silent changes, ever.</li>
-</ol>
-<h2>A real case, without the sensitive parts</h2>
-<p>A generic version of a case from building financial products with partner integrations.</p>
-<p>An invoice-extraction flow — documents coming in, structured data going out, an LLM doing the reading with an eval comparing models on cost, latency, and accuracy — depended on partners sending documents and receiving extracted fields back. Early on, the payload was agreed, but the semantics were not: what did a low-confidence extraction mean? Return the field anyway? Omit it? Flag it?</p>
-<p>Each consumer guessed differently. One treated a missing field as zero. Another treated it as &quot;not present in the document.&quot; Both were reasonable. Neither matched what the extraction actually knew.</p>
-<p>The fix was not better extraction. The fix was a contract decision: every field returns value, confidence, and source; below an agreed confidence threshold, the field is returned as explicitly uncertain, never silently absent; errors distinguish &quot;document unreadable&quot; from &quot;field not found&quot; from &quot;system unavailable,&quot; each with a defined consumer action.</p>
-<p>Contract tests locked that behavior in. The eval kept improving the model behind the contract, and consumers never had to care which model produced a given result. That separation — contract stable, implementation free to improve — is the entire value proposition.</p>
+<h1>Contract first: the API that doesn&#x27;t break the partner</h1>
+<p><em>An API is a promise. The contract writes down exactly what you promised.</em></p>
+<p><strong>Thiago Alessandro · Staff Engineer · 4 min read</strong></p>
+<p><img src="../img/contrato-primeiro.webp" alt="Cover"></p>
+<blockquote><strong>TL;DR — Pyramid Principle</strong><br><strong>Conclusion:</strong> write fields, semantics and errors before the endpoint — and make the promise executable.<br><strong>Why:</strong> 1) integrations break on meaning and failure, not field names; 2) contract tests catch breakage in the pipeline, not from customers; 3) a stable contract lets the implementation improve freely behind it.</blockquote>
+<hr>
+<p>It worked in staging.</p><p>It worked in the demo.<br>It worked for the first weeks in production.</p><p>Then the partner shipped a small change.<br>A number became a string.<br>A status quietly disappeared.</p><p>Our side started failing.<br>Nobody could explain it from the docs.</p><p>Because there were no docs.<br>A payload pasted in chat. A happy-path example.<br>And a shared assumption: nothing will change.</p><p><strong>Something always changes.</strong></p><hr>
+<h2>The common mistake</h2><p>Documenting the payload. Forgetting the contract.</p><p>A list of fields is the smallest part.</p><p><img src="../diagramas-visuais/contrato-primeiro-01.svg" alt="A contract has 3 layers"></p>
+<p><strong>Semantics</strong> is where it breaks.<br>Is <code>amount</code> cents or currency units?<br>Is <code>approved</code> final or reversible?<br>Empty list, missing field, null — same thing?</p><p><strong>Errors</strong> is where it gets expensive.<br>Retry? Stop? Escalate to a human?<br>If unwritten, each side invents recovery.<br>The inventions collide in production — as duplicates.</p><hr>
+<h2>How it works in practice</h2><p>One page before code. Both sides point to it.</p>
+<table><thead><tr><th>Decision</th><th>Written in the contract</th></tr></thead><tbody><tr><td>Money</td><td>integer cents, never floats</td></tr><tr><td>Finality</td><td>approved/rejected final; pending resolves by webhook</td></tr><tr><td>Repeat safety</td><td>idempotency key; same key, same payment</td></tr><tr><td>Errors</td><td>400 fix · 409 duplicate, safe · 429/503 retry with backoff</td></tr></tbody></table>
+<p>These are product decisions wearing technical clothes.</p><p>Three details I never leave implicit:<br><strong>idempotency, time, ordering.</strong></p><p>Networks time out after the other side succeeded.<br>That is not an edge case. It is Tuesday.</p><hr>
+<h2>Make the promise executable</h2><p>A contract nothing verifies is a wish.</p><p><img src="../diagramas-visuais/contrato-primeiro-02.svg" alt="A new partner integration"></p>
+<ol><li><strong>Schema validation</strong> — both sides, tests and boundary.</li><li><strong>Contract tests</strong> — consumer expectations run in the provider pipeline.</li><li><strong>Examples as fixtures</strong> — divergence fails a test, not a partner.</li></ol>
+<p>Agents fit here, with a boundary.<br>An agent generates a client in minutes.<br>Only the contract decides if it is correct.</p><hr>
+<h2>Change without breaking</h2><ul><li><strong>Additive is safe</strong> — new optional fields; unknown values handled gracefully, from day one.</li><li><strong>Breaking gets a new version</strong> — migration window, deprecation date, announced early.</li><li><strong>Meaning never changes silently</strong> — same name, new meaning is a breaking change in disguise.</li></ul>
+<p>Partners plan roadmaps around your API.<br>Every surprise break teaches them to build defensively against you.</p><hr>
+<h2>Practical situations</h2>
+<p><strong>Situation 1 — the low-confidence field.</strong> An invoice-extraction flow returns structured data from documents. The payload was agreed; the semantics were not. One consumer treated a missing field as zero, another as “not in the document.” The fix was a contract decision: value, confidence and source on every field; below a threshold, explicitly uncertain — never silently absent.</p>
+<p><strong>Situation 2 — the timeout that charged twice.</strong> Our side times out, retries, and the partner processes again. With an idempotency key in the contract, the retry returns the original payment. Duplicate becomes a safe, boring response.</p>
+<p><strong>Situation 3 — the model swap nobody noticed.</strong> Behind a stable contract, an eval compared models on cost, latency and accuracy and the implementation changed. Consumers never cared which model produced a result. Contract stable, implementation free.</p><hr>
+<h2>Results</h2><p><img src="../diagramas-visuais/contrato-primeiro-03.svg" alt="Results, in %"></p>
+<p><strong>-52%</strong> support · completeness <strong>up to 92.5%</strong> · cost per document <strong>-35%</strong></p>
+<p>Clear errors are the cheapest support team you will build.<br>Which field, what rule, what to do next.</p><hr>
+<h2>Checklist</h2><p><img src="../diagramas-visuais/contrato-primeiro-04.svg" alt="Before calling an API ready"></p>
+<ul><li>☐ Semantics written — finality, units, time, null vs missing?</li><li>☐ Every error classified: retry, fix, or escalate?</li><li>☐ Safe to repeat, with an idempotency key?</li><li>☐ Contract tests running in the provider pipeline?</li><li>☐ Can a new partner integrate from contract + sandbox alone?</li></ul>
+<p>If the last answer is no, you do not have an API.<br>You have a project that requires your presence.</p><hr>
 <h2>Trade-offs, honestly</h2>
-<p><strong>Contract first feels slower in week one.</strong> Writing semantics and error behavior before code costs days of discussion. It returns those days the first time a partner changes something, a model is swapped, or a new consumer integrates without a meeting. I have never seen the math go the other way on integrations that live longer than a quarter.</p>
-<p><strong>Contracts constrain.</strong> A published promise limits how freely you can refactor. That is not a bug; it is the price of other people building on you. Keep the public surface small, and keep internals free to change behind it.</p>
-<p><strong>Contract tests need maintenance.</strong> Consumers change, expectations drift, and someone must own the suite. The alternative — discovering breakage from partners — is maintenance too, just performed in public, at incident prices.</p>
-<p><strong>Over-specification is real.</strong> Contracting every internal call between your own services, with versioning ceremony, can slow a team that deploys together anyway. Match the rigor to the boundary: partners and money get the full treatment; internal, same-deploy calls get schemas and tests, lighter ceremony.</p>
-<h2>A checklist before you call an API ready</h2>
-<ol>
-<li><strong>Are semantics written</strong> — finality, units, time, null versus missing — or only field names?</li>
-<li><strong>Is every error classified</strong>: retry, fix, or escalate — with a reason a human can act on?</li>
-<li><strong>Is repeating a request safe</strong>, with an idempotency key where money or obligations move?</li>
-<li><strong>Do contract tests run in the provider&#x27;s pipeline</strong>, proving consumers will not break?</li>
-<li><strong>Is the versioning and deprecation policy written</strong> before the first partner depends on you?</li>
-<li><strong>Can a new partner integrate from the contract and sandbox alone</strong>, without a call with your team?</li>
-</ol>
-<p>If the last answer is no, you do not have an API yet. You have a project that requires your presence.</p>
-<h2>What I would do differently today</h2>
-<p>First, I would write the error catalog before the success responses. Early in my career I designed happy paths and improvised failures. Every integration since has taught me the opposite order: failures are where contracts earn their keep.</p>
-<p>Second, I would measure contract violations as a product metric from day one — which fields partners misuse, which errors confuse them. That data improves the contract faster than any internal review.</p>
-<p>Third, I would involve the partner&#x27;s engineers in drafting, not just reviewing. A contract written with the consumer gets adopted. A contract handed to the consumer gets worked around.</p>
-<h2>The rule I keep</h2>
-<p>Write the promise before the code: fields, semantics, and errors. Make it executable with contract tests. Change it in versions, never in silence.</p>
-<p>Then your implementation can move as fast as it wants behind a promise that does not move under your partners.</p>
-<blockquote>An API is a promise. The contract is the promise, written down.</blockquote>
-<h2>References</h2>
-<ul>
-<li><a href="https://newsletter.systemdesign.one/">Neo Kim — API protocols and system design</a></li>
-<li><a href="https://docs.pact.io/">Pact — consumer-driven contract testing</a></li>
-<li><a href="https://spec.openapis.org/oas/latest.html">OpenAPI Specification</a></li>
-</ul>
+<table><thead><tr><th>Contract first</th><th>Code first</th></tr></thead><tbody><tr><td>slower in week one</td><td>faster demo</td></tr><tr><td>constrains refactoring</td><td>free — until partners depend on accidents</td></tr><tr><td>tests to maintain</td><td>breakage discovered in public</td></tr></tbody></table>
+<p>Match rigor to the boundary.<br>Partners and money: full treatment.<br>Internal, same-deploy calls: schemas and tests, lighter ceremony.</p><hr>
+<h2>What I would do differently today</h2><p>Write the error catalog before the success responses.</p><p>Happy paths design themselves.<br>Failures are where contracts earn their keep.</p><p>And draft <em>with</em> the partner's engineers, not for them.<br>A contract written with the consumer gets adopted.</p><hr>
+<h2>The rule I keep</h2><blockquote>An API is a promise.<br>The contract is the promise, written down.</blockquote><hr>
+<h2>Runbook: apply this in your team</h2>
+<p><strong>Prerequisites</strong></p><ul><li>One integration boundary that matters (partner, money, customer data)</li><li>A schema format both sides accept (e.g. OpenAPI)</li><li>CI pipelines on both sides, or at least on the provider</li></ul>
+<p><strong>Steps</strong></p><ol><li><strong>Start from business events:</strong> what must be true when it works?</li><li><strong>Draft the contract page together:</strong> fields, semantics, errors, idempotency, ordering.</li><li><strong>Agree failure behavior first:</strong> retries, timeouts, duplicates, reconciliation.</li><li><strong>Build against a mock</strong> generated from the contract examples.</li><li><strong>Add contract tests</strong> for money, status transitions and error cases.</li><li><strong>Launch with violation logging:</strong> unknown fields, invalid enums, duplicate keys.</li><li><strong>Version in the open:</strong> changelog, notice period, migration support.</li></ol>
+<p><strong>Verify it works</strong></p><ul><li>Break a field on purpose: the provider pipeline goes red before deploy</li><li>Repeat a request with the same key: one payment, not two</li><li>A new consumer integrates from contract + sandbox, no call needed</li></ul>
+<p><strong>If it goes wrong — rollback</strong></p><ul><li>Breaking change shipped? Roll back the provider; keep the old version alive.</li><li>Publish a corrected version with a migration window — never a silent fix to meaning.</li><li>Notify partners with what broke, who is affected, and the safe retry behavior.</li></ul><hr>
+<h2>References</h2><ul><li><a href="https://newsletter.systemdesign.one/">Neo Kim — API protocols and system design</a></li><li><a href="https://docs.pact.io/">Pact — consumer-driven contract testing</a></li><li><a href="https://spec.openapis.org/oas/latest.html">OpenAPI Specification</a></li></ul>
 <p><em>Topic references — the experience and conclusions are mine.</em></p>
-<footer>Thiago Alessandro · Staff Engineer · <a href="mailto:thiago.alessandro@gmail.com">thiago.alessandro@gmail.com</a> · +55 11 93227-5995</footer>
+<footer>Thiago Alessandro · Staff Engineer · thiago.alessandro@gmail.com · +55 11 93227-5995</footer>
 </main></body></html>

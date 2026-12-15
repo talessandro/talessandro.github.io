@@ -1,34 +1,59 @@
 <!DOCTYPE html><html lang="pt-BR"><head><meta charset="utf-8"><meta http-equiv="Cache-Control" content="no-cache, no-store, must-revalidate"><meta name="viewport" content="width=device-width, initial-scale=1">
-<title>Não pedi para ninguém correr mais — Thiago Alessandro</title><meta name="description" content="Throughput and lead time by fixing the system, not the people.">
-<meta property="og:type" content="article"><meta property="og:title" content="I didn't ask anyone to run faster"><meta property="og:description" content="Throughput and lead time by fixing the system, not the people."><meta property="og:image" content="https://talessandro.github.io/img/fluxo.webp">
-<style>:root{--bg:#faf9f7;--card:#fff;--text:#1c2430;--muted:#5b6779;--accent:#2563eb;--line:#e6e2da}
-*{box-sizing:border-box}body{margin:0;font-family:-apple-system,BlinkMacSystemFont,"Segoe UI",Roboto,Helvetica,Arial,sans-serif;background:var(--bg);color:var(--text);line-height:1.65}
-main{max-width:880px;margin:0 auto;padding:56px 22px 72px}
-h1{font-size:2.5rem;font-weight:750;letter-spacing:-.02em;margin:0 0 8px;line-height:1.12}
-h2{font-size:.85rem;text-transform:uppercase;letter-spacing:.14em;margin:48px 0 16px;color:var(--accent)}
-.sub{color:var(--muted);font-size:1.08rem;margin:0 0 20px}
-.links a,.back{color:var(--accent);text-decoration:none;margin-right:20px;font-weight:600}
-.grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(240px,1fr));gap:14px}
-.card{background:var(--card);border:1px solid var(--line);border-radius:16px;padding:20px;box-shadow:0 1px 3px rgba(28,36,48,.04);transition:transform .15s,box-shadow .15s}
-a.card{display:block;color:inherit;text-decoration:none}
-a.card:hover{transform:translateY(-3px);box-shadow:0 8px 24px rgba(28,36,48,.08)}
-.card img{width:100%;height:150px;object-fit:cover;border-radius:10px;margin-bottom:14px}
-.card h3{margin:0 0 6px;font-size:1.02rem}.card p{margin:0;color:var(--muted);font-size:.94rem}
-.tag{font-size:.75rem;font-weight:700;text-transform:uppercase;letter-spacing:.1em;color:var(--accent);margin-bottom:8px}
-.hero{width:100%;border-radius:18px;margin:24px 0}
-article p{font-size:1.06rem}article h2{font-size:1.25rem;text-transform:none;letter-spacing:0;color:var(--text);margin:36px 0 10px}
-blockquote{border-left:3px solid var(--accent);margin:28px 0;padding:4px 0 4px 18px;font-size:1.15rem;font-weight:600}
-ul{color:var(--muted);padding-left:18px}
-footer{margin-top:56px;color:var(--muted);font-size:.9rem;border-top:1px solid var(--line);padding-top:20px}
-</style></head>
-<body><main><div style="display:block;text-align:right;font-family:-apple-system,sans-serif;font-size:.95rem;margin:0 0 16px;padding:10px 0;border-bottom:1px solid #e6e2da"><a href="../../artigos/fluxo.html" style="color:var(--accent);text-decoration:none">EN</a> · <strong>PT-BR</strong></div><a class="back" href="index.html">← Artigos</a>
-<article><div class="tag" style="margin-top:24px">Leadership & flow</div><h1>Não pedi para ninguém correr mais</h1><p class="sub">Throughput e lead time corrigindo o sistema, não as pessoas.</p><div style="background:#f3f6ff;border:1px solid #dbe4ff;border-radius:14px;padding:16px 18px;margin:18px 0"><strong>TL;DR</strong><br>One idea, one example from production, and what I would do again. Referências at the end.</div>
-<img class="hero" src="../../img/fluxo.webp" alt="">
-<h2>O sistema, não as pessoas</h2><p>Quando a entrega atrasa, o reflexo é pedir para correr mais. Eu fiz o contrário: mapeei onde o trabalho esperava e onde a decisão enfileirava.</p>
-<h2>Métricas de fluxo</h2><p>Throughput, lead time e cycle time de bugs tornaram os gargalos visíveis.</p>
-<h2>IA no fluxo</h2><p>Agentes entraram com guardrails — spec, testes, revisão humana — velocidade removendo espera, não pulando qualidade.</p>
-<h2>A regra</h2><p>Se precisa de herói para bater a data, o sistema é o problema. Corrija o sistema.</p>
-<div style="background:#fff;border:1px solid var(--line);border-radius:14px;padding:16px 18px;margin:24px 0"><strong>Exemplo de produção</strong><br>Spec antes do código, testes como guardrails, revisão humana antes do merge e métrica ligada ao custo. Esse padrão se repete nos cases desta série.</div><blockquote>I didn't ask anyone to run faster. I fixed where the work was waiting.</blockquote>
-<h2>Referências</h2><ul><li><a href="https://dora.dev">DORA metrics</a></li><li><a href="https://flowframework.org">Flow Metrics — Mik Kersten</a></li><li><a href="https://cutlefish.substack.com">John Cutler — The Beautiful Mess</a></li></ul><p style="color:var(--muted)">Referências do tema — a experiência e as conclusões são minhas.</p></article>
-<footer>Thiago Alessandro · Staff Engineer · <a href="mailto:thiago.alessandro@gmail.com">thiago.alessandro@gmail.com</a> · +55 11 93227-5995</footer>
+<title>Não pedi para ninguém correr mais — Thiago Alessandro</title>
+<meta name="description" content="Quando a entrega é lenta, o problema quase nunca é esforço. É espera.">
+<meta property="og:type" content="article"><meta property="og:title" content="I didn&#x27;t ask anyone to run faster"><meta property="og:image" content="https://talessandro.github.io/img/fluxo.webp">
+<style>body{margin:0;background:#fff;color:#222;font-family:Georgia,serif;line-height:1.75;font-size:19px}
+main{max-width:680px;margin:0 auto;padding:48px 22px 72px}
+.top{display:flex;justify-content:space-between;font-family:-apple-system,sans-serif;font-size:14px;color:#666;border-bottom:1px solid #e6e6e6;padding-bottom:14px;margin-bottom:36px}
+.top a{color:#222;text-decoration:none}
+h1{font-family:-apple-system,sans-serif;font-weight:650;font-size:40px;line-height:1.15;letter-spacing:-.02em}
+h2{font-family:-apple-system,sans-serif;font-weight:650;font-size:24px;margin:40px 0 12px}
+p{margin:0 0 20px;text-align:justify;text-justify:inter-word}li{text-align:justify}img{width:100%;border-radius:6px;margin:8px 0 28px}
+table{width:100%;border-collapse:collapse;font-family:-apple-system,sans-serif;font-size:15px;margin:20px 0}
+th,td{border-bottom:1px solid #e6e6e6;padding:10px;text-align:left}th{font-weight:650}
+blockquote{border-left:3px solid #222;margin:28px 0;padding:2px 0 2px 18px}
+hr{border:0;border-top:1px solid #e6e6e6;margin:36px 0}
+code{background:#f5f5f5;padding:2px 6px;border-radius:4px;font-size:16px}
+footer{border-top:1px solid #e6e6e6;margin-top:48px;padding-top:20px;font-family:-apple-system,sans-serif;font-size:14px;color:#666}</style></head><body><main>
+<div class="top"><a href="index.html">← Artigos</a><span><a href="../../artigos/fluxo.html">EN</a> · <strong>PT-BR</strong></span></div>
+<h1>Não pedi para ninguém correr mais</h1>
+<p><em>Quando a entrega é lenta, o problema quase nunca é esforço. É espera.</em></p>
+<p><strong>Thiago Alessandro · Staff Engineer · 4 min de leitura</strong></p>
+<p><img src="../../img/fluxo.webp" alt="Cover"></p>
+<blockquote><strong>TL;DR — Pyramid Principle</strong><br><strong>Conclusão:</strong> remova filas, limite o trabalho em progresso e diminua os lotes — não pressione pessoas.<br><strong>Por quê:</strong> 1) a maior parte do lead time é espera, não trabalho; 2) começar mais faz tudo terminar depois; 3) IA ajuda mais quando comprime a espera, com guardrails.</blockquote>
+<hr>
+<p>A revisão de roadmap não ia bem.</p><p>Features atrasadas. Estimativas escorregando.<br>Alguém sênior faz a pergunta de sempre:</p><blockquote>“Como fazemos o time entregar mais rápido?”</blockquote><p>Minha resposta então. Minha resposta agora:</p><p><strong>Ninguém aqui é lento. O trabalho está esperando.</strong></p><p>Esperando revisão. Uma decisão.<br>Um ambiente, uma aprovação, um parceiro.<br>Um esclarecimento que leva três dias.</p><p>Os engenheiros estavam correndo.<br>O sistema estava parado.</p><hr>
+<h2>O erro comum</h2><p>Diagnosticar fluxo como esforço.</p><p>Pressão parece ação.<br>Ela piora o fluxo.</p><p>Pessoas pressionadas começam mais trabalho para parecer ocupadas.<br>Trabalho começado e não terminado é o que entope um sistema.</p><p>Faça a conta de uma feature típica:</p>
+<table><thead><tr><th>Etapa</th><th>Tempo</th></tr></thead><tbody><tr><td>Codificar</td><td>2 dias</td></tr><tr><td>Espera: revisão + esclarecimento + QA + release</td><td>8 dias</td></tr><tr><td><strong>Lead time</strong></td><td><strong>10 dias — 2 de trabalho</strong></td></tr></tbody></table>
+<p>Codifique 20% mais rápido, economize meio dia.<br>Remova uma fila, economize três.</p><hr>
+<h2>Como funciona na prática</h2><p>Siga um item real, do pedido à produção.<br>Escreva cada estado — inclusive os invisíveis.</p><p><img src="../../diagramas-visuais/fluxo-01-pt.svg" alt="Onde o trabalho espera"></p>
+<p>Todo time tem a mesma reação: surpresa.<br>A parte de trabalho é minúscula.</p><p>Essa surpresa encerra a discussão sobre esforço.<br>E começa a discussão sobre desenho do sistema.</p><hr>
+<h2>Comece menos. Termine mais.</h2><p>A alavanca contraintuitiva: <strong>limites de WIP</strong>.</p><p>Quando todos começam tudo, tudo espera.<br>Revisões acumulam. Trocas de contexto se multiplicam.</p><p>Um limite de WIP diz: seu item começa depois<br>e termina antes.</p><p>Combine com lotes pequenos: revisam rápido, voltam atrás barato.</p><hr>
+<h2>Passo a passo</h2><p><img src="../../diagramas-visuais/fluxo-02-pt.svg" alt="Corrigindo o fluxo de um time"></p>
+<ol><li><strong>Um fluxo de valor.</strong> Um time, um tipo de trabalho.</li><li><strong>Mapeie a espera</strong> com timestamps reais, não estimativas.</li><li><strong>Ataque uma fila</strong> — a maior.</li><li><strong>Limite de WIP + fatias menores.</strong></li><li><strong>Responsáveis por decisões</strong> com janelas de resposta e padrões documentados.</li></ol>
+<p>Meça com DORA e métricas de fluxo.<br>Como diagnóstico. Nunca como meta individual.</p><p>No momento em que lead time avalia uma pessoa,<br>as pessoas jogam com a métrica — e você perde o diagnóstico.</p><hr>
+<h2>Coloque a IA na espera</h2><p>Agentes mudam a economia do fluxo.<br>Só se colocados nas filas, não só no código.</p><p>Agrupar erros recorrentes. Rascunhar correções cedo.<br>Revisar diffs contra padrões na hora.<br>Montar linhas do tempo de incidentes em minutos.</p><p>Com guardrails: agentes propõem, humanos decidem.<br>PRs em rascunho, nunca mergeados por eles. Menor privilégio.</p><p>Um risco: agentes geram mais rápido do que humanos revisam.<br>Limite a saída dos agentes à capacidade de revisão.<br>Velocidade na restrição é a única que conta.</p><hr>
+<h2>Situações práticas</h2>
+<p><strong>Situação 1 — a fila de revisão.</strong> PRs esperam dias enquanto revisores trocam de contexto entre cinco prioridades. A correção não é “revisar mais rápido”: PRs menores, capacidade explícita de revisão e a regra de que revisar desbloqueia mais valor do que começar trabalho novo.</p>
+<p><strong>Situação 2 — a decisão sem responsável.</strong> O trabalho pausa por uma decisão de produto que ninguém assume. Nomeamos um responsável e uma janela: sem resposta no prazo, o time segue com a premissa documentada. Escalação vira desenho.</p>
+<p><strong>Situação 3 — o trabalho não planejado que ninguém planejou.</strong> Incidentes e problemas de parceiros comem capacidade que o planejamento finge não existir. Uma reserva explícita para trabalho não planejado torna os planos honestos — e a previsibilidade melhora sem horas extras.</p><hr>
+<h2>Resultados</h2><p><img src="../../diagramas-visuais/fluxo-03-pt.svg" alt="Resultados, em %"></p>
+<p><strong>+85%</strong> throughput · <strong>-48%</strong> lead time · <strong>-95%</strong> incidentes</p>
+<p>Entregas semanais. Ninguém trabalhando mais horas.<br>A conversa na revisão mudou:<br>de “por que o time é lento” para “qual fila é a próxima?”</p><hr>
+<h2>Checklist</h2><p><img src="../../diagramas-visuais/fluxo-04-pt.svg" alt="Antes de pedir velocidade"></p>
+<ul><li>☐ Que parte do lead time é espera — medida?</li><li>☐ Onde está a maior fila, e quem é responsável por ela?</li><li>☐ Quanto está em progresso — e qual é o limite?</li><li>☐ Que parte vai para trabalho não planejado? O plano admite?</li><li>☐ Onde a IA comprime a espera, com qual guardrail?</li></ul>
+<hr>
+<h2>Trade-offs, honestamente</h2>
+<table><thead><tr><th>Limitar WIP</th><th>Começar tudo</th></tr></thead><tbody><tr><td>termina antes</td><td>parece ocupado, termina depois</td></tr><tr><td>capacidade com cara de ociosa</td><td>troca de contexto em todo lugar</td></tr><tr><td>exige flags, testes, automação</td><td>lotes grandes, releases assustadores</td></tr></tbody></table>
+<hr>
+<h2>O que eu faria diferente hoje</h2><p>Mapear o fluxo antes de reorganizar times.</p><p>Muitas vezes a fila é uma decisão, não uma estrutura.</p><hr>
+<h2>A regra que eu mantenho</h2><blockquote>Velocidade é uma propriedade do sistema.<br>Desenhe o sistema.</blockquote><hr>
+<h2>Runbook: aplique no seu time</h2>
+<p><strong>Pré-requisitos</strong></p><ul><li>Um time e um tipo de trabalho para começar</li><li>Timestamps das ferramentas que você já tem (PRs, quadro, deploys)</li><li>Uma liderança disposta a defender o limite de WIP no começo desconfortável</li></ul>
+<p><strong>Passos</strong></p><ol><li><strong>Mapeie estados e espera</strong> dos últimos itens terminados.</li><li><strong>Nomeie a maior fila:</strong> revisão, decisão, handoff, ambiente, release.</li><li><strong>Defina um limite de WIP</strong> por coluna/pessoa e fatie o trabalho menor.</li><li><strong>Atribua responsáveis por decisões</strong> com janelas de resposta e padrões documentados.</li><li><strong>Reserve capacidade para trabalho não planejado</strong> — explicitamente, no plano.</li><li><strong>Instrumente o básico:</strong> lead time, frequência de deploy, carga e distribuição de fluxo.</li><li><strong>Adicione IA onde a espera mora</strong> — rascunhos, revisões, diagnóstico — dentro dos limites de autonomia.</li></ol>
+<p><strong>Verifique se funciona</strong></p><ul><li>Lead time e parte de espera acompanhados semanalmente, em %</li><li>Idade da fila de revisão caindo; lotes ficando menores</li><li>Revisão semanal de 15 minutos: onde o trabalho esperou? Qual fila é a próxima?</li></ul>
+<p><strong>Se der errado — como voltar atrás</strong></p><ul><li>Limite de WIP deixando uma especialidade sem trabalho? Ajuste o limite, não abandone.</li><li>Métricas sendo manipuladas? Remova metas individuais na hora; mantenha o diagnóstico do sistema.</li><li>Saída de agentes inundando a revisão? Limite as propostas à capacidade de revisão, priorize por impacto.</li></ul><hr>
+<h2>Referências</h2><ul><li><a href="https://dora.dev/">DORA — DevOps Research and Assessment</a></li><li><a href="https://flowframework.org/">Mik Kersten — Flow Framework</a></li><li><a href="https://cutlefish.substack.com/">John Cutler — The Beautiful Mess</a></li></ul>
+<p><em>Referências do tema — a experiência e as conclusões são minhas.</em></p>
+<footer>Thiago Alessandro · Staff Engineer · thiago.alessandro@gmail.com · +55 11 93227-5995</footer>
 </main></body></html>

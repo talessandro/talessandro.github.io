@@ -1,34 +1,55 @@
 <!DOCTYPE html><html lang="pt-BR"><head><meta charset="utf-8"><meta http-equiv="Cache-Control" content="no-cache, no-store, must-revalidate"><meta name="viewport" content="width=device-width, initial-scale=1">
-<title>Arquitetura é decisão escrita, não gosto — Thiago Alessandro</title><meta name="description" content="Debug your thinking before you debug the system.">
-<meta property="og:type" content="article"><meta property="og:title" content="Architecture is a written decision, not taste"><meta property="og:description" content="Debug your thinking before you debug the system."><meta property="og:image" content="https://talessandro.github.io/img/arquitetura-escrita.webp">
-<style>:root{--bg:#faf9f7;--card:#fff;--text:#1c2430;--muted:#5b6779;--accent:#2563eb;--line:#e6e2da}
-*{box-sizing:border-box}body{margin:0;font-family:-apple-system,BlinkMacSystemFont,"Segoe UI",Roboto,Helvetica,Arial,sans-serif;background:var(--bg);color:var(--text);line-height:1.65}
-main{max-width:880px;margin:0 auto;padding:56px 22px 72px}
-h1{font-size:2.5rem;font-weight:750;letter-spacing:-.02em;margin:0 0 8px;line-height:1.12}
-h2{font-size:.85rem;text-transform:uppercase;letter-spacing:.14em;margin:48px 0 16px;color:var(--accent)}
-.sub{color:var(--muted);font-size:1.08rem;margin:0 0 20px}
-.links a,.back{color:var(--accent);text-decoration:none;margin-right:20px;font-weight:600}
-.grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(240px,1fr));gap:14px}
-.card{background:var(--card);border:1px solid var(--line);border-radius:16px;padding:20px;box-shadow:0 1px 3px rgba(28,36,48,.04);transition:transform .15s,box-shadow .15s}
-a.card{display:block;color:inherit;text-decoration:none}
-a.card:hover{transform:translateY(-3px);box-shadow:0 8px 24px rgba(28,36,48,.08)}
-.card img{width:100%;height:150px;object-fit:cover;border-radius:10px;margin-bottom:14px}
-.card h3{margin:0 0 6px;font-size:1.02rem}.card p{margin:0;color:var(--muted);font-size:.94rem}
-.tag{font-size:.75rem;font-weight:700;text-transform:uppercase;letter-spacing:.1em;color:var(--accent);margin-bottom:8px}
-.hero{width:100%;border-radius:18px;margin:24px 0}
-article p{font-size:1.06rem}article h2{font-size:1.25rem;text-transform:none;letter-spacing:0;color:var(--text);margin:36px 0 10px}
-blockquote{border-left:3px solid var(--accent);margin:28px 0;padding:4px 0 4px 18px;font-size:1.15rem;font-weight:600}
-ul{color:var(--muted);padding-left:18px}
-footer{margin-top:56px;color:var(--muted);font-size:.9rem;border-top:1px solid var(--line);padding-top:20px}
-</style></head>
-<body><main><div style="display:block;text-align:right;font-family:-apple-system,sans-serif;font-size:.95rem;margin:0 0 16px;padding:10px 0;border-bottom:1px solid #e6e2da"><a href="../../artigos/arquitetura-escrita.html" style="color:var(--accent);text-decoration:none">EN</a> · <strong>PT-BR</strong></div><a class="back" href="index.html">← Artigos</a>
-<article><div class="tag" style="margin-top:24px">Architecture & systems</div><h1>Arquitetura é decisão escrita, não gosto</h1><p class="sub">Debugue seu pensamento antes de debugue o sistema.</p><div style="background:#f3f6ff;border:1px solid #dbe4ff;border-radius:14px;padding:16px 18px;margin:18px 0"><strong>TL;DR</strong><br>One idea, one example from production, and what I would do again. Referências at the end.</div>
-<img class="hero" src="../../img/arquitetura-escrita.webp" alt="">
-<h2>Decisão escrita</h2><p>A maioria dos problemas de arquitetura é problema de pensamento que nunca foi escrito.</p>
-<h2>RFC e ADR</h2><p>Decisão escrita força trade-off explícito: contexto, opções, custo, risco e o que mudaria a decisão.</p>
-<h2>Scorecard</h2><p>Scorecard de dívida técnica, medido entre serviços, tira qualidade do campo da opinião.</p>
-<h2>A regra</h2><p>Se a decisão importa, escreva. Se não está escrita, será redecidida por quem tocar o código.</p>
-<div style="background:#fff;border:1px solid var(--line);border-radius:14px;padding:16px 18px;margin:24px 0"><strong>Exemplo de produção</strong><br>Spec antes do código, testes como guardrails, revisão humana antes do merge e métrica ligada ao custo. Esse padrão se repete nos cases desta série.</div><blockquote>Architecture is a written decision, not taste.</blockquote>
-<h2>Referências</h2><ul><li><a href="https://www.architecture-weekly.com">Architecture Weekly — Oskar Dudycz, Debug your thinking</a></li><li><a href="https://adr.github.io">ADR — Architecture Decision Records</a></li><li><a href="https://blog.systemdesign.one">Neo Kim — System Design One</a></li></ul><p style="color:var(--muted)">Referências do tema — a experiência e as conclusões são minhas.</p></article>
-<footer>Thiago Alessandro · Staff Engineer · <a href="mailto:thiago.alessandro@gmail.com">thiago.alessandro@gmail.com</a> · +55 11 93227-5995</footer>
+<title>Arquitetura é decisão escrita, não gosto — Thiago Alessandro</title>
+<meta name="description" content="Se só existe na cabeça da pessoa mais sênior, é um gargalo com bom gosto.">
+<meta property="og:type" content="article"><meta property="og:title" content="Architecture is a written decision, not taste"><meta property="og:image" content="https://talessandro.github.io/img/arquitetura-escrita.webp">
+<style>body{margin:0;background:#fff;color:#222;font-family:Georgia,serif;line-height:1.75;font-size:19px}
+main{max-width:680px;margin:0 auto;padding:48px 22px 72px}
+.top{display:flex;justify-content:space-between;font-family:-apple-system,sans-serif;font-size:14px;color:#666;border-bottom:1px solid #e6e6e6;padding-bottom:14px;margin-bottom:36px}
+.top a{color:#222;text-decoration:none}
+h1{font-family:-apple-system,sans-serif;font-weight:650;font-size:40px;line-height:1.15;letter-spacing:-.02em}
+h2{font-family:-apple-system,sans-serif;font-weight:650;font-size:24px;margin:40px 0 12px}
+p{margin:0 0 20px;text-align:justify;text-justify:inter-word}li{text-align:justify}img{width:100%;border-radius:6px;margin:8px 0 28px}
+table{width:100%;border-collapse:collapse;font-family:-apple-system,sans-serif;font-size:15px;margin:20px 0}
+th,td{border-bottom:1px solid #e6e6e6;padding:10px;text-align:left}th{font-weight:650}
+blockquote{border-left:3px solid #222;margin:28px 0;padding:2px 0 2px 18px}
+hr{border:0;border-top:1px solid #e6e6e6;margin:36px 0}
+code{background:#f5f5f5;padding:2px 6px;border-radius:4px;font-size:16px}
+footer{border-top:1px solid #e6e6e6;margin-top:48px;padding-top:20px;font-family:-apple-system,sans-serif;font-size:14px;color:#666}</style></head><body><main>
+<div class="top"><a href="index.html">← Artigos</a><span><a href="../../artigos/arquitetura-escrita.html">EN</a> · <strong>PT-BR</strong></span></div>
+<h1>Arquitetura é decisão escrita, não gosto</h1>
+<p><em>Se só existe na cabeça da pessoa mais sênior, é um gargalo com bom gosto.</em></p>
+<p><strong>Thiago Alessandro · Staff Engineer · 4 min de leitura</strong></p>
+<p><img src="../../img/arquitetura-escrita.webp" alt="Cover"></p>
+<blockquote><strong>TL;DR — Pyramid Principle</strong><br><strong>Conclusão:</strong> escreva a decisão, o contexto e o trade-off — ou admita que é gosto.<br><strong>Por quê:</strong> 1) decisão não escrita expira quando o autor sai; 2) RFC/ADR curto torna a próxima decisão mais barata que rediscutir; 3) pessoas e agentes só seguem o que está escrito onde o trabalho acontece.</blockquote>
+<hr>
+<p>Dois engenheiros discutem uma fila.</p><p>Um quer eventos.<br>O outro quer chamada direta com retry.<br>Ambos são bons. Ambos já viram isso falhar.</p><p>A pessoa mais sênior escolhe um lado.<br>O time segue em frente.</p><p>Seis meses depois, alguém novo pergunta: <strong>por quê?</strong></p><p>Ninguém lembra. O autor saiu.<br>A conversa está enterrada no chat.</p><p>Mesma fila. Mesmas opiniões. Nova reunião.</p><hr>
+<h2>O erro comum</h2><p>Acreditar que uma boa discussão é uma decisão.</p><blockquote>“Alinhamos na reunião.”</blockquote><p>Alinhamento expira.<br>Ajuda quem estava na sala, naquele dia.<br>Não ajuda quem entra no próximo trimestre.</p><p>Três versões do erro:</p><ul><li><strong>Por senioridade</strong> — o time aprende obediência, não julgamento.</li><li><strong>Por diagrama</strong> — caixas mostram estrutura, escondem decisões.</li><li><strong>Por prompt</strong> — o agente segue a média da internet, não os seus padrões.</li></ul><p>Um agente não lê sua mente.<br>Ele lê um arquivo no repositório.</p><hr>
+<h2>Como funciona na prática</h2><p>Três artefatos escritos. Nenhum pesado.</p><p><img src="../../diagramas-visuais/arquitetura-escrita-01-pt.svg" alt="3 artefatos. Um hábito."></p>
+<table><thead><tr><th>Artefato</th><th>Quando</th><th>Precisa conter</th></tr></thead><tbody><tr><td>RFC</td><td>decisão ainda aberta</td><td>contexto, opções, argumento mais forte contra</td></tr><tr><td>ADR</td><td>decisão tomada</td><td>contexto, decisão, consequências, rejeitadas, revisitar quando</td></tr><tr><td>Scorecard</td><td>dívida disputando orçamento</td><td>dor, risco, raio de impacto, custo de corrigir</td></tr></tbody></table>
+<p>Duas regras fazem o ADR funcionar.</p><p><strong>Imutável.</strong> Nunca edite o histórico. Substitua por um novo.<br><strong>Revisitar quando.</strong> Obrigatório. Sem gatilho, vira dogma.</p><p>E a linha que me forço a escrever:<br>o argumento mais forte contra a minha própria recomendação.</p><p>Se não consigo escrever, estou vendendo. Não decidindo.</p><hr>
+<h2>Passo a passo</h2><p><img src="../../diagramas-visuais/arquitetura-escrita-02-pt.svg" alt="Da discussão à decisão"></p>
+<ol><li><strong>Nomeie</strong> — uma frase, ou são duas decisões.</li><li><strong>Contexto com evidências</strong> — fatos separados de preferências.</li><li><strong>Opções reais</strong> — inclusive não fazer nada, com seu custo.</li><li><strong>Responsável nomeado</strong> — consenso é bom, responsabilidade é obrigatória.</li><li><strong>ADR no repo</strong> — linkado do código e do PR.</li></ol>
+<p>Use a cerimônia só onde ela paga:<br>caro de reverter, entre times, dinheiro, dados, parceiros.<br>O resto: decida no PR e siga.</p><hr>
+<h2>Situações práticas</h2>
+<p><strong>Situação 1 — os callbacks duplicados.</strong> Uma integração com parceiro falha de forma intermitente e surgem duplicidades. O instinto: timeout maior, mais retries. O pensamento de debug escrito — sintoma, evidências, duas hipóteses, teste mais barato — mostra que o nosso retry cria as duplicidades. O ADR registra chaves de idempotência e persistir antes de processar, e por que timeouts foram rejeitados.</p>
+<p><strong>Situação 2 — a engenheira nova, primeira semana.</strong> Ela encontra uma restrição estranha no código de faturamento e, em minutos, o ADR por trás dela: contexto, opções rejeitadas, gatilho de revisão. Ela melhora dentro da restrição em vez de “corrigi-la” e reabrir um incidente antigo.</p>
+<p><strong>Situação 3 — o PR do agente.</strong> Um agente propõe uma mudança que respeita nossas restrições porque os ADRs estão no contexto dele. Sem eles, proporia código plausível que viola silenciosamente uma decisão que ninguém escreveu.</p><hr>
+<h2>Escrever nos atrasou?</h2><p>Não. O contrário.</p><p><img src="../../diagramas-visuais/arquitetura-escrita-03-pt.svg" alt="Resultados, em %"></p>
+<p><strong>-95%</strong> incidentes · <strong>-94%</strong> MTTR P1 · <strong>+85%</strong> throughput</p>
+<p>Entregas semanais com um squad de agentes.<br>O modelo escrito depois se espalhou pelo time de produto e engenharia — porque funcionava sem mim na sala.</p><p>Esse é o teste.</p><hr>
+<h2>Checklist</h2><p><img src="../../diagramas-visuais/arquitetura-escrita-04-pt.svg" alt="Antes de chamar de arquitetura"></p>
+<ul><li>☐ Uma pessoa nova acha o <strong>porquê</strong> em menos de cinco minutos?</li><li>☐ As opções rejeitadas estão escritas, com motivos?</li><li>☐ Responsável e data — ou “o time” decidiu?</li><li>☐ O que quebra primeiro se a premissa estiver errada?</li><li>☐ Mora no repo, linkado do código?</li></ul><hr>
+<h2>Trade-offs, honestamente</h2>
+<table><thead><tr><th>Escrever</th><th>Não escrever</th></tr></thead><tbody><tr><td>uma ou duas horas antes</td><td>rediscutir todo trimestre</td></tr><tr><td>risco: teatro burocrático</td><td>risco: tradição oral, pessoa-chave</td></tr><tr><td>errado, mas inspecionável</td><td>errado, e só vencível por cargo</td></tr></tbody></table>
+<p>Minha divisão: papel para o caro de reverter.<br>Comentário no PR para o resto.</p><hr>
+<h2>O que eu faria diferente hoje</h2><p>Começar antes. Começar menor.</p><p>Dez ADRs pequenos ensinam mais que um template perfeito lançado com apresentação.</p><p>E tratar todo relatório de incidente como rascunho de ADR.<br>A investigação já tem contexto e evidências.<br>Converter custa minutos.</p><hr>
+<h2>A regra que eu mantenho</h2><blockquote>Arquitetura é uma decisão escrita com um trade-off que você aceitou de propósito.<br>O resto é gosto.</blockquote><hr>
+<h2>Runbook: aplique no seu time</h2>
+<p><strong>Pré-requisitos</strong></p><ul><li>Repositório onde código e docs moram juntos</li><li>Um responsável disposto a assinar decisões</li><li>Template curto de ADR (contexto, decisão, consequências, rejeitadas, revisitar quando)</li></ul>
+<p><strong>Passos</strong></p><ol><li><strong>Escolha a próxima decisão real</strong> — cara de reverter ou entre times.</li><li><strong>Escreva um RFC de duas páginas:</strong> contexto com evidências, opções, recomendação, argumento mais forte contra ela.</li><li><strong>Decida com responsável nomeado</strong> e data.</li><li><strong>Transforme em ADR</strong> no repo; linke do código e do PR.</li><li><strong>Defina o gatilho de revisão:</strong> uma métrica, data ou evento.</li><li><strong>Pontue a lista de dívidas</strong> (dor × risco × raio de impacto ÷ esforço) antes de pedir orçamento.</li></ol>
+<p><strong>Verifique se funciona</strong></p><ul><li>Uma pessoa nova acha o porquê em menos de cinco minutos, sem perguntar a ninguém</li><li>A próxima decisão parecida cita o ADR em vez de reabrir o debate</li><li>Agentes e revisores citam as mesmas restrições escritas</li></ul>
+<p><strong>Se der errado — como voltar atrás</strong></p><ul><li>Decisão errada? Escreva um novo ADR que a substitui. Nunca edite o antigo.</li><li>Burocracia crescendo? Suba a régua: só entre times, dinheiro, dados, parceiros.</li><li>Ninguém lê? Mova para o repo e linke do código que eles governam.</li></ul><hr>
+<h2>Referências</h2><ul><li><a href="https://www.architecture-weekly.com/">Oskar Dudycz — Architecture Weekly</a></li><li><a href="https://adr.github.io/">ADR — Architecture Decision Records</a></li><li><a href="https://newsletter.systemdesign.one/">Neo Kim — System Design Newsletter</a></li></ul>
+<p><em>Referências do tema — a experiência e as conclusões são minhas.</em></p>
+<footer>Thiago Alessandro · Staff Engineer · thiago.alessandro@gmail.com · +55 11 93227-5995</footer>
 </main></body></html>

@@ -1,34 +1,123 @@
 <!DOCTYPE html><html lang="pt-BR"><head><meta charset="utf-8"><meta http-equiv="Cache-Control" content="no-cache, no-store, must-revalidate"><meta name="viewport" content="width=device-width, initial-scale=1">
-<title>Senioridade é problema resolvido, não código escrito — Thiago Alessandro</title><meta name="description" content="The identity shift every engineer eventually makes.">
-<meta property="og:type" content="article"><meta property="og:title" content="Seniority is problems solved, not code written"><meta property="og:description" content="The identity shift every engineer eventually makes."><meta property="og:image" content="https://talessandro.github.io/img/senioridade.webp">
-<style>:root{--bg:#faf9f7;--card:#fff;--text:#1c2430;--muted:#5b6779;--accent:#2563eb;--line:#e6e2da}
-*{box-sizing:border-box}body{margin:0;font-family:-apple-system,BlinkMacSystemFont,"Segoe UI",Roboto,Helvetica,Arial,sans-serif;background:var(--bg);color:var(--text);line-height:1.65}
-main{max-width:880px;margin:0 auto;padding:56px 22px 72px}
-h1{font-size:2.5rem;font-weight:750;letter-spacing:-.02em;margin:0 0 8px;line-height:1.12}
-h2{font-size:.85rem;text-transform:uppercase;letter-spacing:.14em;margin:48px 0 16px;color:var(--accent)}
-.sub{color:var(--muted);font-size:1.08rem;margin:0 0 20px}
-.links a,.back{color:var(--accent);text-decoration:none;margin-right:20px;font-weight:600}
-.grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(240px,1fr));gap:14px}
-.card{background:var(--card);border:1px solid var(--line);border-radius:16px;padding:20px;box-shadow:0 1px 3px rgba(28,36,48,.04);transition:transform .15s,box-shadow .15s}
-a.card{display:block;color:inherit;text-decoration:none}
-a.card:hover{transform:translateY(-3px);box-shadow:0 8px 24px rgba(28,36,48,.08)}
-.card img{width:100%;height:150px;object-fit:cover;border-radius:10px;margin-bottom:14px}
-.card h3{margin:0 0 6px;font-size:1.02rem}.card p{margin:0;color:var(--muted);font-size:.94rem}
-.tag{font-size:.75rem;font-weight:700;text-transform:uppercase;letter-spacing:.1em;color:var(--accent);margin-bottom:8px}
-.hero{width:100%;border-radius:18px;margin:24px 0}
-article p{font-size:1.06rem}article h2{font-size:1.25rem;text-transform:none;letter-spacing:0;color:var(--text);margin:36px 0 10px}
-blockquote{border-left:3px solid var(--accent);margin:28px 0;padding:4px 0 4px 18px;font-size:1.15rem;font-weight:600}
-ul{color:var(--muted);padding-left:18px}
-footer{margin-top:56px;color:var(--muted);font-size:.9rem;border-top:1px solid var(--line);padding-top:20px}
-</style></head>
-<body><main><div style="display:block;text-align:right;font-family:-apple-system,sans-serif;font-size:.95rem;margin:0 0 16px;padding:10px 0;border-bottom:1px solid #e6e2da"><a href="../../artigos/senioridade.html" style="color:var(--accent);text-decoration:none">EN</a> · <strong>PT-BR</strong></div><a class="back" href="index.html">← Artigos</a>
-<article><div class="tag" style="margin-top:24px">Career & seniority</div><h1>Senioridade é problema resolvido, não código escrito</h1><p class="sub">A mudança de identidade de todo engenheiro.</p><div style="background:#f3f6ff;border:1px solid #dbe4ff;border-radius:14px;padding:16px 18px;margin:18px 0"><strong>TL;DR</strong><br>One idea, one example from production, and what I would do again. Referências at the end.</div>
-<img class="hero" src="../../img/senioridade.webp" alt="">
-<h2>A mudança</h2><p>No começo, você se define pelo código que escreve. Senioridade é se definir pelos problemas que resolve e pelo impacto que cria.</p>
-<h2>Evidência, não atividade</h2><p>Ninguém promove atividade. Promove evidência: produto do zero, padrão de incidente quebrado, cadeia de custo explícita.</p>
-<h2>Em entrevista</h2><p>Comunique senioridade com evidência: conclusão primeiro, história em 90 segundos, número no fim.</p>
-<h2>A regra</h2><p>Escreva menos sobre o que você fez. Diga o que mudou porque você estava lá.</p>
-<div style="background:#fff;border:1px solid var(--line);border-radius:14px;padding:16px 18px;margin:24px 0"><strong>Exemplo de produção</strong><br>Spec antes do código, testes como guardrails, revisão humana antes do merge e métrica ligada ao custo. Esse padrão se repete nos cases desta série.</div><blockquote>Seniority is not years or lines of code. It is problems solved, with evidence.</blockquote>
-<h2>Referências</h2><ul><li><a href="https://newsletter.eng-leadership.com">Engineering Leadership — Gregor Ojstersek</a></li><li><a href="https://www.scarletink.com">Scarlet Ink — Dave</a></li><li><a href="https://mauricioaniche.com/conteudo">Maurício Aniche — o que é um dev sênior</a></li></ul><p style="color:var(--muted)">Referências do tema — a experiência e as conclusões são minhas.</p></article>
-<footer>Thiago Alessandro · Staff Engineer · <a href="mailto:thiago.alessandro@gmail.com">thiago.alessandro@gmail.com</a> · +55 11 93227-5995</footer>
+<title>Senioridade é problema resolvido, não código escrito — Thiago Alessandro</title>
+<meta name="description" content="Senioridade é julgamento com evidência: selecionar problemas, provar resultados, dizer em 90 segundos.">
+<meta property="og:type" content="article"><meta property="og:title" content="Senioridade é problema resolvido, não código escrito"><meta property="og:image" content="https://talessandro.github.io/img/senioridade.webp">
+<style>body{margin:0;background:#fff;color:#222;font-family:Georgia,serif;line-height:1.75;font-size:19px}
+main{max-width:680px;margin:0 auto;padding:48px 22px 72px}
+.top{display:flex;justify-content:space-between;font-family:-apple-system,sans-serif;font-size:14px;color:#666;border-bottom:1px solid #e6e6e6;padding-bottom:14px;margin-bottom:36px}
+.top a{color:#222;text-decoration:none}
+h1{font-family:-apple-system,sans-serif;font-weight:650;font-size:40px;line-height:1.15;letter-spacing:-.02em}
+h2{font-family:-apple-system,sans-serif;font-weight:650;font-size:24px;margin:40px 0 12px}
+p{margin:0 0 20px;text-align:justify;text-justify:inter-word}li{text-align:justify}img{width:100%;border-radius:6px;margin:8px 0 28px}
+table{width:100%;border-collapse:collapse;font-family:-apple-system,sans-serif;font-size:15px;margin:20px 0}
+th,td{border-bottom:1px solid #e6e6e6;padding:10px;text-align:left}th{font-weight:650}
+blockquote{border-left:3px solid #222;margin:28px 0;padding:2px 0 2px 18px}
+hr{border:0;border-top:1px solid #e6e6e6;margin:36px 0}
+code{background:#f5f5f5;padding:2px 6px;border-radius:4px;font-size:16px}
+footer{border-top:1px solid #e6e6e6;margin-top:48px;padding-top:20px;font-family:-apple-system,sans-serif;font-size:14px;color:#666}</style></head><body><main>
+<div class="top"><a href="index.html">← Artigos</a><span><a href="../../artigos/senioridade.html">EN</a> · <strong>PT-BR</strong></span></div>
+<h1>Senioridade é problema resolvido, não código escrito</h1>
+<p><em>Seu título é uma afirmação. Senioridade é a evidência por trás dele — e se você consegue dizer isso com clareza em noventa segundos.</em></p>
+<p><strong>Thiago Alessandro · Staff Engineer · 4 min de leitura</strong></p>
+<p><img src="../../img/senioridade.webp" alt="Capa"></p>
+
+<blockquote><strong>TL;DR — Pyramid Principle</strong><br><strong>Conclusão:</strong> senioridade é problema resolvido e evidência comunicada — não código escrito nem título afirmado.<br><strong>Por quê:</strong> 1) output te torna comparável por volume e substituível; julgamento é a parte escassa, ainda mais com agentes escrevendo código; 2) evidência é um banco de histórias: problema, impacto, decisão, resultado, lição; 3) na prática, essa evidência lê incidentes -95%, MTTR P1 -94%, throughput +85% — e cabe em 90 segundos.</blockquote>
+<hr>
+<p>"Me conta o problema mais difícil que você resolveu."</p>
+<p>O candidato — experiente, inteligente, anos entregando — respondeu com tecnologias.<br>Frameworks. Linguagens. Ferramentas. Uma certificação.</p>
+<p>Noventa segundos de inventário.</p>
+<p>Vi um engenheiro sênior soar como júnior.<br>Já estive dos dois lados dessa mesa.</p>
+<hr>
+<h2>O erro comum</h2>
+<p>Identidade construída sobre output.</p>
+<blockquote>"Eu sou a pessoa que constrói."</blockquote>
+<p>Aí o trabalho muda.<br>Essa funcionalidade deveria existir? Por que esse sistema quebra sempre do mesmo jeito? Como modernizar sem parar o negócio?</p>
+<p>Identidade de output não tem resposta.<br>Então a pessoa dobra a aposta: mais código, mais horas, mais heroísmo.</p>
+<p><img src="../../diagramas-visuais/senioridade-01-output-vs-problema.svg" alt="Output versus problema"></p>
+<p>Júnior fecha ticket.<br>Sênior remove uma classe de problema do futuro do time.<br>Staff muda quais problemas a organização consegue sequer tentar.</p>
+<p>Três sintomas: descrever trabalho por tecnologia, se medir por volume, segurar os tickets difíceis.</p>
+<hr>
+<h2>Como funciona na prática</h2>
+<p>Senioridade são três habilidades empilhadas.<br>A maioria treina só a primeira. O mercado avalia as três.</p>
+<p><img src="../../diagramas-visuais/senioridade-02-tres-habilidades.svg" alt="Três habilidades"></p>
+<table><thead><tr><th>Habilidade</th><th>Na prática</th></tr></thead><tbody>
+<tr><td><strong>1. Selecionar</strong></td><td>escolher quais problemas merecem o time; o que deliberadamente não construir</td></tr>
+<tr><td><strong>2. Provar</strong></td><td>banco de histórias, escrito com a memória fresca, lacunas nomeadas com honestidade</td></tr>
+<tr><td><strong>3. Dizer</strong></td><td>90 segundos, conclusão primeiro, sem inventário de ferramentas</td></tr></tbody></table>
+<p>Agentes afiam isso.<br>Quando agentes produzem código rápido, produção deixa de ser o gargalo.<br>Seleção, limites e avaliação viram o trabalho.</p>
+<p>Tocando uma squad de agentes que entregava toda semana, os agentes escreveram a maior parte do código.<br>Eu forneci seleção de problemas, limites, evals e decisões.</p>
+<p>Isso não foi desaparecer. Foi o trabalho mais sênior que já fiz.</p>
+<hr>
+<h2>Evidência: o banco de histórias</h2>
+<p><img src="../../diagramas-visuais/senioridade-03-historia.svg" alt="História em cinco partes"></p>
+<ol><li><strong>Problema</strong> — termos de negócio primeiro, técnicos depois.</li>
+<li><strong>Impacto</strong> — quem era afetado, custo de não fazer nada. Relativo basta.</li>
+<li><strong>Decisão</strong> — o que você escolheu, o que rejeitou, e por quê. As opções rejeitadas são onde o julgamento aparece.</li>
+<li><strong>Resultado</strong> — o que mudou, observado ao longo do tempo, em %.</li>
+<li><strong>Lição</strong> — o que você faria diferente. É a parte em que entrevistadores mais confiam.</li></ol>
+<p>Regra dura, aplicada a mim primeiro:<br>nunca inventar experiência, métrica ou ferramenta.<br>Evidência ausente é lacuna. Nomeie, e diga como fecharia.</p>
+<p>Uma afirmação inflada envenena dez verdadeiras.</p>
+<hr>
+<h2>Situações práticas</h2>
+<p><strong>Situação 1 — o inventário na entrevista.</strong> Perguntado pelo problema mais difícil, liste tecnologias e a conversa fecha. Comece por problema, decisão e resultado, e cada frase convida uma pergunta de aprofundamento que você quer responder. Ferramentas fecham conversas; decisões abrem.</p>
+<p><strong>Situação 2 — o resgatador mais rápido da sala.</strong> Liderando squads sobre uma plataforma legada, eu entrava pessoalmente em todo incidente. Funcionava — e limitava o time à minha disponibilidade. O movimento sênior foi sequenciar a modernização, definir fronteiras de responsabilidade e formar líderes que decidem sem escalar.</p>
+<p><strong>Situação 3 — falar sob pressão.</strong> Conhecimento nunca foi meu problema em entrevistas numa segunda língua; fluência sob estresse era. Estrutura curta, histórias reais, ensaiadas em voz alta até a estrutura ficar automática. A mesma correção em qualquer língua.</p>
+<hr>
+<h2>Evidência, em %</h2>
+<p><img src="../../diagramas-visuais/senioridade-04-resultados.svg" alt="Resultados em porcentagem"></p>
+<p><strong>-95%</strong> incidentes · <strong>-94%</strong> MTTR P1 · <strong>+85%</strong> throughput · <strong>-48%</strong> lead time</p>
+<p>Relativo. Verificável. Sem precisão inventada.<br>E o modelo operacional adotado por todo o time de produto e tecnologia — a adoção foi a evidência mais forte de todas.</p>
+<hr>
+<h2>Confira sua evidência</h2>
+<p><img src="../../diagramas-visuais/senioridade-05-checklist.svg" alt="Checklist"></p>
+<ul><li>☐ Cinco problemas mais difíceis, como problemas com impacto?</li>
+<li>☐ Decisão <strong>e</strong> alternativa rejeitada, com o porquê?</li>
+<li>☐ Resultado honesto o bastante para sobreviver a perguntas?</li>
+<li>☐ Cada história em 90 segundos, conclusão primeiro?</li>
+<li>☐ Uma lição — algo que você errou?</li>
+<li>☐ O trabalho continuaria sem você?</li></ul>
+<p>Se sua melhor história precisa da sua presença permanente, ela prova dependência, não senioridade.</p>
+<hr>
+<h2>Trade-offs, honestamente</h2>
+<table><thead><tr><th>Caminho do julgamento</th><th>Caminho do output</th></tr></thead><tbody>
+<tr><td>dizer não tem custo político</td><td>dizer sim para tudo parece colaboração</td></tr>
+<tr><td>trabalho de evidência parece autopromoção</td><td>memória e adjetivos parecem humildade</td></tr>
+<tr><td>ensaiar 90 segundos parece artificial</td><td>esperar a clareza chegar sob pressão</td></tr>
+<tr><td>boas decisões aparecem em trimestres</td><td>volume aparece no dashboard desta semana</td></tr></tbody></table>
+<p>Jogue o jogo mais longo.<br>Organizações eventualmente aprendem de quem a ausência dói.<br>Raramente é quem produz mais volume.</p>
+<hr>
+<h2>O que eu faria diferente hoje</h2>
+<p>Começar o banco de histórias anos antes — memória vaga faz entrevista vaga.<br>Treinar comunicação tão deliberadamente quanto habilidade técnica.<br>Soltar o trabalho de herói mais cedo; cada resgate meu atrasou o aprendizado de um líder.</p>
+<hr>
+<h2>A regra que eu mantenho</h2>
+<p>Resolva problemas que importam. Escreva a evidência.<br>Aprenda a dizer em noventa segundos.</p>
+<blockquote>Senioridade é problema resolvido, não código escrito —<br>e evidência comunicada, não título afirmado.</blockquote>
+<hr>
+<h2>Runbook: aplique no seu time</h2>
+<p><strong>Pré-requisitos</strong></p>
+<ul><li>Seus últimos cinco problemas reais — não projetos, problemas</li><li>Trinta minutos por história, enquanto os detalhes sobrevivem</li><li>Resultados em % relativo e honesto — sem precisar de absolutos internos</li><li>Um celular para gravar você falando</li></ul>
+<p><strong>Passos</strong></p>
+<ol><li><strong>Liste cinco problemas:</strong> times travados, incidentes recorrentes, um lançamento em risco, legado estrangulando a entrega.</li>
+<li><strong>Escreva cada um em cinco partes:</strong> problema, impacto, decisão + opções rejeitadas, resultado, lição.</li>
+<li><strong>Marque as lacunas com honestidade.</strong> Essa lista é seu plano de desenvolvimento.</li>
+<li><strong>Escolha o próximo problema por alavancagem,</strong> não conforto — ambíguo, entre times, com custo de erro.</li>
+<li><strong>Ensaie 90 segundos em voz alta.</strong> Corte o inventário de tecnologias até sobrar só julgamento.</li>
+<li><strong>Atualize todo mês.</strong> Problema novo resolvido, entrada nova.</li></ol>
+<p><strong>Verifique se funciona</strong></p>
+<ul><li>Uma pessoa inteligente fora do seu time consegue repetir seu problema e resultado</li>
+<li>Toda afirmação sobrevive a uma pergunta de aprofundamento sem inflação</li>
+<li>Sua próxima avaliação ou entrevista começa por decisões, não ferramentas</li></ul>
+<p><strong>Se der errado — como voltar atrás</strong></p>
+<ul><li>A história soa como inventário: reescreva começando pela frase do problema</li>
+<li>O resultado não se sustenta: rebaixe para lacuna e diga como você a fecha</li>
+<li>Travou ao falar: encurte a estrutura, ensaie mais, grave de novo</li>
+<li>Segurando tickets difíceis de novo: passe um adiante com o padrão escrito</li></ul>
+<hr>
+<h2>Referências</h2>
+<ul><li><a href="https://newsletter.eng-leadership.com/">Gregor Ojstersek — Engineering Leadership</a></li>
+<li><a href="https://scarletink.substack.com/">Scarlet Ink — liderança e carreira</a></li>
+<li><a href="https://mauricioaniche.com/conteudo">Maurício Aniche — Agente Zero / tornando-se um desenvolvedor sênior</a></li></ul>
+<p><em>Referências do tema — a experiência e as conclusões são minhas.</em></p>
+
+<footer>Thiago Alessandro · Staff Engineer · thiago.alessandro@gmail.com · +55 11 93227-5995</footer>
 </main></body></html>

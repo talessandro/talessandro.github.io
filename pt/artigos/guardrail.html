@@ -1,34 +1,91 @@
 <!DOCTYPE html><html lang="pt-BR"><head><meta charset="utf-8"><meta http-equiv="Cache-Control" content="no-cache, no-store, must-revalidate"><meta name="viewport" content="width=device-width, initial-scale=1">
-<title>O guardrail é a regra, não a IA — Thiago Alessandro</title><meta name="description" content="Quality is not optional for speed.">
-<meta property="og:type" content="article"><meta property="og:title" content="The guardrail is the rule, not the AI"><meta property="og:description" content="Quality is not optional for speed."><meta property="og:image" content="https://talessandro.github.io/img/guardrail.webp">
-<style>:root{--bg:#faf9f7;--card:#fff;--text:#1c2430;--muted:#5b6779;--accent:#2563eb;--line:#e6e2da}
-*{box-sizing:border-box}body{margin:0;font-family:-apple-system,BlinkMacSystemFont,"Segoe UI",Roboto,Helvetica,Arial,sans-serif;background:var(--bg);color:var(--text);line-height:1.65}
-main{max-width:880px;margin:0 auto;padding:56px 22px 72px}
-h1{font-size:2.5rem;font-weight:750;letter-spacing:-.02em;margin:0 0 8px;line-height:1.12}
-h2{font-size:.85rem;text-transform:uppercase;letter-spacing:.14em;margin:48px 0 16px;color:var(--accent)}
-.sub{color:var(--muted);font-size:1.08rem;margin:0 0 20px}
-.links a,.back{color:var(--accent);text-decoration:none;margin-right:20px;font-weight:600}
-.grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(240px,1fr));gap:14px}
-.card{background:var(--card);border:1px solid var(--line);border-radius:16px;padding:20px;box-shadow:0 1px 3px rgba(28,36,48,.04);transition:transform .15s,box-shadow .15s}
-a.card{display:block;color:inherit;text-decoration:none}
-a.card:hover{transform:translateY(-3px);box-shadow:0 8px 24px rgba(28,36,48,.08)}
-.card img{width:100%;height:150px;object-fit:cover;border-radius:10px;margin-bottom:14px}
-.card h3{margin:0 0 6px;font-size:1.02rem}.card p{margin:0;color:var(--muted);font-size:.94rem}
-.tag{font-size:.75rem;font-weight:700;text-transform:uppercase;letter-spacing:.1em;color:var(--accent);margin-bottom:8px}
-.hero{width:100%;border-radius:18px;margin:24px 0}
-article p{font-size:1.06rem}article h2{font-size:1.25rem;text-transform:none;letter-spacing:0;color:var(--text);margin:36px 0 10px}
-blockquote{border-left:3px solid var(--accent);margin:28px 0;padding:4px 0 4px 18px;font-size:1.15rem;font-weight:600}
-ul{color:var(--muted);padding-left:18px}
-footer{margin-top:56px;color:var(--muted);font-size:.9rem;border-top:1px solid var(--line);padding-top:20px}
-</style></head>
-<body><main><div style="display:block;text-align:right;font-family:-apple-system,sans-serif;font-size:.95rem;margin:0 0 16px;padding:10px 0;border-bottom:1px solid #e6e2da"><a href="../../artigos/guardrail.html" style="color:var(--accent);text-decoration:none">EN</a> · <strong>PT-BR</strong></div><a class="back" href="index.html">← Artigos</a>
-<article><div class="tag" style="margin-top:24px">AI in production</div><h1>O guardrail é a regra, não a IA</h1><p class="sub">Qualidade não é opcional pela velocidade.</p><div style="background:#f3f6ff;border:1px solid #dbe4ff;border-radius:14px;padding:16px 18px;margin:18px 0"><strong>TL;DR</strong><br>One idea, one example from production, and what I would do again. Referências at the end.</div>
-<img class="hero" src="../../img/guardrail.webp" alt="">
-<h2>A tentação</h2><p>Adotar IA no desenvolvimento cria uma tentação real: delegar a decisão de arquitetura e de solução direto para a IA, achando que isso acelera. Não acelera. Só transfere a decisão para quem não conhece o problema de negócio, a métrica de sucesso nem o custo do erro.</p>
-<h2>O princípio</h2><p>A IA executa o que o time decidiu — não o que ela acha que deveria fazer. Quem entende o problema, o objetivo e o resultado esperado continua sendo o time, conforme a maturidade: sênior, especialista, staff. A IA entra depois, na execução, fatiada e supervisionada.</p>
-<h2>Na prática</h2><p>Teste, arquitetura, observabilidade e code review permanecem humanos e determinísticos. Confirmação humana antes de qualquer escrita, acesso por menor privilégio e autonomia definida por agente — não por um nível geral.</p>
-<h2>O resultado</h2><p>Foi assim que uma squad 100% de agentes entregou semanalmente em produção e o modelo foi adotado por todo o time de prodtech, inclusive por quem não reportava a mim. Velocidade com guardrail, não velocidade apesar dele.</p>
-<div style="background:#fff;border:1px solid var(--line);border-radius:14px;padding:16px 18px;margin:24px 0"><strong>Exemplo de produção</strong><br>Spec antes do código, testes como guardrails, revisão humana antes do merge e métrica ligada ao custo. Esse padrão se repete nos cases desta série.</div><blockquote>Delegating 100% to AI to refine the solution makes no sense. You define the problem and the outcome — AI slices and executes, and the guardrail is the rule it follows.</blockquote>
-<h2>Referências</h2><ul><li><a href="https://mauricioaniche.com/conteudo">Maurício Aniche — Qualidade no mundo de agentes de código</a></li><li><a href="https://tidyfirst.substack.com">Kent Beck — Software Design: Tidy First?</a></li><li><a href="https://dora.dev">DORA — Accelerate State of DevOps</a></li></ul><p style="color:var(--muted)">Referências do tema — a experiência e as conclusões são minhas.</p></article>
-<footer>Thiago Alessandro · Staff Engineer · <a href="mailto:thiago.alessandro@gmail.com">thiago.alessandro@gmail.com</a> · +55 11 93227-5995</footer>
+<title>O guardrail é a regra, não a IA — Thiago Alessandro</title>
+<meta name="description" content="Qualidade não é opcional para ter velocidade. A IA executa o que o time decidiu.">
+<meta property="og:type" content="article"><meta property="og:title" content="O guardrail é a regra, não a IA"><meta property="og:image" content="https://talessandro.github.io/img/guardrail.webp">
+<style>body{margin:0;background:#fff;color:#222;font-family:Georgia,serif;line-height:1.75;font-size:19px}
+main{max-width:680px;margin:0 auto;padding:48px 22px 72px}
+.top{display:flex;justify-content:space-between;font-family:-apple-system,sans-serif;font-size:14px;color:#666;border-bottom:1px solid #e6e6e6;padding-bottom:14px;margin-bottom:36px}
+.top a{color:#222;text-decoration:none}
+h1{font-family:-apple-system,sans-serif;font-weight:650;font-size:40px;line-height:1.15;letter-spacing:-.02em}
+h2{font-family:-apple-system,sans-serif;font-weight:650;font-size:24px;margin:40px 0 12px}
+p{margin:0 0 20px;text-align:justify;text-justify:inter-word}li{text-align:justify}img{width:100%;border-radius:6px;margin:8px 0 28px}
+table{width:100%;border-collapse:collapse;font-family:-apple-system,sans-serif;font-size:15px;margin:20px 0}
+th,td{border-bottom:1px solid #e6e6e6;padding:10px;text-align:left}th{font-weight:650}
+blockquote{border-left:3px solid #222;margin:28px 0;padding:2px 0 2px 18px}
+hr{border:0;border-top:1px solid #e6e6e6;margin:36px 0}
+code{background:#f5f5f5;padding:2px 6px;border-radius:4px;font-size:16px}
+footer{border-top:1px solid #e6e6e6;margin-top:48px;padding-top:20px;font-family:-apple-system,sans-serif;font-size:14px;color:#666}</style></head><body><main>
+<div class="top"><a href="index.html">← Artigos</a><span><a href="../../artigos/guardrail.html">EN</a> · <strong>PT-BR</strong></span></div>
+<h1>O guardrail é a regra, não a IA</h1>
+<p><em>Qualidade não é opcional para ter velocidade. A IA executa o que o time decidiu.</em></p>
+<p><strong>Thiago Alessandro · Staff Engineer · 4 min de leitura</strong></p>
+<p><img src="../../img/guardrail.webp" alt="Cover"></p>
+<blockquote><strong>TL;DR — Pyramid Principle</strong><br><strong>Conclusão:</strong> humanos decidem, agentes executam dentro de regras escritas antes do código — o guardrail é a regra, não a IA.<br><strong>Por quê:</strong> 1) o modelo conhece padrões, não o seu negócio, a regulação ou o custo de errar; 2) spec, testes e regras de arquitetura são determinísticos — prompt não é; 3) na prática, entregas semanais com incidentes -95% e throughput +85%.</blockquote>
+<hr>
+<p>A demo vai bem. Sempre vai bem.</p>
+<p>Um prompt vago. Código com cara de limpo. Um teste ou dois.<br>Alguém diz a frase que eu temo:</p>
+<blockquote>"Agora dá para ir muito mais rápido. Não precisamos de todo esse processo."</blockquote>
+<p>É aí que a qualidade começa a morrer.<br>Não porque o código seja ruim.<br>Porque o time confundiu produzir código com decidir o que ele deve fazer.</p>
+<hr>
+<h2>O erro comum</h2>
+<p>Delegar a decisão, não a execução.</p>
+<p>O modelo não sabe por que esse fluxo de pagamento existe.<br>Não sabe a regulação por trás dele.<br>Não sabe que o módulo legado "feio" guarda anos de casos extremos.</p>
+<p>Ele conhece padrões.<br>Padrões sem contexto parecem certos — e falham do jeito específico que importa.</p>
+<p><img src="../../diagramas-visuais/guardrail-01-decisao-execucao.svg" alt="Human decides, agent executes"></p>
+<p><strong>A IA executa o que o time decidiu.<br>Ela não decide o que deve ser feito.</strong></p>
+<p>Inverta a ordem e a produção explode.<br>A revisão vira carimbo.<br>Três estratégias de retry. Quatro estilos de erro. Ninguém escolheu essa arquitetura. Ela se acumulou.</p>
+<hr>
+<h2>Como funciona na prática</h2>
+<p>Quatro coisas continuam humanas e determinísticas.<br>Não importa o quanto o modelo melhore.</p>
+<p><strong>1. Spec antes do código.</strong> Problema, restrições, abordagem escolhida, alternativas rejeitadas, critérios de aceite. Curta e afiada. Prompt instrui um sistema probabilístico; spec é uma decisão que humanos conseguem revisar.</p>
+<p><strong>2. Testes são a regra, executável.</strong> TDD, BDD, testes de integração e de contrato. Teste é a única instrução com que o modelo não consegue discutir: passa ou não passa.</p>
+<p><strong>3. Arquitetura imposta mecanicamente.</strong> Limites de módulo, regras de dependência, gate de qualidade em todo diff. Decidido em reunião e lembrado por ninguém é folclore, não arquitetura.</p>
+<p><strong>4. Revisão revisa a decisão.</strong> Spec primeiro, testes depois, diff por último. Um humano nomeado mergeia e responde pelo resultado. Responsabilidade não se delega a um modelo.</p>
+<hr>
+<h2>Uma feature, passo a passo</h2>
+<p><img src="../../diagramas-visuais/guardrail-02-fluxo.svg" alt="Feature flow"></p>
+<ol><li><strong>Decidir</strong> — humano escreve a spec curta</li><li><strong>Codificar</strong> — critérios de aceite viram testes que falham</li><li><strong>Executar</strong> — agente implementa uma fatia, PR em rascunho com evidências</li><li><strong>Gate</strong> — CI, contratos, análise estática, gate de qualidade</li><li><strong>Revisar</strong> — humano compara spec, testes e diff, depois mergeia</li><li><strong>Observar</strong> — conferir a métrica que a spec prometeu</li></ol>
+<p>Fatias pequenas. Um tipo de mudança por vez.<br>É isso que torna a saída do agente revisável.</p>
+<hr>
+<h2>Situações práticas</h2>
+<p><strong>Situação 1 — o parceiro muda o formato.</strong> Uma integração de faturamento passa a retornar um formato novo, afetando parte dos clientes. O caminho rápido e errado: "corrige o parser". O agente escolheria em silêncio quais campos preencher ou descartar. O caminho com guardrail: um humano decide antes — campos desconhecidos são preservados, campos obrigatórios ausentes falham alto para uma fila de revisão, o formato antigo continua funcionando. Essas decisões viram testes de contrato. Depois o agente executa.</p>
+<p><strong>Situação 2 — o PR verde com surpresa.</strong> Um agente corrige um bug de arredondamento e muda em silêncio uma regra de desconto. Os testes passam. A revisão pega porque compara o diff com a spec, não só com os testes. A mudança extra é separada. Dois minutos, não um incidente.</p>
+<p><strong>Situação 3 — o incidente deixa um teste.</strong> Algo quebra em produção. A correção só termina quando existe um teste que teria pegado o problema. O agente pode escrever esse teste. Um humano decide se é o teste certo. Cada incidente deixa o guardrail mais forte.</p>
+<hr>
+<h2>Isso nos atrasou?</h2>
+<p>Não. O contrário.</p>
+<p><img src="../../diagramas-visuais/guardrail-03-resultados.svg" alt="Results in %"></p>
+<p><strong>-95%</strong> incidentes · <strong>-94%</strong> MTTR P1 · <strong>+85%</strong> throughput · <strong>-48%</strong> lead time</p>
+<p>Entregas semanais de uma squad de agentes.<br>Revisão humana em todo merge.</p>
+<p>Velocidade com guardrail.<br>Não velocidade apesar dele.</p>
+<hr>
+<h2>Antes de um agente escrever código de produção</h2>
+<p><img src="../../diagramas-visuais/guardrail-04-checklist.svg" alt="Checklist"></p>
+<ul><li>☐ Quem decidiu — e onde está escrito?</li><li>☐ Quais testes codificam as regras do negócio?</li><li>☐ Quais regras de arquitetura são impostas mecanicamente?</li><li>☐ Quem revisa a decisão e responde pelo merge?</li><li>☐ Qual métrica prova que funcionou?</li></ul>
+<p>Se a resposta honesta à primeira for "o modelo descobriu", você não tem guardrail. Tem esperança, formatada como código.</p>
+<hr>
+<h2>Trade-offs, honestamente</h2>
+<table><thead><tr><th>Com a regra primeiro</th><th>Sem ela</th></tr></thead><tbody><tr><td>decidir antes parece mais lento</td><td>a produção parece mais rápida</td></tr><tr><td>guardrails precisam de dono e manutenção</td><td>a revisão vira carimbo</td></tr><tr><td>a capacidade de revisão é o gargalo</td><td>a arquitetura se acumula por acidente</td></tr></tbody></table>
+<p>Para um protótipo descartável, pule o aparato. Aprenda, apague.</p>
+<p>O guardrail importa na proporção do custo de errar.</p>
+<hr>
+<h2>A regra que eu mantenho</h2>
+<p>Humanos decidem. Agentes executam dentro da decisão.<br>Testes, arquitetura e revisão são o guardrail.</p>
+<blockquote>Deixe o modelo escrever o código.<br>Nunca deixe ele escrever as regras.</blockquote>
+<hr>
+<h2>Runbook: aplique no seu time</h2>
+<p><strong>Pré-requisitos</strong></p>
+<ul><li>Uma feature com um humano responsável nomeado</li><li>CI que roda testes em todo PR, sem ajuda humana</li><li>Proteção de branch com revisão humana obrigatória</li><li>Regras de arquitetura escritas onde uma máquina consiga checar</li></ul>
+<p><strong>Passos</strong></p>
+<ol><li><strong>Escreva a spec:</strong> problema, restrições, abordagem, critérios de aceite.</li><li><strong>Codifique a regra:</strong> critérios viram testes que falham antes da implementação.</li><li><strong>Fatie o trabalho:</strong> mudança estrutural separada da mudança de comportamento.</li><li><strong>Deixe o agente executar:</strong> uma fatia, PR em rascunho, evidências anexadas.</li><li><strong>Rode o gate:</strong> CI, testes de contrato, análise estática, gate de qualidade.</li><li><strong>Revise a decisão:</strong> spec, testes, diff — nessa ordem. Humano mergeia.</li></ol>
+<p><strong>Verifique se funciona</strong></p>
+<ul><li>Quebre uma regra de propósito: um teste ou gate tem que falhar alto</li><li>Confira um ciclo completo: spec → testes → fatia → gate → merge humano</li><li>Acompanhe incidentes, MTTR e lead time toda semana, em %</li></ul>
+<p><strong>Se der errado — como voltar atrás</strong></p>
+<ul><li>Reverta o PR mergeado; guarde spec, testes e logs</li><li>Adicione a regra que faltava como teste antes de tentar de novo</li><li>Nunca só "melhore o prompt" e rode outra vez</li><li>Se a revisão está afogando, limite o trabalho em andamento — não enfraqueça a revisão</li></ul>
+<hr>
+<h2>Referências</h2>
+<ul><li><a href="https://mauricioaniche.com/conteudo">Maurício Aniche — Agente Zero / qualidade na era dos agentes de código</a></li><li><a href="https://tidyfirst.substack.com">Kent Beck — Tidy First?</a></li><li><a href="https://dora.dev">DORA — DevOps Research and Assessment</a></li></ul>
+<p><em>Referências do tema — a experiência e as conclusões são minhas.</em></p>
+
+<footer>Thiago Alessandro · Staff Engineer · thiago.alessandro@gmail.com · +55 11 93227-5995</footer>
 </main></body></html>

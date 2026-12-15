@@ -1,120 +1,87 @@
-<!DOCTYPE html><html lang="en"><head><meta charset="utf-8"><meta http-equiv="Cache-Control" content="no-cache"><meta name="viewport" content="width=device-width, initial-scale=1">
-<title>The two guardrails — Thiago Alessandro</title><meta name="description" content="Technical metric and business metric, never just one.">
-<meta property="og:title" content="The two guardrails"><meta property="og:description" content="Technical metric and business metric, never just one."><meta property="og:image" content="https://talessandro.github.io/img/dois-guardrails.webp">
-<style>
-body{margin:0;background:#fff;color:#222;font-family:Georgia,'Times New Roman',serif;line-height:1.75;font-size:19px}
-main{max-width:680px;margin:0 auto;padding:40px 22px 72px}
-.top{display:flex;justify-content:space-between;font-family:-apple-system,BlinkMacSystemFont,sans-serif;font-size:14px;color:#666;border-bottom:1px solid #e6e6e6;padding-bottom:14px;margin-bottom:36px}
+<!DOCTYPE html><html lang="en"><head><meta charset="utf-8"><meta http-equiv="Cache-Control" content="no-cache, no-store, must-revalidate"><meta name="viewport" content="width=device-width, initial-scale=1">
+<title>The two guardrails — Thiago Alessandro</title>
+<meta name="description" content="Technical metric and business metric, never just one.">
+<meta property="og:type" content="article"><meta property="og:title" content="The two guardrails"><meta property="og:image" content="https://talessandro.github.io/img/dois-guardrails.webp">
+<style>body{margin:0;background:#fff;color:#222;font-family:Georgia,serif;line-height:1.75;font-size:19px}
+main{max-width:680px;margin:0 auto;padding:48px 22px 72px}
+.top{display:flex;justify-content:space-between;font-family:-apple-system,sans-serif;font-size:14px;color:#666;border-bottom:1px solid #e6e6e6;padding-bottom:14px;margin-bottom:36px}
 .top a{color:#222;text-decoration:none}
-h1{font-family:-apple-system,BlinkMacSystemFont,sans-serif;font-weight:650;font-size:40px;line-height:1.15;letter-spacing:-.02em;margin:0 0 12px}
-h2{font-family:-apple-system,BlinkMacSystemFont,sans-serif;font-weight:650;font-size:24px;margin:40px 0 12px}
-h3{font-family:-apple-system,BlinkMacSystemFont,sans-serif;font-weight:650;font-size:19px;margin:28px 0 8px}
-.sub{color:#666;font-size:20px;margin:0 0 24px}
-.byline{font-family:-apple-system,sans-serif;font-size:14px;color:#666;margin-bottom:28px}
-p{margin:0 0 20px}img{width:100%;border-radius:6px;margin:8px 0 28px}
-ol,ul{margin:0 0 20px;padding-left:24px}li{margin-bottom:10px}
-code{font-family:ui-monospace,Menlo,monospace;font-size:16px;background:#f5f5f5;padding:2px 6px;border-radius:4px}
-pre{background:#f7f7f7;border:1px solid #e6e6e6;border-radius:6px;padding:16px;overflow:auto;font-size:15px;line-height:1.5}
-blockquote{border-left:3px solid #222;margin:32px 0;padding:2px 0 2px 18px;font-style:italic}
-a{color:#222}
-.post{display:block;text-decoration:none;padding:24px 0;border-bottom:1px solid #e6e6e6}
-.post h2{margin:0 0 6px;font-size:24px}.post p{color:#666;margin:0 0 8px}.meta{font-family:-apple-system,sans-serif;font-size:14px;color:#888}
-.tag{font-family:-apple-system,sans-serif;font-size:12px;font-weight:650;letter-spacing:.08em;text-transform:uppercase;color:#888}
-.profile{border:1px solid #e6e6e6;border-radius:8px;padding:20px;margin:28px 0;cursor:pointer;background:#fff;text-align:left;width:100%;font:inherit}
-.profile:hover{border-color:#bbb}
-.modal{display:none;position:fixed;inset:0;background:rgba(0,0,0,.45);z-index:10}
-.modal-box{background:#fff;max-width:640px;margin:6vh auto;padding:32px;border-radius:10px;max-height:82vh;overflow:auto;font-size:17px}
-.close{float:right;border:0;background:none;font-size:24px;cursor:pointer}
-footer{border-top:1px solid #e6e6e6;margin-top:48px;padding-top:20px;font-family:-apple-system,sans-serif;font-size:14px;color:#666}
-table{border-collapse:collapse;width:100%;font-size:16px;margin:0 0 20px}td,th{border:1px solid #e6e6e6;padding:8px 10px;text-align:left}
-</style></head><body><main>
+h1{font-family:-apple-system,sans-serif;font-weight:650;font-size:40px;line-height:1.15;letter-spacing:-.02em}
+h2{font-family:-apple-system,sans-serif;font-weight:650;font-size:24px;margin:40px 0 12px}
+p{margin:0 0 20px;text-align:justify;text-justify:inter-word}li{text-align:justify}img{width:100%;border-radius:6px;margin:8px 0 28px}
+table{width:100%;border-collapse:collapse;font-family:-apple-system,sans-serif;font-size:15px;margin:20px 0}
+th,td{border-bottom:1px solid #e6e6e6;padding:10px;text-align:left}th{font-weight:650}
+blockquote{border-left:3px solid #222;margin:28px 0;padding:2px 0 2px 18px}
+hr{border:0;border-top:1px solid #e6e6e6;margin:36px 0}
+code{background:#f5f5f5;padding:2px 6px;border-radius:4px;font-size:16px}
+footer{border-top:1px solid #e6e6e6;margin-top:48px;padding-top:20px;font-family:-apple-system,sans-serif;font-size:14px;color:#666}</style></head><body><main>
 <div class="top"><a href="index.html">← Articles</a><span><strong>EN</strong> · <a href="../pt/artigos/dois-guardrails.html">PT-BR</a></span></div>
-<div class="tag">Evals</div><h1>The two guardrails</h1><p class="sub">Technical metric and business metric, never just one.</p>
-<div class="byline">Thiago Alessandro · Staff Engineer · 9 min read</div>
-<img src="../img/dois-guardrails.webp" alt="">
-<p><em>Technical metric and business metric, never just one. An AI feature that only proves it works has proved the easy half.</em></p>
-<p>Thiago Alessandro · Staff Engineer · 9 min read</p>
-<p>The dashboard is green. Accuracy is up, latency is down, the team is proud — and in the business review, someone asks the question nobody prepared for:</p>
-<p>&quot;Great. What did it save us?&quot;</p>
-<p>Silence. The feature works. Nobody can say what it is worth.</p>
-<p>Now picture the opposite room. The business case is beautiful: cost per operation projected to fall, capacity freed, growth sustained. The feature launches. Errors slip into production that nobody is measuring, the operation quietly builds manual workarounds, and three months later the projected savings exist only in the slide that approved the project.</p>
-<p>I have lived both rooms — building LLM extraction that became a product, running a squad of AI agents shipping weekly, leading teams through financial products where an error has a price. Every AI initiative in production runs two risks at once:</p>
-<p>Becoming an experiment that never proves value. Or becoming production software full of errors nobody measures.</p>
-<p>The defense is two guardrails, always together: a technical metric and a business metric. Never just one.</p>
-<h2>The common mistake: measuring only the half you own</h2>
-<p>The mistake is organizational before it is technical. Engineering measures what engineering owns: accuracy, latency, uptime, tests passing. Business measures what business owns: cost, revenue, capacity. Each side reports its half, both halves look fine, and the initiative fails in the gap between them.</p>
-<p>Measure only the technical side and you get a system that is accurate on your eval set and irrelevant to the operation — or worse, accurate in the lab and quietly wrong on the messy inputs production actually sends. You optimized the model. You never proved the value.</p>
-<p>Measure only the business side and you get the mirror failure: a cost target hit by degrading quality nobody is watching. The cheap model fills fields by inference instead of reading them. Exceptions get auto-approved. Cost per operation falls beautifully — until rework, customer complaints, and reconciliation arrive with the real bill.</p>
-<p>Here is the rule I keep, and it is not negotiable in my teams:</p>
-<p><strong>Without a technical metric, you stop to fix bugs the AI put in production. Without a business metric, you do not know if the investment was worth it. Both together, always.</strong></p>
-<h2>How it works in practice</h2><img src="../diagramas/dois-guardrails.svg" alt="Diagram: The two guardrails">
-<p>Two guardrails, each with a specific job. Let me use the case I know best: extracting structured data from unstructured documents with an LLM — invoices and similar documents in a financial operation, where some fields are cheap to get wrong and others are very expensive.</p>
-<h3>Guardrail one: the technical metric — an eval, not a vibe</h3>
-<p>The technical guardrail is an eval that runs candidate models over the same set of real-shaped cases and compares three things together: <strong>cost, latency, and accuracy</strong>.</p>
-<p>Together is the operative word. Accuracy alone crowns the most expensive model. Cost alone crowns the one that guesses. Latency alone crowns the fastest wrong answer. The decision lives in the trade-off, and you can only see the trade-off if all three are measured on the same cases, with the same scoring.</p>
-<p>Building that eval well means:</p>
-<ul>
-<li><strong>Cases that look like production</strong>, including the ugly ones: poor scans, unusual layouts, missing fields, documents that should be rejected rather than extracted. An eval of clean examples measures a world that does not exist.</li>
-<li><strong>Scoring per field, weighted by cost of error.</strong> Getting a document date wrong and getting an amount wrong are not the same failure. The eval must know the difference, or it will optimize for the average and fail where it matters.</li>
-<li><strong>A user-configurable comparison.</strong> The people who own the process should be able to run the comparison themselves — swap a model, adjust a threshold, see cost/latency/accuracy move — instead of waiting for engineering to bless a choice. When the operation can run the eval, the conversation about trade-offs becomes theirs too.</li>
-</ul>
-<p>And here is what the eval teaches, every time: more expensive models do not always get more right. Cheap models sometimes fill fields by inference — producing a plausible value instead of admitting the field is absent. That failure mode is invisible if you only measure &quot;fields filled.&quot; It is obvious the moment your eval includes cases where the correct answer is &quot;not present,&quot; and scores a confident invention as the expensive error it is.</p>
-<h3>Deterministic validation: where the model is not allowed to be creative</h3>
-<p>On top of the eval sits the second technical layer: deterministic validation on sensitive fields.</p>
-<p>The model proposes; rules dispose. Amounts must reconcile. Dates must be valid and in range. Identifiers must pass their check digits and format rules. Required fields must be present or the document goes to a human queue — never silently defaulted.</p>
-<p>This is not distrust of the model. It is architecture. A probabilistic component inside a system that handles money needs deterministic boundaries, the same way agent-written code needs tests and human review before merge. In code, the equivalent guardrail is automated tests and static analysis before any PR merges. Different surface, same principle: the creative part proposes, the deterministic part verifies.</p>
-<p>Then, fallback with intent: a stronger, more expensive model is used only where errors are expensive — the ambiguous document, the high-value field, the case the primary model flags as low-confidence. Not everywhere. Everywhere is how you burn the budget that made the business case work.</p>
-<p>The right combination — low-cost primary model, rule-based validation, strong fallback where errors cost more — only shows up when you measure. Nobody guesses that combination correctly in a meeting.</p>
-<h3>Guardrail two: the business metric — cost per operation</h3>
-<p>The business guardrail answers the question from the first room: what did it save us?</p>
-<p>For an operational AI feature, the core metric is <strong>cost per operation</strong>: the full cost of completing one unit of the process — model calls, infrastructure, and the human time still involved in exceptions and review — divided by the operations completed correctly.</p>
-<p>Two details matter. First, <em>full</em> cost. Teams love to count model tokens and forget the human queue. If your extraction is cheap but sends so much to manual review that the operation grew, your cost per operation went up, whatever the token bill says.</p>
-<p>Second, <em>completed correctly</em>, paired with completeness: did the process get everything it needs? A document processed fast but missing required fields is not a completed operation; it is deferred manual work wearing a green dashboard. Cost per operation and completeness travel together, tied to the specific delivery the investment promised.</p>
-<p>This metric is also what connects the feature to the north-star. Cost per operation falls → the cost of the whole process falls → capacity is freed → growth does not require proportional hiring. If that chain is not explicit, the business guardrail is just another number. If it is, every technical decision — which model, which threshold, which fallback — can be priced in business terms. That is when engineering and business finally argue about the same thing, which is progress.</p>
-<h3>Step by step: putting both guardrails on one feature</h3>
-<ol>
-<li><strong>Define the operation and its cost today.</strong> Baseline first: current cost per operation, volume, error and exception rates, from the real process.</li>
-<li><strong>Build the eval before choosing the model.</strong> Production-shaped cases, per-field scoring weighted by cost of error, including &quot;field absent&quot; cases.</li>
-<li><strong>Compare models on cost, latency, and accuracy together.</strong> Shortlist by trade-off, not by a single leaderboard number.</li>
-<li><strong>Add deterministic validation</strong> on sensitive fields, and a human queue for what fails it. Decide which errors are expensive; route those to the strong fallback.</li>
-<li><strong>Ship behind the business metric.</strong> Dashboard shows cost per operation and completeness next to accuracy and latency — same screen, same review.</li>
-<li><strong>Review both guardrails on a cadence.</strong> Technical drift (new document types, accuracy slipping) and business drift (cost creeping, exception queue growing) get caught by the same habit.</li>
-</ol>
-<p>Notice the order: baseline and eval before model selection. Teams that pick the model first spend the rest of the project defending the pick. Teams that build the guardrails first can change models whenever the numbers say so — and models change constantly. The guardrails are the durable asset; the model is a tenant.</p>
-<h2>A real case, without the sensitive parts</h2>
-<p>A generic version of the extraction work that started as a proof of concept and became a product.</p>
-<p>The operation received documents in many shapes and humans transcribed them. The obvious pitch was &quot;use the best model.&quot; The guardrail approach asked different questions: which fields are expensive to get wrong? What does one correctly processed document cost today, including human time? What accuracy, at what latency and model cost, actually beats that baseline?</p>
-<p>The eval answered with surprises, as evals do. A cheaper model, paired with deterministic validation, matched the expensive one on the fields that mattered — and beat it on cost per operation by enough to change the business case. The expensive model still earned a role, but a narrow one: fallback for ambiguous, high-value cases. Meanwhile the eval caught the cheap model&#x27;s bad habit — inferring absent fields — which became a validation rule and a human-queue trigger instead of a production incident.</p>
-<p>On the business side, cost per operation and completeness were reported together, against the baseline, on the same cadence as the technical numbers. When a new document type arrived and accuracy dipped, we saw it in the technical guardrail before the operation felt it. When exception volume crept up and threatened the cost saving, the business guardrail showed it while it was still a tuning problem, not a budget problem.</p>
-<p>Neither guardrail alone would have caught both. That is the whole point.</p>
+<h1>The two guardrails</h1>
+<p><em>Technical metric and business metric, never just one.</em></p>
+<p><strong>Thiago Alessandro · Staff Engineer · 4 min read</strong></p>
+<p><img src="../img/dois-guardrails.webp" alt="Cover"></p>
+<blockquote><strong>TL;DR — Pyramid Principle</strong><br><strong>Conclusion:</strong> every AI feature needs two guardrails together — a technical metric and a business metric, never just one.<br><strong>Why:</strong> 1) technical only proves it works, not that it is worth it; 2) business only can hit cost by quietly degrading quality; 3) in practice: extraction completeness up to 92.5%, cost per document -35%, automatic billing 45% → 85%.</blockquote>
+<hr>
+<p>The dashboard is green.</p>
+<p>Accuracy up. Latency down. Team proud.<br>In the business review, someone asks:</p>
+<blockquote>"Great. What did it save us?"</blockquote>
+<p>Silence. The feature works.<br>Nobody can say what it is worth.</p>
+<p>Now the opposite room: a beautiful business case, cost falling on a slide — and errors slipping into production that nobody measures.</p>
+<hr>
+<h2>The common mistake</h2>
+<p>Measuring only the half you own.</p>
+<p>Engineering measures accuracy, latency, uptime.<br>Business measures cost, revenue, capacity.<br>Both halves look fine. The initiative fails in the gap.</p>
+<p><img src="../diagramas-visuais/dois-guardrails-01-dois.svg" alt="Two guardrails"></p>
+<p><strong>Without a technical metric, you stop to fix bugs the AI put in production.<br>Without a business metric, you do not know if the investment was worth it.</strong></p>
+<hr>
+<h2>How it works in practice</h2>
+<p>Take extracting structured data from unstructured documents.<br>Some fields are cheap to get wrong. Others are very expensive.</p>
+<p><strong>Guardrail one — the technical metric.</strong> An eval, not a vibe. Candidate models run over the same production-shaped cases, compared on cost, latency and accuracy together. Accuracy alone crowns the most expensive model. Cost alone crowns the one that guesses.</p>
+<p><img src="../diagramas-visuais/dois-guardrails-02-eval.svg" alt="Eval: cost, latency, accuracy"></p>
+<p>Cases must include the ugly ones: poor scans, missing fields, documents that should be rejected. Scoring is per field, weighted by cost of error. A wrong date and a wrong amount are not the same failure.</p>
+<p><strong>Deterministic validation on top.</strong> The model proposes; rules dispose. Amounts reconcile, dates are valid, identifiers pass check digits. Required fields missing → human queue, never silently defaulted. A stronger model is fallback only where errors are expensive — not everywhere.</p>
+<p><strong>Guardrail two — the business metric.</strong> Cost per operation: full cost of one unit — model, infrastructure and human exception time — divided by operations completed correctly. Paired with completeness. Fast but missing required fields is deferred manual work wearing a green dashboard.</p>
+<hr>
+<h2>Both guardrails, step by step</h2>
+<ol><li><strong>Baseline</strong> — cost per operation, volume, error and exception rates today</li><li><strong>Eval before model</strong> — production-shaped cases, weighted scoring, "field absent" cases</li><li><strong>Compare</strong> — cost, latency and accuracy together, not one leaderboard</li><li><strong>Validate</strong> — deterministic rules on sensitive fields, human queue for failures</li><li><strong>Ship behind both</strong> — cost and completeness beside accuracy and latency, same screen</li><li><strong>Review together</strong> — technical drift and business drift, same cadence</li></ol>
+<p>Guardrails first, model second.<br>The guardrails are the durable asset. The model is a tenant.</p>
+<hr>
+<h2>Practical situations</h2>
+<p><strong>Situation 1 — the cheap model invents.</strong> A low-cost model fills absent fields by inference: a plausible value instead of admitting the field is not there. Invisible if you measure "fields filled." Obvious when the eval includes "not present" cases and scores a confident invention as the expensive error it is. It became a validation rule, not a production incident.</p>
+<p><strong>Situation 2 — expensive is not better.</strong> The eval showed a cheaper model plus deterministic validation matching the expensive one on the fields that mattered — and beating it on cost per operation. The expensive model kept a narrow role: fallback for ambiguous, high-value cases.</p>
+<p><strong>Situation 3 — drift caught early, twice.</strong> A new document type arrived and accuracy dipped: the technical guardrail saw it before the operation felt it. Later, exception volume crept up and threatened the saving: the business guardrail showed it while it was still a tuning problem, not a budget problem.</p>
+<hr>
+<h2>What both guardrails produced</h2>
+<p><img src="../diagramas-visuais/dois-guardrails-03-resultados.svg" alt="Results in %"></p>
+<p><strong>92.5%</strong> extraction completeness · <strong>-35%</strong> cost per document · <strong>45% → 85%</strong> automatic billing</p>
+<p>Neither guardrail alone would have caught both drifts.<br>That is the whole point.</p>
+<hr>
+<h2>Before you ship an AI feature</h2>
+<p><img src="../diagramas-visuais/dois-guardrails-04-checklist.svg" alt="Checklist"></p>
+<ul><li>☐ Eval on production-shaped cases, cost + latency + accuracy?</li><li>☐ Sensitive fields protected by deterministic validation?</li><li>☐ Strong fallback only where errors are expensive?</li><li>☐ Baseline cost per operation, including human time?</li><li>☐ Both guardrails checked together, on a cadence?</li></ul>
+<p>First three only: an experiment. Last two only: a slide. All five: a product.</p>
+<hr>
 <h2>Trade-offs, honestly</h2>
-<p><strong>Evals cost real effort.</strong> Curating cases, scoring rules, keeping the set representative as production changes — this is product work, not a weekend script. Budget for it, or accept that your accuracy number is fiction. A small, honest eval beats a large, stale one.</p>
-<p><strong>The two guardrails will sometimes disagree.</strong> The technically best configuration may break the cost target; the cheapest may fail completeness. That tension is not a problem to eliminate — it is the decision, made visible. What you must not do is resolve it silently by dropping one metric from the dashboard.</p>
-<p><strong>Cost per operation can be gamed.</strong> Push work to the customer, to another team, or into unmeasured queues and the metric improves while the system worsens. Define the operation end to end, include the human queue, and pair cost with completeness and error rate. Guardrails need guardrails; keep them honest by construction.</p>
-<p><strong>Not every feature needs this weight.</strong> A low-stakes internal tool does not need a weighted eval and a cost model. The guardrails scale with the cost of being wrong — money movement and customer-facing errors at one end, a draft assistant at the other. Proportionality is part of the discipline.</p>
-<h2>A checklist before you ship an AI feature</h2>
-<ol>
-<li><strong>Technical:</strong> is there an eval on production-shaped cases, comparing cost, latency, and accuracy together?</li>
-<li><strong>Technical:</strong> which fields are sensitive, what deterministic validation protects them, and where do failures go?</li>
-<li><strong>Technical:</strong> where is the strong fallback used — only where errors are expensive, or everywhere by default?</li>
-<li><strong>Business:</strong> what is the baseline cost per operation, including human time, and what completeness must hold?</li>
-<li><strong>Business:</strong> which north-star does this move, and when will we check both guardrails together?</li>
-</ol>
-<p>If you can only answer the first three, you have an experiment. Only the last two, a slide. All five, a product.</p>
-<h2>What I would do differently today</h2>
-<p>First, I would build the eval even earlier — before the proof of concept, not after it impresses someone. A PoC without an eval proves a model can do the task once, on examples someone chose. The eval is what turns that into a decision you can defend and a system you can improve.</p>
-<p>Second, I would put both guardrails on one screen from day one and review them in the same meeting, with engineering and the operation in the room. Separate reviews recreate the two-rooms problem. One screen forces one conversation.</p>
-<p>Third, I would treat the eval set as a living asset with an owner, refreshed from production failures. Every escaped error becomes a case. That loop — incident to eval case to validation rule — is how the technical guardrail gets stronger instead of staler, and it mirrors what I ask of code: every incident leaves a test behind.</p>
+<table><thead><tr><th>Two guardrails</th><th>One guardrail</th></tr></thead><tbody><tr><td>evals cost real, ongoing effort</td><td>cheaper to build, blind in production</td></tr><tr><td>the two will sometimes disagree</td><td>disagreement hidden, not resolved</td></tr><tr><td>cost metric must include the human queue</td><td>cost gamed by pushing work elsewhere</td></tr></tbody></table>
+<p>Scale the weight to the cost of being wrong.<br>A draft assistant is not a money movement.</p>
+<hr>
 <h2>The rule I keep</h2>
-<p>Measure whether it works, and measure whether it was worth it. Same feature, same dashboard, same review.</p>
-<p>Technical metric and business metric, never just one.</p>
-<blockquote>Accuracy tells you the model is good. Cost per operation tells you the product is.</blockquote>
+<p>Measure whether it works.<br>Measure whether it was worth it.<br>Same feature, same dashboard, same review.</p>
+<blockquote>Accuracy tells you the model is good.<br>Cost per operation tells you the product is.</blockquote>
+<hr>
+<h2>Runbook: apply this in your team</h2>
+<p><strong>Prerequisites</strong></p>
+<ul><li>One operation defined end to end, with volume and error rates</li><li>Production-shaped cases, including ugly and "absent" ones</li><li>List of sensitive fields and their cost of error</li><li>Baseline cost per operation, human time included</li></ul>
+<p><strong>Steps</strong></p>
+<ol><li><strong>Baseline first:</strong> cost per operation and completeness today.</li><li><strong>Build the eval</strong> before choosing any model.</li><li><strong>Compare candidates</strong> on cost, latency and accuracy together.</li><li><strong>Add validation:</strong> rules on sensitive fields, human queue, narrow fallback.</li><li><strong>Ship on one dashboard:</strong> technical and business metrics side by side.</li><li><strong>Review both</strong> on a fixed cadence, engineering and operation together.</li></ol>
+<p><strong>Verify it works</strong></p>
+<ul><li>Feed an absent-field case: it must not invent a value</li><li>Break a sensitive field: validation must route it to a human</li><li>Check cost per operation and completeness against baseline, in %</li></ul>
+<p><strong>If it goes wrong — rollback</strong></p>
+<ul><li>If accuracy drops, route more to the human queue; do not lower the bar</li><li>If cost creeps, check exception volume before blaming the model</li><li>Every escaped error becomes an eval case and, if needed, a rule</li><li>Never resolve tension by dropping one metric from the dashboard</li></ul>
+<hr>
 <h2>References</h2>
-<ul>
-<li><a href="https://www.news.aakashg.com">Aakash Gupta — Product Growth / measuring AI features</a></li>
-<li><a href="https://www.lennysnewsletter.com/listen">Lenny&#x27;s Newsletter — How I AI</a></li>
-<li><a href="https://blog.systemdesign.one">Neo Kim — System Design One</a></li>
-</ul>
+<ul><li><a href="https://www.news.aakashg.com">Aakash Gupta — Product Growth / measuring AI features</a></li><li><a href="https://www.lennysnewsletter.com/listen">Lenny's Newsletter — How I AI</a></li><li><a href="https://blog.systemdesign.one">Neo Kim — System Design One</a></li></ul>
 <p><em>Topic references — the experience and conclusions are mine.</em></p>
-<footer>Thiago Alessandro · Staff Engineer · <a href="mailto:thiago.alessandro@gmail.com">thiago.alessandro@gmail.com</a> · +55 11 93227-5995</footer>
+
+<footer>Thiago Alessandro · Staff Engineer · thiago.alessandro@gmail.com · +55 11 93227-5995</footer>
 </main></body></html>

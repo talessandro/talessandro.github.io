@@ -1,34 +1,59 @@
 <!DOCTYPE html><html lang="pt-BR"><head><meta charset="utf-8"><meta http-equiv="Cache-Control" content="no-cache, no-store, must-revalidate"><meta name="viewport" content="width=device-width, initial-scale=1">
-<title>Contrato primeiro: a API que não quebra o parceiro — Thiago Alessandro</title><meta name="description" content="Protocols matter less than the contract you keep.">
-<meta property="og:type" content="article"><meta property="og:title" content="Contract first: the API that doesn't break the partner"><meta property="og:description" content="Protocols matter less than the contract you keep."><meta property="og:image" content="https://talessandro.github.io/img/contrato-primeiro.webp">
-<style>:root{--bg:#faf9f7;--card:#fff;--text:#1c2430;--muted:#5b6779;--accent:#2563eb;--line:#e6e2da}
-*{box-sizing:border-box}body{margin:0;font-family:-apple-system,BlinkMacSystemFont,"Segoe UI",Roboto,Helvetica,Arial,sans-serif;background:var(--bg);color:var(--text);line-height:1.65}
-main{max-width:880px;margin:0 auto;padding:56px 22px 72px}
-h1{font-size:2.5rem;font-weight:750;letter-spacing:-.02em;margin:0 0 8px;line-height:1.12}
-h2{font-size:.85rem;text-transform:uppercase;letter-spacing:.14em;margin:48px 0 16px;color:var(--accent)}
-.sub{color:var(--muted);font-size:1.08rem;margin:0 0 20px}
-.links a,.back{color:var(--accent);text-decoration:none;margin-right:20px;font-weight:600}
-.grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(240px,1fr));gap:14px}
-.card{background:var(--card);border:1px solid var(--line);border-radius:16px;padding:20px;box-shadow:0 1px 3px rgba(28,36,48,.04);transition:transform .15s,box-shadow .15s}
-a.card{display:block;color:inherit;text-decoration:none}
-a.card:hover{transform:translateY(-3px);box-shadow:0 8px 24px rgba(28,36,48,.08)}
-.card img{width:100%;height:150px;object-fit:cover;border-radius:10px;margin-bottom:14px}
-.card h3{margin:0 0 6px;font-size:1.02rem}.card p{margin:0;color:var(--muted);font-size:.94rem}
-.tag{font-size:.75rem;font-weight:700;text-transform:uppercase;letter-spacing:.1em;color:var(--accent);margin-bottom:8px}
-.hero{width:100%;border-radius:18px;margin:24px 0}
-article p{font-size:1.06rem}article h2{font-size:1.25rem;text-transform:none;letter-spacing:0;color:var(--text);margin:36px 0 10px}
-blockquote{border-left:3px solid var(--accent);margin:28px 0;padding:4px 0 4px 18px;font-size:1.15rem;font-weight:600}
-ul{color:var(--muted);padding-left:18px}
-footer{margin-top:56px;color:var(--muted);font-size:.9rem;border-top:1px solid var(--line);padding-top:20px}
-</style></head>
-<body><main><div style="display:block;text-align:right;font-family:-apple-system,sans-serif;font-size:.95rem;margin:0 0 16px;padding:10px 0;border-bottom:1px solid #e6e2da"><a href="../../artigos/contrato-primeiro.html" style="color:var(--accent);text-decoration:none">EN</a> · <strong>PT-BR</strong></div><a class="back" href="index.html">← Artigos</a>
-<article><div class="tag" style="margin-top:24px">Architecture & systems</div><h1>Contrato primeiro: a API que não quebra o parceiro</h1><p class="sub">Protocolo importa menos que o contrato que você mantém.</p><div style="background:#f3f6ff;border:1px solid #dbe4ff;border-radius:14px;padding:16px 18px;margin:18px 0"><strong>TL;DR</strong><br>One idea, one example from production, and what I would do again. Referências at the end.</div>
-<img class="hero" src="../../img/contrato-primeiro.webp" alt="">
-<h2>Contrato antes do código</h2><p>Antes do protocolo, defina o contrato: campos, semântica, erros e o que nunca muda sem aviso.</p>
-<h2>Parceiro quebra em silêncio</h2><p>Integração falha quieta quando um campo muda de significado. Teste de contrato transforma quebra silenciosa em build vermelho.</p>
-<h2>Na prática</h2><p>Contratos de campo, testes orientados ao consumidor e automação das exceções.</p>
-<h2>A regra</h2><p>API é promessa. Escreva a promessa, teste automaticamente e versione como quem quer dizer.</p>
-<div style="background:#fff;border:1px solid var(--line);border-radius:14px;padding:16px 18px;margin:24px 0"><strong>Exemplo de produção</strong><br>Spec antes do código, testes como guardrails, revisão humana antes do merge e métrica ligada ao custo. Esse padrão se repete nos cases desta série.</div><blockquote>An API is a promise. Keep it in writing.</blockquote>
-<h2>Referências</h2><ul><li><a href="https://blog.systemdesign.one">Neo Kim — If I had to build an API, 6 protocols</a></li><li><a href="https://pact.io">Pact — consumer-driven contract testing</a></li><li><a href="https://www.openapis.org">OpenAPI Specification</a></li></ul><p style="color:var(--muted)">Referências do tema — a experiência e as conclusões são minhas.</p></article>
-<footer>Thiago Alessandro · Staff Engineer · <a href="mailto:thiago.alessandro@gmail.com">thiago.alessandro@gmail.com</a> · +55 11 93227-5995</footer>
+<title>Contrato primeiro: a API que não quebra o parceiro — Thiago Alessandro</title>
+<meta name="description" content="Uma API é uma promessa. O contrato escreve exatamente o que você prometeu.">
+<meta property="og:type" content="article"><meta property="og:title" content="Contract first: the API that doesn&#x27;t break the partner"><meta property="og:image" content="https://talessandro.github.io/img/contrato-primeiro.webp">
+<style>body{margin:0;background:#fff;color:#222;font-family:Georgia,serif;line-height:1.75;font-size:19px}
+main{max-width:680px;margin:0 auto;padding:48px 22px 72px}
+.top{display:flex;justify-content:space-between;font-family:-apple-system,sans-serif;font-size:14px;color:#666;border-bottom:1px solid #e6e6e6;padding-bottom:14px;margin-bottom:36px}
+.top a{color:#222;text-decoration:none}
+h1{font-family:-apple-system,sans-serif;font-weight:650;font-size:40px;line-height:1.15;letter-spacing:-.02em}
+h2{font-family:-apple-system,sans-serif;font-weight:650;font-size:24px;margin:40px 0 12px}
+p{margin:0 0 20px;text-align:justify;text-justify:inter-word}li{text-align:justify}img{width:100%;border-radius:6px;margin:8px 0 28px}
+table{width:100%;border-collapse:collapse;font-family:-apple-system,sans-serif;font-size:15px;margin:20px 0}
+th,td{border-bottom:1px solid #e6e6e6;padding:10px;text-align:left}th{font-weight:650}
+blockquote{border-left:3px solid #222;margin:28px 0;padding:2px 0 2px 18px}
+hr{border:0;border-top:1px solid #e6e6e6;margin:36px 0}
+code{background:#f5f5f5;padding:2px 6px;border-radius:4px;font-size:16px}
+footer{border-top:1px solid #e6e6e6;margin-top:48px;padding-top:20px;font-family:-apple-system,sans-serif;font-size:14px;color:#666}</style></head><body><main>
+<div class="top"><a href="index.html">← Artigos</a><span><a href="../../artigos/contrato-primeiro.html">EN</a> · <strong>PT-BR</strong></span></div>
+<h1>Contrato primeiro: a API que não quebra o parceiro</h1>
+<p><em>Uma API é uma promessa. O contrato escreve exatamente o que você prometeu.</em></p>
+<p><strong>Thiago Alessandro · Staff Engineer · 4 min de leitura</strong></p>
+<p><img src="../../img/contrato-primeiro.webp" alt="Cover"></p>
+<blockquote><strong>TL;DR — Pyramid Principle</strong><br><strong>Conclusão:</strong> escreva campos, semântica e erros antes do endpoint — e torne a promessa executável.<br><strong>Por quê:</strong> 1) integrações quebram no significado e na falha, não no nome do campo; 2) testes de contrato pegam a quebra no pipeline, não pelo cliente; 3) contrato estável deixa a implementação melhorar livremente atrás dele.</blockquote>
+<hr>
+<p>Funcionava em staging.</p><p>Funcionava na demo.<br>Funcionava nas primeiras semanas em produção.</p><p>Então o parceiro lançou uma mudança pequena.<br>Um número virou string.<br>Um status desapareceu em silêncio.</p><p>Nosso lado começou a falhar.<br>Ninguém explicava pela documentação.</p><p>Porque não havia documentação.<br>Um payload colado no chat. Um exemplo de caminho feliz.<br>E uma premissa compartilhada: nada vai mudar.</p><p><strong>Algo sempre muda.</strong></p><hr>
+<h2>O erro comum</h2><p>Documentar o payload. Esquecer o contrato.</p><p>A lista de campos é a menor parte.</p><p><img src="../../diagramas-visuais/contrato-primeiro-01-pt.svg" alt="Um contrato tem 3 camadas"></p>
+<p><strong>Semântica</strong> é onde quebra.<br><code>amount</code> é centavos ou unidade da moeda?<br><code>approved</code> é final ou reversível?<br>Lista vazia, campo ausente, null — é a mesma coisa?</p><p><strong>Erros</strong> é onde fica caro.<br>Retry? Parar? Escalar para um humano?<br>Se não está escrito, cada lado inventa a recuperação.<br>As invenções colidem em produção — como duplicidades.</p><hr>
+<h2>Como funciona na prática</h2><p>Uma página antes do código. Os dois lados apontam para ela.</p>
+<table><thead><tr><th>Decisão</th><th>Escrito no contrato</th></tr></thead><tbody><tr><td>Dinheiro</td><td>centavos inteiros, nunca floats</td></tr><tr><td>Finalidade</td><td>approved/rejected finais; pending resolve por webhook</td></tr><tr><td>Repetição segura</td><td>chave de idempotência; mesma chave, mesmo pagamento</td></tr><tr><td>Erros</td><td>400 corrigir · 409 duplicado, seguro · 429/503 retry com backoff</td></tr></tbody></table>
+<p>São decisões de produto vestidas de técnica.</p><p>Três detalhes que nunca deixo implícitos:<br><strong>idempotência, tempo, ordenação.</strong></p><p>A rede dá timeout depois que o outro lado já conseguiu.<br>Isso não é caso extremo. É terça-feira.</p><hr>
+<h2>Torne a promessa executável</h2><p>Contrato que nada verifica é um desejo.</p><p><img src="../../diagramas-visuais/contrato-primeiro-02-pt.svg" alt="Uma nova integração"></p>
+<ol><li><strong>Validação de schema</strong> — os dois lados, testes e borda.</li><li><strong>Testes de contrato</strong> — expectativas do consumidor rodam no pipeline do provedor.</li><li><strong>Exemplos como fixtures</strong> — divergência quebra um teste, não um parceiro.</li></ol>
+<p>Agentes cabem aqui, com um limite.<br>Um agente gera um cliente em minutos.<br>Só o contrato decide se ele está certo.</p><hr>
+<h2>Mudar sem quebrar</h2><ul><li><strong>Aditivo é seguro</strong> — campos opcionais novos; valores desconhecidos tratados com tolerância, desde o dia um.</li><li><strong>Quebra ganha versão nova</strong> — janela de migração, data de deprecação, anúncio cedo.</li><li><strong>Significado nunca muda em silêncio</strong> — mesmo nome, novo significado é quebra disfarçada.</li></ul>
+<hr>
+<h2>Situações práticas</h2>
+<p><strong>Situação 1 — o campo de baixa confiança.</strong> Um fluxo de extração de faturas devolve dados estruturados de documentos. O payload estava combinado; a semântica, não. Um consumidor tratava campo ausente como zero, outro como “não está no documento”. A correção foi uma decisão de contrato: valor, confiança e fonte em cada campo; abaixo de um limite, explicitamente incerto — nunca ausente em silêncio.</p>
+<p><strong>Situação 2 — o timeout que cobrou duas vezes.</strong> Nosso lado dá timeout, tenta de novo, e o parceiro processa outra vez. Com chave de idempotência no contrato, o retry devolve o pagamento original. Duplicidade vira uma resposta segura e sem graça.</p>
+<p><strong>Situação 3 — a troca de modelo que ninguém notou.</strong> Atrás de um contrato estável, um eval comparou modelos em custo, latência e precisão e a implementação mudou. Consumidores nunca se importaram com qual modelo gerou o resultado. Contrato estável, implementação livre.</p><hr>
+<h2>Resultados</h2><p><img src="../../diagramas-visuais/contrato-primeiro-03-pt.svg" alt="Resultados, em %"></p>
+<p><strong>-52%</strong> suporte · completude <strong>até 92,5%</strong> · custo por documento <strong>-35%</strong></p>
+<p>Erros claros: qual campo, qual regra, o que fazer depois.</p><hr>
+<h2>Checklist</h2><p><img src="../../diagramas-visuais/contrato-primeiro-04-pt.svg" alt="Antes de chamar a API de pronta"></p>
+<ul><li>☐ Semântica escrita — finalidade, unidades, tempo, null vs ausente?</li><li>☐ Todo erro classificado: retry, corrigir ou escalar?</li><li>☐ Seguro repetir, com chave de idempotência?</li><li>☐ Testes de contrato rodando no pipeline do provedor?</li><li>☐ Um parceiro novo integra só com contrato + sandbox?</li></ul>
+<hr>
+<h2>Trade-offs, honestamente</h2>
+<table><thead><tr><th>Contrato primeiro</th><th>Código primeiro</th></tr></thead><tbody><tr><td>mais lento na semana um</td><td>demo mais rápida</td></tr><tr><td>limita refatoração</td><td>livre — até parceiros dependerem de acidentes</td></tr><tr><td>testes para manter</td><td>quebra descoberta em público</td></tr></tbody></table>
+<p>Ajuste o rigor à fronteira.<br>Parceiros e dinheiro: tratamento completo.<br>Chamadas internas, mesmo deploy: schemas e testes, cerimônia leve.</p><hr>
+<h2>O que eu faria diferente hoje</h2><p>Escrever o catálogo de erros antes das respostas de sucesso.</p><p>Caminhos felizes se desenham sozinhos.<br>É nas falhas que o contrato se paga.</p><p>E rascunhar <em>com</em> os engenheiros do parceiro, não para eles.<br>Contrato escrito com o consumidor é adotado.</p><hr>
+<h2>A regra que eu mantenho</h2><blockquote>Uma API é uma promessa.<br>O contrato é a promessa, escrita.</blockquote><hr>
+<h2>Runbook: aplique no seu time</h2>
+<p><strong>Pré-requisitos</strong></p><ul><li>Uma fronteira de integração que importa (parceiro, dinheiro, dados de cliente)</li><li>Um formato de schema aceito pelos dois lados (ex.: OpenAPI)</li><li>Pipelines de CI dos dois lados, ou pelo menos do provedor</li></ul>
+<p><strong>Passos</strong></p><ol><li><strong>Comece pelos eventos de negócio:</strong> o que precisa ser verdade quando funciona?</li><li><strong>Rascunhem a página de contrato juntos:</strong> campos, semântica, erros, idempotência, ordenação.</li><li><strong>Combinem as falhas primeiro:</strong> retries, timeouts, duplicidades, reconciliação.</li><li><strong>Construam contra um mock</strong> gerado dos exemplos do contrato.</li><li><strong>Adicionem testes de contrato</strong> para dinheiro, transições de status e erros.</li><li><strong>Lancem com log de violações:</strong> campos desconhecidos, enums inválidos, chaves duplicadas.</li><li><strong>Versionem às claras:</strong> changelog, prazo de aviso, apoio à migração.</li></ol>
+<p><strong>Verifique se funciona</strong></p><ul><li>Quebre um campo de propósito: o pipeline do provedor fica vermelho antes do deploy</li><li>Repita uma requisição com a mesma chave: um pagamento, não dois</li><li>Um consumidor novo integra com contrato + sandbox, sem precisar de call</li></ul>
+<p><strong>Se der errado — como voltar atrás</strong></p><ul><li>Mudança que quebra foi lançada? Faça rollback do provedor; mantenha a versão antiga viva.</li><li>Publique uma versão corrigida com janela de migração — nunca correção silenciosa de significado.</li><li>Avise os parceiros: o que quebrou, quem é afetado e qual retry é seguro.</li></ul><hr>
+<h2>Referências</h2><ul><li><a href="https://newsletter.systemdesign.one/">Neo Kim — protocolos de API e system design</a></li><li><a href="https://docs.pact.io/">Pact — testes de contrato guiados pelo consumidor</a></li><li><a href="https://spec.openapis.org/oas/latest.html">OpenAPI Specification</a></li></ul>
+<p><em>Referências do tema — a experiência e as conclusões são minhas.</em></p>
+<footer>Thiago Alessandro · Staff Engineer · thiago.alessandro@gmail.com · +55 11 93227-5995</footer>
 </main></body></html>

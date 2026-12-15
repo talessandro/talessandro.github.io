@@ -1,135 +1,91 @@
-<!DOCTYPE html><html lang="en"><head><meta charset="utf-8"><meta http-equiv="Cache-Control" content="no-cache"><meta name="viewport" content="width=device-width, initial-scale=1">
-<title>North-star metric down to cost — Thiago Alessandro</title><meta name="description" content="How to decide where to invest in AI, without opinions.">
-<meta property="og:title" content="North-star metric down to cost"><meta property="og:description" content="How to decide where to invest in AI, without opinions."><meta property="og:image" content="https://talessandro.github.io/img/metrica-norte.webp">
-<style>
-body{margin:0;background:#fff;color:#222;font-family:Georgia,'Times New Roman',serif;line-height:1.75;font-size:19px}
-main{max-width:680px;margin:0 auto;padding:40px 22px 72px}
-.top{display:flex;justify-content:space-between;font-family:-apple-system,BlinkMacSystemFont,sans-serif;font-size:14px;color:#666;border-bottom:1px solid #e6e6e6;padding-bottom:14px;margin-bottom:36px}
+<!DOCTYPE html><html lang="en"><head><meta charset="utf-8"><meta http-equiv="Cache-Control" content="no-cache, no-store, must-revalidate"><meta name="viewport" content="width=device-width, initial-scale=1">
+<title>North-star metric down to cost — Thiago Alessandro</title>
+<meta name="description" content="Start at the business metric, drill down to cost, choose technology last.">
+<meta property="og:type" content="article"><meta property="og:title" content="North-star metric down to cost"><meta property="og:image" content="https://talessandro.github.io/img/metrica-norte.webp">
+<style>body{margin:0;background:#fff;color:#222;font-family:Georgia,serif;line-height:1.75;font-size:19px}
+main{max-width:680px;margin:0 auto;padding:48px 22px 72px}
+.top{display:flex;justify-content:space-between;font-family:-apple-system,sans-serif;font-size:14px;color:#666;border-bottom:1px solid #e6e6e6;padding-bottom:14px;margin-bottom:36px}
 .top a{color:#222;text-decoration:none}
-h1{font-family:-apple-system,BlinkMacSystemFont,sans-serif;font-weight:650;font-size:40px;line-height:1.15;letter-spacing:-.02em;margin:0 0 12px}
-h2{font-family:-apple-system,BlinkMacSystemFont,sans-serif;font-weight:650;font-size:24px;margin:40px 0 12px}
-h3{font-family:-apple-system,BlinkMacSystemFont,sans-serif;font-weight:650;font-size:19px;margin:28px 0 8px}
-.sub{color:#666;font-size:20px;margin:0 0 24px}
-.byline{font-family:-apple-system,sans-serif;font-size:14px;color:#666;margin-bottom:28px}
-p{margin:0 0 20px}img{width:100%;border-radius:6px;margin:8px 0 28px}
-ol,ul{margin:0 0 20px;padding-left:24px}li{margin-bottom:10px}
-code{font-family:ui-monospace,Menlo,monospace;font-size:16px;background:#f5f5f5;padding:2px 6px;border-radius:4px}
-pre{background:#f7f7f7;border:1px solid #e6e6e6;border-radius:6px;padding:16px;overflow:auto;font-size:15px;line-height:1.5}
-blockquote{border-left:3px solid #222;margin:32px 0;padding:2px 0 2px 18px;font-style:italic}
-a{color:#222}
-.post{display:block;text-decoration:none;padding:24px 0;border-bottom:1px solid #e6e6e6}
-.post h2{margin:0 0 6px;font-size:24px}.post p{color:#666;margin:0 0 8px}.meta{font-family:-apple-system,sans-serif;font-size:14px;color:#888}
-.tag{font-family:-apple-system,sans-serif;font-size:12px;font-weight:650;letter-spacing:.08em;text-transform:uppercase;color:#888}
-.profile{border:1px solid #e6e6e6;border-radius:8px;padding:20px;margin:28px 0;cursor:pointer;background:#fff;text-align:left;width:100%;font:inherit}
-.profile:hover{border-color:#bbb}
-.modal{display:none;position:fixed;inset:0;background:rgba(0,0,0,.45);z-index:10}
-.modal-box{background:#fff;max-width:640px;margin:6vh auto;padding:32px;border-radius:10px;max-height:82vh;overflow:auto;font-size:17px}
-.close{float:right;border:0;background:none;font-size:24px;cursor:pointer}
-footer{border-top:1px solid #e6e6e6;margin-top:48px;padding-top:20px;font-family:-apple-system,sans-serif;font-size:14px;color:#666}
-table{border-collapse:collapse;width:100%;font-size:16px;margin:0 0 20px}td,th{border:1px solid #e6e6e6;padding:8px 10px;text-align:left}
-</style></head><body><main>
+h1{font-family:-apple-system,sans-serif;font-weight:650;font-size:40px;line-height:1.15;letter-spacing:-.02em}
+h2{font-family:-apple-system,sans-serif;font-weight:650;font-size:24px;margin:40px 0 12px}
+p{margin:0 0 20px;text-align:justify;text-justify:inter-word}li{text-align:justify}img{width:100%;border-radius:6px;margin:8px 0 28px}
+table{width:100%;border-collapse:collapse;font-family:-apple-system,sans-serif;font-size:15px;margin:20px 0}
+th,td{border-bottom:1px solid #e6e6e6;padding:10px;text-align:left}th{font-weight:650}
+blockquote{border-left:3px solid #222;margin:28px 0;padding:2px 0 2px 18px}
+hr{border:0;border-top:1px solid #e6e6e6;margin:36px 0}
+code{background:#f5f5f5;padding:2px 6px;border-radius:4px;font-size:16px}
+footer{border-top:1px solid #e6e6e6;margin-top:48px;padding-top:20px;font-family:-apple-system,sans-serif;font-size:14px;color:#666}</style></head><body><main>
 <div class="top"><a href="index.html">← Articles</a><span><strong>EN</strong> · <a href="../pt/artigos/metrica-norte.html">PT-BR</a></span></div>
-<div class="tag">Product & business</div><h1>North-star metric down to cost</h1><p class="sub">How to decide where to invest in AI, without opinions.</p>
-<div class="byline">Thiago Alessandro · Staff Engineer · 9 min read</div>
-<img src="../img/metrica-norte.webp" alt="">
-<p><em>How to decide where to invest in AI without opinions: start at the business metric, drill down to cost, and only then choose the technology.</em></p>
-<p>Thiago Alessandro · Staff Engineer · 9 min read</p>
-<p>The meeting starts the way these meetings always start.</p>
-<p>Someone shares a slide with a model name on it. Someone else asks what it costs. Engineering answers with capabilities — context window, accuracy on a benchmark, what the vendor promised. Business asks the only question that matters: &quot;And what does this do for us?&quot;</p>
+<h1>North-star metric down to cost</h1>
+<p><em>Start at the business metric, drill down to cost, and only then choose the technology.</em></p>
+<p><strong>Thiago Alessandro · Staff Engineer · 4 min read</strong></p>
+<p><img src="../img/metrica-norte.webp" alt="Cover"></p>
+<blockquote><strong>TL;DR — Pyramid Principle</strong><br><strong>Conclusion:</strong> decide AI investment from the north-star down to cost — technology last, never first.<br><strong>Why:</strong> 1) without a chain to a business number, every initiative is an opinion contest; 2) the drill-down shows where the hours really go, and often the fix is not AI; 3) in practice: automatic billing 45% → 85%, cost per document -35%, support -52%.</blockquote>
+<hr>
+<p>The meeting starts the usual way.</p>
+<p>A slide with a model name.<br>Engineering talks capabilities.<br>Business asks the only question that matters:</p>
+<blockquote>"And what does this do for us?"</blockquote>
 <p>Silence. Then opinions.</p>
-<p>I have sat in that meeting as an engineering manager, as a staff engineer, and as the person running a squad of AI agents shipping to production every week. The technology changes every quarter. The silence is always the same, and it has the same cause:</p>
 <p>Nobody connected the investment to a metric the business already cares about.</p>
-<p>Without that connection, every AI initiative becomes an opinion contest. Business asks for justification, engineering answers with technology, and nobody can compare two investments against each other — or against doing nothing.</p>
-<p>There is a better way to decide, and it does not start with AI. It starts with the north-star metric and drills down, level by level, until it reaches cost. Only then do you choose where AI fits.</p>
-<h2>The common mistake: starting from the technology</h2>
-<p>The mistake sounds reasonable, which is why it survives: &quot;We should use AI for X. Everyone is using AI for X.&quot;</p>
-<p>Maybe. But &quot;everyone is doing it&quot; is not an investment thesis, and a benchmark score is not a business case. I have seen teams buy capability they never converted into outcome — model integrated, demo applauded, feature launched — and two quarters later nobody could say whether it paid for itself. Not because it failed. Because nobody defined what paying for itself would look like. The opposite mistake is demanding ROI while refusing to state which number should move; finance and engineering talk past each other because the chain was never drawn.</p>
-<p>Here is the principle I use instead:</p>
-<p><strong>Do not present &quot;we used AI.&quot; Present the chain: this cuts cost, which frees capacity, which sustains growth.</strong></p>
-<p>Revenue and ROI justify the investment — but only if the path between the technical metric and the business metric is explicit, level by level, with no hand-waving in the middle.</p>
-<h2>How it works in practice</h2><img src="../diagramas/metrica-norte.svg" alt="Diagram: North-star metric down to cost">
-<p>The method has four moves. None of them mention a model until the last one.</p>
-<h3>1. Start from the north-star, in the business&#x27;s own words</h3>
-<p>Every business already has a number it watches: revenue, growth of the customer base, margin, EBITDA. That is the north-star — not because it is the only thing that matters, but because it is the thing leadership already uses to judge whether the company is winning.</p>
-<p>Say it out loud with the people who own it — if engineering invents its own north-star, the conversation is over before it begins. In a billing operation, it might be the cost of billing itself: what it costs, end to end, to issue correct invoices and collect. In a growth product, active customers. The metric changes; the discipline does not: one number, owned by the business, that your investment claims to move.</p>
-<h3>2. Drill down: what actually moves that number?</h3>
-<p>A north-star is too big to act on directly. So drill down, asking one question repeatedly: what drives this?</p>
-<p>Cost of billing is driven by manual effort per invoice, exception rate, rework, time to issue, team size needed to keep up with volume. Each driver is smaller, more concrete, and closer to something a team can change.</p>
-<p>This is where most AI business cases quietly die, because the drill-down exposes an uncomfortable truth: sometimes the biggest driver is not a technology problem but a process, data-quality, or upstream product problem. Finding that out is not the method failing — that <em>is</em> the method working. You just avoided buying a model to automate a problem you should have deleted.</p>
-<p>Write the chain down. Literally, as a tree:</p>
-<pre>
-north-star: cost of billing
-  driven by: manual hours per invoice
-    driven by: document capture (how invoices arrive)
-    driven by: reading/extraction (what humans transcribe)
-    driven by: exceptions (what needs a human decision)
-  driven by: rework from errors
-  driven by: team capacity vs. volume growth
-</pre>
-<p>If you cannot draw the tree, you do not understand the problem well enough to automate it. Sit with the operation and find where the hours actually go, not where the process diagram says they go.</p>
-<h3>3. State the hypothesis as a chain, with cost at the end</h3>
-<p>Now the hypothesis, and it must be falsifiable:</p>
-<p><em>If we cut the production time of this process, we cut its cost and free capacity, without growing the team.</em></p>
-<p>Notice what that sentence does. It names the lever (production time), the mechanism (cost and capacity), and the constraint (no headcount growth). It can be wrong — maybe cutting time does not cut cost because the bottleneck is elsewhere — and that is exactly what makes it useful. A hypothesis you cannot be wrong about is a slogan.</p>
-<p>Then quantify the current state: manual effort in hours, per step, per period — measured, even roughly, from the operation itself. This baseline is the most underrated artifact in the exercise. Without it, every claim of improvement is storytelling. With it, you compare investments honestly: this one attacks the biggest pile of hours; that one, a visible but small annoyance. Fund the pile.</p>
-<h3>4. Only now: choose where AI fits</h3>
-<p>With the tree, the hypothesis, and the baseline, the technology decision becomes almost boring — which is a compliment.</p>
-<p>In the billing example, the investments chose themselves, each tied to a specific cost drop:</p>
-<ul>
-<li><strong>Document capture through a new channel</strong> — if invoices arrive in a form humans must retype, change how they arrive before automating the retyping.</li>
-<li><strong>LLM reading/extraction</strong> — where documents are genuinely unstructured, a model reads them, with deterministic validation on sensitive fields and a human queue for exceptions.</li>
-<li><strong>Exception automation</strong> — the recurring, rule-like exceptions get automated; the genuinely judgment-based ones stay human, but arrive pre-analyzed.</li>
-</ul>
-<p>Three investments, three technologies — only one is &quot;AI&quot; in the headline sense. That is typical and healthy: starting from cost, the cheapest win is often a channel change or a deleted step, and the model earns its place where unstructured input truly needs it.</p>
-<p>Each investment gets the same treatment: which driver it moves, what it costs to build and run, what the baseline is, and when we will check. If an initiative cannot name its driver, it does not get funded. That single rule kills more bad AI projects than any technical review I know.</p>
-<h3>Step by step: from north-star to a funded decision</h3>
-<ol>
-<li><strong>Name the north-star</strong> with the business owner, in their words. One number.</li>
-<li><strong>Draw the drill-down tree.</strong> What drives it, level by level, until you reach things a team can change.</li>
-<li><strong>Measure the baseline.</strong> Hours, cost, volume, error and exception rates — per step, from the real operation.</li>
-<li><strong>Write the hypothesis as a chain.</strong> Lever → cost/capacity effect → north-star effect, with the constraint stated.</li>
-<li><strong>Rank candidate investments by driver size</strong>, not by novelty. Biggest pile of cost first.</li>
-<li><strong>Choose the technology last</strong>, per step: process change, rules, model, or nothing.</li>
-<li><strong>Fund with a check date.</strong> Baseline, expected movement, and the day you will look. If it did not move, say so and reallocate.</li>
-</ol>
-<p>Step seven builds credibility: &quot;we shipped AI&quot; gets one budget cycle; &quot;cost per operation fell, here is the baseline and what freed capacity produced&quot; keeps you investing.</p>
-<h2>A real case, without the sensitive parts</h2>
-<p>A generic version of a case from building financial products from zero, where the operation and the product grew together.</p>
-<p>The business was growing, and the billing operation grew with it — linearly, headcount following volume. That is the moment every operations leader recognizes: growth that requires proportional hiring is growth with a ceiling, and the ceiling is cost.</p>
-<p>We started from the north-star: the cost of billing. Then the drill-down, with the operation in the room. Manual effort mapped in hours, per process. The picture that emerged was not &quot;we need AI.&quot; It was three distinct piles of hours: documents arriving through channels that forced manual handling; humans reading and transcribing unstructured documents; and a long tail of exceptions, many of them recurring and rule-like.</p>
-<p>Each pile got an investment matched to its nature. Capture moved to a channel that delivered structured input. Extraction went to an LLM, guarded by deterministic validation on the fields where an error is expensive, and an eval comparing models on cost, latency, and accuracy — because the cheapest model that is accurate enough beats the best model you cannot afford to run. Exceptions were split: automatable patterns automated, real judgment routed to humans with context attached.</p>
-<p>Every number pointed back to the north-star. And the freed hours did not evaporate into slack — they went to new products, which is the second half of the chain people forget to close. Cutting cost is only half the story; what the freed capacity <em>produces</em> is the other half, and it is the half leadership actually cares about.</p>
-<p>I never presented that work as &quot;we adopted AI.&quot; I presented: this cuts cost, which frees capacity, which sustains growth without proportional hiring. The technology was in the appendix. The chain was the headline.</p>
+<hr>
+<h2>The common mistake</h2>
+<p>Starting from the technology.</p>
+<blockquote>"We should use AI for this. Everyone is."</blockquote>
+<p>Everyone doing it is not an investment thesis.<br>A benchmark score is not a business case.</p>
+<p>Two quarters later, nobody can say if it paid for itself.<br>Not because it failed.<br>Because nobody defined what paying for itself would look like.</p>
+<p><img src="../diagramas-visuais/metrica-norte-01-cadeia.svg" alt="The chain"></p>
+<p><strong>Do not present "we used AI."<br>Present the chain: this cuts cost, which frees capacity, which sustains growth.</strong></p>
+<hr>
+<h2>How it works in practice</h2>
+<p>Four moves. None mention a model until the last.</p>
+<p><strong>1. Name the north-star, in the business's words.</strong> Revenue, margin, active customers, cost of billing. One number, owned by the business. If engineering invents its own, the conversation is over.</p>
+<p><strong>2. Drill down.</strong> What drives that number? Ask again. And again. Until you reach things a team can change.</p>
+<p><img src="../diagramas-visuais/metrica-norte-02-arvore.svg" alt="Drill-down tree"></p>
+<p>Sometimes the biggest driver is process or data quality, not technology. Finding that out is the method working. You just avoided buying a model to automate a problem you should have deleted.</p>
+<p><strong>3. Hypothesis as a chain, baseline measured.</strong> "If we cut production time, we cut cost and free capacity, without growing the team." It can be wrong — that is what makes it useful. Measure today's hours and cost, even roughly. Without a baseline, improvement is storytelling.</p>
+<p><strong>4. Only now, choose where AI fits.</strong> Per step: process change, rules, model, or nothing. If an initiative cannot name its driver, it does not get funded.</p>
+<hr>
+<h2>From north-star to funded, step by step</h2>
+<ol><li><strong>Name</strong> the north-star with its business owner</li><li><strong>Draw</strong> the drill-down tree, level by level</li><li><strong>Measure</strong> the baseline: hours, cost, volume, errors</li><li><strong>Write</strong> the hypothesis so it could be wrong</li><li><strong>Rank</strong> investments by driver size, not novelty</li><li><strong>Choose</strong> the technology last, per step</li><li><strong>Fund</strong> with a check date — and a destination for freed capacity</li></ol>
+<p>"We shipped AI" gets one budget cycle.<br>"Cost fell, here is the baseline" keeps you investing.</p>
+<hr>
+<h2>Practical situations</h2>
+<p><strong>Situation 1 — billing grows, headcount follows.</strong> Volume up, hiring up in proportion. Growth with a ceiling. The drill-down showed three piles of hours: documents arriving in channels that forced manual handling, humans transcribing unstructured documents, and recurring exceptions. Three piles, three different investments — only one was AI in the headline sense.</p>
+<p><strong>Situation 2 — the cheapest win is not a model.</strong> Invoices arrived in a form humans had to retype. Changing how they arrive beat automating the retyping. Starting from cost, the channel change came first; the model earned its place where input was genuinely unstructured.</p>
+<p><strong>Situation 3 — exceptions split in two.</strong> Recurring, rule-like exceptions were automated. Real judgment stayed human, but arrived pre-analyzed with context. Same team, more volume, no proportional hiring.</p>
+<hr>
+<h2>What the chain produced</h2>
+<p><img src="../diagramas-visuais/metrica-norte-03-resultados.svg" alt="Results in %"></p>
+<p><strong>45% → 85%</strong> automatic billing · <strong>-35%</strong> cost per document · <strong>-52%</strong> support demand · extraction completeness up to <strong>92.5%</strong></p>
+<p>Freed hours did not evaporate.<br>They went to new products.</p>
+<p>Cutting cost is half the story.<br>What freed capacity produces is the half leadership cares about.</p>
+<hr>
+<h2>Before you fund an AI initiative</h2>
+<p><img src="../diagramas-visuais/metrica-norte-04-checklist.svg" alt="Checklist"></p>
+<ul><li>☐ Which north-star — and who owns that number?</li><li>☐ Is the drill-down chain drawn, not implied?</li><li>☐ What is the baseline: hours, cost, volume, errors?</li><li>☐ Can the hypothesis be wrong?</li><li>☐ Why AI — what did process, rules or deletion not solve?</li><li>☐ When do we check, and where does freed capacity go?</li></ul>
+<p>If question two has no drawing, you are not ready to discuss models. Go sit with the operation.</p>
+<hr>
 <h2>Trade-offs, honestly</h2>
-<p><strong>The drill-down takes time before anything ships.</strong> Mapping hours and baselines feels slow next to a demo. But it is the difference between investing and gambling, and it is measured in days, not quarters. Skip it and you will spend far longer defending a result you cannot prove.</p>
-<p><strong>Cost is a lens, not the whole truth.</strong> Optimizing only for cost can damage quality, customer experience, or risk — an extraction that is cheap and wrong is expensive in rework and trust. That is why cost per operation must travel with a quality metric: accuracy, exception rate, completeness. Cheap and correct, or it does not count.</p>
-<p><strong>Baselines will be imperfect.</strong> Operations data is messy; hours are estimated; volumes shift. Use ranges, state assumptions, and improve measurement as you go. An honest approximate baseline beats a precise invented one — and beats no baseline by a mile.</p>
-<p><strong>Not everything drills down to cost.</strong> Revenue, retention, or strategic bets forced into a cost frame get distorted. The method still applies, but the chain ends at the metric that matters for that bet. Know which kind you are making.</p>
-<p><strong>Freed capacity needs a destination.</strong> If you cut hours and nobody decides what those hours now produce, the savings quietly refill with low-value work and the north-star does not move. Decide the destination when you fund the investment, not after.</p>
-<h2>A checklist before you fund an AI initiative</h2>
-<ol>
-<li><strong>Which north-star</strong> does this move, and who in the business owns that number?</li>
-<li><strong>What is the drill-down chain</strong> from that metric to the step you are changing — drawn, not implied?</li>
-<li><strong>What is the baseline</strong> today: hours, cost per operation, volume, error rate?</li>
-<li><strong>What is the hypothesis</strong>, stated so it could be wrong?</li>
-<li><strong>Why AI for this step</strong> — and what did process change, rules, or deletion fail to solve?</li>
-<li><strong>When will we check</strong>, and what happens to the freed capacity?</li>
-</ol>
-<p>If question two has no drawing, you are not ready to discuss models. You are ready to go sit with the operation.</p>
-<h2>What I would do differently today</h2>
-<p>First, I would baseline earlier and more crudely. Early in my career I waited for clean data; now I would rather have a rough, honest map of where hours go this week than a precise one next quarter. Decisions improve with any real baseline and stall without one.</p>
-<p>Second, I would involve the operation as co-authors, not informants. The people who do the work know where the exceptions hide and which &quot;automations&quot; will create new manual work downstream. Leading leaders taught me the same lesson in another form: the people closest to the problem see the drivers first. The drill-down is better — and adoption is real — when they help draw it.</p>
-<p>Third, I would report the chain on a fixed cadence, including misses. An investment that did not move its driver is information, not embarrassment — if you say it out loud and reallocate. Credibility for the next bet comes from honesty about the last one.</p>
+<table><thead><tr><th>Drill down first</th><th>Start from technology</th></tr></thead><tbody><tr><td>days of mapping before shipping</td><td>demo this week</td></tr><tr><td>baseline may be rough, stated as ranges</td><td>result nobody can prove</td></tr><tr><td>cost lens needs a quality metric beside it</td><td>capability bought, outcome unknown</td></tr></tbody></table>
+<p>Cheap and wrong is expensive in rework.<br>Cost travels with quality, or it does not count.</p>
+<hr>
 <h2>The rule I keep</h2>
-<p>Start at the north-star. Drill down to cost. State the hypothesis as a chain. Choose the technology last.</p>
-<p>That is what I present to a board: not the technology, but the chain between cost, capacity, and growth.</p>
-<blockquote>If you cannot draw the path from the model to the metric, you are not investing. You are hoping.</blockquote>
+<p>Start at the north-star. Drill down to cost.<br>State the hypothesis as a chain. Choose technology last.</p>
+<blockquote>If you cannot draw the path from the model to the metric,<br>you are not investing. You are hoping.</blockquote>
+<hr>
+<h2>Runbook: apply this in your team</h2>
+<p><strong>Prerequisites</strong></p>
+<ul><li>One north-star metric with a named business owner</li><li>Access to the operation: real hours, volumes, exception rates</li><li>One process to drill down, end to end</li><li>Agreement on a check date before funding</li></ul>
+<p><strong>Steps</strong></p>
+<ol><li><strong>Name the north-star</strong> together, in the business's words.</li><li><strong>Draw the tree:</strong> what drives it, until steps a team can change.</li><li><strong>Baseline it:</strong> hours and cost per step, from the real operation.</li><li><strong>Write the hypothesis</strong> as lever → cost/capacity → north-star.</li><li><strong>Rank by pile size:</strong> biggest cost first, novelty last.</li><li><strong>Pick technology per step</strong> and fund with baseline + check date.</li></ol>
+<p><strong>Verify it works</strong></p>
+<ul><li>On the check date, compare driver and north-star against baseline</li><li>Report misses out loud and reallocate — that builds credibility</li><li>Confirm freed capacity went to its agreed destination</li></ul>
+<p><strong>If it goes wrong — rollback</strong></p>
+<ul><li>If the driver did not move, stop funding that step; keep the baseline</li><li>Re-drill: the bottleneck may be upstream, not where you invested</li><li>Never defend the model pick — defend the chain, or change it</li><li>If quality dropped, cost savings do not count: restore quality first</li></ul>
+<hr>
 <h2>References</h2>
-<ul>
-<li><a href="https://www.lennysnewsletter.com">Lenny&#x27;s Newsletter — product metrics and growth</a></li>
-<li><a href="https://jeffgothelf.com">Jeff Gothelf — Lean UX / Sense &amp; Respond</a></li>
-<li><a href="https://cutlefish.substack.com">John Cutler — The Beautiful Mess</a></li>
-</ul>
+<ul><li><a href="https://www.lennysnewsletter.com">Lenny's Newsletter — product metrics and growth</a></li><li><a href="https://jeffgothelf.com">Jeff Gothelf — Lean UX / Sense &amp; Respond</a></li><li><a href="https://cutlefish.substack.com">John Cutler — The Beautiful Mess</a></li></ul>
 <p><em>Topic references — the experience and conclusions are mine.</em></p>
-<footer>Thiago Alessandro · Staff Engineer · <a href="mailto:thiago.alessandro@gmail.com">thiago.alessandro@gmail.com</a> · +55 11 93227-5995</footer>
+
+<footer>Thiago Alessandro · Staff Engineer · thiago.alessandro@gmail.com · +55 11 93227-5995</footer>
 </main></body></html>
