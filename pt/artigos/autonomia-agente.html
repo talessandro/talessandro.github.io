@@ -29,7 +29,7 @@ footer{border-top:1px solid #e6e6e6;margin-top:48px;padding-top:20px;font-family
 <hr>
 <h2>O erro comum</h2>
 <p>Um nível geral:</p>
-<blockquote>&quot;The agent is autonomous.&quot;</blockquote>
+<blockquote>&quot;O agente é autônomo.&quot;</blockquote>
 <p>Ler, rascunhar, escrever e mergear tratados como a mesma ação.</p>
 <p>Não são.</p>
 <p><img src="../../diagramas-visuais/03-custo-do-erro.svg" alt="Cost of error"></p>
@@ -40,28 +40,28 @@ footer{border-top:1px solid #e6e6e6;margin-top:48px;padding-top:20px;font-family
 <p>Entrada limpa. Caminho feliz. Nenhum parceiro mudando um campo às 2h da manhã.</p>
 <p>Então o time concede autonomia baseado na demo —<br>e a produção cobra a diferença.</p>
 <p>Aprendi a fazer outra pergunta:</p>
-<p>Not &quot;how smart is the model?&quot;<br>But &quot;what is the worst thing this agent can do alone?&quot;</p>
+<p>Não &quot;o quão inteligente é o modelo?&quot;<br>Mas &quot;qual é a pior coisa que esse agente pode fazer sozinho?&quot;</p>
 <p>Se a resposta assusta, o limite está errado.<br>Corrija o limite. Depois entregue.</p>
 <h2>Como funciona na prática</h2>
 <p>Cada agente ganha um limite.<br>Escrito em uma frase.</p>
 <p><img src="../../diagramas-visuais/01-limites-agentes.svg" alt="3 agents, 3 limits"></p>
-<table><thead><tr><th>Agent</th><th>Can</th><th>Cannot</th></tr></thead><tbody><tr><td>Incident</td><td>read logs, propose diagnosis</td><td>act alone</td></tr><tr><td>Error-analysis</td><td>open draft PR</td><td>merge</td></tr><tr><td>Quality gate</td><td>evaluate, report</td><td>write anything</td></tr></tbody></table>
+<table><thead><tr><th>Agente</th><th>Pode</th><th>Não pode</th></tr></thead><tbody><tr><td>Incidentes</td><td>ler logs, propor diagnóstico</td><td>agir sozinho</td></tr><tr><td>Análise de erros</td><td>abrir PR em rascunho</td><td>mergear</td></tr><tr><td>Gate de qualidade</td><td>avaliar, reportar</td><td>escrever qualquer coisa</td></tr></tbody></table>
 <hr>
 <h2>O limite não é um prompt</h2>
-<p>&quot;Please don&#x27;t merge&quot; não é um controle.</p>
+<p>&quot;Por favor, não mergeie&quot; não é um controle.</p>
 <p>O limite vive no acesso:</p>
 <ul><li>token de menor privilégio</li><li>proteção de branch</li><li>revisão humana obrigatória</li><li>confirmação antes de qualquer escrita</li></ul>
 <p>Se o agente <strong>pode</strong> mergear, um dia ele vai.</p>
 <hr>
 <h2>Um PR de agente, passo a passo</h2>
 <p><img src="../../diagramas-visuais/02-fluxo-pr-agente.svg" alt="Agent PR flow"></p>
-<ol><li><strong>Spec</strong> — humano define o problema</li><li><strong>Draft PR</strong> — agente escreve</li><li><strong>Testes</strong> — guardrail determinístico</li><li><strong>Review</strong> — humano decide</li><li><strong>Merge</strong> — só humano</li></ol>
+<ol><li><strong>Spec</strong> — humano define o problema</li><li><strong>Draft PR</strong> — agente escreve</li><li><strong>Testes</strong> — guardrail determinístico</li><li><strong>Revisão</strong> — humano decide</li><li><strong>Merge</strong> — só humano</li></ol>
 <p>O agente para no passo 2.<br>Tudo depois é guardrail.</p>
 <hr>
 <h2>Situações práticas</h2>
-<p><strong>Situation 1 — the green PR that should not merge.</strong> An agent fixes a billing rounding bug. Tests pass. The diff also changes a discount rule nobody asked for. Because the agent can only open a draft PR, a human catches the extra change in review, asks for it to be split, and merges only the fix. The limit turned a silent business change into a two-minute conversation.</p>
-<p><strong>Situation 2 — the 2 a.m. alert.</strong> Error rate climbs after a partner changes a field format. The incident agent reads logs, attaches evidence and proposes a diagnosis, but takes no action. A human confirms, the agent drafts the fix with a contract test, and the human merges. Diagnosis in minutes, decision still human.</p>
-<p><strong>Situation 3 — the helpful gate that writes nothing.</strong> A quality gate flags a service drifting from the standard and reports it. It does not &quot;fix&quot; code on its own. The team decides whether the standard or the service is wrong — that judgment is the work.</p>
+<p><strong>Situação 1 — o PR verde que não devia mergear.</strong> Um agente corrige um bug de arredondamento no faturamento. Os testes passam. O diff também muda uma regra de desconto que ninguém pediu. Como o agente só pode abrir PR em rascunho, um humano pega a mudança extra na revisão, pede para separar e mergeia só a correção. O limite transformou uma mudança silenciosa de negócio em uma conversa de dois minutos.</p>
+<p><strong>Situação 2 — o alerta das 2h da manhã.</strong> A taxa de erro sobe depois que um parceiro muda o formato de um campo. O agente de incidentes lê os logs, anexa evidências e propõe um diagnóstico, mas não toma nenhuma ação. Um humano confirma, o agente rascunha a correção com teste de contrato e o humano mergeia. Diagnóstico em minutos, decisão ainda humana.</p>
+<p><strong>Situação 3 — o gate prestativo que não escreve nada.</strong> Um gate de qualidade sinaliza um serviço fora do padrão e reporta. Ele não &quot;corrige&quot; o código sozinho. O time decide se o padrão ou o serviço está errado — esse julgamento é o trabalho.</p>
 <hr>
 <h2>Isso nos atrasou?</h2>
 <p>Não. O contrário.</p>
@@ -84,14 +84,14 @@ footer{border-top:1px solid #e6e6e6;margin-top:48px;padding-top:20px;font-family
 <p>Essa divisão é o produto.</p>
 <hr>
 <h2>Trade-offs, honestamente</h2>
-<table><thead><tr><th>More autonomy</th><th>Less autonomy</th></tr></thead><tbody><tr><td>faster on routine work</td><td>safer on irreversible work</td></tr><tr><td>fewer human queues</td><td>human stays in the loop</td></tr><tr><td>risk: silent wrong merge</td><td>risk: review bottleneck</td></tr></tbody></table>
+<table><thead><tr><th>Mais autonomia</th><th>Menos autonomia</th></tr></thead><tbody><tr><td>mais rápido no trabalho rotineiro</td><td>mais seguro no trabalho irreversível</td></tr><tr><td>menos filas humanas</td><td>humano continua no circuito</td></tr><tr><td>risco: merge errado silencioso</td><td>risco: gargalo de revisão</td></tr></tbody></table>
 <p>Minha divisão:</p>
 <p><strong>Rotina e reversível</strong> → agente rascunha, humano aprova rápido.<br><strong>Irreversível ou mexe com dinheiro</strong> → humano confirma antes de qualquer escrita.</p>
 <p>Autonomia segue a reversibilidade.<br>Não a confiança do modelo.</p>
 <hr>
 <h2>O que eu faria diferente hoje</h2>
 <p>Comece pelo contrato, não pelo agente.</p>
-<p>Escreva <code>can / cannot / human</code> primeiro.<br>Depois escolha o modelo.<br>Depois escreva o prompt.</p>
+<p>Escreva <code>pode / não pode / humano</code> primeiro.<br>Depois escolha o modelo.<br>Depois escreva o prompt.</p>
 <p>A maioria dos times faz ao contrário —<br>e descobre o limite durante o incidente.</p>
 <hr>
 <h2>A regra que eu mantenho</h2>
@@ -99,17 +99,17 @@ footer{border-top:1px solid #e6e6e6;margin-top:48px;padding-top:20px;font-family
 <blockquote>Autonomia não é confiança no modelo.<br>É um limite que uma pessoa desenhou.</blockquote>
 <hr>
 <h2>Runbook: aplique no seu time</h2>
-<p><strong>Prerequisites</strong></p>
-<ul><li>One agent, one job, one owner</li><li>Repo with proteção de branch and revisão humana obrigatória</li><li>Separate token/identity for the agent (least privilege)</li><li>Tests that run on every PR, without human help</li></ul>
-<p><strong>Steps</strong></p>
-<ol><li><strong>Write the contract first:</strong> <code>can / cannot / human</code> in one sentence per agent.</li><li><strong>Enforce it in access:</strong> token scope, proteção de branch, no merge permission for the agent.</li><li><strong>Start read-only:</strong> let it read and report for one week. Measure precision before any write.</li><li><strong>Allow drafts:</strong> draft PRs only, human reviews and merges.</li><li><strong>Add confirmation gates:</strong> any write to production, money or customer data needs a human yes.</li><li><strong>Log everything:</strong> what it read, proposed, and who approved — audit trail by default.</li></ol>
-<p><strong>Verify it works</strong></p>
-<ul><li>Try to make the agent merge: it must fail by permission, not by politeness</li><li>Check one full cycle: spec → draft → tests → review → human merge</li><li>Track incidentes, MTTR and review time weekly, in %</li></ul>
-<p><strong>If it goes wrong — rollback</strong></p>
-<ul><li>Revoke the agent token first. That stops writes immediately.</li><li>Revert the merged PR; keep the draft and logs for the postmortem.</li><li>Drop the agent one level: write → draft → read-only, until the cause is fixed.</li><li>Fix the contract or the access — never just &quot;improve the prompt&quot; and retry.</li></ul>
+<p><strong>Pré-requisitos</strong></p>
+<ul><li>Um agente, um trabalho, um responsável</li><li>Repositório com proteção de branch e revisão humana obrigatória</li><li>Token/identidade separado para o agente (menor privilégio)</li><li>Testes que rodam em todo PR, sem ajuda humana</li></ul>
+<p><strong>Passos</strong></p>
+<ol><li><strong>Escreva o contrato primeiro:</strong> <code>pode / não pode / humano</code> em uma frase por agente.</li><li><strong>Imponha pelo acesso:</strong> escopo do token, proteção de branch, sem permissão de merge para o agente.</li><li><strong>Comece só lendo:</strong> deixe ler e reportar por uma semana. Meça a precisão antes de qualquer escrita.</li><li><strong>Permita rascunhos:</strong> só PRs em rascunho, humano revisa e mergeia.</li><li><strong>Adicione confirmações:</strong> qualquer escrita em produção, dinheiro ou dados de cliente precisa de um sim humano.</li><li><strong>Registre tudo:</strong> o que leu, o que propôs e quem aprovou — trilha de auditoria por padrão.</li></ol>
+<p><strong>Verifique se funciona</strong></p>
+<ul><li>Tente fazer o agente mergear: tem que falhar por permissão, não por educação</li><li>Confira um ciclo completo: spec → rascunho → testes → revisão → merge humano</li><li>Acompanhe incidentes, MTTR e tempo de revisão toda semana, em %</li></ul>
+<p><strong>Se der errado — como voltar atrás</strong></p>
+<ul><li>Revogue o token do agente primeiro. Isso para as escritas na hora.</li><li>Reverta o PR mergeado; guarde o rascunho e os logs para o postmortem.</li><li>Rebaixe o agente um nível: escrita → rascunho → só leitura, até a causa ser corrigida.</li><li>Corrija o contrato ou o acesso — nunca só &quot;melhore o prompt&quot; e tente de novo.</li></ul>
 <hr>
 <h2>Referências</h2>
-<ul><li><a href="https://mauricioaniche.com/conteudo">Maurício Aniche — Agente Zero / quality in the age of coding agents</a></li><li><a href="https://owasp.org/www-project-top-10-for-large-language-model-applications/">OWASP — Top 10 for LLM Applications</a></li><li><a href="https://www.nist.gov/itl/ai-risk-management-framework">NIST — AI Risk Management Framework</a></li></ul>
+<ul><li><a href="https://mauricioaniche.com/conteudo">Maurício Aniche — Agente Zero / qualidade na era dos agentes de código</a></li><li><a href="https://owasp.org/www-project-top-10-for-large-language-model-applications/">OWASP — Top 10 for LLM Applications</a></li><li><a href="https://www.nist.gov/itl/ai-risk-management-framework">NIST — AI Risk Management Framework</a></li></ul>
 <p><em>Referências do tema — a experiência e as conclusões são minhas.</em></p>
 <footer>Thiago Alessandro · Staff Engineer · thiago.alessandro@gmail.com · +55 11 93227-5995</footer>
 </main></body></html>
