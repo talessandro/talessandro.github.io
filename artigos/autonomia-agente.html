@@ -8,7 +8,7 @@ main{max-width:680px;margin:0 auto;padding:48px 22px 72px}
 .top a{color:#222;text-decoration:none}
 h1{font-family:-apple-system,sans-serif;font-weight:650;font-size:40px;line-height:1.15;letter-spacing:-.02em}
 h2{font-family:-apple-system,sans-serif;font-weight:650;font-size:24px;margin:40px 0 12px}
-p{margin:0 0 20px}img{width:100%;border-radius:6px;margin:8px 0 28px}
+p{margin:0 0 20px;text-align:justify;text-justify:inter-word}li{text-align:justify}img{width:100%;border-radius:6px;margin:8px 0 28px}
 table{width:100%;border-collapse:collapse;font-family:-apple-system,sans-serif;font-size:15px;margin:20px 0}
 th,td{border-bottom:1px solid #e6e6e6;padding:10px;text-align:left}th{font-weight:650}
 blockquote{border-left:3px solid #222;margin:28px 0;padding:2px 0 2px 18px}
@@ -20,7 +20,7 @@ footer{border-top:1px solid #e6e6e6;margin-top:48px;padding-top:20px;font-family
 <p><em>A person decides what an agent may write.</em></p>
 <p><strong>Thiago Alessandro · Staff Engineer · 4 min read</strong></p>
 <p><img src="../img/autonomia-agente.webp" alt="Cover"></p>
-<blockquote><strong>TL;DR</strong><br>Autonomy is not a level. It is a limit per agent.<br>Read, draft, write and merge have different costs of error.<br>Enforce the limit with access, not with a prompt.</blockquote>
+<blockquote><strong>TL;DR — Pyramid Principle</strong><br><strong>Conclusion:</strong> define autonomy per agent, enforced by access — never as one general level.<br><strong>Why:</strong> 1) read, draft, write and merge have different costs of error; 2) a prompt is not a control, least-privilege access is; 3) in practice it shipped weekly with -95% incidents and -94% MTTR P1.</blockquote>
 <hr>
 <p>A PR lands in your queue.</p>
 <p>Author: an agent.<br>Diff: billing logic.<br>Tests: green.<br>Description: beautiful.</p>
@@ -58,6 +58,11 @@ footer{border-top:1px solid #e6e6e6;margin-top:48px;padding-top:20px;font-family
 <ol><li><strong>Spec</strong> — human defines the problem</li><li><strong>Draft PR</strong> — agent writes</li><li><strong>Tests</strong> — deterministic guardrail</li><li><strong>Review</strong> — human decides</li><li><strong>Merge</strong> — human only</li></ol>
 <p>The agent stops at step 2.<br>Everything after is guardrail.</p>
 <hr>
+<h2>Practical situations</h2>
+<p><strong>Situation 1 — the green PR that should not merge.</strong> An agent fixes a billing rounding bug. Tests pass. The diff also changes a discount rule nobody asked for. Because the agent can only open a draft PR, a human catches the extra change in review, asks for it to be split, and merges only the fix. The limit turned a silent business change into a two-minute conversation.</p>
+<p><strong>Situation 2 — the 2 a.m. alert.</strong> Error rate climbs after a partner changes a field format. The incident agent reads logs, attaches evidence and proposes a diagnosis, but takes no action. A human confirms, the agent drafts the fix with a contract test, and the human merges. Diagnosis in minutes, decision still human.</p>
+<p><strong>Situation 3 — the helpful gate that writes nothing.</strong> A quality gate flags a service drifting from the standard and reports it. It does not &quot;fix&quot; code on its own. The team decides whether the standard or the service is wrong — that judgment is the work.</p>
+<hr>
 <h2>Did it slow us down?</h2>
 <p>No. The opposite.</p>
 <p><img src="../diagramas-visuais/05-resultados.svg" alt="Results in %"></p>
@@ -92,6 +97,16 @@ footer{border-top:1px solid #e6e6e6;margin-top:48px;padding-top:20px;font-family
 <h2>The rule I keep</h2>
 <p>Define what each agent may read, draft, write, and never do.</p>
 <blockquote>Autonomy is not trust in the model.<br>It is a boundary a person designed.</blockquote>
+<hr>
+<h2>Runbook: apply this in your team</h2>
+<p><strong>Prerequisites</strong></p>
+<ul><li>One agent, one job, one owner</li><li>Repo with branch protection and required human review</li><li>Separate token/identity for the agent (least privilege)</li><li>Tests that run on every PR, without human help</li></ul>
+<p><strong>Steps</strong></p>
+<ol><li><strong>Write the contract first:</strong> <code>can / cannot / human</code> in one sentence per agent.</li><li><strong>Enforce it in access:</strong> token scope, branch protection, no merge permission for the agent.</li><li><strong>Start read-only:</strong> let it read and report for one week. Measure precision before any write.</li><li><strong>Allow drafts:</strong> draft PRs only, human reviews and merges.</li><li><strong>Add confirmation gates:</strong> any write to production, money or customer data needs a human yes.</li><li><strong>Log everything:</strong> what it read, proposed, and who approved — audit trail by default.</li></ol>
+<p><strong>Verify it works</strong></p>
+<ul><li>Try to make the agent merge: it must fail by permission, not by politeness</li><li>Check one full cycle: spec → draft → tests → review → human merge</li><li>Track incidents, MTTR and review time weekly, in %</li></ul>
+<p><strong>If it goes wrong — rollback</strong></p>
+<ul><li>Revoke the agent token first. That stops writes immediately.</li><li>Revert the merged PR; keep the draft and logs for the postmortem.</li><li>Drop the agent one level: write → draft → read-only, until the cause is fixed.</li><li>Fix the contract or the access — never just &quot;improve the prompt&quot; and retry.</li></ul>
 <hr>
 <h2>References</h2>
 <ul><li><a href="https://mauricioaniche.com/conteudo">Maurício Aniche — Agente Zero / quality in the age of coding agents</a></li><li><a href="https://owasp.org/www-project-top-10-for-large-language-model-applications/">OWASP — Top 10 for LLM Applications</a></li><li><a href="https://www.nist.gov/itl/ai-risk-management-framework">NIST — AI Risk Management Framework</a></li></ul>
