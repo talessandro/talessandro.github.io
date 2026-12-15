@@ -246,12 +246,12 @@ img{max-width:100%}
 <div class="kicker">How I work</div>
 <h2>Principles that became articles</h2>
 <div class="prins">
-<div><b><a href="artigos/guardrail.html" style="color:inherit;text-decoration:none">The guardrail is the rule, not the AI</a></b><span>Autonomy with a written limit and a human confirming writes.</span></div>
-<div><b><a href="artigos/metrica-norte.html" style="color:inherit;text-decoration:none">North-star metric down to cost</a></b><span>If it doesn't connect to revenue or cost, it's vanity.</span></div>
-<div><b><a href="artigos/autonomia-agente.html" style="color:inherit;text-decoration:none">Agent autonomy is defined per agent</a></b><span>Can, cannot, human confirms — before coding.</span></div>
-<div><b><a href="artigos/sem-heroi.html" style="color:inherit;text-decoration:none">If it only works with you, it's not a model</a></b><span>Team owns end to end, consultative management.</span></div>
-<div><b><a href="artigos/arquitetura-escrita.html" style="color:inherit;text-decoration:none">Architecture is a written decision</a></b><span>RFC/ADR, contract first, measured waves.</span></div>
-<div><b><a href="artigos/eval-antes.html" style="color:inherit;text-decoration:none">Eval before scaling a model</a></b><span>Cost, latency and accuracy decide — not hype.</span></div>
+<div><b><a href="artigos/guardrail.html" style="color:inherit;text-decoration:underline;text-underline-offset:3px">The guardrail is the rule, not the AI</a></b><span>Autonomy with a written limit and a human confirming writes.</span></div>
+<div><b><a href="artigos/metrica-norte.html" style="color:inherit;text-decoration:underline;text-underline-offset:3px">North-star metric down to cost</a></b><span>If it doesn't connect to revenue or cost, it's vanity.</span></div>
+<div><b><a href="artigos/autonomia-agente.html" style="color:inherit;text-decoration:underline;text-underline-offset:3px">Agent autonomy is defined per agent</a></b><span>Can, cannot, human confirms — before coding.</span></div>
+<div><b><a href="artigos/sem-heroi.html" style="color:inherit;text-decoration:underline;text-underline-offset:3px">If it only works with you, it's not a model</a></b><span>Team owns end to end, consultative management.</span></div>
+<div><b><a href="artigos/arquitetura-escrita.html" style="color:inherit;text-decoration:underline;text-underline-offset:3px">Architecture is a written decision</a></b><span>RFC/ADR, contract first, measured waves.</span></div>
+<div><b><a href="artigos/eval-antes.html" style="color:inherit;text-decoration:underline;text-underline-offset:3px">Eval before scaling a model</a></b><span>Cost, latency and accuracy decide — not hype.</span></div>
 </div>
 </section>
 
@@ -280,7 +280,7 @@ img{max-width:100%}
 var ARTLBL='Related article →';
 var RESULTS=[
 ["~-95%","incidents"],["~-90%","P1 resolution time"],
-["+80%+","throughput"],["~-50%","lead time"],
+["80%+","throughput"],["~-50%","lead time"],
 ["~90%","LLM extraction completeness"],["-35%","extraction cost"],
 ["+30%","conversational channel conversion"],["-80%","legacy cost"],
 ["-90%","bugs and incidents in rollout"],["-50%","fraud in digital banking"],
@@ -314,7 +314,7 @@ lid:{t:"Leadership — people, flow and scale",
  "Distributed-generation team built from zero; redesigned hiring process, with offers converting.",
  "Hiring at scale in retail, with low turnover and months with no departures.",
  "AI operating model adopted by the whole prodtech team (devs and PMs), including people who did not report to him."],
- chips:[["throughput","+80%+"],["lead time","~-50%"],["bug cycle time","~-50%"],["rollout bugs","-90%"]]}
+ chips:[["throughput","80%+"],["lead time","~-50%"],["bug cycle time","~-50%"],["rollout bugs","-90%"]]}
 };
 document.getElementById('panels').innerHTML=Object.keys(FRENTES).map(function(k,i){
  var f=FRENTES[k];
@@ -339,13 +339,13 @@ var CASES=[
  l:"Models are chosen by eval, not by hype.",a:"eval-antes"},
 {f:"tec",t:"Agent squad in production",s:"Energy · AI-native operating model",big:"weekly",
  p:"Ship new product with a lean team, without losing quality or control.",
- d:"Agent autonomy is defined per agent (pode / não pode / humano confirma), testes como guardrail e merge sempre humano.",
+ d:"Agent autonomy is defined per agent (can / cannot / human confirms), tests as a guardrail and always a human merge.",
  r:"<b>Weekly</b> deliveries, from discovery to production. The operating model was adopted by the whole prodtech team, devs and PMs.",
  l:"The guardrail is the rule, not the AI.",a:"autonomia-agente"},
 {f:"lid",t:"Getting out of reactive operations",s:"Retail · flow and reliability",big:"~-95%",
  p:"High incident volume and P1s taking far too long to resolve. The team only put out fires.",
  d:"Triage, observability, WIP limits and flow before speed — nobody was asked to run faster.",
- r:"Incidents <b>~-95%</b>, P1 resolution time <b>~-90%</b>, support <b>-50%</b>, throughput <b>+80%+</b> and lead time <b>~-50%</b>.",
+ r:"Incidents <b>~-95%</b>, P1 resolution time <b>~-90%</b>, support <b>-50%</b>, throughput <b>80%+</b> and lead time <b>~-50%</b>.",
  l:"I didn't ask anyone to run faster. I removed the work that shouldn't exist.",a:"fluxo"},
 {f:"prod",t:"0-to-1 products in energy",s:"Energy · new product fronts",big:"almost 2x",
  p:"Revenue and retention depended on manual operations, with delinquency pressuring the business.",
@@ -386,7 +386,7 @@ var CASES=[
 function renderCases(f){
  document.getElementById('caseList').innerHTML=CASES.map(function(c,i){
   if(f!=='all'&&c.f!==f)return '';
-  return '<div class="case" id="case-'+i+'"><button aria-expanded="false"><span class="num">0'+(i+1)+'</span>'
+  return '<div class="case" id="case-'+i+'"><button aria-expanded="false"><span class="num">'+String(i+1).padStart(2,'0')+'</span>'
   +'<span class="tt"><b>'+c.t+'</b><span>'+c.s+'</span></span><span class="big">'+c.big+'</span><span class="chev">▾</span></button>'
   +'<div class="body"><p><b class="lbl">Problem.</b> '+c.p+'</p><p><b class="lbl">Decision.</b> '+c.d+'</p>'
   +'<p><b class="lbl">Result.</b> '+c.r+'</p><p class="learn">“'+c.l+'”</p>'
@@ -432,7 +432,7 @@ var SKILLS=[
 ];
 document.getElementById('skillList').innerHTML=SKILLS.map(function(s){
  return '<div class="skill"><h3>'+s[0]+'</h3><p>'+s[1]+'</p><div class="proof">Proved in: '
- +s[2].map(function(i){return '<button onclick="openCase('+i+')">case 0'+(i+1)+'</button>'}).join(' · ')+'</div></div>'}).join('');
+ +s[2].map(function(i){return '<button onclick="openCase('+i+')">case '+String(i+1).padStart(2,'0')+'</button>'}).join(' · ')+'</div></div>'}).join('');
 
 var ov=document.getElementById('overlay');
 document.getElementById('openModal').onclick=function(){ov.classList.add('on')};
