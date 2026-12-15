@@ -1,5 +1,7 @@
-<!DOCTYPE html><html lang="pt-BR"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">
-<title>Os dois guardrails — Thiago Alessandro</title><meta name="description" content="Métrica técnica e métrica de negócio, nunca só uma."><link rel="icon" href="data:image/svg+xml,<svg xmlns=%22http://www.w3.org/2000/svg%22 viewBox=%220 0 100 100%22><rect width=%22100%22 height=%22100%22 rx=%2220%22 fill=%22%232563eb%22/><text x=%2250%22 y=%2268%22 font-size=%2252%22 font-family=%22Arial%22 font-weight=%22700%22 fill=%22white%22 text-anchor=%22middle%22>TA</text></svg>"><meta property="og:type" content="website"><meta property="og:title" content="Os dois guardrails — Thiago Alessandro"><meta property="og:description" content="Métrica técnica e métrica de negócio, nunca só uma."><meta property="og:url" content="https://talessandro.github.io/artigos/dois-guardrails.html"><meta property="og:image" content="https://talessandro.github.io/img/dois-guardrails.webp"><meta name="twitter:card" content="summary_large_image"><style>:root{--bg:#faf9f7;--card:#fff;--text:#1c2430;--muted:#5b6779;--accent:#2563eb;--line:#e6e2da}
+<!DOCTYPE html><html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">
+<title>The two guardrails — Thiago Alessandro</title><meta name="description" content="Technical metric and business metric, never just one.">
+<meta property="og:type" content="article"><meta property="og:title" content="The two guardrails"><meta property="og:description" content="Technical metric and business metric, never just one."><meta property="og:image" content="https://talessandro.github.io/img/dois-guardrails.webp">
+<style>:root{--bg:#faf9f7;--card:#fff;--text:#1c2430;--muted:#5b6779;--accent:#2563eb;--line:#e6e2da}
 *{box-sizing:border-box}body{margin:0;font-family:-apple-system,BlinkMacSystemFont,"Segoe UI",Roboto,Helvetica,Arial,sans-serif;background:var(--bg);color:var(--text);line-height:1.65}
 main{max-width:880px;margin:0 auto;padding:56px 22px 72px}
 h1{font-size:2.5rem;font-weight:750;letter-spacing:-.02em;margin:0 0 8px;line-height:1.12}
@@ -19,14 +21,14 @@ blockquote{border-left:3px solid var(--accent);margin:28px 0;padding:4px 0 4px 1
 ul{color:var(--muted);padding-left:18px}
 footer{margin-top:56px;color:var(--muted);font-size:.9rem;border-top:1px solid var(--line);padding-top:20px}
 </style></head>
-<body><main><a class="back" href="../index.html">← Voltar</a>
-<article><div class="tag" style="margin-top:24px">Artigo</div><h1>Os dois guardrails</h1><p class="sub">Métrica técnica e métrica de negócio, nunca só uma.</p>
+<body><main><a class="back" href="index.html">← Articles</a>
+<article><div class="tag" style="margin-top:24px">Evals</div><h1>The two guardrails</h1><p class="sub">Technical metric and business metric, never just one.</p>
 <img class="hero" src="../img/dois-guardrails.webp" alt="">
-<h2>Dois riscos ao mesmo tempo</h2><p>Toda iniciativa de IA em produção corre dois riscos: virar experimento que nunca prova valor, ou virar software em produção cheio de erro que ninguém mede.</p>
-<h2>Guardrail técnico</h2><p>Um eval que roda os modelos sobre os mesmos casos e compara custo, latência e assertividade. Validação determinística nos campos sensíveis e modelo mais forte como reserva só onde o erro é caro. No código, testes automatizados e análise estática antes de qualquer PR.</p>
-<h2>Guardrail de negócio</h2><p>Custo por operação e completude do que o processo precisa, ligados à entrega específica. Sem isso, não sei se valeu o investimento — só sei que funciona.</p>
-<h2>O que o eval ensina</h2><p>Modelos mais caros nem sempre acertam mais; modelos baratos às vezes preenchem campo por inferência. A combinação certa — modelo principal de baixo custo, validação por regra, reserva forte onde o erro custa caro — só aparece medindo os dois lados.</p>
-<blockquote>Sem métrica técnica, você para para corrigir bug que a IA colocou em produção. Sem métrica de negócio, não sabe se vale o investimento. As duas juntas, sempre.</blockquote>
+<h2>Two risks at once</h2><p>Every AI initiative in production runs two risks: becoming an experiment that never proves value, or becoming production software full of errors nobody measures.</p>
+<h2>Technical guardrail</h2><p>An eval that runs models over the same cases and compares cost, latency and accuracy. Deterministic validation on sensitive fields and a stronger model as fallback only where errors are expensive. In code, automated tests and static analysis before any PR.</p>
+<h2>Business guardrail</h2><p>Cost per operation and completeness of what the process needs, tied to the specific delivery. Without it, I don't know if the investment paid off — I only know it works.</p>
+<h2>What the eval teaches</h2><p>More expensive models don't always get more right; cheap models sometimes fill fields by inference. The right combination — low-cost primary model, rule-based validation, strong fallback where errors cost more — only shows up when you measure both sides.</p>
+<blockquote>Without a technical metric, you stop to fix bugs AI put in production. Without a business metric, you don't know if the investment was worth it. Both together, always.</blockquote>
 </article>
-<footer>Thiago Alessandro · Staff Engineer · <a href="mailto:thiago.alessandro@gmail.com">thiago.alessandro@gmail.com</a> · (11) 93227-5995</footer>
+<footer>Thiago Alessandro · Staff Engineer · <a href="mailto:thiago.alessandro@gmail.com">thiago.alessandro@gmail.com</a> · +55 11 93227-5995</footer>
 </main></body></html>
