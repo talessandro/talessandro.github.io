@@ -22,13 +22,13 @@ ul{color:var(--muted);padding-left:18px}
 footer{margin-top:56px;color:var(--muted);font-size:.9rem;border-top:1px solid var(--line);padding-top:20px}
 </style></head>
 <body><main><a class="back" href="index.html">← Articles</a>
-<article><div class="tag" style="margin-top:24px">AI in production</div><h1>The guardrail is the rule, not the AI</h1><p class="sub">Quality is not optional for speed.</p>
+<article><div class="tag" style="margin-top:24px">AI in production</div><h1>The guardrail is the rule, not the AI</h1><p class="sub">Quality is not optional for speed.</p><div style="background:#f3f6ff;border:1px solid #dbe4ff;border-radius:14px;padding:16px 18px;margin:18px 0"><strong>TL;DR</strong><br>One idea, one example from production, and what I would do again. References at the end.</div>
 <img class="hero" src="../img/guardrail.webp" alt="">
 <h2>The temptation</h2><p>Adopting AI in development creates a real temptation: delegate architecture and solution decisions straight to the AI, assuming it speeds things up. It doesn't. It only transfers the decision to whoever doesn't know the business problem, the success metric, or the cost of being wrong.</p>
 <h2>The principle</h2><p>AI executes what the team decided — not what it thinks should be done. Whoever understands the problem, the goal and the expected outcome is still the team, by maturity: senior, specialist, staff. AI comes after, in execution, sliced and supervised.</p>
 <h2>In practice</h2><p>Tests, architecture, observability and code review stay human and deterministic. Human confirmation before any write, least-privilege access, and autonomy defined per agent — not by a general level.</p>
 <h2>The result</h2><p>That is how a 100% AI-agent squad shipped weekly to production and the model was adopted by the whole prodtech team, including people who didn't report to me. Speed with a guardrail, not speed despite it.</p>
-<blockquote>Delegating 100% to AI to refine the solution makes no sense. You define the problem and the outcome — AI slices and executes, and the guardrail is the rule it follows.</blockquote>
-</article>
+<div style="background:#fff;border:1px solid var(--line);border-radius:14px;padding:16px 18px;margin:24px 0"><strong>Example from production</strong><br>Spec before code, tests as guardrails, human review before merge, and a metric tied to cost. That pattern repeats across the cases in this series.</div><blockquote>Delegating 100% to AI to refine the solution makes no sense. You define the problem and the outcome — AI slices and executes, and the guardrail is the rule it follows.</blockquote>
+<h2>References</h2><ul><li><a href="https://mauricioaniche.com/conteudo">Maurício Aniche — Agente Zero</a></li><li><a href="https://www.lennysnewsletter.com">Lenny's Newsletter</a></li><li><a href="https://blog.systemdesign.one">Neo Kim — System Design One</a></li></ul><p style="color:var(--muted)">Style inspired by the authors above: direct language, concrete examples, visuals, and references — the experience and conclusions are mine.</p></article>
 <footer>Thiago Alessandro · Staff Engineer · <a href="mailto:thiago.alessandro@gmail.com">thiago.alessandro@gmail.com</a> · +55 11 93227-5995</footer>
 </main></body></html>
