@@ -1,34 +1,134 @@
-<!DOCTYPE html><html lang="en"><head><meta charset="utf-8"><meta http-equiv="Cache-Control" content="no-cache, no-store, must-revalidate"><meta name="viewport" content="width=device-width, initial-scale=1">
+<!DOCTYPE html><html lang="en"><head><meta charset="utf-8"><meta http-equiv="Cache-Control" content="no-cache"><meta name="viewport" content="width=device-width, initial-scale=1">
 <title>The guardrail is the rule, not the AI — Thiago Alessandro</title><meta name="description" content="Quality is not optional for speed.">
-<meta property="og:type" content="article"><meta property="og:title" content="The guardrail is the rule, not the AI"><meta property="og:description" content="Quality is not optional for speed."><meta property="og:image" content="https://talessandro.github.io/img/guardrail.webp">
-<style>:root{--bg:#faf9f7;--card:#fff;--text:#1c2430;--muted:#5b6779;--accent:#2563eb;--line:#e6e2da}
-*{box-sizing:border-box}body{margin:0;font-family:-apple-system,BlinkMacSystemFont,"Segoe UI",Roboto,Helvetica,Arial,sans-serif;background:var(--bg);color:var(--text);line-height:1.65}
-main{max-width:880px;margin:0 auto;padding:56px 22px 72px}
-h1{font-size:2.5rem;font-weight:750;letter-spacing:-.02em;margin:0 0 8px;line-height:1.12}
-h2{font-size:.85rem;text-transform:uppercase;letter-spacing:.14em;margin:48px 0 16px;color:var(--accent)}
-.sub{color:var(--muted);font-size:1.08rem;margin:0 0 20px}
-.links a,.back{color:var(--accent);text-decoration:none;margin-right:20px;font-weight:600}
-.grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(240px,1fr));gap:14px}
-.card{background:var(--card);border:1px solid var(--line);border-radius:16px;padding:20px;box-shadow:0 1px 3px rgba(28,36,48,.04);transition:transform .15s,box-shadow .15s}
-a.card{display:block;color:inherit;text-decoration:none}
-a.card:hover{transform:translateY(-3px);box-shadow:0 8px 24px rgba(28,36,48,.08)}
-.card img{width:100%;height:150px;object-fit:cover;border-radius:10px;margin-bottom:14px}
-.card h3{margin:0 0 6px;font-size:1.02rem}.card p{margin:0;color:var(--muted);font-size:.94rem}
-.tag{font-size:.75rem;font-weight:700;text-transform:uppercase;letter-spacing:.1em;color:var(--accent);margin-bottom:8px}
-.hero{width:100%;border-radius:18px;margin:24px 0}
-article p{font-size:1.06rem}article h2{font-size:1.25rem;text-transform:none;letter-spacing:0;color:var(--text);margin:36px 0 10px}
-blockquote{border-left:3px solid var(--accent);margin:28px 0;padding:4px 0 4px 18px;font-size:1.15rem;font-weight:600}
-ul{color:var(--muted);padding-left:18px}
-footer{margin-top:56px;color:var(--muted);font-size:.9rem;border-top:1px solid var(--line);padding-top:20px}
-</style></head>
-<body><main><div style="display:block;text-align:right;font-family:-apple-system,sans-serif;font-size:.95rem;margin:0 0 16px;padding:10px 0;border-bottom:1px solid #e6e2da"><strong>EN</strong> · <a href="../../pt/artigos/guardrail.html" style="color:var(--accent);text-decoration:none">PT-BR</a></div><a class="back" href="index.html">← Articles</a>
-<article><div class="tag" style="margin-top:24px">AI in production</div><h1>The guardrail is the rule, not the AI</h1><p class="sub">Quality is not optional for speed.</p><div style="background:#f3f6ff;border:1px solid #dbe4ff;border-radius:14px;padding:16px 18px;margin:18px 0"><strong>TL;DR</strong><br>One idea, one example from production, and what I would do again. References at the end.</div>
-<img class="hero" src="../img/guardrail.webp" alt="">
-<h2>The temptation</h2><p>Adopting AI in development creates a real temptation: delegate architecture and solution decisions straight to the AI, assuming it speeds things up. It doesn't. It only transfers the decision to whoever doesn't know the business problem, the success metric, or the cost of being wrong.</p>
-<h2>The principle</h2><p>AI executes what the team decided — not what it thinks should be done. Whoever understands the problem, the goal and the expected outcome is still the team, by maturity: senior, specialist, staff. AI comes after, in execution, sliced and supervised.</p>
-<h2>In practice</h2><p>Tests, architecture, observability and code review stay human and deterministic. Human confirmation before any write, least-privilege access, and autonomy defined per agent — not by a general level.</p>
-<h2>The result</h2><p>That is how a 100% AI-agent squad shipped weekly to production and the model was adopted by the whole prodtech team, including people who didn't report to me. Speed with a guardrail, not speed despite it.</p>
-<div style="background:#fff;border:1px solid var(--line);border-radius:14px;padding:16px 18px;margin:24px 0"><strong>Example from production</strong><br>Spec before code, tests as guardrails, human review before merge, and a metric tied to cost. That pattern repeats across the cases in this series.</div><blockquote>Delegating 100% to AI to refine the solution makes no sense. You define the problem and the outcome — AI slices and executes, and the guardrail is the rule it follows.</blockquote>
-<h2>References</h2><ul><li><a href="https://mauricioaniche.com/conteudo">Maurício Aniche — Qualidade no mundo de agentes de código</a></li><li><a href="https://tidyfirst.substack.com">Kent Beck — Software Design: Tidy First?</a></li><li><a href="https://dora.dev">DORA — Accelerate State of DevOps</a></li></ul><p style="color:var(--muted)">Topic references — the experience and conclusions are mine.</p></article>
+<meta property="og:title" content="The guardrail is the rule, not the AI"><meta property="og:description" content="Quality is not optional for speed."><meta property="og:image" content="https://talessandro.github.io/img/guardrail.webp">
+<style>
+body{margin:0;background:#fff;color:#222;font-family:Georgia,'Times New Roman',serif;line-height:1.75;font-size:19px}
+main{max-width:680px;margin:0 auto;padding:40px 22px 72px}
+.top{display:flex;justify-content:space-between;font-family:-apple-system,BlinkMacSystemFont,sans-serif;font-size:14px;color:#666;border-bottom:1px solid #e6e6e6;padding-bottom:14px;margin-bottom:36px}
+.top a{color:#222;text-decoration:none}
+h1{font-family:-apple-system,BlinkMacSystemFont,sans-serif;font-weight:650;font-size:40px;line-height:1.15;letter-spacing:-.02em;margin:0 0 12px}
+h2{font-family:-apple-system,BlinkMacSystemFont,sans-serif;font-weight:650;font-size:24px;margin:40px 0 12px}
+h3{font-family:-apple-system,BlinkMacSystemFont,sans-serif;font-weight:650;font-size:19px;margin:28px 0 8px}
+.sub{color:#666;font-size:20px;margin:0 0 24px}
+.byline{font-family:-apple-system,sans-serif;font-size:14px;color:#666;margin-bottom:28px}
+p{margin:0 0 20px}img{width:100%;border-radius:6px;margin:8px 0 28px}
+ol,ul{margin:0 0 20px;padding-left:24px}li{margin-bottom:10px}
+code{font-family:ui-monospace,Menlo,monospace;font-size:16px;background:#f5f5f5;padding:2px 6px;border-radius:4px}
+pre{background:#f7f7f7;border:1px solid #e6e6e6;border-radius:6px;padding:16px;overflow:auto;font-size:15px;line-height:1.5}
+blockquote{border-left:3px solid #222;margin:32px 0;padding:2px 0 2px 18px;font-style:italic}
+a{color:#222}
+.post{display:block;text-decoration:none;padding:24px 0;border-bottom:1px solid #e6e6e6}
+.post h2{margin:0 0 6px;font-size:24px}.post p{color:#666;margin:0 0 8px}.meta{font-family:-apple-system,sans-serif;font-size:14px;color:#888}
+.tag{font-family:-apple-system,sans-serif;font-size:12px;font-weight:650;letter-spacing:.08em;text-transform:uppercase;color:#888}
+.profile{border:1px solid #e6e6e6;border-radius:8px;padding:20px;margin:28px 0;cursor:pointer;background:#fff;text-align:left;width:100%;font:inherit}
+.profile:hover{border-color:#bbb}
+.modal{display:none;position:fixed;inset:0;background:rgba(0,0,0,.45);z-index:10}
+.modal-box{background:#fff;max-width:640px;margin:6vh auto;padding:32px;border-radius:10px;max-height:82vh;overflow:auto;font-size:17px}
+.close{float:right;border:0;background:none;font-size:24px;cursor:pointer}
+footer{border-top:1px solid #e6e6e6;margin-top:48px;padding-top:20px;font-family:-apple-system,sans-serif;font-size:14px;color:#666}
+table{border-collapse:collapse;width:100%;font-size:16px;margin:0 0 20px}td,th{border:1px solid #e6e6e6;padding:8px 10px;text-align:left}
+</style></head><body><main>
+<div class="top"><a href="index.html">← Articles</a><span><strong>EN</strong> · <a href="../pt/artigos/guardrail.html">PT-BR</a></span></div>
+<div class="tag">AI in production</div><h1>The guardrail is the rule, not the AI</h1><p class="sub">Quality is not optional for speed.</p>
+<div class="byline">Thiago Alessandro · Staff Engineer · 9 min read</div>
+<img src="../img/guardrail.webp" alt="">
+<p><em>Quality is not optional for speed. The AI executes what the team decided — the rule is what keeps that execution honest.</em></p>
+<p>Thiago Alessandro · Staff Engineer · 9 min read</p>
+<p>The demo goes well. It always goes well.</p>
+<p>An engineer shares their screen, types a vague prompt — &quot;implement the retry logic for failed payments, following our patterns&quot; — and in a couple of minutes there is code. Clean-looking code. Reasonable names, plausible structure, even a test or two. The room nods. Someone says the sentence I have learned to fear:</p>
+<p>&quot;See? We can move much faster now. We don&#x27;t need all that process.&quot;</p>
+<p>That sentence is where quality starts to die. Not because the code is bad — it might even be good. Because the team just confused producing code with deciding what the code should do.</p>
+<p>I have run a squad made entirely of AI agents, shipping weekly, and led human teams — and leaders of leaders — through legacy modernization and financial products built from zero. The lesson from both worlds is the same: speed without a guardrail is not speed. It is debt with good marketing.</p>
+<p>The guardrail is not the AI. The guardrail is the rule the team wrote before the AI touched anything.</p>
+<h2>The common mistake: delegating the decision, not the execution</h2>
+<p>Adopting AI in development creates a real temptation: delegate architecture and solution decisions straight to the model, assuming it speeds things up.</p>
+<p>It does not. It only transfers the decision to whoever does not know the business problem, the success metric, or the cost of being wrong.</p>
+<p>The model does not know this payment flow exists because of a regulatory constraint, that the &quot;ugly&quot; legacy module encodes years of edge cases real customers hit, or that the team removed this elegant abstraction after an incident. It knows patterns — and patterns without context produce code that looks right and is wrong in the specific way that matters.</p>
+<p>Here is the distinction I repeat until people get tired of hearing it:</p>
+<p><strong>AI executes what the team decided. It does not decide what should be done.</strong></p>
+<p>Whoever understands the problem, the goal, and the expected outcome is still the team — by maturity: senior, specialist, staff. The AI comes after, in execution, sliced and supervised.</p>
+<p>Invert that order and three things happen. Output explodes and everyone feels faster. Review becomes rubber-stamping, because nobody can seriously review volume they did not think through. And the codebase fills with locally plausible decisions that contradict each other globally — three retry strategies, four error-handling styles. Nobody chose that architecture. It accumulated. Then an incident arrives and nobody can explain the system, because nobody decided.</p>
+<p>That is not an AI failure. That is a leadership failure with a new tool.</p>
+<h2>How it works in practice</h2><img src="../diagramas/guardrail.svg" alt="Diagram: The guardrail is the rule, not the AI">
+<p>So what does the alternative look like? Not slower. Differently fast. In the operating model I ran — adopted by the wider prodtech team, including people who did not report to me — humans owned the decision, the architecture, and the quality bar. Agents owned execution inside boundaries humans defined. Four things stay human and deterministic, no matter how good the model gets.</p>
+<h3>1. The spec comes before the code</h3>
+<p>Before any agent writes a line, a human writes the decision: what problem, for whom, what changes, what explicitly does not change, and how we will know it worked.</p>
+<p>Not a forty-page document — a short, sharp spec: context, constraints, chosen approach, rejected alternatives and why, acceptance criteria as testable statements. This is the highest-leverage artifact in an AI workflow, and the one teams skip because &quot;the prompt is the spec.&quot; It is not. A prompt instructs a probabilistic system; a spec is a decision humans can review and hold the result against. Without it, the agent fills gaps with pattern-matching, and every gap becomes a silent decision nobody made.</p>
+<h3>2. Tests are the guardrail, written as rules</h3>
+<p>Tests are not paperwork we do after the feature. In an agent workflow, tests are the executable form of the rule.</p>
+<p>I built agents with TDD, BDD, integration, and contract tests — not out of purism, but because a test is the one instruction a model cannot argue with. It passes or it does not. There is no &quot;the model felt confident.&quot;</p>
+<p>The practical pattern:</p>
+<ul>
+<li><strong>Behavior first.</strong> Acceptance criteria from the spec become tests before implementation. The agent implements against a target it cannot move.</li>
+<li><strong>Contracts at the boundaries.</strong> Integrations with partners, payment providers, and internal services get contract tests, because that is where &quot;looks right&quot; breaks in production.</li>
+<li><strong>Regression tests for every incident.</strong> When something breaks, the fix is not done until a test exists that would have caught it. The agent can write that test. A human decides it is the right test.</li>
+</ul>
+<p>The agent is excellent at generating test cases and boring variations humans skip; the human decides which behaviors matter and which failures are expensive. Coverage percentage is not the point. The point is that the rules protecting the business exist as code, run on every change, and fail loudly.</p>
+<h3>3. Architecture is a human decision, enforced mechanically</h3>
+<p>Architecture decided in a meeting and remembered by nobody is not architecture. It is folklore.</p>
+<p>So the decisions get encoded: module boundaries, dependency rules, naming and structure conventions, observability requirements, security rules. Linters, static analysis, architecture tests, and a quality gate that evaluates every diff against those standards and reports what it finds.</p>
+<p>The agent then works inside a structure it cannot quietly violate. If it proposes code that crosses a boundary, the gate says so before a human spends review time discovering it.</p>
+<p>Kent Beck&#x27;s <em>Tidy First?</em> thinking helps here: separate structural change from behavioral change, keep steps small. Agents excel at small, well-scoped steps and are dangerous at large mixed changes where review becomes impossible. Small slices, one kind of change at a time — that rule is what makes agent output reviewable at all.</p>
+<h3>4. Review is human, and it reviews the decision</h3>
+<p>Code review does not disappear because an agent wrote the code; it changes focus. When execution is cheap, review becomes &quot;is this the decision we made, does the evidence support it, and what did the agent choose not to do?&quot; Spec first, tests second, diff third. If the diff implements a different decision than the spec, however clean, it goes back. And a named human merges and is accountable for what enters production. Accountability cannot be delegated to a model.</p>
+<h3>The rule, written down</h3>
+<p>For every piece of work, the contract fits in a few lines:</p>
+<pre>
+decision: human — problem, approach, trade-offs, acceptance criteria
+execution: agent — slice, implement, test, document, inside the spec
+guardrails: tests, contracts, architecture rules, quality gate (deterministic)
+merge: human — reviews the decision and the evidence, owns the result
+never: agent changes the spec, the architecture, or the quality bar alone
+</pre>
+<p>If a team cannot fill in those lines, it does not have an AI workflow. It has a demo habit.</p>
+<h3>Step by step: one feature, from decision to production</h3>
+<ol>
+<li><strong>Decide.</strong> A human writes the short spec: problem, constraints, chosen approach, acceptance criteria. Another human challenges it. This is the cheapest moment to be wrong.</li>
+<li><strong>Encode the rule.</strong> Acceptance criteria become failing tests. Architecture constraints already exist as checks. The target is now mechanical.</li>
+<li><strong>Execute in slices.</strong> The agent implements one slice at a time — structural tidying separate from behavior — and opens a draft PR with evidence: what changed, which tests prove it, what it deliberately did not touch.</li>
+<li><strong>Gate.</strong> CI, contract tests, static analysis, and the quality gate evaluate the diff. Violations come back as facts, not opinions.</li>
+<li><strong>Review the decision.</strong> A human compares spec, tests, and diff. Approve, request changes, or close it. The human merges.</li>
+<li><strong>Watch the metric.</strong> After deploy, we check the outcome the spec promised — error rate, cost, conversion, whatever the decision was for. If it did not move, we say so, and the next spec starts from that fact.</li>
+</ol>
+<p>The agent compressed implementation and evidence gathering; humans spent time deciding and reviewing decisions. That is faster in the only sense that matters: problem to trusted production change.</p>
+<h2>A real case, without the sensitive parts</h2>
+<p>A generic version of a situation I have lived more than once, in financial products where being wrong has a price tag.</p>
+<p>A billing flow needs a change: a partner integration starts returning responses in a new format, and a subset of customers is affected. Not everyone — a subset, which is worse, because the pattern hides in the average.</p>
+<p>The fast, wrong move is to prompt an agent: &quot;fix the parser to handle the new format.&quot; It will. It will also make silent choices: which fields to default, which to drop, what to do with values it does not recognize. In billing, silently dropping a field is how you create a reconciliation problem that surfaces weeks later, with customers attached.</p>
+<p>The guardrail move looks different. A human decides the rule first: unknown fields are preserved, never dropped; missing required fields fail loudly into a review queue instead of defaulting; the old format keeps working during the transition. Those decisions become contract tests with real-shaped examples of both formats. Then the agent executes: parser change, tests, draft PR with evidence. The quality gate checks architecture and observability. A human reviews the decision against the diff and merges.</p>
+<p>Same model. Same speed of code generation. Completely different risk — because the rule existed before the code did.</p>
+<p>That pattern repeated: spec before code, tests as guardrails, human review before merge, metric tied to the outcome. It is how a squad of agents shipped weekly without shipping chaos — and why other teams adopted the model voluntarily. People adopt what lets them move fast without being afraid.</p>
+<h2>Trade-offs, honestly</h2>
+<p>This is not free, and I distrust anyone who sells it as free.</p>
+<p><strong>Deciding up front feels slower.</strong> Spec and tests take human time when the temptation is to just prompt and see. In exchange, you avoid rework and incident cost later, with interest. DORA&#x27;s research makes this point in another vocabulary: high performers are not fast <em>or</em> stable — automated testing, small batches, and fast feedback are what make speed sustainable. AI does not repeal that. It raises the stakes, because you can now produce change faster than your stability practices absorb it.</p>
+<p><strong>Guardrails need maintenance.</strong> Tests, contracts, and gates are code; they rot without an owner and become theater everyone ignores.</p>
+<p><strong>Review capacity becomes the bottleneck.</strong> Agents produce more PRs than humans can thoughtfully review. The answer is not weaker review — it is limiting work in progress, prioritizing by impact, and improving spec quality until review gets faster.</p>
+<p><strong>Some exploration gets constrained.</strong> For a throwaway prototype, this apparatus is overkill: use the model freely, learn, delete. The guardrail matters in proportion to the cost of being wrong.</p>
+<h2>A checklist before you let an agent write production code</h2>
+<p>Five questions. Vague answers mean stop.</p>
+<ol>
+<li><strong>Who decided</strong> the problem, the approach, and the acceptance criteria — and where is that written?</li>
+<li><strong>Which tests</strong> encode the rules that protect the business, and do they fail before the implementation exists?</li>
+<li><strong>Which architecture constraints</strong> are enforced mechanically, not remembered socially?</li>
+<li><strong>Who reviews the decision</strong> — not just the diff — and who owns the merge?</li>
+<li><strong>Which metric</strong> proves the change worked, and when will we look at it?</li>
+</ol>
+<p>Question one is the tell. If the honest answer is &quot;the model figured it out,&quot; you do not have a guardrail. You have hope, formatted as code.</p>
+<h2>What I would do differently today</h2>
+<p>Three things.</p>
+<p>First, I would write the rules even earlier — before the first agent. Spec format, test strategy, architecture checks: these are the product. Models change every quarter; the guardrail is the asset that survives model churn.</p>
+<p>Second, I would measure the guardrail itself: how often the gate catches real problems, how often review sends work back for decision reasons, which rule was missing when a defect escaped. Unmeasured, a guardrail becomes a bottleneck or a decoration.</p>
+<p>Third, I would teach the decision skill explicitly. Leading leaders taught me seniority is mostly judgment under uncertainty — framing the problem, naming trade-offs, deciding what not to do. In an agent workflow, that judgment is the job. Train only prompting and you get volume; train deciding and you get outcomes.</p>
+<h2>The rule I keep</h2>
+<p>Quality is not optional for speed. It is the mechanism of speed.</p>
+<p>Humans decide. Agents execute inside the decision. Tests, architecture, and review — human-owned, mechanically enforced — are the guardrail. And the guardrail is the rule, not the AI.</p>
+<blockquote>Let the model write the code. Never let it write the rules.</blockquote>
+<h2>References</h2>
+<ul>
+<li><a href="https://mauricioaniche.com/conteudo">Maurício Aniche — Agente Zero / quality in the age of coding agents</a></li>
+<li><a href="https://tidyfirst.substack.com">Kent Beck — Tidy First?</a></li>
+<li><a href="https://dora.dev">DORA — DevOps Research and Assessment</a></li>
+</ul>
+<p><em>Topic references — the experience and conclusions are mine.</em></p>
 <footer>Thiago Alessandro · Staff Engineer · <a href="mailto:thiago.alessandro@gmail.com">thiago.alessandro@gmail.com</a> · +55 11 93227-5995</footer>
 </main></body></html>

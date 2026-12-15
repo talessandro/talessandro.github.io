@@ -1,34 +1,123 @@
-<!DOCTYPE html><html lang="en"><head><meta charset="utf-8"><meta http-equiv="Cache-Control" content="no-cache, no-store, must-revalidate"><meta name="viewport" content="width=device-width, initial-scale=1">
+<!DOCTYPE html><html lang="en"><head><meta charset="utf-8"><meta http-equiv="Cache-Control" content="no-cache"><meta name="viewport" content="width=device-width, initial-scale=1">
 <title>If it only works with you, it's not a model — it's a dependency — Thiago Alessandro</title><meta name="description" content="An operating model that survives without the hero.">
-<meta property="og:type" content="article"><meta property="og:title" content="If it only works with you, it's not a model — it's a dependency"><meta property="og:description" content="An operating model that survives without the hero."><meta property="og:image" content="https://talessandro.github.io/img/sem-heroi.webp">
-<style>:root{--bg:#faf9f7;--card:#fff;--text:#1c2430;--muted:#5b6779;--accent:#2563eb;--line:#e6e2da}
-*{box-sizing:border-box}body{margin:0;font-family:-apple-system,BlinkMacSystemFont,"Segoe UI",Roboto,Helvetica,Arial,sans-serif;background:var(--bg);color:var(--text);line-height:1.65}
-main{max-width:880px;margin:0 auto;padding:56px 22px 72px}
-h1{font-size:2.5rem;font-weight:750;letter-spacing:-.02em;margin:0 0 8px;line-height:1.12}
-h2{font-size:.85rem;text-transform:uppercase;letter-spacing:.14em;margin:48px 0 16px;color:var(--accent)}
-.sub{color:var(--muted);font-size:1.08rem;margin:0 0 20px}
-.links a,.back{color:var(--accent);text-decoration:none;margin-right:20px;font-weight:600}
-.grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(240px,1fr));gap:14px}
-.card{background:var(--card);border:1px solid var(--line);border-radius:16px;padding:20px;box-shadow:0 1px 3px rgba(28,36,48,.04);transition:transform .15s,box-shadow .15s}
-a.card{display:block;color:inherit;text-decoration:none}
-a.card:hover{transform:translateY(-3px);box-shadow:0 8px 24px rgba(28,36,48,.08)}
-.card img{width:100%;height:150px;object-fit:cover;border-radius:10px;margin-bottom:14px}
-.card h3{margin:0 0 6px;font-size:1.02rem}.card p{margin:0;color:var(--muted);font-size:.94rem}
-.tag{font-size:.75rem;font-weight:700;text-transform:uppercase;letter-spacing:.1em;color:var(--accent);margin-bottom:8px}
-.hero{width:100%;border-radius:18px;margin:24px 0}
-article p{font-size:1.06rem}article h2{font-size:1.25rem;text-transform:none;letter-spacing:0;color:var(--text);margin:36px 0 10px}
-blockquote{border-left:3px solid var(--accent);margin:28px 0;padding:4px 0 4px 18px;font-size:1.15rem;font-weight:600}
-ul{color:var(--muted);padding-left:18px}
-footer{margin-top:56px;color:var(--muted);font-size:.9rem;border-top:1px solid var(--line);padding-top:20px}
-</style></head>
-<body><main><div style="display:block;text-align:right;font-family:-apple-system,sans-serif;font-size:.95rem;margin:0 0 16px;padding:10px 0;border-bottom:1px solid #e6e2da"><strong>EN</strong> · <a href="../../pt/artigos/sem-heroi.html" style="color:var(--accent);text-decoration:none">PT-BR</a></div><a class="back" href="index.html">← Articles</a>
-<article><div class="tag" style="margin-top:24px">Operating model</div><h1>If it only works with you, it's not a model — it's a dependency</h1><p class="sub">An operating model that survives without the hero.</p><div style="background:#f3f6ff;border:1px solid #dbe4ff;border-radius:14px;padding:16px 18px;margin:18px 0"><strong>TL;DR</strong><br>One idea, one example from production, and what I would do again. References at the end.</div>
-<img class="hero" src="../img/sem-heroi.webp" alt="">
-<h2>The test</h2><p>A way of working only exists when someone else can run it without you in the room. If quality depends on the hero, you don't have a system — you have a tired person holding the system up.</p>
-<h2>What I did</h2><p>I standardized how the team uses AI: spec before code, tests as guardrails, human review, and evals to decide. I documented it, taught it, and let the model run in squads that didn't report to me.</p>
-<h2>The signal</h2><p>The signal it worked was not me shipping more. It was the whole prodtech team adopting it — developers and PMs — without me pushing every use.</p>
-<h2>The rule</h2><p>Build for your absence: written standard, living example, visible metric. A hero solves today; a model solves always.</p>
-<div style="background:#fff;border:1px solid var(--line);border-radius:14px;padding:16px 18px;margin:24px 0"><strong>Example from production</strong><br>Spec before code, tests as guardrails, human review before merge, and a metric tied to cost. That pattern repeats across the cases in this series.</div><blockquote>If it only works with you, it's not a model. It's a dependency with a nice name.</blockquote>
-<h2>References</h2><ul><li><a href="https://seattledataguy.substack.com">SeattleDataGuy — Your data strategy is not a single person</a></li><li><a href="https://teamtopologies.com">Team Topologies</a></li><li><a href="https://cutlefish.substack.com">John Cutler — The Beautiful Mess</a></li></ul><p style="color:var(--muted)">Topic references — the experience and conclusions are mine.</p></article>
+<meta property="og:title" content="If it only works with you, it's not a model — it's a dependency"><meta property="og:description" content="An operating model that survives without the hero."><meta property="og:image" content="https://talessandro.github.io/img/sem-heroi.webp">
+<style>
+body{margin:0;background:#fff;color:#222;font-family:Georgia,'Times New Roman',serif;line-height:1.75;font-size:19px}
+main{max-width:680px;margin:0 auto;padding:40px 22px 72px}
+.top{display:flex;justify-content:space-between;font-family:-apple-system,BlinkMacSystemFont,sans-serif;font-size:14px;color:#666;border-bottom:1px solid #e6e6e6;padding-bottom:14px;margin-bottom:36px}
+.top a{color:#222;text-decoration:none}
+h1{font-family:-apple-system,BlinkMacSystemFont,sans-serif;font-weight:650;font-size:40px;line-height:1.15;letter-spacing:-.02em;margin:0 0 12px}
+h2{font-family:-apple-system,BlinkMacSystemFont,sans-serif;font-weight:650;font-size:24px;margin:40px 0 12px}
+h3{font-family:-apple-system,BlinkMacSystemFont,sans-serif;font-weight:650;font-size:19px;margin:28px 0 8px}
+.sub{color:#666;font-size:20px;margin:0 0 24px}
+.byline{font-family:-apple-system,sans-serif;font-size:14px;color:#666;margin-bottom:28px}
+p{margin:0 0 20px}img{width:100%;border-radius:6px;margin:8px 0 28px}
+ol,ul{margin:0 0 20px;padding-left:24px}li{margin-bottom:10px}
+code{font-family:ui-monospace,Menlo,monospace;font-size:16px;background:#f5f5f5;padding:2px 6px;border-radius:4px}
+pre{background:#f7f7f7;border:1px solid #e6e6e6;border-radius:6px;padding:16px;overflow:auto;font-size:15px;line-height:1.5}
+blockquote{border-left:3px solid #222;margin:32px 0;padding:2px 0 2px 18px;font-style:italic}
+a{color:#222}
+.post{display:block;text-decoration:none;padding:24px 0;border-bottom:1px solid #e6e6e6}
+.post h2{margin:0 0 6px;font-size:24px}.post p{color:#666;margin:0 0 8px}.meta{font-family:-apple-system,sans-serif;font-size:14px;color:#888}
+.tag{font-family:-apple-system,sans-serif;font-size:12px;font-weight:650;letter-spacing:.08em;text-transform:uppercase;color:#888}
+.profile{border:1px solid #e6e6e6;border-radius:8px;padding:20px;margin:28px 0;cursor:pointer;background:#fff;text-align:left;width:100%;font:inherit}
+.profile:hover{border-color:#bbb}
+.modal{display:none;position:fixed;inset:0;background:rgba(0,0,0,.45);z-index:10}
+.modal-box{background:#fff;max-width:640px;margin:6vh auto;padding:32px;border-radius:10px;max-height:82vh;overflow:auto;font-size:17px}
+.close{float:right;border:0;background:none;font-size:24px;cursor:pointer}
+footer{border-top:1px solid #e6e6e6;margin-top:48px;padding-top:20px;font-family:-apple-system,sans-serif;font-size:14px;color:#666}
+table{border-collapse:collapse;width:100%;font-size:16px;margin:0 0 20px}td,th{border:1px solid #e6e6e6;padding:8px 10px;text-align:left}
+</style></head><body><main>
+<div class="top"><a href="index.html">← Articles</a><span><strong>EN</strong> · <a href="../pt/artigos/sem-heroi.html">PT-BR</a></span></div>
+<div class="tag">Operating model</div><h1>If it only works with you, it's not a model — it's a dependency</h1><p class="sub">An operating model that survives without the hero.</p>
+<div class="byline">Thiago Alessandro · Staff Engineer · 9 min read</div>
+<img src="../img/sem-heroi.webp" alt="">
+<p><em>A way of working that depends on one person in the room is not an operating model. It is a dependency with good branding.</em></p>
+<p>Thiago Alessandro · Staff Engineer · 10 min read</p>
+<p>I was on vacation for a week.</p>
+<p>When I came back, the squad had shipped. Not a demo, not a prototype someone was babysitting — real features, in production, reviewed, tested, deployed. The squad, in this case, was made entirely of AI agents. I was the human running it alone.</p>
+<p>That week taught me more than the months before it. Because for months, I had been the system. I knew which prompt worked, which agent needed which context, which review comment actually mattered, which metric to check before saying &quot;this is fine.&quot; It worked. It shipped every week.</p>
+<p>And it was fragile in exactly the way I criticize in other teams.</p>
+<p>If it only works with you in the room, it is not a model. It is you, compensating for the absence of one.</p>
+<p>The test is brutal and simple: remove yourself for a week. Does the work continue at the same quality, with the same decisions, made by other people — or by agents following rules other people can read? If not, you do not have an operating model. You have a hero. And heroes do not scale, do not take vacation, and eventually leave the company.</p>
+<h2>The common mistake: confusing performance with a system</h2>
+<p>Every team I have led — squads building financial products from zero, tribes modernizing legacy platforms, leaders leading other leaders — had a version of the same trap.</p>
+<p>Someone excellent holds the context. They know why the architecture is that way, which customer exception matters, which deploy step cannot be skipped, which stakeholder needs a heads-up before a release. The team performs. Leadership is happy. Nobody writes anything down because, honestly, writing it down feels slower than just asking the person.</p>
+<p>Then three things happen, always in some order.</p>
+<p>First, the hero becomes a bottleneck. Every decision queues behind one calendar. Velocity looks high until you measure waiting time, and then you realize the team&#x27;s real throughput is one person&#x27;s availability.</p>
+<p>Second, the hero becomes invisible infrastructure. Their judgment is never tested, never improved, never shared — so it never becomes the team&#x27;s judgment. New people learn to escalate instead of decide. That is the opposite of seniority development, and it is usually the hero&#x27;s fault, not theirs. I say this having been that hero.</p>
+<p>Third, the hero leaves, gets promoted, gets sick, or simply burns out. And the organization discovers that what it called &quot;our way of working&quot; was a person. The knowledge was never in the system. It was in a head, and the head is gone.</p>
+<p>With AI agents, this trap gets worse, not better. Now the hero is the one person who knows how to prompt, which context files matter, which agent to trust for what. Everyone else either avoids the agents or uses them badly and concludes &quot;AI doesn&#x27;t work here.&quot; Both outcomes are the hero&#x27;s design failure.</p>
+<h2>How it works in practice</h2><img src="../diagramas/sem-heroi.svg" alt="Diagram: If it only works with you, it&#x27;s not a model — it&#x27;s a dependency">
+<p>When our agent operating model was adopted by the whole product-and-technology team — developers and PMs, not just my squad — it was not because of a presentation. Presentations do not change how people work on Tuesday afternoon.</p>
+<p>It spread because three things existed at the same time. Remove any one of them and adoption dies. I have watched each one fail separately in other contexts, which is how I learned they are a set, not a menu.</p>
+<h3>1. The written standard: one page, decisions included</h3>
+<p>The standard fits on one page. Not a wiki tree. Not a forty-slide deck. One page a new person can read in ten minutes and then act on.</p>
+<p>It answers only the questions that block work:</p>
+<ul>
+<li>Which agents exist, what each one can read, draft, write, and never do.</li>
+<li>What &quot;done&quot; means: tests at which levels, review by whom, which checks must pass.</li>
+<li>How a change moves from idea to production, step by step, with the human decision points named.</li>
+<li>What to do when something breaks: who is called, what evidence to gather first, what never to improvise.</li>
+</ul>
+<p>That last part matters. A standard without reasons creates robots who follow it into a wall. A standard with reasons creates engineers who can say &quot;the rule exists to prevent X; this case is different because Y; here is my proposal.&quot; The first is compliance. The second is a team.</p>
+<p>I write standards the way I write agent contracts: can, cannot, human. Short lines. No adjectives doing the work of decisions.</p>
+<h3>2. The living example: a real repository, not a template</h3>
+<p>A written standard tells people what to do. A living example shows them what good looks like when it is done.</p>
+<p>Our example was a real product repository, shipping real features, where anyone could open a recent pull request and see the whole pattern: the agent&#x27;s proposal with evidence, the tests — unit, integration, contract where it mattered — the human review comments, the quality gate findings, the deploy, and the metric checked afterward.</p>
+<p>Not a sanitized template with <code>example-service</code> and fake data. Templates rot the week they are created because nobody&#x27;s job depends on them. A living example stays current because production depends on it. When the standard changes, the example changes, or the contradiction is visible to everyone — which is exactly the pressure you want.</p>
+<h3>3. The visible metric: proof without a status meeting</h3>
+<p>The third leg is a metric anyone can see without asking me.</p>
+<p>For the agent squad, we tracked things like: features shipped per week, acceptance rate of agent proposals, review time, defects that escaped to production, and incidents where an agent helped or hurt. Technical and business, side by side. Not vanity numbers — numbers that would embarrass us if the model stopped working.</p>
+<p>It creates trust. Leadership does not have to believe my narrative; they can watch the same numbers I watch. When a number moves the wrong way, I am the first to say so, and that honesty buys more credibility than a quarter of good results.</p>
+<p>And it creates permission. Another team considering the model does not need to take a leap of faith. They can see the cost and the return, in the open, over months. Adoption stops being an act of persuasion and becomes a decision with evidence.</p>
+<h3>Step by step: from hero to model in one quarter</h3>
+<p>Here is the sequence I would run again, in order, because order is where most attempts fail.</p>
+<ol>
+<li><strong>Pick one team and one flow.</strong> Not the whole organization. One squad, one path from idea to production. Narrow beats ambitious, because you need a living example, not a rollout plan.</li>
+<li><strong>Write the one-page standard from real decisions.</strong> Sit with the hero — often yourself — and extract the last twenty decisions they made. Those are the standard. Not the decisions you wish existed; the ones actually being made, invisibly, every week.</li>
+<li><strong>Make the example public inside the company.</strong> Open the repository, the pull requests, the agent contracts, the dashboards. Invite people to copy shamelessly. Copying is adoption with zero friction.</li>
+<li><strong>Publish the metric where work happens.</strong> In the team channel, in the weekly review, on the wall if you have one. Same numbers, same place, every week, including the bad weeks. Especially the bad weeks.</li>
+<li><strong>Remove the hero on purpose.</strong> Vacation, rotation, a week of deliberate silence in reviews. Watch what breaks. Every break is a missing line in the standard or a missing piece of the example. Fix the system, not the person who struggled.</li>
+<li><strong>Let the second team adapt, not adopt.</strong> They will change things for their context. That is success, not deviation — as long as the contract shape survives: written standard, living example, visible metric. If their adaptation works better, steal it back.</li>
+</ol>
+<p>Step five is the only honest test.</p>
+<h2>A real case, without the sensitive parts</h2>
+<p>A generic version of what happened, with the company details removed.</p>
+<p>We had built a financial product from zero — new team, new platform, customers arriving faster than our processes matured. I was leading, and for a while I was also the integration point for everything: product decisions, architecture calls, incident response, the agent workflows that later became the squad.</p>
+<p>It worked until it visibly did not. Decisions waited for me. Two engineers on the team were ready for more ownership and were not getting it, because escalating to me was faster than deciding themselves. I was creating the dependency I complained about in other organizations.</p>
+<p>So we did the unglamorous work. The decisions I kept making became a written standard with reasons. The product repository became the example other squads inspected. The metrics — delivery cadence, escaped defects, incident response — went on a dashboard the whole product-and-technology team could open.</p>
+<p>The agent operating model came later and followed the same pattern, which is why it spread to developers and PMs instead of staying my personal trick. People did not adopt it because I argued well. They adopted it because they could read the standard, copy the example, and check the metric without me in the loop.</p>
+<p>The week I was away and the squad shipped anyway was not luck. It was the system finally doing the job I used to do personally.</p>
+<h2>Trade-offs, honestly</h2>
+<p><strong>Writing the standard is slower this week.</strong> Extracting decisions, writing reasons, keeping the example clean — all of it costs hours that feel unproductive next to shipping. It pays back the first time someone decides correctly without you. Until then, you are investing on faith, and I will not pretend otherwise.</p>
+<p><strong>Visibility exposes mediocrity.</strong> A visible metric shows the bad weeks to everyone, including people who would prefer a narrative. Some leaders will use it politically. The alternative — numbers only the hero sees — is worse. You cannot improve what only one person is allowed to look at.</p>
+<p><strong>Standards can harden into bureaucracy.</strong> A one-page standard that nobody updates becomes a ritual. The defense is the living example: when reality and the page diverge, fix the page in public and say why. A standard with a visible edit history is alive. A standard nobody dares to edit is already dead.</p>
+<p><strong>Letting go feels like losing value.</strong> This is the trade nobody puts in the deck. If your identity at work is &quot;the person who knows,&quot; building a model that works without you feels like erasing yourself. It is the opposite. The person who builds systems that outlast them is doing staff-level work. The person who hoards context is doing expensive individual contribution, whatever their title says.</p>
+<h2>A checklist before you call it a model</h2>
+<p>Five questions. Answer them with evidence, not intentions.</p>
+<ol>
+<li><strong>Can a new person act correctly</strong> after reading one page and opening one real example — without asking the hero?</li>
+<li><strong>Are the decisions written with reasons</strong>, so the team can judge exceptions instead of escalating them?</li>
+<li><strong>Is there a living example</strong> in production, or only a template nobody depends on?</li>
+<li><strong>Can anyone see the metric</strong> — including the bad weeks — without requesting a report?</li>
+<li><strong>Has the hero actually left the room</strong> for a week, and did the work continue at quality?</li>
+</ol>
+<p>If question five has never been tested, you do not have a model yet. You have a hypothesis and a person.</p>
+<h2>What I would do differently today</h2>
+<p>First, I would start writing the standard on day one, when the team is small and decisions are cheap to capture. I waited until the dependency hurt, which meant extracting decisions under pressure, from memory, while also doing the job. The best time to document judgment is when you are making it, not when you are drowning in it.</p>
+<p>Second, I would rotate the hero role deliberately, even before the model felt ready. Let another engineer run the agent squad for two weeks, with me available but silent. The gaps they hit are the real backlog for the standard — better discovered in a planned rotation than in a resignation letter.</p>
+<p>Third, I would measure adoption itself: how many teams use the standard, where they adapted it, what they changed and why. I tracked delivery metrics well and adoption metrics loosely. The adaptations other teams made were the best product feedback the model ever got, and I collected it by accident instead of on purpose.</p>
+<h2>The rule I keep</h2>
+<p>Write the standard. Show a living example. Publish the metric. Then leave the room and see what happens.</p>
+<p>What survives your absence is your real work. Everything else was just you, being busy.</p>
+<blockquote>If it only works with you, it&#x27;s not a model. It&#x27;s a dependency — and dependencies are what good engineering removes.</blockquote>
+<h2>References</h2>
+<ul>
+<li><a href="https://www.seattledataguy.com/">Ben Rogojan / SeattleDataGuy — building data and engineering teams that scale</a></li>
+<li><a href="https://teamtopologies.com/">Matthew Skelton &amp; Manuel Pais — Team Topologies</a></li>
+<li><a href="https://cutlefish.substack.com/">John Cutler — The Beautiful Mess</a></li>
+</ul>
+<p><em>Topic references — the experience and conclusions are mine.</em></p>
 <footer>Thiago Alessandro · Staff Engineer · <a href="mailto:thiago.alessandro@gmail.com">thiago.alessandro@gmail.com</a> · +55 11 93227-5995</footer>
 </main></body></html>

@@ -1,34 +1,126 @@
-<!DOCTYPE html><html lang="en"><head><meta charset="utf-8"><meta http-equiv="Cache-Control" content="no-cache, no-store, must-revalidate"><meta name="viewport" content="width=device-width, initial-scale=1">
+<!DOCTYPE html><html lang="en"><head><meta charset="utf-8"><meta http-equiv="Cache-Control" content="no-cache"><meta name="viewport" content="width=device-width, initial-scale=1">
 <title>The eval I run before shipping AI — Thiago Alessandro</title><meta name="description" content="Cost, latency and accuracy on the same cases, before the user.">
-<meta property="og:type" content="article"><meta property="og:title" content="The eval I run before shipping AI"><meta property="og:description" content="Cost, latency and accuracy on the same cases, before the user."><meta property="og:image" content="https://talessandro.github.io/img/eval-antes.webp">
-<style>:root{--bg:#faf9f7;--card:#fff;--text:#1c2430;--muted:#5b6779;--accent:#2563eb;--line:#e6e2da}
-*{box-sizing:border-box}body{margin:0;font-family:-apple-system,BlinkMacSystemFont,"Segoe UI",Roboto,Helvetica,Arial,sans-serif;background:var(--bg);color:var(--text);line-height:1.65}
-main{max-width:880px;margin:0 auto;padding:56px 22px 72px}
-h1{font-size:2.5rem;font-weight:750;letter-spacing:-.02em;margin:0 0 8px;line-height:1.12}
-h2{font-size:.85rem;text-transform:uppercase;letter-spacing:.14em;margin:48px 0 16px;color:var(--accent)}
-.sub{color:var(--muted);font-size:1.08rem;margin:0 0 20px}
-.links a,.back{color:var(--accent);text-decoration:none;margin-right:20px;font-weight:600}
-.grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(240px,1fr));gap:14px}
-.card{background:var(--card);border:1px solid var(--line);border-radius:16px;padding:20px;box-shadow:0 1px 3px rgba(28,36,48,.04);transition:transform .15s,box-shadow .15s}
-a.card{display:block;color:inherit;text-decoration:none}
-a.card:hover{transform:translateY(-3px);box-shadow:0 8px 24px rgba(28,36,48,.08)}
-.card img{width:100%;height:150px;object-fit:cover;border-radius:10px;margin-bottom:14px}
-.card h3{margin:0 0 6px;font-size:1.02rem}.card p{margin:0;color:var(--muted);font-size:.94rem}
-.tag{font-size:.75rem;font-weight:700;text-transform:uppercase;letter-spacing:.1em;color:var(--accent);margin-bottom:8px}
-.hero{width:100%;border-radius:18px;margin:24px 0}
-article p{font-size:1.06rem}article h2{font-size:1.25rem;text-transform:none;letter-spacing:0;color:var(--text);margin:36px 0 10px}
-blockquote{border-left:3px solid var(--accent);margin:28px 0;padding:4px 0 4px 18px;font-size:1.15rem;font-weight:600}
-ul{color:var(--muted);padding-left:18px}
-footer{margin-top:56px;color:var(--muted);font-size:.9rem;border-top:1px solid var(--line);padding-top:20px}
-</style></head>
-<body><main><div style="display:block;text-align:right;font-family:-apple-system,sans-serif;font-size:.95rem;margin:0 0 16px;padding:10px 0;border-bottom:1px solid #e6e2da"><strong>EN</strong> · <a href="../../pt/artigos/eval-antes.html" style="color:var(--accent);text-decoration:none">PT-BR</a></div><a class="back" href="index.html">← Articles</a>
-<article><div class="tag" style="margin-top:24px">Evals</div><h1>The eval I run before shipping AI</h1><p class="sub">Cost, latency and accuracy on the same cases, before the user.</p><div style="background:#f3f6ff;border:1px solid #dbe4ff;border-radius:14px;padding:16px 18px;margin:18px 0"><strong>TL;DR</strong><br>One idea, one example from production, and what I would do again. References at the end.</div>
-<img class="hero" src="../img/eval-antes.webp" alt="">
-<h2>Before launch</h2><p>An AI feature doesn't ship on a demo. It ships on an eval: the same real cases running through each model, measuring cost, latency and accuracy side by side.</p>
-<h2>What the eval reveals</h2><p>An expensive model doesn't always get more right. A cheap model sometimes fills fields by inference. Without measuring, you pay for the name — not the result.</p>
-<h2>The combination</h2><p>Low-cost primary model, deterministic validation on sensitive fields, and a strong model as fallback only where errors are expensive. That combination only appears when you measure.</p>
-<h2>After launch</h2><p>The eval continues: cost per operation and process completeness, tied to the business metric. Shipping is the start of measurement, not the end.</p>
-<div style="background:#fff;border:1px solid var(--line);border-radius:14px;padding:16px 18px;margin:24px 0"><strong>Example from production</strong><br>Spec before code, tests as guardrails, human review before merge, and a metric tied to cost. That pattern repeats across the cases in this series.</div><blockquote>A demo convinces a meeting. An eval convinces production.</blockquote>
-<h2>References</h2><ul><li><a href="https://www.news.aakashg.com">Aakash Gupta — Product Growth, AI evals</a></li><li><a href="https://www.lennysnewsletter.com">Lenny — How I AI</a></li><li><a href="https://blog.systemdesign.one">Neo Kim — 16 AI engineering concepts</a></li></ul><p style="color:var(--muted)">Topic references — the experience and conclusions are mine.</p></article>
+<meta property="og:title" content="The eval I run before shipping AI"><meta property="og:description" content="Cost, latency and accuracy on the same cases, before the user."><meta property="og:image" content="https://talessandro.github.io/img/eval-antes.webp">
+<style>
+body{margin:0;background:#fff;color:#222;font-family:Georgia,'Times New Roman',serif;line-height:1.75;font-size:19px}
+main{max-width:680px;margin:0 auto;padding:40px 22px 72px}
+.top{display:flex;justify-content:space-between;font-family:-apple-system,BlinkMacSystemFont,sans-serif;font-size:14px;color:#666;border-bottom:1px solid #e6e6e6;padding-bottom:14px;margin-bottom:36px}
+.top a{color:#222;text-decoration:none}
+h1{font-family:-apple-system,BlinkMacSystemFont,sans-serif;font-weight:650;font-size:40px;line-height:1.15;letter-spacing:-.02em;margin:0 0 12px}
+h2{font-family:-apple-system,BlinkMacSystemFont,sans-serif;font-weight:650;font-size:24px;margin:40px 0 12px}
+h3{font-family:-apple-system,BlinkMacSystemFont,sans-serif;font-weight:650;font-size:19px;margin:28px 0 8px}
+.sub{color:#666;font-size:20px;margin:0 0 24px}
+.byline{font-family:-apple-system,sans-serif;font-size:14px;color:#666;margin-bottom:28px}
+p{margin:0 0 20px}img{width:100%;border-radius:6px;margin:8px 0 28px}
+ol,ul{margin:0 0 20px;padding-left:24px}li{margin-bottom:10px}
+code{font-family:ui-monospace,Menlo,monospace;font-size:16px;background:#f5f5f5;padding:2px 6px;border-radius:4px}
+pre{background:#f7f7f7;border:1px solid #e6e6e6;border-radius:6px;padding:16px;overflow:auto;font-size:15px;line-height:1.5}
+blockquote{border-left:3px solid #222;margin:32px 0;padding:2px 0 2px 18px;font-style:italic}
+a{color:#222}
+.post{display:block;text-decoration:none;padding:24px 0;border-bottom:1px solid #e6e6e6}
+.post h2{margin:0 0 6px;font-size:24px}.post p{color:#666;margin:0 0 8px}.meta{font-family:-apple-system,sans-serif;font-size:14px;color:#888}
+.tag{font-family:-apple-system,sans-serif;font-size:12px;font-weight:650;letter-spacing:.08em;text-transform:uppercase;color:#888}
+.profile{border:1px solid #e6e6e6;border-radius:8px;padding:20px;margin:28px 0;cursor:pointer;background:#fff;text-align:left;width:100%;font:inherit}
+.profile:hover{border-color:#bbb}
+.modal{display:none;position:fixed;inset:0;background:rgba(0,0,0,.45);z-index:10}
+.modal-box{background:#fff;max-width:640px;margin:6vh auto;padding:32px;border-radius:10px;max-height:82vh;overflow:auto;font-size:17px}
+.close{float:right;border:0;background:none;font-size:24px;cursor:pointer}
+footer{border-top:1px solid #e6e6e6;margin-top:48px;padding-top:20px;font-family:-apple-system,sans-serif;font-size:14px;color:#666}
+table{border-collapse:collapse;width:100%;font-size:16px;margin:0 0 20px}td,th{border:1px solid #e6e6e6;padding:8px 10px;text-align:left}
+</style></head><body><main>
+<div class="top"><a href="index.html">← Articles</a><span><strong>EN</strong> · <a href="../pt/artigos/eval-antes.html">PT-BR</a></span></div>
+<div class="tag">Evals</div><h1>The eval I run before shipping AI</h1><p class="sub">Cost, latency and accuracy on the same cases, before the user.</p>
+<div class="byline">Thiago Alessandro · Staff Engineer · 9 min read</div>
+<img src="../img/eval-antes.webp" alt="">
+<p><em>Same cases, every model, three numbers: cost, latency, accuracy. If you cannot compare, you are not choosing — you are guessing.</em></p>
+<p>Thiago Alessandro · Staff Engineer · 10 min read</p>
+<p>The demo was perfect.</p>
+<p>We fed the model a clean invoice — the kind with aligned columns, a clear total, a due date exactly where a due date should be — and it extracted everything correctly in seconds. The room nodded. Someone said the sentence that should scare every engineer: &quot;It works, let&#x27;s ship it.&quot;</p>
+<p>Then I asked the question that ruins demos: works on what, exactly? How often? At what cost per document? And when it is wrong, how wrong is it — a formatting detail, or a payment amount with an extra zero?</p>
+<p>Nobody knew. We had a demo, not evidence.</p>
+<p>That gap — between &quot;it worked in the demo&quot; and &quot;we know how it behaves on real cases&quot; — is where AI products go to die. Not in the model. In the absence of an eval.</p>
+<p>I learned this building an invoice-extraction proof of concept that became a real product, used by real customers, with real money attached to the extracted fields. The eval is what turned a promising prototype into something I was willing to put my name on. This article is that eval, in the form I still run before shipping anything with a model in it.</p>
+<h2>The common mistake: choosing the model by vibe</h2>
+<p>The mistake usually wears one of three costumes.</p>
+<p>The first is the demo costume. The team tests five happy-path examples, the strongest model nails all five, and the decision is made. Real data — scanned documents, rotated photos, partner formats nobody documented — arrives in production, where it is much more expensive to meet.</p>
+<p>The second is the leaderboard costume. Someone reads a benchmark, picks the model at the top, and ships it. Benchmarks measure general capability on someone else&#x27;s cases. Your product has your cases, your fields, your cost of error. A model that wins a public benchmark can lose on your invoices, and you will only find out from customers.</p>
+<p>The third is the price costume. Finance asks why the AI bill is growing, someone switches to the cheapest model, accuracy quietly drops, and support tickets become the eval nobody designed. Cheap per call can be expensive per correct answer — which is the only unit that matters.</p>
+<p>All three costumes share the same root: no fixed set of cases, run the same way, against every candidate, producing comparable numbers. Without that, every model discussion is opinion against opinion, and the loudest opinion usually has a demo.</p>
+<p>An eval is not research. It is a decision tool. It exists so that when someone asks &quot;why this model, at this cost, for this job?&quot; you answer with a table instead of a feeling.</p>
+<h2>How it works in practice</h2><img src="../diagramas/eval-antes.svg" alt="Diagram: The eval I run before shipping AI">
+<p>The eval I run is deliberately boring. Boring is a feature: boring means repeatable, and repeatable means comparable across models, prompts, and months.</p>
+<h3>1. The case set: real, ugly, and frozen</h3>
+<p>Start with real cases. Not synthetic examples you invented while writing the prompt — actual inputs the product received, anonymized where needed, including the ugly ones.</p>
+<p>For invoice extraction, that meant documents from different issuers and partners: clean PDFs, scanned images, photos taken at an angle, layouts with the total in three different places, fields that are sometimes absent and must be reported as absent — not hallucinated into existence.</p>
+<p>Each case carries the expected output, verified by a human. That verification is tedious and non-negotiable. An eval with wrong expected answers measures nothing except your carelessness.</p>
+<p>Then freeze the set. Version it like code. When production reveals a new failure mode, add the case to the next version — but never quietly edit the current one to make a model look better. The moment the case set becomes negotiable, the eval becomes marketing.</p>
+<p>How many cases? Enough to cover the variation that matters, few enough that a human can verify every expected answer. For us, dozens of well-chosen cases beat thousands of unverified ones. Coverage of failure modes matters more than raw count.</p>
+<h3>2. The same run, every candidate, three numbers</h3>
+<p>Every candidate model runs the identical case set, with the identical prompt and output schema. No per-model prompt tweaking in the first round — you are comparing models, not your prompt-engineering stamina. Tweaking comes later, measured the same way.</p>
+<p>For each run, I record three numbers per model:</p>
+<ul>
+<li><strong>Accuracy.</strong> Field by field, not just &quot;document correct or not.&quot; Extracting the due date right and the amount wrong is a different failure than the reverse, and in a financial product the amount is where the money is. Score the fields that carry risk separately.</li>
+<li><strong>Latency.</strong> Median and tail, because users feel the tail. A model that is fast on average and slow on the largest documents will generate the exact complaints averages hide.</li>
+<li><strong>Cost.</strong> Per document and — the number I actually decide on — per correct document. A model at half the price with meaningfully lower accuracy can cost more once you add retries, human review, and support.</li>
+</ul>
+<p>Put them in one table. In our extraction eval, comparing a strong model, a fast/cheap model from the same family, and an open-weight alternative made the trade visible immediately: the strongest model was the most accurate and the most expensive; the cheap one was close on clean documents and weaker on the ugly ones; latency differences that looked dramatic in a demo were minor next to the cost-per-correct gap.</p>
+<h3>3. The architecture the eval usually points to</h3>
+<p>Here is what the table taught me, and what I have seen repeat since: the answer is rarely &quot;use the strongest model for everything.&quot;</p>
+<p>The answer is usually a tiered design:</p>
+<ul>
+<li><strong>Cheap model first.</strong> Run the fast, inexpensive model on every document. On the clean majority — and there is usually a clean majority — it is accurate enough, and you just saved most of your budget.</li>
+<li><strong>Validation in code, not in hope.</strong> Deterministic checks after extraction: does the amount parse as a number, is the due date a real date, do line items sum close to the total, are required fields present or explicitly absent? Code catches what prompts cannot guarantee.</li>
+<li><strong>Fallback to the strong model.</strong> When validation fails, or confidence signals are weak, re-run that document with the strongest model. You pay premium prices only on the hard minority, where accuracy is worth it.</li>
+<li><strong>Human review as the last tier.</strong> When even the strong model fails validation, route to a person with the extracted fields pre-filled. The human corrects instead of transcribing — still a win, and now it is the exception, not the workflow.</li>
+</ul>
+<p>This design is only possible because the eval told us where each model actually fails. Without field-level accuracy on ugly cases, &quot;cheap first with fallback&quot; is a slogan. With it, you can set the validation thresholds from data and estimate the real cost per document before a single customer touches it.</p>
+<h3>Step by step: running the eval before you ship</h3>
+<ol>
+<li><strong>Collect real cases</strong> from production, support, or partner samples. Anonymize. Include the ugly ones on purpose.</li>
+<li><strong>Verify expected outputs by hand.</strong> Field by field. Mark absent fields as absent.</li>
+<li><strong>Freeze and version the set.</strong> Changes create a new version; old versions stay runnable.</li>
+<li><strong>Run every candidate identically</strong> — same cases, same prompt, same schema. Record accuracy per field, latency median and tail, cost per document and per correct document.</li>
+<li><strong>Read the failures, not just the scores.</strong> Open the actual wrong outputs. Patterns in failures design your validation rules; averages do not.</li>
+<li><strong>Design the tiers from the table.</strong> Cheap first, validation in code, strong fallback, human last. Set thresholds from observed failure modes.</li>
+<li><strong>Re-run on every change.</strong> New model version, new prompt, new partner format — same eval, new row in the table. If the numbers regress, you find out in the eval, not in support tickets.</li>
+<li><strong>Keep collecting production failures</strong> and feed them into the next case-set version. The eval is a living asset, like a test suite — because that is exactly what it is.</li>
+</ol>
+<h2>A real case, without the sensitive parts</h2>
+<p>The generic version of the extraction story.</p>
+<p>A proof of concept extracted fields from customer invoices. The demo worked. Before anyone committed to building the product around it, we built the eval: real documents, verified expected outputs, and a user-configurable comparison — the team could run the same cases across the candidate models and see cost, latency, and accuracy side by side, instead of arguing from impressions.</p>
+<p>That configurability mattered more than I expected. Product could ask &quot;what if we use the cheaper model?&quot; and get a table in minutes. Engineering could ask &quot;did this prompt change help?&quot; and get a diff in numbers, not opinions. The eval became the shared language between product, engineering, and leadership — the same role a good dashboard plays for an operating model.</p>
+<p>The product that shipped used the tiered design: cheap model first, deterministic validation, strong-model fallback, human review for the remainder. Costs stayed proportional to difficulty. Accuracy on the fields that carried money was protected by validation and fallback, not by hope.</p>
+<p>And when a new document format from a partner started failing in production, we did not debate. We added those cases to the eval, watched the numbers move, adjusted validation, and re-ran. The failure became a test. That is the whole game.</p>
+<h2>Trade-offs, honestly</h2>
+<p><strong>Building the case set is slow, manual work.</strong> Verifying expected outputs field by field is nobody&#x27;s favorite afternoon. It is also the highest-leverage work in the project, because every later decision — model, prompt, pricing, staffing for human review — inherits its quality. Skip it and you will do the same work later, in production, with customers as your test cases.</p>
+<p><strong>The eval can overfit to yesterday&#x27;s data.</strong> A frozen set measures the past. New formats, new customers, new abuse patterns will not be in it. The defense is step eight: production failures continuously become new cases. Frozen per version, alive across versions.</p>
+<p><strong>Accuracy is not one number.</strong> Collapsing field-level results into a single score hides exactly the failures that cost money. Report the fields that carry risk separately, even when leadership asks for one number. Especially then.</p>
+<p><strong>Tiered designs add moving parts.</strong> Two models, validation logic, routing, human queue — more system to operate than one API call. The eval tells you whether the savings and accuracy justify it. Sometimes they do not: low volume, low cost of error, just use the strong model and move on. The eval&#x27;s job is to make that a decision instead of a default.</p>
+<p><strong>Latency budgets are product decisions.</strong> The fastest model is not automatically right, and neither is the most accurate. If extraction happens while a user waits, tail latency is user experience. If it happens in a batch overnight, accuracy and cost dominate. Decide from the product&#x27;s reality, then let the table pick the model.</p>
+<h2>A checklist before you ship AI</h2>
+<ol>
+<li><strong>Do you have a frozen, versioned case set</strong> from real inputs, with human-verified expected outputs?</li>
+<li><strong>Did every candidate run the identical set</strong>, same prompt, same schema — producing accuracy, latency, and cost you can compare in one table?</li>
+<li><strong>Is accuracy reported per field</strong>, with the risky fields scored separately?</li>
+<li><strong>Do you know your cost per correct result</strong>, not just cost per call?</li>
+<li><strong>Is there validation in code</strong> after the model, and a defined fallback — stronger model, then human — when validation fails?</li>
+<li><strong>Will you re-run the eval</strong> on every model, prompt, or format change, before production finds the regression for you?</li>
+</ol>
+<p>If you cannot answer these, you do not have an AI feature. You have a demo with users.</p>
+<h2>What I would do differently today</h2>
+<p>First, I would build the eval before the proof of concept, not after it impressed people. Once a demo creates expectations, the eval feels like bureaucracy slowing down a decision already made. Built first, it is simply how the decision gets made. Order changes politics.</p>
+<p>Second, I would involve support and operations in case selection from day one. They know the ugly inputs better than engineering does — they have been apologizing for them. Their cases made our eval honest; earlier involvement would have made it honest sooner.</p>
+<p>Third, I would track eval results over time as a first-class metric, next to delivery and incident numbers. Model quality drifts, formats evolve, costs shift. A table from six months ago is history, not evidence. The trend line is the evidence.</p>
+<h2>The rule I keep</h2>
+<p>Same cases. Every model. Cost, latency, accuracy — per field, per correct result.</p>
+<p>Then design the system around what the table actually says: cheap first, validation in code, strong fallback, human last.</p>
+<blockquote>A demo shows what a model can do once. An eval shows what your product will do every day.</blockquote>
+<h2>References</h2>
+<ul>
+<li><a href="https://www.aakashg.com/">Aakash Gupta — Product Growth</a></li>
+<li><a href="https://www.lennysnewsletter.com/">Lenny Rachitsky — Lenny&#x27;s Newsletter / How I AI</a></li>
+<li><a href="https://systemdesign.one/">Neo Kim — System Design One</a></li>
+</ul>
+<p><em>Topic references — the experience and conclusions are mine.</em></p>
 <footer>Thiago Alessandro · Staff Engineer · <a href="mailto:thiago.alessandro@gmail.com">thiago.alessandro@gmail.com</a> · +55 11 93227-5995</footer>
 </main></body></html>

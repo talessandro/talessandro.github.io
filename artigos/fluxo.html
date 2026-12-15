@@ -1,34 +1,124 @@
-<!DOCTYPE html><html lang="en"><head><meta charset="utf-8"><meta http-equiv="Cache-Control" content="no-cache, no-store, must-revalidate"><meta name="viewport" content="width=device-width, initial-scale=1">
+<!DOCTYPE html><html lang="en"><head><meta charset="utf-8"><meta http-equiv="Cache-Control" content="no-cache"><meta name="viewport" content="width=device-width, initial-scale=1">
 <title>I didn't ask anyone to run faster — Thiago Alessandro</title><meta name="description" content="Throughput and lead time by fixing the system, not the people.">
-<meta property="og:type" content="article"><meta property="og:title" content="I didn't ask anyone to run faster"><meta property="og:description" content="Throughput and lead time by fixing the system, not the people."><meta property="og:image" content="https://talessandro.github.io/img/fluxo.webp">
-<style>:root{--bg:#faf9f7;--card:#fff;--text:#1c2430;--muted:#5b6779;--accent:#2563eb;--line:#e6e2da}
-*{box-sizing:border-box}body{margin:0;font-family:-apple-system,BlinkMacSystemFont,"Segoe UI",Roboto,Helvetica,Arial,sans-serif;background:var(--bg);color:var(--text);line-height:1.65}
-main{max-width:880px;margin:0 auto;padding:56px 22px 72px}
-h1{font-size:2.5rem;font-weight:750;letter-spacing:-.02em;margin:0 0 8px;line-height:1.12}
-h2{font-size:.85rem;text-transform:uppercase;letter-spacing:.14em;margin:48px 0 16px;color:var(--accent)}
-.sub{color:var(--muted);font-size:1.08rem;margin:0 0 20px}
-.links a,.back{color:var(--accent);text-decoration:none;margin-right:20px;font-weight:600}
-.grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(240px,1fr));gap:14px}
-.card{background:var(--card);border:1px solid var(--line);border-radius:16px;padding:20px;box-shadow:0 1px 3px rgba(28,36,48,.04);transition:transform .15s,box-shadow .15s}
-a.card{display:block;color:inherit;text-decoration:none}
-a.card:hover{transform:translateY(-3px);box-shadow:0 8px 24px rgba(28,36,48,.08)}
-.card img{width:100%;height:150px;object-fit:cover;border-radius:10px;margin-bottom:14px}
-.card h3{margin:0 0 6px;font-size:1.02rem}.card p{margin:0;color:var(--muted);font-size:.94rem}
-.tag{font-size:.75rem;font-weight:700;text-transform:uppercase;letter-spacing:.1em;color:var(--accent);margin-bottom:8px}
-.hero{width:100%;border-radius:18px;margin:24px 0}
-article p{font-size:1.06rem}article h2{font-size:1.25rem;text-transform:none;letter-spacing:0;color:var(--text);margin:36px 0 10px}
-blockquote{border-left:3px solid var(--accent);margin:28px 0;padding:4px 0 4px 18px;font-size:1.15rem;font-weight:600}
-ul{color:var(--muted);padding-left:18px}
-footer{margin-top:56px;color:var(--muted);font-size:.9rem;border-top:1px solid var(--line);padding-top:20px}
-</style></head>
-<body><main><div style="display:block;text-align:right;font-family:-apple-system,sans-serif;font-size:.95rem;margin:0 0 16px;padding:10px 0;border-bottom:1px solid #e6e2da"><strong>EN</strong> · <a href="../../pt/artigos/fluxo.html" style="color:var(--accent);text-decoration:none">PT-BR</a></div><a class="back" href="index.html">← Articles</a>
-<article><div class="tag" style="margin-top:24px">Leadership & flow</div><h1>I didn't ask anyone to run faster</h1><p class="sub">Throughput and lead time by fixing the system, not the people.</p><div style="background:#f3f6ff;border:1px solid #dbe4ff;border-radius:14px;padding:16px 18px;margin:18px 0"><strong>TL;DR</strong><br>One idea, one example from production, and what I would do again. References at the end.</div>
-<img class="hero" src="../img/fluxo.webp" alt="">
-<h2>The system, not the people</h2><p>When delivery is slow, the reflex is to ask people to run faster. I did the opposite: mapped where work waited, where it bounced back, and where decisions queued.</p>
-<h2>Flow metrics</h2><p>Throughput, lead time and bug cycle time made the bottlenecks visible. Fixing wait states and review queues moved the numbers without burning the team.</p>
-<h2>AI in the flow</h2><p>Agents entered the flow with guardrails — spec, tests, human review — so speed came from removing waits, not from skipping quality.</p>
-<h2>The rule</h2><p>If you need heroes to hit the date, the system is the problem. Fix the system.</p>
-<div style="background:#fff;border:1px solid var(--line);border-radius:14px;padding:16px 18px;margin:24px 0"><strong>Example from production</strong><br>Spec before code, tests as guardrails, human review before merge, and a metric tied to cost. That pattern repeats across the cases in this series.</div><blockquote>I didn't ask anyone to run faster. I fixed where the work was waiting.</blockquote>
-<h2>References</h2><ul><li><a href="https://dora.dev">DORA metrics</a></li><li><a href="https://flowframework.org">Flow Metrics — Mik Kersten</a></li><li><a href="https://cutlefish.substack.com">John Cutler — The Beautiful Mess</a></li></ul><p style="color:var(--muted)">Topic references — the experience and conclusions are mine.</p></article>
+<meta property="og:title" content="I didn't ask anyone to run faster"><meta property="og:description" content="Throughput and lead time by fixing the system, not the people."><meta property="og:image" content="https://talessandro.github.io/img/fluxo.webp">
+<style>
+body{margin:0;background:#fff;color:#222;font-family:Georgia,'Times New Roman',serif;line-height:1.75;font-size:19px}
+main{max-width:680px;margin:0 auto;padding:40px 22px 72px}
+.top{display:flex;justify-content:space-between;font-family:-apple-system,BlinkMacSystemFont,sans-serif;font-size:14px;color:#666;border-bottom:1px solid #e6e6e6;padding-bottom:14px;margin-bottom:36px}
+.top a{color:#222;text-decoration:none}
+h1{font-family:-apple-system,BlinkMacSystemFont,sans-serif;font-weight:650;font-size:40px;line-height:1.15;letter-spacing:-.02em;margin:0 0 12px}
+h2{font-family:-apple-system,BlinkMacSystemFont,sans-serif;font-weight:650;font-size:24px;margin:40px 0 12px}
+h3{font-family:-apple-system,BlinkMacSystemFont,sans-serif;font-weight:650;font-size:19px;margin:28px 0 8px}
+.sub{color:#666;font-size:20px;margin:0 0 24px}
+.byline{font-family:-apple-system,sans-serif;font-size:14px;color:#666;margin-bottom:28px}
+p{margin:0 0 20px}img{width:100%;border-radius:6px;margin:8px 0 28px}
+ol,ul{margin:0 0 20px;padding-left:24px}li{margin-bottom:10px}
+code{font-family:ui-monospace,Menlo,monospace;font-size:16px;background:#f5f5f5;padding:2px 6px;border-radius:4px}
+pre{background:#f7f7f7;border:1px solid #e6e6e6;border-radius:6px;padding:16px;overflow:auto;font-size:15px;line-height:1.5}
+blockquote{border-left:3px solid #222;margin:32px 0;padding:2px 0 2px 18px;font-style:italic}
+a{color:#222}
+.post{display:block;text-decoration:none;padding:24px 0;border-bottom:1px solid #e6e6e6}
+.post h2{margin:0 0 6px;font-size:24px}.post p{color:#666;margin:0 0 8px}.meta{font-family:-apple-system,sans-serif;font-size:14px;color:#888}
+.tag{font-family:-apple-system,sans-serif;font-size:12px;font-weight:650;letter-spacing:.08em;text-transform:uppercase;color:#888}
+.profile{border:1px solid #e6e6e6;border-radius:8px;padding:20px;margin:28px 0;cursor:pointer;background:#fff;text-align:left;width:100%;font:inherit}
+.profile:hover{border-color:#bbb}
+.modal{display:none;position:fixed;inset:0;background:rgba(0,0,0,.45);z-index:10}
+.modal-box{background:#fff;max-width:640px;margin:6vh auto;padding:32px;border-radius:10px;max-height:82vh;overflow:auto;font-size:17px}
+.close{float:right;border:0;background:none;font-size:24px;cursor:pointer}
+footer{border-top:1px solid #e6e6e6;margin-top:48px;padding-top:20px;font-family:-apple-system,sans-serif;font-size:14px;color:#666}
+table{border-collapse:collapse;width:100%;font-size:16px;margin:0 0 20px}td,th{border:1px solid #e6e6e6;padding:8px 10px;text-align:left}
+</style></head><body><main>
+<div class="top"><a href="index.html">← Articles</a><span><strong>EN</strong> · <a href="../pt/artigos/fluxo.html">PT-BR</a></span></div>
+<div class="tag">Leadership & flow</div><h1>I didn't ask anyone to run faster</h1><p class="sub">Throughput and lead time by fixing the system, not the people.</p>
+<div class="byline">Thiago Alessandro · Staff Engineer · 9 min read</div>
+<img src="../img/fluxo.webp" alt="">
+<p><em>When delivery is slow, the problem is almost never effort. It is waiting — and waiting is a design choice you can change.</em></p>
+<p>Thiago Alessandro · Staff Engineer · 9 min read</p>
+<p>The roadmap review was not going well.</p>
+<p>Features were late. Estimates kept slipping. Someone senior asked the question that always arrives in that room: how do we get the team to deliver faster?</p>
+<p>I had led squads, then tribes, then leaders of leaders. I knew the honest answer was not the one that sounds good in a review. So I said the thing I still believe:</p>
+<p>Nobody here is slow. The work is waiting.</p>
+<p>Waiting for review. Waiting for a decision. Waiting for an environment, an approval, a partner, a clarification that takes three days because the one person who can answer is in meetings. The engineers were running. The system was standing still.</p>
+<p>I didn&#x27;t ask anyone to run faster. I went looking for the queues.</p>
+<h2>The common mistake: treating flow as effort</h2>
+<p>The common mistake is diagnosing a flow problem as a people problem.</p>
+<p>When delivery disappoints, organizations reach for pressure: tighter deadlines, more status meetings, individual velocity comparisons. Pressure feels like action. It also makes flow worse, because pressured people start more work to look busy, and started-but-unfinished work is exactly what clogs a system.</p>
+<p>Here is the distinction that changed how I lead. <strong>Throughput</strong> is how much finished value leaves the system. <strong>Lead time</strong> is how long one item takes from idea to production. Effort affects neither as much as queues do. A team can work at full capacity and still have terrible lead time, if every item waits days between steps.</p>
+<p>Do the simple math on a typical feature. Coding: two days. Waiting for review: three days. Waiting for product clarification: two days. Waiting for QA environment: one day. Waiting for release window: two days. Total lead time: ten days, of which two were work. Asking the engineer to code 20% faster saves less than half a day. Removing one queue saves three.</p>
+<p>That is why pressure fails. It squeezes the smallest part of the timeline and ignores the largest.</p>
+<p>There is a second mistake hiding inside the first: measuring activity instead of flow. Hours logged, tickets moved, lines written, meetings attended. Activity is easy to count and almost useless. I want to know where work waits, how long it waits, and what decision would unblock it. Everything else is theater with dashboards.</p>
+<h2>How it works in practice</h2><img src="../diagramas/fluxo.svg" alt="Diagram: I didn&#x27;t ask anyone to run faster">
+<h3>1. Map the waiting, not the working</h3>
+<p>Start by following one real item — a feature, a fix, a partner integration — from request to production, and writing down every state it passed through, including the states nobody put on the board: &quot;waiting for review,&quot; &quot;waiting for approval,&quot; &quot;blocked on another team,&quot; &quot;done but not released.&quot;</p>
+<p>Then put time on each state. Not estimates. Timestamps from the tools you already have.</p>
+<p>Every team I have done this with had the same reaction: surprise at how small the work portion was. That surprise is valuable. It ends the argument about effort and starts the useful argument about system design.</p>
+<p>Three queues show up again and again:</p>
+<ul>
+<li><strong>Review queues.</strong> Pull requests waiting days for a reviewer who is context-switching across five priorities. The fix is not &quot;review faster.&quot; It is smaller PRs, explicit review capacity, and a rule that reviewing unblocks more value than starting new work.</li>
+<li><strong>Decision queues.</strong> Work paused because a product, architecture, or partner decision has no owner or no deadline. The fix is a named decision-maker and a default: if no answer in an agreed window, the team proceeds with the documented assumption.</li>
+<li><strong>Handoff queues.</strong> Every transfer between teams — engineering to QA, QA to release, us to a partner — adds waiting and loses context. The fix is fewer handoffs: the team that builds it tests it, releases it, and owns it in production.</li>
+</ul>
+<h3>2. Limit work in progress, finish before starting</h3>
+<p>The most counterintuitive lever in flow is starting less.</p>
+<p>When everyone starts everything, everything waits. Context switching multiplies, reviews pile up, and lead time stretches while the board looks impressively full. Limiting work in progress — WIP limits per column, per person, per team — forces finishing, and finishing is the only state that produces value.</p>
+<p>I have applied this leading squads and, later, leading leaders across multiple teams, where the temptation to start is even stronger because every stakeholder wants their initiative &quot;in progress.&quot; A WIP limit is how you say: your item will start later and finish sooner. That sentence is hard the first time and obvious after the first month of data.</p>
+<p>Pair WIP limits with small batches. A feature sliced into pieces that can ship independently flows; a three-month epic waits, then fails big. Small batches also make review faster, rollback cheaper, and feedback real instead of theoretical.</p>
+<h3>3. Measure flow with DORA and Flow metrics — as diagnostics, not targets</h3>
+<p>Two families of metrics earn their place, if you use them to find queues instead of grading people.</p>
+<p><strong>DORA metrics</strong> describe delivery performance: deployment frequency, lead time for changes, change failure rate, and time to restore service. Together they answer: can we ship small, often, and safely? If deployment frequency is low and lead time is high, look for batch size and approval queues before blaming engineering speed.</p>
+<p><strong>Flow metrics</strong>, from Mik Kersten&#x27;s Flow Framework, describe the work itself: flow velocity (items finished), flow time (how long items take), flow efficiency (active time divided by total time), flow load (items in progress), and flow distribution (features versus defects versus debt versus risk). Distribution is the one leaders skip and should not: a team spending most of its capacity on defects and unplanned work cannot deliver features faster, no matter how hard it runs. The mix is the strategy, whether you chose it or not.</p>
+<p>John Cutler&#x27;s writing on product development flow adds the human layer I keep coming back to: most delays are not technical. They are decision latency, unclear ownership, and work that was never really prioritized — just started. Metrics find the queue. Conversations about ownership drain it.</p>
+<p>One rule protects all of this: never turn a flow metric into an individual target. The moment lead time grades a person, people game the metric — splitting tickets artificially, avoiding hard work — and you lose the diagnostic you needed. Measure the system. Coach the person. Keep those separate.</p>
+<h3>4. Put AI in the flow, with guardrails</h3>
+<p>AI agents change flow economics, but only if you place them on the queues, not just on the coding.</p>
+<p>When I ran a squad made entirely of AI agents shipping weekly, the gains did not come from typing speed. They came from compressing waiting: agents grouping recurring errors and drafting fixes before a human picked them up, reviewing diffs against standards immediately instead of at the end of someone&#x27;s day, building incident timelines in minutes while humans were still gathering. Diagnosis, first drafts, evidence gathering — the waiting-heavy parts of the work.</p>
+<p>The guardrails are what made that safe to adopt, and the model later spread across the product and engineering team: agents propose, humans decide; draft pull requests, never self-merged; quality gates that evaluate and write nothing; least-privilege access; contract tests and evals as boundaries. For LLM features themselves — like invoice extraction — an eval comparing models on cost, latency, and accuracy decided what shipped, not enthusiasm.</p>
+<p>Notice the flow risk AI creates: agents can generate work faster than humans can review it. Unlimited agent throughput into a fixed review queue does not improve lead time. It moves the queue and grows it. So limit agent output to review capacity, prioritize proposals by impact, and invest in proposal quality — evidence, tests, clear descriptions — until review gets faster. Speed at the constraint is the only speed that counts.</p>
+<h3>Step by step: fixing flow in one team</h3>
+<ol>
+<li><strong>Pick one value stream.</strong> One team, one type of work. Do not boil the organization.</li>
+<li><strong>Map states and waiting time</strong> for the last several finished items, using real timestamps.</li>
+<li><strong>Name the biggest queue.</strong> Review, decision, handoff, environment, release. One at a time.</li>
+<li><strong>Set a WIP limit</strong> that forces finishing, and slice work smaller so items can actually flow.</li>
+<li><strong>Assign decision owners with response windows.</strong> Unblock by design, not by escalation.</li>
+<li><strong>Instrument DORA and flow basics.</strong> Lead time, deployment frequency, flow time, flow load, distribution.</li>
+<li><strong>Add AI where waiting lives</strong> — drafts, reviews, diagnosis — inside explicit autonomy boundaries.</li>
+<li><strong>Review the system weekly, briefly.</strong> Where did work wait? What queue do we attack next? No individual scorecards.</li>
+</ol>
+<h2>A real case, without the sensitive parts</h2>
+<p>A generic version of a pattern from building financial products from zero while modernizing what already existed.</p>
+<p>A team was missing dates and morale was dropping. The first diagnosis in the room was capacity: hire more, push harder. The flow map told a different story. Features spent most of their lead time waiting for review and for decisions that sat with people outside the team. Coding was a minority of the timeline. Meanwhile, unplanned work — incidents, partner issues, urgent fixes — was consuming a large share of capacity that planning never acknowledged.</p>
+<p>So we changed the system, not the people. WIP limits stopped new starts until reviews cleared. Decision owners got response windows, with documented defaults. Unplanned work got an explicit capacity reserve, so plans stopped pretending it did not exist. Batches got smaller, releases more frequent, which made each release less risky.</p>
+<p>Delivery improved without anyone working longer hours. Lead time fell because queues shrank. Predictability improved because the plan finally included the work that was already happening. And the conversation in roadmap reviews changed: from &quot;why is the team slow&quot; to &quot;which queue do we remove next&quot; — a question with engineering answers.</p>
+<h2>Trade-offs, honestly</h2>
+<p><strong>WIP limits feel like doing less.</strong> Stakeholders see idle-looking capacity and panic. The data usually wins within weeks, but you must defend the limit through the uncomfortable start, especially as a leader of leaders where every team wants an exception.</p>
+<p><strong>Small batches require real engineering.</strong> Feature flags, contract tests, automated deploys, observability. Teams that skip that foundation and slice work anyway just ship risk more often. Flow and quality practices are one investment, not two.</p>
+<p><strong>Metrics can be gamed or weaponized.</strong> DORA and flow numbers used to rank teams produce theater. Used to find queues, they produce improvement. The difference is leadership behavior, not the dashboard.</p>
+<p><strong>Removing queues exposes the next constraint.</strong> Fix review and decisions become the bottleneck. Fix decisions and partner dependencies surface. That is not failure; that is the system telling the truth one layer at a time. Budget for iteration, not a one-time transformation.</p>
+<h2>A checklist before you ask a team to run faster</h2>
+<ol>
+<li><strong>What share of lead time is waiting</strong>, measured from timestamps, not impressions?</li>
+<li><strong>Where is the biggest queue</strong>, and who owns removing it?</li>
+<li><strong>How much work is in progress</strong> right now, per person and per team — and what is the limit?</li>
+<li><strong>What share of capacity goes to unplanned work</strong>, and does the plan admit it?</li>
+<li><strong>How big are batches</strong>, and how often do you deploy? Small and often, or big and scary?</li>
+<li><strong>Where does AI compress waiting</strong>, and what guardrail keeps its output reviewable?</li>
+</ol>
+<p>If you cannot answer the first question, you are not managing flow. You are managing pressure.</p>
+<h2>What I would do differently today</h2>
+<p>First, I would map flow before reorganizing teams. I have seen restructures used as flow fixes; they move queues to new org boxes and call it transformation. Map first. Often the queue is a decision, not a structure.</p>
+<p>Second, I would make flow distribution a leadership conversation earlier. When defects and unplanned work quietly consume the roadmap, saying so with data is a Staff and leadership responsibility, not a complaint.</p>
+<p>Third, I would set agent throughput limits on day one. Generating proposals is easy now. Reviewing them well is the constraint. Designing for the constraint from the start beats cleaning up a queue of stale agent pull requests.</p>
+<h2>The rule I keep</h2>
+<p>Do not ask people to run faster inside a system designed to make work wait. Find the queues, limit work in progress, shrink batches, give decisions owners, and put AI on the waiting — with guardrails.</p>
+<p>Then watch lead time fall while nobody works harder.</p>
+<blockquote>Speed is a property of the system. Design the system.</blockquote>
+<h2>References</h2>
+<ul>
+<li><a href="https://dora.dev/">DORA — DevOps Research and Assessment</a></li>
+<li><a href="https://flowframework.org/">Mik Kersten — Flow Framework</a></li>
+<li><a href="https://cutlefish.substack.com/">John Cutler — The Beautiful Mess</a></li>
+</ul>
+<p><em>Topic references — the experience and conclusions are mine.</em></p>
 <footer>Thiago Alessandro · Staff Engineer · <a href="mailto:thiago.alessandro@gmail.com">thiago.alessandro@gmail.com</a> · +55 11 93227-5995</footer>
 </main></body></html>

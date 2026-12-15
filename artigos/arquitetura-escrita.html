@@ -1,34 +1,176 @@
-<!DOCTYPE html><html lang="en"><head><meta charset="utf-8"><meta http-equiv="Cache-Control" content="no-cache, no-store, must-revalidate"><meta name="viewport" content="width=device-width, initial-scale=1">
+<!DOCTYPE html><html lang="en"><head><meta charset="utf-8"><meta http-equiv="Cache-Control" content="no-cache"><meta name="viewport" content="width=device-width, initial-scale=1">
 <title>Architecture is a written decision, not taste — Thiago Alessandro</title><meta name="description" content="Debug your thinking before you debug the system.">
-<meta property="og:type" content="article"><meta property="og:title" content="Architecture is a written decision, not taste"><meta property="og:description" content="Debug your thinking before you debug the system."><meta property="og:image" content="https://talessandro.github.io/img/arquitetura-escrita.webp">
-<style>:root{--bg:#faf9f7;--card:#fff;--text:#1c2430;--muted:#5b6779;--accent:#2563eb;--line:#e6e2da}
-*{box-sizing:border-box}body{margin:0;font-family:-apple-system,BlinkMacSystemFont,"Segoe UI",Roboto,Helvetica,Arial,sans-serif;background:var(--bg);color:var(--text);line-height:1.65}
-main{max-width:880px;margin:0 auto;padding:56px 22px 72px}
-h1{font-size:2.5rem;font-weight:750;letter-spacing:-.02em;margin:0 0 8px;line-height:1.12}
-h2{font-size:.85rem;text-transform:uppercase;letter-spacing:.14em;margin:48px 0 16px;color:var(--accent)}
-.sub{color:var(--muted);font-size:1.08rem;margin:0 0 20px}
-.links a,.back{color:var(--accent);text-decoration:none;margin-right:20px;font-weight:600}
-.grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(240px,1fr));gap:14px}
-.card{background:var(--card);border:1px solid var(--line);border-radius:16px;padding:20px;box-shadow:0 1px 3px rgba(28,36,48,.04);transition:transform .15s,box-shadow .15s}
-a.card{display:block;color:inherit;text-decoration:none}
-a.card:hover{transform:translateY(-3px);box-shadow:0 8px 24px rgba(28,36,48,.08)}
-.card img{width:100%;height:150px;object-fit:cover;border-radius:10px;margin-bottom:14px}
-.card h3{margin:0 0 6px;font-size:1.02rem}.card p{margin:0;color:var(--muted);font-size:.94rem}
-.tag{font-size:.75rem;font-weight:700;text-transform:uppercase;letter-spacing:.1em;color:var(--accent);margin-bottom:8px}
-.hero{width:100%;border-radius:18px;margin:24px 0}
-article p{font-size:1.06rem}article h2{font-size:1.25rem;text-transform:none;letter-spacing:0;color:var(--text);margin:36px 0 10px}
-blockquote{border-left:3px solid var(--accent);margin:28px 0;padding:4px 0 4px 18px;font-size:1.15rem;font-weight:600}
-ul{color:var(--muted);padding-left:18px}
-footer{margin-top:56px;color:var(--muted);font-size:.9rem;border-top:1px solid var(--line);padding-top:20px}
-</style></head>
-<body><main><div style="display:block;text-align:right;font-family:-apple-system,sans-serif;font-size:.95rem;margin:0 0 16px;padding:10px 0;border-bottom:1px solid #e6e2da"><strong>EN</strong> · <a href="../../pt/artigos/arquitetura-escrita.html" style="color:var(--accent);text-decoration:none">PT-BR</a></div><a class="back" href="index.html">← Articles</a>
-<article><div class="tag" style="margin-top:24px">Architecture & systems</div><h1>Architecture is a written decision, not taste</h1><p class="sub">Debug your thinking before you debug the system.</p><div style="background:#f3f6ff;border:1px solid #dbe4ff;border-radius:14px;padding:16px 18px;margin:18px 0"><strong>TL;DR</strong><br>One idea, one example from production, and what I would do again. References at the end.</div>
-<img class="hero" src="../img/arquitetura-escrita.webp" alt="">
-<h2>Written decisions</h2><p>Architecture Weekly's 'debug your thinking' stuck with me because it names the real work: most architecture problems are thinking problems that were never written down.</p>
-<h2>RFC and ADR</h2><p>A decision written as an RFC or ADR forces trade-offs into the open: context, options, cost, risk, and what would change the decision. Review becomes about the reasoning, not about who argues loudest.</p>
-<h2>Scorecards</h2><p>I used a technical-debt scorecard — patterns and dimensions, measured across services — so quality stopped being an opinion in planning meetings.</p>
-<h2>The rule</h2><p>If the decision matters, write it. If it isn't written, it will be re-decided by whoever touches the code next.</p>
-<div style="background:#fff;border:1px solid var(--line);border-radius:14px;padding:16px 18px;margin:24px 0"><strong>Example from production</strong><br>Spec before code, tests as guardrails, human review before merge, and a metric tied to cost. That pattern repeats across the cases in this series.</div><blockquote>Architecture is a written decision, not taste.</blockquote>
-<h2>References</h2><ul><li><a href="https://www.architecture-weekly.com">Architecture Weekly — Oskar Dudycz, Debug your thinking</a></li><li><a href="https://adr.github.io">ADR — Architecture Decision Records</a></li><li><a href="https://blog.systemdesign.one">Neo Kim — System Design One</a></li></ul><p style="color:var(--muted)">Topic references — the experience and conclusions are mine.</p></article>
+<meta property="og:title" content="Architecture is a written decision, not taste"><meta property="og:description" content="Debug your thinking before you debug the system."><meta property="og:image" content="https://talessandro.github.io/img/arquitetura-escrita.webp">
+<style>
+body{margin:0;background:#fff;color:#222;font-family:Georgia,'Times New Roman',serif;line-height:1.75;font-size:19px}
+main{max-width:680px;margin:0 auto;padding:40px 22px 72px}
+.top{display:flex;justify-content:space-between;font-family:-apple-system,BlinkMacSystemFont,sans-serif;font-size:14px;color:#666;border-bottom:1px solid #e6e6e6;padding-bottom:14px;margin-bottom:36px}
+.top a{color:#222;text-decoration:none}
+h1{font-family:-apple-system,BlinkMacSystemFont,sans-serif;font-weight:650;font-size:40px;line-height:1.15;letter-spacing:-.02em;margin:0 0 12px}
+h2{font-family:-apple-system,BlinkMacSystemFont,sans-serif;font-weight:650;font-size:24px;margin:40px 0 12px}
+h3{font-family:-apple-system,BlinkMacSystemFont,sans-serif;font-weight:650;font-size:19px;margin:28px 0 8px}
+.sub{color:#666;font-size:20px;margin:0 0 24px}
+.byline{font-family:-apple-system,sans-serif;font-size:14px;color:#666;margin-bottom:28px}
+p{margin:0 0 20px}img{width:100%;border-radius:6px;margin:8px 0 28px}
+ol,ul{margin:0 0 20px;padding-left:24px}li{margin-bottom:10px}
+code{font-family:ui-monospace,Menlo,monospace;font-size:16px;background:#f5f5f5;padding:2px 6px;border-radius:4px}
+pre{background:#f7f7f7;border:1px solid #e6e6e6;border-radius:6px;padding:16px;overflow:auto;font-size:15px;line-height:1.5}
+blockquote{border-left:3px solid #222;margin:32px 0;padding:2px 0 2px 18px;font-style:italic}
+a{color:#222}
+.post{display:block;text-decoration:none;padding:24px 0;border-bottom:1px solid #e6e6e6}
+.post h2{margin:0 0 6px;font-size:24px}.post p{color:#666;margin:0 0 8px}.meta{font-family:-apple-system,sans-serif;font-size:14px;color:#888}
+.tag{font-family:-apple-system,sans-serif;font-size:12px;font-weight:650;letter-spacing:.08em;text-transform:uppercase;color:#888}
+.profile{border:1px solid #e6e6e6;border-radius:8px;padding:20px;margin:28px 0;cursor:pointer;background:#fff;text-align:left;width:100%;font:inherit}
+.profile:hover{border-color:#bbb}
+.modal{display:none;position:fixed;inset:0;background:rgba(0,0,0,.45);z-index:10}
+.modal-box{background:#fff;max-width:640px;margin:6vh auto;padding:32px;border-radius:10px;max-height:82vh;overflow:auto;font-size:17px}
+.close{float:right;border:0;background:none;font-size:24px;cursor:pointer}
+footer{border-top:1px solid #e6e6e6;margin-top:48px;padding-top:20px;font-family:-apple-system,sans-serif;font-size:14px;color:#666}
+table{border-collapse:collapse;width:100%;font-size:16px;margin:0 0 20px}td,th{border:1px solid #e6e6e6;padding:8px 10px;text-align:left}
+</style></head><body><main>
+<div class="top"><a href="index.html">← Articles</a><span><strong>EN</strong> · <a href="../pt/artigos/arquitetura-escrita.html">PT-BR</a></span></div>
+<div class="tag">Architecture & systems</div><h1>Architecture is a written decision, not taste</h1><p class="sub">Debug your thinking before you debug the system.</p>
+<div class="byline">Thiago Alessandro · Staff Engineer · 9 min read</div>
+<img src="../img/arquitetura-escrita.webp" alt="">
+<p><em>If the decision only exists in the head of the most senior person in the room, you do not have architecture. You have a bottleneck with good taste.</em></p>
+<p>Thiago Alessandro · Staff Engineer · 9 min read</p>
+<p>Two engineers are arguing about a queue.</p>
+<p>One wants events. The other wants a direct call and a retry. Both are smart. Both have seen this fail before, in different companies, for opposite reasons. The meeting runs long, someone with more seniority picks a side, and the team moves on.</p>
+<p>Six months later, a new engineer asks why the system works that way.</p>
+<p>Nobody remembers. The person who decided left. The thread is buried in chat. The code shows <em>what</em> was built, never <em>why</em>, and definitely never what was rejected and at what cost.</p>
+<p>So the team reopens the argument. Same queue. Same opinions. New meeting.</p>
+<p>When architecture is not written, every decision has an expiration date: the day the author leaves or forgets.</p>
+<p>Architecture is not the diagram. Architecture is the decision, the context that made it right, and the trade-off you accepted on purpose.</p>
+<p>If that is not written, it is taste. And taste does not scale past one person.</p>
+<h2>The common mistake: confusing seniority with a record</h2>
+<p>The common mistake is not choosing the wrong pattern. It is believing a good discussion is a decision.</p>
+<p>A discussion produces alignment for the people in the room, on that day. It produces nothing for the person who joins next quarter, the agent that opens a pull request next week, or the on-call engineer debugging at 3 a.m. who needs to know whether a behavior is a bug or an intentional constraint.</p>
+<p>I see three versions of this mistake everywhere.</p>
+<p>The first is <strong>architecture by seniority</strong>. The most experienced person speaks last and loudest. The decision may even be correct. But because the reasoning was never written, the team learned obedience, not judgment. Next time, they wait again.</p>
+<p>The second is <strong>architecture by diagram</strong>. A beautiful box-and-arrow picture, no forces, no alternatives, no consequences. Diagrams show structure. They hide decisions. Two very different decisions can produce the same diagram.</p>
+<p>The third, and the newest, is <strong>architecture by prompt</strong>. We ask an AI agent to &quot;follow our patterns&quot; and then act surprised when it follows the average pattern of the internet instead of ours. An agent cannot read your mind. It can read a file in the repository. If your architecture is not written where the work happens, neither humans nor agents will follow it consistently.</p>
+<p>When I ran a squad made entirely of AI agents, shipping every week, written decisions became the operating system. That model was later adopted across the product and engineering team because it was written clearly enough to use without me in the room.</p>
+<p>That is the test. Can someone else make a good decision with your document, without you?</p>
+<h2>How it works in practice</h2><img src="../diagramas/arquitetura-escrita.svg" alt="Diagram: Architecture is a written decision, not taste">
+<p>I use three written artifacts. None of them is heavy. All three exist to make a future decision cheaper than re-arguing the past.</p>
+<h3>1. RFC before, ADR after</h3>
+<p>An RFC is for decisions that are still open. An ADR — Architecture Decision Record — is for decisions already made. Confusing the two creates either endless debate or fake consensus.</p>
+<p>My RFC fits on two pages:</p>
+<pre>
+# RFC: How do we process partner callbacks?
+
+## Context
+What is true today, with evidence. Volume pattern, failure modes,
+constraints we cannot change, deadline that actually matters.
+
+## Problem
+The decision we need, in one sentence.
+
+## Options
+A. Direct call + retry
+B. Queue + worker
+C. Managed workflow
+
+For each: how it works, what it costs, what breaks first,
+what it makes harder later.
+
+## Recommendation
+The option I would choose, and the strongest argument against it.
+
+## Open questions
+What I do not know yet, and who can answer it.
+</pre>
+<p>Notice the line I force myself to write: the strongest argument against my own recommendation. If I cannot write it, I do not understand the trade-off yet. I am selling, not deciding.</p>
+<p>Once the team decides, the RFC collapses into a short ADR that lives in the repository, next to the code it governs:</p>
+<pre>
+# ADR-014: Partner callbacks go through a queue
+
+Status: accepted
+Date: [date]
+Context: Partner callbacks arrive in bursts, duplicates happen,
+and a slow downstream must not block acknowledgement.
+Decision: Accept, persist, acknowledge fast; process async
+with idempotency key per callback.
+Consequences: We gain isolation and replay. We pay with
+eventual consistency and a new operational surface to monitor.
+Rejected: Direct processing (couples partner latency to ours);
+managed workflow (cost and lock-in not justified at our scale).
+Revisit when: Sustained volume or ordering requirements change.
+</pre>
+<p>Five sections. Ten minutes to write, if the decision was real. If writing it takes two hours, the decision was not ready — the writing exposed that, which is exactly its job.</p>
+<p>Two rules make ADRs work. First, they are immutable: you do not edit history, you supersede it with a new ADR that links to the old one. Second, &quot;revisit when&quot; is mandatory. A decision without a revisit trigger becomes dogma, and dogma is just taste with a date on it.</p>
+<h3>2. A scorecard for technical debt, not a feelings list</h3>
+<p>Every team has a debt list. Most are useless: a spreadsheet of complaints, sorted by whoever complained last.</p>
+<p>Debt is an architectural decision someone made — or avoided. So I score it like one. Four columns, each from 1 to 5:</p>
+<ul>
+<li><strong>Pain:</strong> How often does this hurt? Incidents, slow changes, workarounds people repeat weekly.</li>
+<li><strong>Risk:</strong> What happens if it fails in the worst credible way? Data loss, money, trust, compliance.</li>
+<li><strong>Blast radius:</strong> How much of the system, and how many teams, does it touch?</li>
+<li><strong>Cost to fix:</strong> Inverse score. Cheap and contained beats heroic and sprawling.</li>
+</ul>
+<p>Multiply pain, risk, and blast radius. Divide by effort. You get a ranking you can defend in a planning meeting without raising your voice.</p>
+<p>The scorecard changed conversations when I was modernizing legacy systems and leading leaders across multiple squads. &quot;This code is ugly&quot; never funded anything. &quot;This integration fails silently, touches billing, and blocks two teams every release&quot; funds itself. Leaders do not need more opinions. They need a comparable language for risk.</p>
+<p>The score is a conversation starter, not an oracle. If numbers and experienced engineers disagree, investigate the gap.</p>
+<h3>3. Debug thinking, written down</h3>
+<p>Architecture decisions also fail in production, and that is where writing pays again.</p>
+<p>When something breaks, I want the investigation written as it happens, in a simple structure I learned to demand from myself and from agents:</p>
+<ol>
+<li><strong>Symptom:</strong> What exactly is wrong, for whom, since when?</li>
+<li><strong>Evidence:</strong> Logs, metrics, traces, recent changes. Facts, not vibes.</li>
+<li><strong>Hypotheses:</strong> At least two. The first hypothesis is usually a confession of bias.</li>
+<li><strong>Test:</strong> The cheapest check that can kill a hypothesis.</li>
+<li><strong>Conclusion and decision:</strong> What we will change, and what we will deliberately not change.</li>
+</ol>
+<p>This looks slow. It is the opposite. Written debug thinking stops the two most expensive incident behaviors: restarting things until the symptom moves, and fixing the first plausible cause while the real one keeps running.</p>
+<p>It also compounds. A written investigation becomes the context section of the next ADR. The team stops paying tuition for the same lesson twice.</p>
+<h3>Step by step: from argument to decision</h3>
+<p>Here is the flow I run when a decision matters — meaning it is expensive to reverse, crosses team boundaries, or touches money, data, or partners.</p>
+<ol>
+<li><strong>Name the decision.</strong> One sentence. If you cannot, you have two decisions hiding in one meeting.</li>
+<li><strong>Write the context with evidence.</strong> Constraints, failure modes, deadlines. Separate facts from preferences, explicitly.</li>
+<li><strong>List real options, including doing nothing.</strong> &quot;Do nothing&quot; has consequences too; write them.</li>
+<li><strong>State the trade-off of the recommendation.</strong> What we gain, what we pay, what breaks first.</li>
+<li><strong>Decide with a named owner.</strong> Consensus is nice. Accountability is mandatory. One person signs.</li>
+<li><strong>Record the ADR in the repo.</strong> Link it from the code and from the pull request that implements it.</li>
+<li><strong>Set the revisit trigger.</strong> A metric, a date, or an event that reopens the decision without shame.</li>
+</ol>
+<p>A revisit trigger makes it safe to decide today and smarter tomorrow.</p>
+<h2>A real case, without the sensitive parts</h2>
+<p>A generic version of a case I have lived more than once, in financial products built from zero and in legacy platforms being modernized.</p>
+<p>A partner integration starts failing intermittently. Not down — intermittent, which is worse. Retries sometimes work. Support tickets mention duplicates. The first instinct in the room is to add more retries and a bigger timeout. It feels like action.</p>
+<p>Written debug thinking slows that down by fifteen minutes. Symptom: duplicates after timeouts. Evidence: the partner processes the request, our side times out waiting, we retry, the partner processes again because there is no idempotency key. Hypotheses: partner slowness, or our retry design creating the duplicates. Test: correlate request IDs across both sides for one failing window.</p>
+<p>The evidence kills the comfortable hypothesis. The partner is not the root cause. Our design is.</p>
+<p>Now the architectural decision is clear and writable: idempotency key on every partner call, persist before processing, acknowledge fast, reconcile asynchronously. The ADR records why, what we rejected — bigger timeouts, which would have made duplicates rarer and harder to detect — and the revisit trigger: if the partner later guarantees exactly-once delivery in writing, we simplify.</p>
+<p>Without the writing, we would have shipped the timeout, declared victory, and met the same bug again in reconciliation, weeks later, with customers attached. I have seen that movie. The written version is cheaper.</p>
+<h2>Trade-offs, honestly</h2>
+<p><strong>Writing takes time up front.</strong> A good RFC is an hour or two of focused work. In exchange, you avoid re-arguing the same decision every quarter and onboarding every new engineer through oral tradition. For reversible, local decisions, skip the ceremony. A comment in the pull request is enough. The art is knowing which decisions deserve paper: the expensive-to-reverse ones.</p>
+<p><strong>Written decisions can become bureaucracy.</strong> If every button color needs an ADR, the system collapses into theater and people route around it. Keep the bar explicit: cross-team impact, money or data, partner contracts, hard reversal. Everything else, decide in the PR and move.</p>
+<p><strong>A document can be wrong in a confident voice.</strong> Writing does not make a decision correct. It makes it inspectable. That is the point: a wrong decision with written reasoning can be corrected. A wrong decision held as taste can only be out-ranked.</p>
+<p><strong>Agents make this more urgent, not less.</strong> An agent with your ADRs in context proposes changes that respect your constraints. An agent without them proposes plausible code that quietly violates decisions nobody wrote down. In an AI-heavy operating model, your written architecture is part of your control system.</p>
+<h2>A checklist before you call it architecture</h2>
+<ol>
+<li><strong>Can a new engineer find why this exists</strong> in under five minutes, without asking anyone?</li>
+<li><strong>Are the rejected options written</strong>, with the reason each lost?</li>
+<li><strong>Is there a named owner</strong> and a date, or did &quot;the team&quot; decide?</li>
+<li><strong>What breaks first</strong> if our main assumption is wrong — and is that written?</li>
+<li><strong>When do we revisit</strong>, and what evidence would change our mind?</li>
+<li><strong>Does the document live where the work happens</strong> — in the repo, linked from the code — or in a slide nobody opens?</li>
+</ol>
+<p>If three or more answers are vague, you do not have an architecture decision yet. You have a preference with seniority behind it.</p>
+<h2>What I would do differently today</h2>
+<p>First, I would start the ADR habit earlier and smaller. For years I waited for &quot;important&quot; decisions, which meant the habit never formed. Ten small ADRs teach a team more than one perfect template launched with a presentation.</p>
+<p>Second, I would write the scorecard before asking for modernization budget, every time. Early in my career I argued debt from frustration. Frustration is honest and unpersuasive. Comparable risk numbers changed what leadership funded.</p>
+<p>Third, I would treat every incident write-up as a draft ADR. The investigation already contains context, evidence, and consequences. Converting it costs minutes and prevents the most common failure I see: fixing the incident and keeping the architecture that caused it.</p>
+<h2>The rule I keep</h2>
+<p>Decide in writing, or admit you are deciding by taste. Record the context, the options, the trade-off, and the revisit trigger. Put it where the code lives, where humans and agents will actually read it.</p>
+<p>Then argue about evidence, not seniority.</p>
+<blockquote>Architecture is a written decision with a trade-off you accepted on purpose. Everything else is taste.</blockquote>
+<h2>References</h2>
+<ul>
+<li><a href="https://www.architecture-weekly.com/">Oskar Dudycz — Architecture Weekly</a></li>
+<li><a href="https://adr.github.io/">ADR — Architecture Decision Records</a></li>
+<li><a href="https://newsletter.systemdesign.one/">Neo Kim — System Design Newsletter</a></li>
+</ul>
+<p><em>Topic references — the experience and conclusions are mine.</em></p>
 <footer>Thiago Alessandro · Staff Engineer · <a href="mailto:thiago.alessandro@gmail.com">thiago.alessandro@gmail.com</a> · +55 11 93227-5995</footer>
 </main></body></html>
