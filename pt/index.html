@@ -143,6 +143,34 @@ footer a{color:var(--acc)}
 .post img{width:150px;height:100px;object-fit:cover;border-radius:10px;flex:none}
 @media(max-width:640px){.post img{width:96px;height:72px}}
 .seeall{font-family:var(--sans);color:var(--acc);text-decoration:none;font-size:15px}
+
+html,body{overflow-x:hidden;max-width:100%}
+img{max-width:100%}
+.profile .role,.profile .hint{display:block}
+.results b{margin-bottom:4px}
+@media(max-width:640px){
+ .wrap{padding:0 18px}
+ nav .wrap{flex-wrap:nowrap;overflow-x:auto;-webkit-overflow-scrolling:touch;scrollbar-width:none;padding-top:6px;padding-bottom:6px}
+ nav .wrap::-webkit-scrollbar{display:none}
+ nav a{padding:8px 9px;font-size:13px}
+ nav .tag{margin-left:6px}
+ .hero{padding-top:32px}
+ .profile{gap:16px;align-items:flex-start;max-width:100%}
+ .profile img{width:72px;height:72px}
+ .profile h1{font-size:32px;overflow-wrap:break-word}
+ .profile .role{font-size:14px}
+ .statement{font-size:21px}
+ h2{font-size:27px}
+ .results{grid-template-columns:1fr 1fr}
+ .results div{padding:16px 14px}
+ .results b{font-size:26px}
+ .contact a{max-width:100%;overflow-wrap:anywhere;text-align:center}
+ .case>button{gap:10px}
+ .case .tt b{font-size:18px}
+ .case .big{font-size:20px}
+ .post{gap:14px}
+ .post h3{font-size:20px}
+}
 </style>
 </head>
 <body>
@@ -154,7 +182,7 @@ footer a{color:var(--acc)}
 <div class="wrap">
 <header class="hero">
 <button class="profile" id="openModal" aria-haspopup="dialog">
-<img src="../img/thiago.png" alt="Foto de Thiago Alessandro">
+<img src="../img/thiago.svg" alt="Foto de Thiago Alessandro">
 <span>
 <h1>Thiago Alessandro</h1>
 <span class="role">Staff Engineer · Tech Manager · Tech Product Manager</span>
@@ -178,7 +206,7 @@ footer a{color:var(--acc)}
 <div class="kicker">Resultados</div>
 <h2>Números antes de adjetivos</h2>
 <p class="lead">Só resultado relativo, arredondado. Sem nome de empresa e sem detalhe interno — quem quiser detalhe, pede o CV.</p>
-<div class="results" id="results"></div>
+<div class="results" id="resultsGrid"></div>
 </section>
 
 <section id="frentes">
@@ -240,7 +268,7 @@ footer a{color:var(--acc)}
 <div class="overlay" id="overlay" role="dialog" aria-modal="true" aria-label="Trajetória por setor">
 <div class="sheet">
 <button class="close" id="closeModal" aria-label="Fechar">✕</button>
-<img src="../img/thiago.png" alt="Foto de Thiago Alessandro">
+<img src="../img/thiago.svg" alt="Foto de Thiago Alessandro">
 <h3>Thiago Alessandro</h3>
 <p style="color:var(--mut);margin:0">Staff Engineer · Tech Manager · Tech Product Manager — produtos 0→1, IA em produção e liderança de engenharia.</p>
 <ul id="modalList"></ul>
@@ -258,7 +286,7 @@ var RESULTS=[
 ["-90%","bugs e incidentes em rollout"],["-50%","fraude em banco digital"],
 ["-50%","demanda de suporte"],["quase 2x","faturamento automático"]
 ];
-document.getElementById('results').innerHTML=RESULTS.map(function(r){
+document.getElementById('resultsGrid').innerHTML=RESULTS.map(function(r){
  return '<div><b>'+r[0]+'</b><span>'+r[1]+'</span></div>'}).join('');
 
 var FRENTES={
