@@ -1,0 +1,93 @@
+<!DOCTYPE html><html lang="pt-BR"><head><meta charset="utf-8"><meta http-equiv="Cache-Control" content="no-cache, no-store, must-revalidate"><meta name="viewport" content="width=device-width, initial-scale=1">
+<title>A fábrica não é o gargalo. O review é. — Thiago Alessandro</title>
+<meta name="description" content="Quando gerar código fica barato, decidir vira a restrição.">
+<meta property="og:type" content="article"><meta property="article:published_time" content="2026-12-15"><meta property="og:title" content="A fábrica não é o gargalo. O review é."><meta property="og:image" content="https://talessandro.github.io/img/review-gargalo.svg">
+<style>body{margin:0;background:#fff;color:#222;font-family:Georgia,serif;line-height:1.75;font-size:19px}
+main{max-width:680px;margin:0 auto;padding:48px 22px 72px}
+.top{display:flex;justify-content:space-between;font-family:-apple-system,sans-serif;font-size:14px;color:#666;border-bottom:1px solid #e6e6e6;padding-bottom:14px;margin-bottom:36px}
+.top a{color:#222;text-decoration:none}
+h1{font-family:-apple-system,sans-serif;font-weight:650;font-size:40px;line-height:1.15;letter-spacing:-.02em}
+h2{font-family:-apple-system,sans-serif;font-weight:650;font-size:24px;margin:40px 0 12px}
+p{margin:0 0 20px;text-align:justify;text-justify:inter-word}li{text-align:justify}img{width:100%;border-radius:6px;margin:8px 0 28px}
+table{width:100%;border-collapse:collapse;font-family:-apple-system,sans-serif;font-size:15px;margin:20px 0}
+th,td{border-bottom:1px solid #e6e6e6;padding:10px;text-align:left}th{font-weight:650}
+blockquote{border-left:3px solid #222;margin:28px 0;padding:2px 0 2px 18px}
+hr{border:0;border-top:1px solid #e6e6e6;margin:36px 0}
+code{background:#f5f5f5;padding:2px 6px;border-radius:4px;font-size:16px}
+footer{border-top:1px solid #e6e6e6;margin-top:48px;padding-top:20px;font-family:-apple-system,sans-serif;font-size:14px;color:#666}</style></head><body><main>
+<div class="top"><a href="index.html">← Artigos</a><span><a href="../../artigos/review-gargalo.html">EN</a> · <strong>PT-BR</strong></span></div>
+<h1>A fábrica não é o gargalo. O review é.</h1>
+<p><em>Quando gerar código fica barato, decidir vira a restrição.</em></p>
+<p><strong>Thiago Alessandro · Staff Engineer · <time datetime="2026-12-15">15 dez 2026</time> · 4 min de leitura</strong></p>
+<p><img src="../../img/review-gargalo.svg" alt="Capa"></p>
+
+<blockquote><strong>TL;DR — Pyramid Principle</strong><br><strong>Conclusão:</strong> quando agentes tornam o código barato, o review vira o gargalo — desenhe a fila de review antes de escalar a geração.<br><strong>Por quê:</strong> 1) gerar é paralelo, decidir não é; 2) testes filtram o óbvio, humano julga intenção e risco; 3) na prática, entregas semanais com merge humano vieram com throughput +80%+ e lead time ~-50%.</blockquote>
+<hr>
+<p>Segunda, 9h da manhã.</p>
+<p>Quatorze PRs em draft esperando.<br>Todos verdes. Todos bem descritos.<br>Todos escritos por agentes no fim de semana.</p>
+<p>Ninguém está travado em código.<br>Todo mundo está travado em <strong>decidir</strong>.</p>
+<p>Esse é o novo gargalo.</p>
+<hr>
+<h2>O erro comum</h2>
+<p>Times celebram a velocidade de geração.</p>
+<blockquote>&quot;Olha quantos PRs os agentes abriram.&quot;</blockquote>
+<p>Aberto não é entregue.<br>Entregue é mergeado, em produção, sem quebrar a confiança.</p>
+<p><img src="../../diagramas-visuais/review-gargalo-01-fila-pt.svg" alt="A fila mudou para o review"></p>
+<p>A fila não sumiu.<br>Ela mudou de lugar — de escrever para revisar.</p>
+<hr>
+<h2>Por que review não escala como geração</h2>
+<p>Agente rascunha em paralelo. Dez agentes, dez PRs.</p>
+<p>Review é julgamento: é o problema certo? O que quebra na borda? Quem paga se estiver errado?</p>
+<p>Julgamento não paraleliza adicionando agentes.<br>Escala com PR menor, teste melhor e fila com dono.</p>
+<h2>Como funciona na prática</h2>
+<p><img src="../../diagramas-visuais/review-gargalo-02-fluxo-pt.svg" alt="Fluxo da fila de review"></p>
+<table><thead><tr><th>Etapa</th><th>Quem</th><th>Regra</th></tr></thead><tbody>
+<tr><td>Spec</td><td>Humano</td><td>Problema e aceite, escritos</td></tr>
+<tr><td>PR draft</td><td>Agente</td><td>Uma fatia, diff pequeno</td></tr>
+<tr><td>CI</td><td>Máquina</td><td>Testes e contratos rodam sozinhos</td></tr>
+<tr><td>Review</td><td>Dono nomeado</td><td>Decisão no dia, não pilha</td></tr>
+<tr><td>Merge</td><td>Só humano</td><td>Reversível, observável</td></tr></tbody></table>
+<p>Três regras fizeram a diferença:</p>
+<ul><li><strong>Limite de trabalho em andamento:</strong> se o review está cheio, agente para de abrir PR.</li><li><strong>Fatias pequenas:</strong> PR que um humano julga em minutos, não numa tarde.</li><li><strong>Teste primeiro:</strong> a máquina rejeita o óbvio antes de um humano gastar atenção.</li></ul>
+<hr>
+<h2>Situações práticas</h2>
+<p><strong>Situação 1 — a pilha de segunda.</strong> Agentes rascunham o fim de semana inteiro; a segunda começa com uma parede de PRs verdes e nenhum dono. Limitamos PRs draft abertos por revisor e demos um dono diário para a fila. A geração desacelerou no papel; as entregas mergeadas subiram, porque nada envelhecia na pilha.</p>
+<p><strong>Situação 2 — o PR lindo e errado.</strong> Testes passam, descrição perfeita, mas a mudança altera em silêncio uma regra de cobrança que ninguém pediu. Review é onde a intenção é conferida contra a spec. Essa captura leva dois minutos num PR pequeno — e é quase impossível num de 2.000 linhas.</p>
+<p><strong>Situação 3 — review como carimbo.</strong> Quando a fila cresce, revisor começa a aprovar para limpar. Esse é o momento de parar de gerar, não de revisar mais rápido. Carimbo é incidente agendado para depois.</p>
+<hr>
+<h2>O que entregou</h2>
+<p><img src="../../diagramas-visuais/review-gargalo-03-resultados-pt.svg" alt="Resultados em %"></p>
+<p><strong>+80%+</strong> throughput · <strong>~-50%</strong> lead time · <strong>~-95%</strong> incidentes</p>
+<p>Entregas semanais de uma squad de agentes.<br>Review humano em todo merge.</p>
+<p>A fábrica nunca foi a restrição.<br>Decidir bem, rápido, era.</p>
+<hr>
+<h2>Trade-offs, honestamente</h2>
+<table><thead><tr><th>Mais geração</th><th>Mais capacidade de review</th></tr></thead><tbody>
+<tr><td>mais drafts, mais opções</td><td>menos entregas, mergeadas</td></tr>
+<tr><td>fila cresce em silêncio</td><td>fila fica visível</td></tr>
+<tr><td>risco: review carimbo</td><td>risco: agente ocioso esperando</td></tr></tbody></table>
+<p>Minha divisão: agente pode rascunhar à frente só enquanto o review for no dia. Passou disso, ele trabalha em testes, docs e análise — trabalho útil que não empilha decisão.</p>
+<hr>
+<h2>Antes de escalar a fábrica</h2>
+<p><img src="../../diagramas-visuais/review-gargalo-04-checklist-pt.svg" alt="Checklist"></p>
+<ul><li>☐ A fila de review tem dono nomeado hoje?</li><li>☐ Testes rejeitam o óbvio sem humano?</li><li>☐ Cada PR é pequeno o bastante para julgar em minutos?</li><li>☐ Existe limite WIP que para a geração?</li><li>☐ Você mede mergeado, não aberto?</li></ul>
+<hr>
+<h2>A regra que eu mantenho</h2>
+<blockquote>Gerar código é barato.<br>Decidir o que entra em produção é o produto.</blockquote>
+<hr>
+<h2>Runbook: aplique no seu time</h2>
+<p><strong>Pré-requisitos</strong></p>
+<ul><li>Proteção de branch com review humano obrigatório</li><li>Testes e contratos que rodam em todo PR, sozinhos</li><li>Agentes limitados a PR draft, nunca merge</li></ul>
+<p><strong>Passos</strong></p>
+<ol><li><strong>Nomeie o dono:</strong> uma pessoa é dona da fila de review a cada dia.</li><li><strong>Limite o WIP:</strong> máximo de PRs draft abertos por revisor; agente para no limite.</li><li><strong>Encolha as fatias:</strong> um problema por PR, spec linkada na descrição.</li><li><strong>Mova checagens para a esquerda:</strong> todo comentário repetido de review vira teste ou gate.</li><li><strong>Meça mergeado:</strong> lead time spec → merge e espera de review, semanal, em %.</li></ol>
+<p><strong>Verifique se funciona</strong></p>
+<ul><li>Espera de review cai e entregas mergeadas se mantêm ou sobem</li><li>Nenhum PR envelhece mais de um dia sem decisão</li><li>Comentários repetidos viram checagens automáticas</li></ul>
+<p><strong>Se der errado — rollback</strong></p>
+<ul><li>Pausar a geração dos agentes; limpar a fila com humanos primeiro.</li><li>Reverter merge carimbado; manter logs para o postmortem.</li><li>Baixar o limite WIP até o review voltar a ser no dia.</li></ul>
+<hr>
+<h2>Referências</h2>
+<ul><li><a href="https://newsletter.pragmaticengineer.com/">The Pragmatic Engineer — fábricas de software e ferramentas de IA</a></li><li><a href="https://refactoring.fm/">Refactoring — agentes no time</a></li><li><a href="https://mauricioaniche.com/conteudo">Maurício Aniche — Agente Zero, PRs de agentes</a></li><li><a href="https://cutlefish.substack.com/">John Cutler — The Beautiful Mess, feature factory e fluxo</a></li></ul>
+<p><em>Referências do tema — a experiência e as conclusões são minhas.</em></p>
+
+<footer>Thiago Alessandro · Staff Engineer · thiago.alessandro@gmail.com</footer>
+</main></body></html>

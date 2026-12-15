@@ -1,0 +1,93 @@
+<!DOCTYPE html><html lang="en"><head><meta charset="utf-8"><meta http-equiv="Cache-Control" content="no-cache, no-store, must-revalidate"><meta name="viewport" content="width=device-width, initial-scale=1">
+<title>The factory is not the bottleneck. Review is. — Thiago Alessandro</title>
+<meta name="description" content="When generating code gets cheap, deciding becomes the constraint.">
+<meta property="og:type" content="article"><meta property="article:published_time" content="2026-12-15"><meta property="og:title" content="The factory is not the bottleneck. Review is."><meta property="og:image" content="https://talessandro.github.io/img/review-gargalo.svg">
+<style>body{margin:0;background:#fff;color:#222;font-family:Georgia,serif;line-height:1.75;font-size:19px}
+main{max-width:680px;margin:0 auto;padding:48px 22px 72px}
+.top{display:flex;justify-content:space-between;font-family:-apple-system,sans-serif;font-size:14px;color:#666;border-bottom:1px solid #e6e6e6;padding-bottom:14px;margin-bottom:36px}
+.top a{color:#222;text-decoration:none}
+h1{font-family:-apple-system,sans-serif;font-weight:650;font-size:40px;line-height:1.15;letter-spacing:-.02em}
+h2{font-family:-apple-system,sans-serif;font-weight:650;font-size:24px;margin:40px 0 12px}
+p{margin:0 0 20px;text-align:justify;text-justify:inter-word}li{text-align:justify}img{width:100%;border-radius:6px;margin:8px 0 28px}
+table{width:100%;border-collapse:collapse;font-family:-apple-system,sans-serif;font-size:15px;margin:20px 0}
+th,td{border-bottom:1px solid #e6e6e6;padding:10px;text-align:left}th{font-weight:650}
+blockquote{border-left:3px solid #222;margin:28px 0;padding:2px 0 2px 18px}
+hr{border:0;border-top:1px solid #e6e6e6;margin:36px 0}
+code{background:#f5f5f5;padding:2px 6px;border-radius:4px;font-size:16px}
+footer{border-top:1px solid #e6e6e6;margin-top:48px;padding-top:20px;font-family:-apple-system,sans-serif;font-size:14px;color:#666}</style></head><body><main>
+<div class="top"><a href="index.html">← Articles</a><span><strong>EN</strong> · <a href="../pt/artigos/review-gargalo.html">PT-BR</a></span></div>
+<h1>The factory is not the bottleneck. Review is.</h1>
+<p><em>When generating code gets cheap, deciding becomes the constraint.</em></p>
+<p><strong>Thiago Alessandro · Staff Engineer · <time datetime="2026-12-15">Dec 15, 2026</time> · 4 min read</strong></p>
+<p><img src="../img/review-gargalo.svg" alt="Cover"></p>
+
+<blockquote><strong>TL;DR — Pyramid Principle</strong><br><strong>Conclusion:</strong> when agents make code cheap, review becomes the bottleneck — design the review queue before scaling generation.<br><strong>Why:</strong> 1) generating is parallel, deciding is not; 2) tests filter the obvious, humans judge intent and risk; 3) in practice, weekly deliveries with human merge came with throughput +80%+ and lead time ~-50%.</blockquote>
+<hr>
+<p>Monday, 9 a.m.</p>
+<p>Fourteen draft PRs are waiting.<br>All green. All well described.<br>All written by agents over the weekend.</p>
+<p>Nobody is blocked on code.<br>Everybody is blocked on <strong>deciding</strong>.</p>
+<p>That is the new bottleneck.</p>
+<hr>
+<h2>The common mistake</h2>
+<p>Teams celebrate generation speed.</p>
+<blockquote>&quot;Look how many PRs the agents opened.&quot;</blockquote>
+<p>Opened is not delivered.<br>Delivered is merged, in production, without breaking trust.</p>
+<p><img src="../diagramas-visuais/review-gargalo-01-fila.svg" alt="The queue moved to review"></p>
+<p>The queue did not disappear.<br>It moved — from writing to reviewing.</p>
+<hr>
+<h2>Why review does not scale like generation</h2>
+<p>An agent drafts in parallel. Ten agents, ten PRs.</p>
+<p>Review is judgment: Is this the right problem? What breaks at the edge? Who pays if this is wrong?</p>
+<p>Judgment does not parallelize by adding agents.<br>It scales with smaller PRs, better tests and a queue with an owner.</p>
+<h2>How it works in practice</h2>
+<p><img src="../diagramas-visuais/review-gargalo-02-fluxo.svg" alt="Review queue flow"></p>
+<table><thead><tr><th>Stage</th><th>Who</th><th>Rule</th></tr></thead><tbody>
+<tr><td>Spec</td><td>Human</td><td>Problem and acceptance, written</td></tr>
+<tr><td>Draft PR</td><td>Agent</td><td>One slice, small diff</td></tr>
+<tr><td>CI</td><td>Machine</td><td>Tests and contracts run alone</td></tr>
+<tr><td>Review</td><td>Named owner</td><td>Same-day decision, not a pile</td></tr>
+<tr><td>Merge</td><td>Human only</td><td>Reversible, observable</td></tr></tbody></table>
+<p>Three rules made the difference:</p>
+<ul><li><strong>Work-in-progress limit:</strong> if review is full, agents stop opening PRs.</li><li><strong>Small slices:</strong> a PR a human can judge in minutes, not an afternoon.</li><li><strong>Tests first:</strong> the machine rejects the obvious before a human spends attention.</li></ul>
+<hr>
+<h2>Practical situations</h2>
+<p><strong>Situation 1 — the Monday pile.</strong> Agents draft all weekend; Monday starts with a wall of green PRs and no owner. We capped open draft PRs per reviewer and gave the queue a daily owner. Generation slowed on paper; merged deliveries went up, because nothing aged in the pile.</p>
+<p><strong>Situation 2 — the beautiful, wrong PR.</strong> Tests pass, description is perfect, but the change quietly alters a billing rule nobody asked for. Review is where intent is checked against the spec. That catch takes two minutes in a small PR — and is nearly impossible in a 2,000-line one.</p>
+<p><strong>Situation 3 — review as rubber stamp.</strong> When the queue grows, reviewers start approving to clear it. That is the moment to stop generating, not to review faster. A rubber stamp is an incident scheduled for later.</p>
+<hr>
+<h2>What it delivered</h2>
+<p><img src="../diagramas-visuais/review-gargalo-03-resultados.svg" alt="Results in %"></p>
+<p><strong>+80%+</strong> throughput · <strong>~-50%</strong> lead time · <strong>~-95%</strong> incidents</p>
+<p>Weekly deliveries from an agent squad.<br>Human review on every merge.</p>
+<p>The factory was never the constraint.<br>Deciding well, fast, was.</p>
+<hr>
+<h2>Trade-offs, honestly</h2>
+<table><thead><tr><th>More generation</th><th>More review capacity</th></tr></thead><tbody>
+<tr><td>more drafts, more options</td><td>fewer, merged deliveries</td></tr>
+<tr><td>queue grows silently</td><td>queue stays visible</td></tr>
+<tr><td>risk: rubber-stamp review</td><td>risk: agents idle waiting</td></tr></tbody></table>
+<p>My split: agents may draft ahead only while review stays same-day. Past that, they work on tests, docs and analysis — useful work that does not pile up decisions.</p>
+<hr>
+<h2>Before you scale the factory</h2>
+<p><img src="../diagramas-visuais/review-gargalo-04-checklist.svg" alt="Checklist"></p>
+<ul><li>☐ Does the review queue have a named owner today?</li><li>☐ Do tests reject the obvious without a human?</li><li>☐ Is each PR small enough to judge in minutes?</li><li>☐ Is there a WIP limit that stops generation?</li><li>☐ Do you measure merged, not opened?</li></ul>
+<hr>
+<h2>The rule I keep</h2>
+<blockquote>Generating code is cheap.<br>Deciding what enters production is the product.</blockquote>
+<hr>
+<h2>Runbook: apply this in your team</h2>
+<p><strong>Prerequisites</strong></p>
+<ul><li>Branch protection with required human review</li><li>Tests and contract checks that run on every PR, alone</li><li>Agents limited to draft PRs, never merge</li></ul>
+<p><strong>Steps</strong></p>
+<ol><li><strong>Name the owner:</strong> one person owns the review queue each day.</li><li><strong>Cap WIP:</strong> set a maximum of open draft PRs per reviewer; agents stop at the cap.</li><li><strong>Shrink slices:</strong> one problem per PR, spec linked in the description.</li><li><strong>Move checks left:</strong> every repeated review comment becomes a test or a gate.</li><li><strong>Measure merged:</strong> track lead time spec → merge and review wait, weekly, in %.</li></ol>
+<p><strong>Verify it works</strong></p>
+<ul><li>Review wait drops while merged deliveries hold or rise</li><li>No PR ages more than a day without a decision</li><li>Repeated comments turn into automated checks</li></ul>
+<p><strong>If it goes wrong — rollback</strong></p>
+<ul><li>Pause agent generation; clear the queue with humans first.</li><li>Revert any rubber-stamped merge; keep logs for the postmortem.</li><li>Lower the WIP cap until review is same-day again.</li></ul>
+<hr>
+<h2>References</h2>
+<ul><li><a href="https://newsletter.pragmaticengineer.com/">The Pragmatic Engineer — software factories and AI tooling</a></li><li><a href="https://refactoring.fm/">Refactoring — agents in the team</a></li><li><a href="https://mauricioaniche.com/conteudo">Maurício Aniche — Agente Zero, PRs from agents</a></li><li><a href="https://cutlefish.substack.com/">John Cutler — The Beautiful Mess, feature factories and flow</a></li></ul>
+<p><em>Topic references — the experience and conclusions are mine.</em></p>
+
+<footer>Thiago Alessandro · Staff Engineer · thiago.alessandro@gmail.com</footer>
+</main></body></html>
