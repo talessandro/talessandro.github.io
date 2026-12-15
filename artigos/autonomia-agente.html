@@ -1,0 +1,35 @@
+<!DOCTYPE html><html lang="pt-BR"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Autonomia de agente se define por agente — Thiago Alessandro</title><meta name="description" content="Quem decide o que o agente pode escrever é uma pessoa."><link rel="icon" href="data:image/svg+xml,<svg xmlns=%22http://www.w3.org/2000/svg%22 viewBox=%220 0 100 100%22><rect width=%22100%22 height=%22100%22 rx=%2220%22 fill=%22%232563eb%22/><text x=%2250%22 y=%2268%22 font-size=%2252%22 font-family=%22Arial%22 font-weight=%22700%22 fill=%22white%22 text-anchor=%22middle%22>TA</text></svg>"><meta property="og:type" content="article"><meta property="og:title" content="Autonomia de agente se define por agente — Thiago Alessandro"><meta property="og:description" content="Confirmação humana antes de escrita, menor privilégio e limite explícito para cada agente."><meta property="og:url" content="https://talessandro.github.io/artigos/autonomia-agente.html"><meta property="og:image" content="https://talessandro.github.io/img/autonomia-agente.webp"><meta name="twitter:card" content="summary_large_image"><style>:root{--bg:#faf9f7;--card:#fff;--text:#1c2430;--muted:#5b6779;--accent:#2563eb;--line:#e6e2da}
+*{box-sizing:border-box}body{margin:0;font-family:-apple-system,BlinkMacSystemFont,"Segoe UI",Roboto,Helvetica,Arial,sans-serif;background:var(--bg);color:var(--text);line-height:1.65}
+main{max-width:880px;margin:0 auto;padding:56px 22px 72px}
+h1{font-size:2.5rem;font-weight:750;letter-spacing:-.02em;margin:0 0 8px;line-height:1.12}
+.sub{color:var(--muted);font-size:1.08rem;margin:0 0 20px}
+.back{color:var(--accent);text-decoration:none;font-weight:600}
+.hero{width:100%;border-radius:18px;margin:24px 0}
+article p{font-size:1.06rem}article h2{font-size:1.25rem;margin:36px 0 10px}
+blockquote{border-left:3px solid var(--accent);margin:28px 0;padding:4px 0 4px 18px;font-size:1.15rem;font-weight:600}
+.tag{font-size:.75rem;font-weight:700;text-transform:uppercase;letter-spacing:.1em;color:var(--accent);margin-bottom:8px}
+.grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(240px,1fr));gap:14px;margin:20px 0}
+.card{background:var(--card);border:1px solid var(--line);border-radius:16px;padding:20px;box-shadow:0 1px 3px rgba(28,36,48,.04)}
+.card h3{margin:0 0 6px;font-size:1.02rem}.card p{margin:0;color:var(--muted);font-size:.94rem}
+footer{margin-top:56px;color:var(--muted);font-size:.9rem;border-top:1px solid var(--line);padding-top:20px}
+</style></head>
+<body><main><a class="back" href="./index.html">← Artigos</a>
+<article><div class="tag" style="margin-top:24px">Artigo</div><h1>Autonomia de agente se define por agente</h1><p class="sub">Quem decide o que o agente pode escrever é uma pessoa.</p>
+<img class="hero" src="../img/autonomia-agente.webp" alt="Três agentes, cada um dentro de um limite próprio">
+<h2>A pergunta errada</h2><p>“Quanto de autonomia damos para a IA?” parece a pergunta certa. Não é. Autonomia não é um nível geral da empresa — é uma decisão por agente, porque o custo do erro muda conforme o que cada um pode tocar.</p>
+<p>Um agente que só lê e comenta pode rodar solto. Um que escreve em produção, não. Tratar os dois com a mesma regra ou trava quem poderia ajudar, ou libera quem não deveria.</p>
+<h2>Três agentes, três limites</h2>
+<div class="grid">
+<div class="card"><h3>Agente de incidentes</h3><p>Propõe a abertura. Só age depois da confirmação do operador.</p></div>
+<div class="card"><h3>Agente de análise de erros</h3><p>Abre no máximo um PR em rascunho por execução, só com alta confiança. Nunca faz merge.</p></div>
+<div class="card"><h3>Gate de PR</h3><p>Avalia e comenta. Não escreve nem corrige código — a decisão de corrigir é humana.</p></div>
+</div>
+<p>Nenhum deles tem “autonomia nível X”. Cada um declara o que pode fazer sozinho e onde precisa de gente.</p>
+<h2>As regras que valem para todos</h2><p>Por cima do limite de cada agente, três regras gerais: confirmação humana antes de qualquer escrita, acesso por menor privilégio — cada agente só alcança o mínimo de que precisa — e nenhum agente com acesso direto ao banco. Auditoria por sessão e controle de custo completam o desenho.</p>
+<p>Arquitetura, testes e code review continuam com pessoas. Não por nostalgia: porque é ali que mora a decisão que o agente não tem contexto para tomar.</p>
+<h2>O resultado</h2><p>Foi com esse desenho que uma squad 100% de agentes operou do discovery à produção, com entregas semanais. Não foi a ausência de limite que deu velocidade. Foi o limite estar escrito antes, agente por agente, para ninguém precisar decidir no susto.</p>
+<blockquote>Autonomia definida por agente, não por um nível geral. Quem decide o que o agente pode escrever é uma pessoa.</blockquote>
+</article>
+<footer>Thiago Alessandro · Staff Engineer · <a href="mailto:thiago.alessandro@gmail.com">thiago.alessandro@gmail.com</a> · (11) 93227-5995</footer>
+</main></body></html>
