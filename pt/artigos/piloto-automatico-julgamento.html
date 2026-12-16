@@ -1,0 +1,98 @@
+<!DOCTYPE html><html lang="pt-BR"><head><meta charset="utf-8"><meta http-equiv="Cache-Control" content="no-cache, no-store, must-revalidate"><meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Engenharia de software na era do piloto automático — Thiago Alessandro</title>
+<meta name="description" content="IA barateia a implementação. Julgamento, contexto e verificação viram o trabalho — conceitos de uma palestra, aplicados.">
+<meta property="og:type" content="article"><meta property="article:published_time" content="2026-12-16"><meta property="og:title" content="Engenharia de software na era do piloto automático"><meta property="og:image" content="https://talessandro.github.io/img/piloto-automatico-julgamento.svg">
+<style>body{margin:0;background:#fff;color:#222;font-family:Georgia,serif;line-height:1.75;font-size:19px}
+main{max-width:680px;margin:0 auto;padding:48px 22px 72px}
+.top{display:flex;justify-content:space-between;font-family:-apple-system,sans-serif;font-size:14px;color:#666;border-bottom:1px solid #e6e6e6;padding-bottom:14px;margin-bottom:36px}
+.top a{color:#222;text-decoration:none}
+h1{font-family:-apple-system,sans-serif;font-weight:650;font-size:40px;line-height:1.15;letter-spacing:-.02em}
+h2{font-family:-apple-system,sans-serif;font-weight:650;font-size:24px;margin:40px 0 12px}
+p{margin:0 0 20px;text-align:justify;text-justify:inter-word}li{text-align:justify}img{width:100%;border-radius:6px;margin:8px 0 28px}
+table{width:100%;border-collapse:collapse;font-family:-apple-system,sans-serif;font-size:15px;margin:20px 0}
+th,td{border-bottom:1px solid #e6e6e6;padding:10px;text-align:left}th{font-weight:650}
+blockquote{border-left:3px solid #222;margin:28px 0;padding:2px 0 2px 18px}
+hr{border:0;border-top:1px solid #e6e6e6;margin:36px 0}
+code{background:#f5f5f5;padding:2px 6px;border-radius:4px;font-size:16px}
+footer{border-top:1px solid #e6e6e6;margin-top:48px;padding-top:20px;font-family:-apple-system,sans-serif;font-size:14px;color:#666}</style></head><body><main>
+<div class="top"><a href="index.html">← Artigos</a><span><a href="../../artigos/piloto-automatico-julgamento.html">EN</a> · <strong>PT-BR</strong></span></div>
+<h1>Engenharia de software na era do piloto automático</h1>
+<p><em>IA barateia a implementação. Julgamento, contexto e verificação viram o trabalho — conceitos de uma palestra, aplicados.</em></p>
+<p><img src="../../img/thiago.svg" alt="Thiago Alessandro" style="width:36px;height:36px;border-radius:50%;object-fit:cover;vertical-align:middle;margin:0 8px 0 0"><strong>Thiago Alessandro · <time datetime="2026-12-16">16 dez 2026</time> · 5 min de leitura</strong></p>
+<p><img src="../../img/piloto-automatico-julgamento.svg" alt="Capa"></p>
+
+<blockquote><strong>TL;DR — Pyramid Principle</strong><br><strong>Conclusão:</strong> IA barateia implementação, então o diferencial sai de digitar código e vai para julgamento — domínio, desenho de sistema, trade-off e verificação.<br><strong>Por quê:</strong> 1) piloto automático não aposenta o piloto; aumenta o custo de fundamento fraco, porque o erro também acelera; 2) em sistema legado, teste, contrato e decisão registrada são o cercado que torna a geração segura; 3) escolha de modelo vira arquitetura: modelo grande para raciocinar, pequeno para implementar, eval como árbitro.</blockquote>
+<hr>
+<p>Este artigo explica uma palestra que assisti — <strong>Engenharia de software na era do piloto automático</strong>, com Zarathon Viana, no Tech Leadership Rocks #247 — e traduz os conceitos para a prática: o que cada ideia significa, onde ela aparece num time real e como aplicar na segunda-feira de manhã.</p>
+<div class="video-embed" style="position:relative;aspect-ratio:16/9;margin:1.2em 0;background:#000"><iframe src="https://www.youtube-nocookie.com/embed/U7NyNMpxp0I?rel=0" title="Software Engineering in the Autopilot Era with Zarathon Viana — Tech Leadership Rocks #247" loading="lazy" allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture; web-share" allowfullscreen referrerpolicy="strict-origin-when-cross-origin" style="position:absolute;inset:0;width:100%;height:100%;border:0"></iframe></div>
+<p><strong>Assista ao episódio</strong> — os conceitos abaixo vêm dessa conversa; a aplicação e as conclusões são minhas.<br><a href="https://www.youtube.com/watch?v=U7NyNMpxp0I" target="_blank" rel="noopener">Assistir no YouTube</a> · <a href="https://escolaforja.com.br/podcast/tech-leadership-rocks/engenharia-de-software-na-era-do-piloto-automatico-com-zarathon-viana" target="_blank" rel="noopener">Página do episódio</a></p>
+<hr>
+<h2>O erro comum</h2>
+<p>Tratar IA como um digitador mais rápido.</p>
+<blockquote>&quot;Agora qualquer um entrega. Fundamento importa menos.&quot;</blockquote>
+<p>A palestra argumenta o contrário. Quando gerar fica barato, dívida técnica perde a desculpa da pressa, e modelagem de domínio fraca produz código errado em escala. Automação não perdoa fundamento que falta — ela amplifica.</p>
+<p><img src="../../diagramas-visuais/piloto-automatico-01-julgamento-pt.svg" alt="Implementação barateia, julgamento valoriza"></p>
+<hr>
+<h2>Conceitos, explicados</h2>
+<table><thead><tr><th>Conceito</th><th>O que significa</th><th>Por que importa</th></tr></thead><tbody>
+<tr><td><strong>Piloto automático, piloto no comando</strong></td><td>Agentes executam; um humano é dono da intenção, dos limites e da decisão final.</td><td>O risco novo é confiança excessiva: atenção baixa justo quando o sistema age rápido.</td></tr>
+<tr><td><strong>AI readiness (brownfield)</strong></td><td>Antes de colher produtividade no legado: testes, observabilidade, domínio separado.</td><td>IA voa em greenfield e tropeça em legado acoplado sem sensores.</td></tr>
+<tr><td><strong>Teste como cercado</strong></td><td>TDD, teste de contrato, mutação e fitness functions definem o aceite antes da geração.</td><td>O cercado transforma &quot;parece certo&quot; em limite verificável.</td></tr>
+<tr><td><strong>ADR e contexto como ativo</strong></td><td>Decisão registrada, trade-off e restrição de negócio que humano e agente conseguem navegar.</td><td>Quando quem escreve é agente, contexto é o que o mantém dentro do desenho.</td></tr>
+<tr><td><strong>Multimodelo por desenho</strong></td><td>Modelo frontier para raciocinar, menor para implementar, agentes especializados para QA e docs.</td><td>Custo e latência viram decisão de arquitetura, com eval de árbitro.</td></tr>
+<tr><td><strong>Observabilidade como sensor</strong></td><td>Logs, traces e métricas para investigar sistema parcialmente gerado por IA.</td><td>Não dá para revisar cada linha; precisa de instrumento que mostre o comportamento.</td></tr>
+</tbody></table>
+<p>Repare no padrão: nenhum desses conceitos é truque de prompt. É desenho de software clássico — modelagem de domínio, contrato, decisão registrada — com um consumidor novo: o agente.</p>
+<hr>
+<h2>Como funciona na prática</h2>
+<p><img src="../../diagramas-visuais/piloto-automatico-02-cercado-pt.svg" alt="O cercado em volta da geração"></p>
+<table><thead><tr><th>Etapa</th><th>Quem</th><th>Regra</th></tr></thead><tbody>
+<tr><td>Intenção</td><td>Humano</td><td>Problema, regras de domínio e aceite, escritos</td></tr>
+<tr><td>Cercado</td><td>Humano + CI</td><td>Testes de contrato e gates existem antes da geração</td></tr>
+<tr><td>Geração</td><td>Agente</td><td>Fatia pequena, modelo escolhido por custo e risco</td></tr>
+<tr><td>Verificação</td><td>Máquina, depois humano</td><td>Teste rejeita o óbvio; humano julga a intenção</td></tr>
+<tr><td>Merge</td><td>Só humano</td><td>Reversível, observável, decisão registrada</td></tr></tbody></table>
+<p>Eu já operei perto desse modelo: squad de agentes entregando semanalmente com merge humano, testes de contrato e integração como cercado, e eval comparando modelos por custo, latência e acurácia antes de escolher. A palestra deu vocabulário de mercado para o que a prática já tinha ensinado: o gargalo saiu da implementação e foi para julgamento, contexto e verificação.</p>
+<hr>
+<h2>Situações práticas</h2>
+<p><strong>Situação 1 — o consumidor silencioso.</strong> Um agente gera uma feature de cobrança num legado sem teste de contrato. Entrega rápido e quebra um consumidor que ninguém lembrava. Com contrato, a mesma geração falha no CI, em minutos, onde falhar é barato.</p>
+<p><strong>Situação 2 — documentação invertida.</strong> Documentar ficou barato, então o time documenta tudo e ninguém acha nada. A correção não é mais texto: são poucos ADRs afiados — decisão, alternativas, consequência — linkados do código.</p>
+<p><strong>Situação 3 — o júnior no piloto automático.</strong> Júnior que só faz prompt nunca constrói a base para julgar a saída. Vale a linha da palestra: fundamento sem automação primeiro, acelerar com ela depois. A liderança tem o dever espelhado — continuar técnica o bastante para conhecer o limite da ferramenta.</p>
+<hr><h2>Exemplo claro e prático</h2><p>Imagine um agente recebendo a tarefa de adicionar uma regra de desconto num fluxo de cobrança de um legado acoplado.</p><ol><li>Escreva a intenção: a regra de negócio, os casos de borda e o que nunca pode mudar, numa spec curta.</li><li>Construa o cercado primeiro: testes de contrato para cada consumidor da saída de cobrança, mais uma checagem de fitness na fronteira do módulo.</li><li>Escolha o modelo pelo risco: frontier para desenhar a mudança, menor para implementar a parte mecânica, eval comparando os dois.</li><li>Gere em fatia pequena, verifique no CI, revise a intenção à mão e faça merge com a decisão registrada em ADR.</li></ol><p><strong>O que muda:</strong> a velocidade continua, mas o trabalho humano sobe de nível — desenhar o cercado e julgar o resultado em vez de digitar o código.</p>
+<hr>
+<h2>Como medir impacto</h2>
+<p><em>Exemplo hipotético — ideias para medir este tema, não resultados alegados.</em></p>
+<ul><li><strong>Resultado:</strong> lead time e throughput das entregas com agentes, mergeadas — não abertas.</li><li><strong>Qualidade / risco:</strong> incidentes e retrabalho pós-merge; escapes pegos pelo teste de contrato antes da produção.</li><li><strong>Custo / esforço:</strong> custo por tarefa por modelo, e horas humanas de revisão por entrega.</li></ul>
+<hr>
+<h2>Trade-offs, com honestidade</h2>
+<table><thead><tr><th>Mais piloto automático</th><th>Mais piloto</th></tr></thead><tbody>
+<tr><td>velocidade de geração, drafts em paralelo</td><td>intenção e risco julgados antes do merge</td></tr>
+<tr><td>risco: confiança excessiva, quebra silenciosa</td><td>risco: humano virar a fila</td></tr>
+<tr><td>implementação barata</td><td>erro caro evitado</td></tr></tbody></table>
+<p>Minha divisão: agente gera dentro de um cercado, humano é dono da intenção e do merge. Quando a verificação não acompanha, a geração desacelera — não o contrário.</p>
+<hr>
+<h2>Antes de copiar isso</h2>
+<ul><li>☐ Testes de contrato protegem os consumidores que seus agentes podem quebrar?</li><li>☐ A decisão está registrada onde o próximo agente vai ler?</li><li>☐ Foi um eval — não hype — que escolheu o modelo desta tarefa?</li><li>☐ A observabilidade mostra o que o código gerado fez em produção?</li><li>☐ Existe um humano nomeado responsável pelo merge?</li></ul>
+<hr>
+<h2>A regra que eu mantenho</h2>
+<blockquote>Piloto automático não aposenta o piloto.<br>Promove o piloto a julgamento.</blockquote>
+<hr>
+<h2>Runbook: aplique no seu time</h2>
+<p><strong>Pré-requisitos</strong></p>
+<ul><li>CI que roda testes e contratos em toda mudança, sozinho</li><li>Um lugar para ADRs que agentes e humanos realmente leem</li><li>Observabilidade nos fluxos que os agentes vão tocar</li></ul>
+<p><strong>Passos</strong></p>
+<ol><li><strong>Escolha um fluxo:</strong> uma fatia limitada e valiosa — não o legado inteiro.</li><li><strong>Construa o cercado:</strong> testes de contrato e gates antes de qualquer geração.</li><li><strong>Escreva a intenção:</strong> spec com regras de domínio e aceite, curta o bastante para ler.</li><li><strong>Roteie modelos:</strong> frontier para raciocinar, pequeno para implementar, eval de árbitro.</li><li><strong>Merge humano:</strong> revise a intenção, registre a decisão, olhe os sensores.</li></ol>
+<p><strong>Verifique se funciona</strong></p>
+<ul><li>Escapes são pegos pelo cercado, não pelo cliente</li><li>Tempo de review vai para intenção, não para defeito óbvio</li><li>Custo por entrega é conhecido por modelo, não chutado</li></ul>
+<p><strong>Se der errado — rollback</strong></p>
+<ul><li>Pausar a geração nesse fluxo; manter o cercado e corrigi-lo primeiro.</li><li>Reverter o merge; usar traces para achar o que o sensor perdeu.</li><li>Adicionar o contrato que faltava antes de gerar de novo.</li></ul>
+<hr>
+<h2>Lições aprendidas</h2>
+<ul><li><strong>Fundamento valorizou:</strong> DDD, software design e comunicação com o negócio valem mais, não menos, quando código é barato.</li><li><strong>Readiness antes de velocidade:</strong> em brownfield, uma fase de testes e observabilidade paga cada aceleração seguinte.</li><li><strong>Equilibre os extremos:</strong> resistência à IA de um lado, hiperempolgação e burnout do outro — liderança segura o meio com evidência.</li></ul>
+<hr>
+<h2>Referências</h2>
+<ul><li><a href="https://www.youtube.com/watch?v=U7NyNMpxp0I">Engenharia de software na era do piloto automático, com Zarathon Viana — Tech Leadership Rocks #247 (vídeo)</a></li><li><a href="https://escolaforja.com.br/podcast/tech-leadership-rocks/engenharia-de-software-na-era-do-piloto-automatico-com-zarathon-viana">Página do episódio — Escola Forja</a></li><li><a href="https://zaratips.substack.com/">Zara Tips — devs como os novos pilotos</a></li><li><em>A Philosophy of Software Design</em> — John Ousterhout (citado no episódio)</li><li><em>Learn Domain-Driven Design</em> — Vlad Khononov (citado no episódio)</li><li><em>The Design of Design</em> — Frederick P. Brooks Jr. (citado no episódio)</li></ul>
+<p><em>Referências do tema — a experiência e as conclusões são minhas.</em></p>
+
+<footer>Thiago Alessandro · thiago.alessandro@gmail.com · <a href="https://calendar.app.google/2dbU6kWQRWoRL78C8" target="_blank" rel="noopener">Agendar papo</a></footer>
+</main></body></html>

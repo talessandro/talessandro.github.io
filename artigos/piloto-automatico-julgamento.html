@@ -1,0 +1,98 @@
+<!DOCTYPE html><html lang="en"><head><meta charset="utf-8"><meta http-equiv="Cache-Control" content="no-cache, no-store, must-revalidate"><meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Software engineering in the autopilot era — Thiago Alessandro</title>
+<meta name="description" content="AI makes implementation cheap. Judgment, context and verification become the job — concepts from a talk, applied.">
+<meta property="og:type" content="article"><meta property="article:published_time" content="2026-12-16"><meta property="og:title" content="Software engineering in the autopilot era"><meta property="og:image" content="https://talessandro.github.io/img/piloto-automatico-julgamento.svg">
+<style>body{margin:0;background:#fff;color:#222;font-family:Georgia,serif;line-height:1.75;font-size:19px}
+main{max-width:680px;margin:0 auto;padding:48px 22px 72px}
+.top{display:flex;justify-content:space-between;font-family:-apple-system,sans-serif;font-size:14px;color:#666;border-bottom:1px solid #e6e6e6;padding-bottom:14px;margin-bottom:36px}
+.top a{color:#222;text-decoration:none}
+h1{font-family:-apple-system,sans-serif;font-weight:650;font-size:40px;line-height:1.15;letter-spacing:-.02em}
+h2{font-family:-apple-system,sans-serif;font-weight:650;font-size:24px;margin:40px 0 12px}
+p{margin:0 0 20px;text-align:justify;text-justify:inter-word}li{text-align:justify}img{width:100%;border-radius:6px;margin:8px 0 28px}
+table{width:100%;border-collapse:collapse;font-family:-apple-system,sans-serif;font-size:15px;margin:20px 0}
+th,td{border-bottom:1px solid #e6e6e6;padding:10px;text-align:left}th{font-weight:650}
+blockquote{border-left:3px solid #222;margin:28px 0;padding:2px 0 2px 18px}
+hr{border:0;border-top:1px solid #e6e6e6;margin:36px 0}
+code{background:#f5f5f5;padding:2px 6px;border-radius:4px;font-size:16px}
+footer{border-top:1px solid #e6e6e6;margin-top:48px;padding-top:20px;font-family:-apple-system,sans-serif;font-size:14px;color:#666}</style></head><body><main>
+<div class="top"><a href="index.html">← Articles</a><span><strong>EN</strong> · <a href="../pt/artigos/piloto-automatico-julgamento.html">PT-BR</a></span></div>
+<h1>Software engineering in the autopilot era</h1>
+<p><em>AI makes implementation cheap. Judgment, context and verification become the job — concepts from a talk, applied.</em></p>
+<p><img src="../img/thiago.svg" alt="Thiago Alessandro" style="width:36px;height:36px;border-radius:50%;object-fit:cover;vertical-align:middle;margin:0 8px 0 0"><strong>Thiago Alessandro · <time datetime="2026-12-16">Dec 16, 2026</time> · 5 min read</strong></p>
+<p><img src="../img/piloto-automatico-julgamento.svg" alt="Cover"></p>
+
+<blockquote><strong>TL;DR — Pyramid Principle</strong><br><strong>Conclusion:</strong> AI makes implementation cheap, so the differentiator moves from typing code to judgment — domain, system design, trade-offs and verification.<br><strong>Why:</strong> 1) autopilot does not retire the pilot; it raises the cost of weak fundamentals, because errors accelerate too; 2) in brownfield systems, tests, contracts and recorded decisions are the fence that makes generation safe; 3) model choice becomes architecture: big model to reason, small model to implement, eval to referee.</blockquote>
+<hr>
+<p>This article explains a talk I watched — <strong>Software Engineering in the Autopilot Era</strong>, with Zarathon Viana, on Tech Leadership Rocks #247 — and translates its concepts into practice: what each idea means, where it shows up in a real team, and how to apply it Monday morning.</p>
+<div class="video-embed" style="position:relative;aspect-ratio:16/9;margin:1.2em 0;background:#000"><iframe src="https://www.youtube-nocookie.com/embed/U7NyNMpxp0I?rel=0" title="Software Engineering in the Autopilot Era with Zarathon Viana — Tech Leadership Rocks #247" loading="lazy" allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture; web-share" allowfullscreen referrerpolicy="strict-origin-when-cross-origin" style="position:absolute;inset:0;width:100%;height:100%;border:0"></iframe></div>
+<p><strong>Watch the episode</strong> — the concepts below come from this conversation; the application and conclusions are mine.<br><a href="https://www.youtube.com/watch?v=U7NyNMpxp0I" target="_blank" rel="noopener">Watch on YouTube</a> · <a href="https://escolaforja.com.br/podcast/tech-leadership-rocks/engenharia-de-software-na-era-do-piloto-automatico-com-zarathon-viana" target="_blank" rel="noopener">Episode page</a></p>
+<hr>
+<h2>The common mistake</h2>
+<p>Treating AI as a faster typist.</p>
+<blockquote>&quot;Now anyone can ship. Fundamentals matter less.&quot;</blockquote>
+<p>The talk argues the opposite. When generation is cheap, technical debt loses the excuse of haste, and weak domain modeling produces wrong code at scale. Automation does not forgive missing fundamentals — it amplifies them.</p>
+<p><img src="../diagramas-visuais/piloto-automatico-01-julgamento.svg" alt="Implementation gets cheap, judgment gets valuable"></p>
+<hr>
+<h2>Concepts, explained</h2>
+<table><thead><tr><th>Concept</th><th>What it means</th><th>Why it matters</th></tr></thead><tbody>
+<tr><td><strong>Autopilot, pilot in command</strong></td><td>Agents execute; a human owns intent, limits and the final decision.</td><td>The new risk is over-trust: low attention exactly when the system acts fast.</td></tr>
+<tr><td><strong>AI readiness (brownfield)</strong></td><td>Before harvesting productivity in a legacy system: tests, observability, separated domain.</td><td>AI flies in greenfield and trips in coupled legacy without sensors.</td></tr>
+<tr><td><strong>Tests as a fence</strong></td><td>TDD, contract tests, mutation and fitness functions define acceptance before generation.</td><td>The fence turns &quot;looks right&quot; into a checkable boundary.</td></tr>
+<tr><td><strong>ADR and context as assets</strong></td><td>Recorded decisions, trade-offs and business constraints that humans and agents can navigate.</td><td>When an agent writes the code, context is what keeps it inside the design.</td></tr>
+<tr><td><strong>Multimodel by design</strong></td><td>Frontier model for reasoning, smaller model for implementation, specialized agents for QA and docs.</td><td>Cost and latency become architecture decisions, refereed by evals.</td></tr>
+<tr><td><strong>Observability as sensor</strong></td><td>Logs, traces and metrics to investigate a system partly generated by AI.</td><td>You cannot review every line; you need instruments that show behavior.</td></tr>
+</tbody></table>
+<p>Notice the pattern: none of these concepts is a prompt trick. They are classic software design — domain modeling, contracts, recorded decisions — with a new consumer: the agent.</p>
+<hr>
+<h2>How it works in practice</h2>
+<p><img src="../diagramas-visuais/piloto-automatico-02-cercado.svg" alt="The fence around generation"></p>
+<table><thead><tr><th>Stage</th><th>Who</th><th>Rule</th></tr></thead><tbody>
+<tr><td>Intent</td><td>Human</td><td>Problem, domain rules and acceptance, written</td></tr>
+<tr><td>Fence</td><td>Human + CI</td><td>Contract tests and gates exist before generation</td></tr>
+<tr><td>Generation</td><td>Agent</td><td>Small slice, model chosen by cost and risk</td></tr>
+<tr><td>Verification</td><td>Machine, then human</td><td>Tests reject the obvious; human judges intent</td></tr>
+<tr><td>Merge</td><td>Human only</td><td>Reversible, observable, decision recorded</td></tr></tbody></table>
+<p>I have operated close to this model: an agent squad shipping weekly with human merge, contract and integration tests as the fence, and an eval comparing models on cost, latency and accuracy before choosing. The talk gave market vocabulary to something practice had already taught: the bottleneck moved from implementation to judgment, context and verification.</p>
+<hr>
+<h2>Practical situations</h2>
+<p><strong>Situation 1 — the silent consumer.</strong> An agent generates a billing feature in a legacy system without contract tests. It ships fast and breaks a consumer nobody remembered. With a contract, the same generation fails in CI, in minutes, where failure is cheap.</p>
+<p><strong>Situation 2 — documentation inverted.</strong> Writing docs became cheap, so the team documents everything and nobody finds anything. The fix is not more text: it is few, sharp ADRs — decision, alternatives, consequence — linked from the code.</p>
+<p><strong>Situation 3 — the junior on autopilot.</strong> A junior who only prompts never builds the base to judge output. The talk's line holds: build fundamentals without automation first, then accelerate with it. Leadership has the mirror duty — stay technical enough to know the tool's limits.</p>
+<hr><h2>A clear, practical example</h2><p>Imagine an agent asked to add a discount rule to a billing flow in a coupled legacy system.</p><ol><li>Write the intent: the business rule, the edge cases and what must never change, in a short spec.</li><li>Build the fence first: contract tests for every consumer of the billing output, plus a fitness check on the module boundary.</li><li>Choose the model by risk: a frontier model to design the change, a smaller one to implement the mechanical parts, eval comparing both.</li><li>Generate in a small slice, verify in CI, review intent by hand, merge with the decision recorded in an ADR.</li></ol><p><strong>What changes:</strong> speed stays, but the human work moves up a level — designing the fence and judging the result instead of typing the code.</p>
+<hr>
+<h2>How to measure impact</h2>
+<p><em>Hypothetical example — ideas for measuring this theme, not claimed results.</em></p>
+<ul><li><strong>Result:</strong> lead time and throughput of agent-assisted deliveries, merged — not opened.</li><li><strong>Quality / risk:</strong> incidents and rework after merge; escapes caught by contract tests before production.</li><li><strong>Cost / effort:</strong> cost per task by model, and human review hours per delivery.</li></ul>
+<hr>
+<h2>Trade-offs, honestly</h2>
+<table><thead><tr><th>More autopilot</th><th>More pilot</th></tr></thead><tbody>
+<tr><td>generation speed, parallel drafts</td><td>intent and risk judged before merge</td></tr>
+<tr><td>risk: over-trust, silent breakage</td><td>risk: human becomes the queue</td></tr>
+<tr><td>cheap implementation</td><td>expensive mistakes avoided</td></tr></tbody></table>
+<p>My split: agents generate inside a fence, humans own intent and merge. When verification cannot keep up, generation slows down — not the other way around.</p>
+<hr>
+<h2>Before copying this</h2>
+<ul><li>☐ Do contract tests guard the consumers your agents can break?</li><li>☐ Is the decision recorded where the next agent will read it?</li><li>☐ Did an eval — not hype — choose the model for this task?</li><li>☐ Can observability show what the generated code did in production?</li><li>☐ Is a named human accountable for the merge?</li></ul>
+<hr>
+<h2>The rule I keep</h2>
+<blockquote>Autopilot does not retire the pilot.<br>It promotes the pilot to judgment.</blockquote>
+<hr>
+<h2>Runbook: apply it in your team</h2>
+<p><strong>Prerequisites</strong></p>
+<ul><li>CI that runs tests and contract checks on every change, alone</li><li>A place for ADRs that agents and humans actually read</li><li>Observability on the flows agents will touch</li></ul>
+<p><strong>Steps</strong></p>
+<ol><li><strong>Pick one flow:</strong> choose a bounded, valuable slice — not the whole legacy.</li><li><strong>Build the fence:</strong> contract tests and gates before any generation.</li><li><strong>Write intent:</strong> spec with domain rules and acceptance, short enough to read.</li><li><strong>Route models:</strong> frontier to reason, small to implement, eval as referee.</li><li><strong>Merge by human:</strong> review intent, record the decision, watch the sensors.</li></ol>
+<p><strong>Verify it works</strong></p>
+<ul><li>Escapes are caught by the fence, not by customers</li><li>Review time goes to intent, not to obvious defects</li><li>Cost per delivery is known by model, not guessed</li></ul>
+<p><strong>If it goes wrong — rollback</strong></p>
+<ul><li>Pause generation on that flow; keep the fence and fix it first.</li><li>Revert the merge; use traces to find what the sensor missed.</li><li>Add the missing contract before generating again.</li></ul>
+<hr>
+<h2>Lessons learned</h2>
+<ul><li><strong>Fundamentals appreciated:</strong> DDD, software design and communication with the business are worth more, not less, when code is cheap.</li><li><strong>Readiness before speed:</strong> in brownfield, a phase of tests and observability pays for every later acceleration.</li><li><strong>Balance the extremes:</strong> resistance to AI on one side, hyper-hype and burnout on the other — leadership holds the middle with evidence.</li></ul>
+<hr>
+<h2>References</h2>
+<ul><li><a href="https://www.youtube.com/watch?v=U7NyNMpxp0I">Software Engineering in the Autopilot Era with Zarathon Viana — Tech Leadership Rocks #247 (video)</a></li><li><a href="https://escolaforja.com.br/podcast/tech-leadership-rocks/engenharia-de-software-na-era-do-piloto-automatico-com-zarathon-viana">Episode page — Escola Forja</a></li><li><a href="https://zaratips.substack.com/">Zara Tips — developers as the new pilots</a></li><li><em>A Philosophy of Software Design</em> — John Ousterhout (cited in the episode)</li><li><em>Learn Domain-Driven Design</em> — Vlad Khononov (cited in the episode)</li><li><em>The Design of Design</em> — Frederick P. Brooks Jr. (cited in the episode)</li></ul>
+<p><em>Topic references — the experience and conclusions are mine.</em></p>
+
+<footer>Thiago Alessandro · thiago.alessandro@gmail.com · <a href="https://calendar.app.google/2dbU6kWQRWoRL78C8" target="_blank" rel="noopener">Schedule a chat</a></footer>
+</main></body></html>
