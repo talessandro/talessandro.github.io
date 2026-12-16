@@ -1,7 +1,7 @@
 <!DOCTYPE html><html lang="pt-BR"><head><meta charset="utf-8"><meta http-equiv="Cache-Control" content="no-cache, no-store, must-revalidate"><meta name="viewport" content="width=device-width, initial-scale=1">
 <title>Desacoplar o motor de precificação — Thiago Alessandro</title>
 <meta name="description" content="Regra de preço fora do fluxo, simulação antes de aplicar e auditoria de cada centavo.">
-<meta property="og:type" content="article"><meta property="article:published_time" content="2026-06-02"><meta property="og:title" content="Desacoplar o motor de precificação"><meta property="og:image" content="https://talessandro.github.io/img/motor-precificacao-desacoplado.svg">
+<meta property="og:type" content="article"><meta property="article:published_time" content="2025-07-10"><meta property="og:title" content="Desacoplar o motor de precificação"><meta property="og:image" content="https://talessandro.github.io/img/motor-precificacao-desacoplado.svg">
 <style>body{margin:0;background:#fff;color:#222;font-family:Georgia,serif;line-height:1.75;font-size:19px}
 main{max-width:680px;margin:0 auto;padding:48px 22px 72px}
 .top{display:flex;justify-content:space-between;font-family:-apple-system,sans-serif;font-size:14px;color:#666;border-bottom:1px solid #e6e6e6;padding-bottom:14px;margin-bottom:36px}
@@ -18,9 +18,9 @@ footer{border-top:1px solid #e6e6e6;margin-top:48px;padding-top:20px;font-family
 <div class="top"><a href="index.html">← Artigos</a><span><a href="../../artigos/motor-precificacao-desacoplado.html">EN</a> · <strong>PT-BR</strong></span></div>
 <h1>Desacoplar o motor de precificação</h1>
 <p><em>Regra de preço fora do fluxo, simulação antes de aplicar e auditoria de cada centavo.</em></p>
-<p><img src="../../img/thiago.svg" alt="Thiago Alessandro" style="width:36px;height:36px;border-radius:50%;object-fit:cover;vertical-align:middle;margin:0 8px 0 0"><strong>Thiago Alessandro · <time datetime="2026-06-02">2 jun 2026</time> · 4 min de leitura</strong></p>
+<p><img src="../../img/thiago.svg" alt="Thiago Alessandro" style="width:36px;height:36px;border-radius:50%;object-fit:cover;vertical-align:middle;margin:0 8px 0 0"><strong>Thiago Alessandro · <time datetime="2025-07-10">10 jul 2025</time> · 4 min de leitura</strong></p>
 <p><img src="../../img/motor-precificacao-desacoplado.svg" alt="Capa"></p>
-<blockquote><strong>TL;DR — Pyramid Principle</strong><br><strong>Conclusão:</strong> tire as regras de preço do fluxo transacional e coloque num motor de precificação que simula antes de aplicar.<br><strong>Por quê:</strong> 1) regra enterrada no fluxo muda devagar e quebra em silêncio; 2) simulação transforma mudança de preço de aposta em prévia; 3) na prática, uma migração de base fechou com 0% de perda de margem e o faturamento automático subiu de ~45% para ~85%.</blockquote>
+<blockquote><strong>TL;DR — Pyramid Principle</strong><br><strong>Conclusão:</strong> tire as regras de preço do fluxo transacional e coloque num motor de precificação que simula antes de aplicar.<br><strong>Por quê:</strong> 1) regra enterrada no fluxo muda devagar e quebra em silêncio; 2) simulação transforma mudança de preço de aposta em prévia; 3) na prática, uma migração de base fechou com 0% de perda de margem.</blockquote>
 <hr>
 <p>Toda mudança de preço era um deploy. Pior: toda mudança de preço era uma surpresa.</p><p>As regras moravam dentro do fluxo de pedido: um desconto aqui, uma taxa ali, um caso especial que ninguém lembrava de ter escrito. O comercial perguntava “o que acontece se mudarmos isso?” e a engenharia respondia com uma entrega e uma oração.</p><p>Desacoplar o motor de precificação significou que o fluxo parou de decidir preço. Ele passou a perguntar — e o motor respondia com o preço, as regras que o produziram e um modo de simulação que mostrava o impacto antes de qualquer coisa ir ao ar.</p>
 <hr>
@@ -40,8 +40,8 @@ footer{border-top:1px solid #e6e6e6;margin-top:48px;padding-top:20px;font-family
 <hr>
 <h2>O que entregou</h2>
 <p><img src="../../diagramas-visuais/motor-precificacao-desacoplado-03-pt.svg" alt="Resultados, em %"></p>
-<p><strong>0%</strong> de perda de margem na migração de base · faturamento automático <strong>~45% → ~85%</strong></p>
-<p>O resultado da migração importou porque foi prometido antes e provado depois: 0% de perda de margem, medido, não afirmado. O faturamento automático quase dobrou porque a confiança no preço cotado eliminou a reconferência manual.</p><p>A entrega mais profunda foi velocidade de decisão.</p>
+<p><strong>0%</strong> de perda de margem na migração de base · mudança de preço simulada antes de aplicar</p>
+<p>O resultado da migração importou porque foi prometido antes e provado depois: 0% de perda de margem, medido, não afirmado. A confiança no preço cotado é o que elimina a reconferência manual — simule primeiro, aplique depois.</p><p>A entrega mais profunda foi velocidade de decisão.</p>
 <hr>
 <h2>Trade-offs, honestamente</h2>
 <table><thead><tr><th>Motor desacoplado</th><th>Regra no fluxo</th></tr></thead><tbody><tr><td>simular antes de aplicar</td><td>aplicar e observar</td></tr><tr><td>auditoria por centavo</td><td>auditoria por linha de log</td></tr><tr><td>um serviço a mais para operar</td><td>uma peça a menos se mexendo</td></tr><tr><td>risco: regra abstrata demais</td><td>risco: mudança significa deploy</td></tr></tbody></table>
@@ -59,7 +59,7 @@ footer{border-top:1px solid #e6e6e6;margin-top:48px;padding-top:20px;font-family
 <p><strong>Passos</strong></p>
 <ol><li><strong>Extraia a cotação:</strong> fluxo pergunta ao motor; motor devolve preço com procedência.</li><li><strong>Versione as regras:</strong> janelas de vigência, precedência, registro de aprovação.</li><li><strong>Adicione a simulação:</strong> regras candidatas sobre transações recentes, relatório de variação.</li><li><strong>Faturamento consome fatos:</strong> preço cotado é imutável dali para frente.</li><li><strong>Migre em ondas:</strong> segmento a segmento, conciliando margem depois de cada um.</li></ol>
 <p><strong>Verifique se funciona</strong></p>
-<ul><li>A variação simulada bate com o resultado aplicado dentro da tolerância</li><li>Qualquer preço histórico se reproduz exatamente das versões das regras</li><li>Faturamento automático sobe sem a contestação subir</li></ul>
+<ul><li>A variação simulada bate com o resultado aplicado dentro da tolerância</li><li>Qualquer preço histórico se reproduz exatamente das versões das regras</li><li>A cobrança roda sem a taxa de contestação subir</li></ul>
 <p><strong>Se der errado — rollback</strong></p>
 <ul><li>Volte para a versão anterior da regra; cotações mantêm a procedência.</li><li>Pause a onda de migração; segmentos já migrados seguem conciliados.</li><li>Volte à revisão manual de faturamento só no segmento afetado.</li></ul>
 <hr>

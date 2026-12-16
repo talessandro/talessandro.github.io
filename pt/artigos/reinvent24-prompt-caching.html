@@ -1,7 +1,7 @@
 <!DOCTYPE html><html lang="pt-BR"><head><meta charset="utf-8"><meta http-equiv="Cache-Control" content="no-cache, no-store, must-revalidate"><meta name="viewport" content="width=device-width, initial-scale=1">
 <title>Notas re:Invent 2024: prompt caching e o custo do contexto — Thiago Alessandro</title>
 <meta name="description" content="A maioria dos prompts se repete. Cachear o prefixo estável para de pagar preço cheio por contexto que o modelo já leu.">
-<meta property="og:type" content="article"><meta property="article:published_time" content="2026-02-27"><meta property="og:title" content="Notas re:Invent 2024: prompt caching e o custo do contexto"><meta property="og:description" content="A maioria dos prompts se repete. Cachear o prefixo estável para de pagar preço cheio por contexto que o modelo já leu."><meta property="og:image" content="https://talessandro.github.io/img/reinvent24-prompt-caching.svg">
+<meta property="og:type" content="article"><meta property="article:published_time" content="2025-01-14"><meta property="og:title" content="Notas re:Invent 2024: prompt caching e o custo do contexto"><meta property="og:description" content="A maioria dos prompts se repete. Cachear o prefixo estável para de pagar preço cheio por contexto que o modelo já leu."><meta property="og:image" content="https://talessandro.github.io/img/reinvent24-prompt-caching.svg">
 <style>body{margin:0;background:#fff;color:#222;font-family:Georgia,serif;line-height:1.75;font-size:19px}
 main{max-width:680px;margin:0 auto;padding:48px 22px 72px}
 .top{display:flex;justify-content:space-between;font-family:-apple-system,sans-serif;font-size:14px;color:#666;border-bottom:1px solid #e6e6e6;padding-bottom:14px;margin-bottom:36px}
@@ -19,10 +19,10 @@ footer{border-top:1px solid #e6e6e6;margin-top:48px;padding-top:20px;font-family
 <p><strong>AWS re:Invent</strong></p>
 <h1>Notas re:Invent 2024: prompt caching e o custo do contexto</h1>
 <p><em>A maioria dos prompts se repete. Cachear o prefixo estável para de pagar preço cheio por contexto que o modelo já leu.</em></p>
-<p><img src="../../img/thiago.svg" alt="Thiago Alessandro" style="width:36px;height:36px;border-radius:50%;object-fit:cover;vertical-align:middle;margin:0 8px 0 0"><strong>Thiago Alessandro · <time datetime="2026-02-27">27 fev 2026</time> · 4 min de leitura</strong></p>
+<p><img src="../../img/thiago.svg" alt="Thiago Alessandro" style="width:36px;height:36px;border-radius:50%;object-fit:cover;vertical-align:middle;margin:0 8px 0 0"><strong>Thiago Alessandro · <time datetime="2025-01-14">14 jan 2025</time> · 4 min de leitura</strong></p>
 <p><img src="../../img/reinvent24-prompt-caching.svg" alt="Capa"></p>
 
-<blockquote><strong>TL;DR — Pyramid Principle</strong><br><strong>Conclusão:</strong> estruture o prompt para a parte estável vir primeiro e ser cacheada; a parte dinâmica fica pequena, por último e barata de processar.<br><strong>Por quê:</strong> 1) system prompt, definição de ferramenta e documento de referência se repetem em quase toda chamada; 2) reprocessar contexto idêntico é desperdício puro de custo e latência; 3) na prática, cachear o prefixo estável cortou o custo em -35%.</blockquote>
+<blockquote><strong>TL;DR — Pyramid Principle</strong><br><strong>Conclusão:</strong> estruture o prompt para a parte estável vir primeiro e ser cacheada; a parte dinâmica fica pequena, por último e barata de processar.<br><strong>Por quê:</strong> 1) system prompt, definição de ferramenta e documento de referência se repetem em quase toda chamada; 2) reprocessar contexto idêntico é desperdício puro de custo e latência; 3) o ganho é mensurável por chamada: mesmo prompt, mesmas respostas, menos tokens reprocessados.</blockquote>
 <hr>
 <h2>Assista à sessão</h2>
 <div class="video-embed" style="position:relative;aspect-ratio:16/9;margin:1.2em 0;background:#000"><iframe src="https://www.youtube-nocookie.com/embed/LY7m5LQliAo?rel=0" title="Keynote AWS re:Invent 2024 — CEO Matt Garman" loading="lazy" allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture; web-share" allowfullscreen referrerpolicy="strict-origin-when-cross-origin" style="position:absolute;inset:0;width:100%;height:100%;border:0"></iframe></div>
@@ -44,8 +44,8 @@ footer{border-top:1px solid #e6e6e6;margin-top:48px;padding-top:20px;font-family
 <h2>Situações práticas</h2>
 <p><strong>Situação 1 — o agente que relia o manual.</strong> um agente enviava as mesmas instruções e ferramentas em toda chamada. Prefixo cacheado não mudou o comportamento — e removeu um imposto repetido.</p><p><strong>Situação 2 — o timestamp que matou o cache.</strong> um prompt começando com a hora atual parecia inofensivo e impedia silenciosamente todo acerto. Mover campos dinâmicos para depois do checkpoint transformou um cache eternamente frio em um que funciona.</p><p><strong>Situação 3 — o documento que todos perguntam.</strong> perguntas repetidas reprocessavam o mesmo documento toda vez. Cachear o prefixo barateou as seguintes sem tocar na qualidade.</p><hr>
 <h2>O que entregou</h2>
-<p><img src="../../diagramas-visuais/reinvent24-prompt-caching-03-pt.svg" alt="O que entregou"></p><p><strong>custo -35%</strong></p>
-<p>Cachear o prefixo entregou custo <strong>-35%</strong>, mesmos prompts e respostas. Sem troca de modelo — só recusar pagar de novo por contexto já lido.</p><p>Estrutura de prompt virou decisão econômica. Onde um token fica no prompt agora importa tanto quanto o que ele diz.</p><hr>
+<p><img src="../../diagramas-visuais/reinvent24-prompt-caching-03-pt.svg" alt="O que entregou"></p><p><strong>contexto repetido pago uma vez · mesmos prompts, mesmas respostas</strong></p>
+<p>Cachear o prefixo deveria cortar o custo de cargas com contexto repetido, mesmos prompts e respostas — meça taxa de acerto do cache e custo por chamada antes de citar uma economia. Sem troca de modelo — só recusar pagar de novo por contexto já lido.</p><p>Estrutura de prompt virou decisão econômica. Onde um token fica no prompt agora importa tanto quanto o que ele diz.</p><hr>
 <h2>Trade-offs, honestamente</h2>
 <table><thead><tr><th>Cachear agressivamente</th><th>Cachear seletivamente</th></tr></thead><tbody>
 <tr><td>reaproveitamento máximo de prefixo</td><td>só contexto comprovadamente repetido</td></tr>

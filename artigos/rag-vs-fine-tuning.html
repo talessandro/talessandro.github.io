@@ -1,7 +1,7 @@
 <!DOCTYPE html><html lang="en"><head><meta charset="utf-8"><meta http-equiv="Cache-Control" content="no-cache, no-store, must-revalidate"><meta name="viewport" content="width=device-width, initial-scale=1">
 <title>RAG vs fine-tuning: teach facts or teach behaviour? — Thiago Alessandro</title>
 <meta name="description" content="RAG vs fine-tuning in practice: when to retrieve, when to train, and why most teams should start with retrieval.">
-<meta property="og:type" content="article"><meta property="article:published_time" content="2026-04-15"><meta property="article:section" content="AI concepts"><meta property="og:title" content="RAG vs fine-tuning: teach facts or teach behaviour?"><meta property="og:image" content="https://talessandro.github.io/img/rag-vs-fine-tuning.svg">
+<meta property="og:type" content="article"><meta property="article:published_time" content="2026-03-07"><meta property="article:section" content="AI concepts"><meta property="og:title" content="RAG vs fine-tuning: teach facts or teach behaviour?"><meta property="og:image" content="https://talessandro.github.io/img/rag-vs-fine-tuning.svg">
 <style>body{margin:0;background:#fff;color:#222;font-family:Georgia,serif;line-height:1.75;font-size:19px}
 main{max-width:680px;margin:0 auto;padding:48px 22px 72px}
 .top{display:flex;justify-content:space-between;font-family:-apple-system,sans-serif;font-size:14px;color:#666;border-bottom:1px solid #e6e6e6;padding-bottom:14px;margin-bottom:36px}
@@ -28,7 +28,7 @@ footer{border-top:1px solid #e6e6e6;margin-top:48px;padding-top:20px;font-family
 <div class="top"><a href="index.html">← Articles</a><span><strong>EN</strong> · <a href="../pt/artigos/rag-vs-fine-tuning.html">PT-BR</a></span></div>
 <h1>RAG vs fine-tuning: teach facts or teach behaviour?</h1>
 <p><em>RAG gives the model your documents at answer time. Fine-tuning changes how it behaves. They solve different problems.</em></p>
-<p><img src="../img/thiago.svg" alt="Thiago Alessandro" style="width:36px;height:36px;border-radius:50%;object-fit:cover;vertical-align:middle;margin:0 8px 0 0"><strong>Thiago Alessandro · <time datetime="2026-04-15">Apr 15, 2026</time> · 4 min read</strong></p>
+<p><img src="../img/thiago.svg" alt="Thiago Alessandro" style="width:36px;height:36px;border-radius:50%;object-fit:cover;vertical-align:middle;margin:0 8px 0 0"><strong>Thiago Alessandro · <time datetime="2026-03-07">Mar 7, 2026</time> · 4 min read</strong></p>
 <p><img src="../img/rag-vs-fine-tuning.svg" alt="Capa"></p>
 <blockquote><strong>TL;DR — Pyramid Principle</strong><br><strong>Conclusion:</strong> start with RAG for knowledge and reserve fine-tuning for behaviour — facts change faster than models retrain<br><strong>Why:</strong> 1) RAG answers from current, citable sources; 2) fine-tuning bakes in style, format and narrow skills, not reliable facts; 3) the two combine, but order matters: retrieval first, training only with evidence.</blockquote>
 <hr>

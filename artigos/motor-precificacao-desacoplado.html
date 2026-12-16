@@ -1,7 +1,7 @@
 <!DOCTYPE html><html lang="en"><head><meta charset="utf-8"><meta http-equiv="Cache-Control" content="no-cache, no-store, must-revalidate"><meta name="viewport" content="width=device-width, initial-scale=1">
 <title>Decoupling the pricing engine — Thiago Alessandro</title>
 <meta name="description" content="Price rules outside the flow, simulation before applying, and an audit trail for every cent.">
-<meta property="og:type" content="article"><meta property="article:published_time" content="2026-06-02"><meta property="og:title" content="Decoupling the pricing engine"><meta property="og:image" content="https://talessandro.github.io/img/motor-precificacao-desacoplado.svg">
+<meta property="og:type" content="article"><meta property="article:published_time" content="2025-07-10"><meta property="og:title" content="Decoupling the pricing engine"><meta property="og:image" content="https://talessandro.github.io/img/motor-precificacao-desacoplado.svg">
 <style>body{margin:0;background:#fff;color:#222;font-family:Georgia,serif;line-height:1.75;font-size:19px}
 main{max-width:680px;margin:0 auto;padding:48px 22px 72px}
 .top{display:flex;justify-content:space-between;font-family:-apple-system,sans-serif;font-size:14px;color:#666;border-bottom:1px solid #e6e6e6;padding-bottom:14px;margin-bottom:36px}
@@ -18,9 +18,9 @@ footer{border-top:1px solid #e6e6e6;margin-top:48px;padding-top:20px;font-family
 <div class="top"><a href="index.html">← Articles</a><span><strong>EN</strong> · <a href="../pt/artigos/motor-precificacao-desacoplado.html">PT-BR</a></span></div>
 <h1>Decoupling the pricing engine</h1>
 <p><em>Price rules outside the flow, simulation before applying, and an audit trail for every cent.</em></p>
-<p><img src="../img/thiago.svg" alt="Thiago Alessandro" style="width:36px;height:36px;border-radius:50%;object-fit:cover;vertical-align:middle;margin:0 8px 0 0"><strong>Thiago Alessandro · <time datetime="2026-06-02">Jun 2, 2026</time> · 4 min read</strong></p>
+<p><img src="../img/thiago.svg" alt="Thiago Alessandro" style="width:36px;height:36px;border-radius:50%;object-fit:cover;vertical-align:middle;margin:0 8px 0 0"><strong>Thiago Alessandro · <time datetime="2025-07-10">Jul 10, 2025</time> · 4 min read</strong></p>
 <p><img src="../img/motor-precificacao-desacoplado.svg" alt="Cover"></p>
-<blockquote><strong>TL;DR — Pyramid Principle</strong><br><strong>Conclusion:</strong> take price rules out of the transaction flow and into a pricing engine that simulates before it applies.<br><strong>Why:</strong> 1) rules buried in the flow change slowly and break quietly; 2) simulation turns a pricing change from a bet into a preview; 3) in practice, a base migration closed with 0% margin loss and automatic billing rose from ~45% to ~85%.</blockquote>
+<blockquote><strong>TL;DR — Pyramid Principle</strong><br><strong>Conclusion:</strong> take price rules out of the transaction flow and into a pricing engine that simulates before it applies.<br><strong>Why:</strong> 1) rules buried in the flow change slowly and break quietly; 2) simulation turns a pricing change from a bet into a preview; 3) in practice, a base migration closed with 0% margin loss.</blockquote>
 <hr>
 <p>Every price change was a deploy. Worse, every price change was a surprise.</p><p>Rules lived inside the order flow: a discount here, a fee there, a special case nobody remembered writing. Commercial teams asked “what happens if we change this?” and engineering answered with a release and a prayer.</p><p>Decoupling the pricing engine meant the flow stopped deciding prices. It started asking — and the engine answered with a price, the rules that produced it, and a simulation mode that showed impact before anything went live.</p>
 <hr>
@@ -40,8 +40,8 @@ footer{border-top:1px solid #e6e6e6;margin-top:48px;padding-top:20px;font-family
 <hr>
 <h2>What it delivered</h2>
 <p><img src="../diagramas-visuais/motor-precificacao-desacoplado-03.svg" alt="Results, in %"></p>
-<p><strong>0%</strong> margin loss in the base migration · automatic billing <strong>~45% → ~85%</strong></p>
-<p>The migration result mattered because it was promised in advance and proven after: 0% margin loss, measured, not asserted. Automatic billing nearly doubled because trust in the quoted price removed the manual re-check.</p><p>The deeper delivery was speed of decision.</p>
+<p><strong>0%</strong> margin loss in the base migration · price changes simulated before applying</p>
+<p>The migration result mattered because it was promised in advance and proven after: 0% margin loss, measured, not asserted. Trust in the quoted price is what removes the manual re-check — simulate first, then apply.</p><p>The deeper delivery was speed of decision.</p>
 <hr>
 <h2>Trade-offs, honestly</h2>
 <table><thead><tr><th>Decoupled engine</th><th>Rules in the flow</th></tr></thead><tbody><tr><td>simulate before applying</td><td>apply and observe</td></tr><tr><td>audit per cent</td><td>audit per log line</td></tr><tr><td>one more service to run</td><td>one less moving part</td></tr><tr><td>risk: over-abstract rules</td><td>risk: change means deploy</td></tr></tbody></table>
@@ -59,7 +59,7 @@ footer{border-top:1px solid #e6e6e6;margin-top:48px;padding-top:20px;font-family
 <p><strong>Steps</strong></p>
 <ol><li><strong>Extract the quote:</strong> flow asks the engine; engine returns price plus provenance.</li><li><strong>Version the rules:</strong> validity windows, precedence, approval record.</li><li><strong>Add simulation:</strong> candidate rules over recent transactions, delta report.</li><li><strong>Make billing consume facts:</strong> quoted price is immutable downstream.</li><li><strong>Migrate in waves:</strong> segment by segment, reconciling margin after each.</li></ol>
 <p><strong>Verify it works</strong></p>
-<ul><li>Simulation delta matches the applied result within tolerance</li><li>Any historical price reproduces exactly from its rule versions</li><li>Automatic billing rate rises without dispute rate rising</li></ul>
+<ul><li>Simulation delta matches the applied result within tolerance</li><li>Any historical price reproduces exactly from its rule versions</li><li>Billing runs without the dispute rate rising</li></ul>
 <p><strong>If it goes wrong — rollback</strong></p>
 <ul><li>Revert to the previous rule version; quotes keep their provenance.</li><li>Pause the migration wave; already-migrated segments stay reconciled.</li><li>Fall back to manual billing review for the affected segment only.</li></ul>
 <hr>

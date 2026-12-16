@@ -1,7 +1,7 @@
 <!DOCTYPE html><html lang="pt-BR"><head><meta charset="utf-8"><meta http-equiv="Cache-Control" content="no-cache, no-store, must-revalidate"><meta name="viewport" content="width=device-width, initial-scale=1">
 <title>Contrato primeiro: a API que não quebra o parceiro — Thiago Alessandro</title>
 <meta name="description" content="Uma API é uma promessa. O contrato escreve exatamente o que você prometeu.">
-<meta property="og:type" content="article"><meta property="article:published_time" content="2026-07-21"><meta property="og:title" content="Contract first: the API that doesn&#x27;t break the partner"><meta property="og:image" content="https://talessandro.github.io/img/contrato-primeiro.webp">
+<meta property="og:type" content="article"><meta property="article:published_time" content="2023-08-24"><meta property="og:title" content="Contract first: the API that doesn&#x27;t break the partner"><meta property="og:image" content="https://talessandro.github.io/img/contrato-primeiro.webp">
 <style>body{margin:0;background:#fff;color:#222;font-family:Georgia,serif;line-height:1.75;font-size:19px}
 main{max-width:680px;margin:0 auto;padding:48px 22px 72px}
 .top{display:flex;justify-content:space-between;font-family:-apple-system,sans-serif;font-size:14px;color:#666;border-bottom:1px solid #e6e6e6;padding-bottom:14px;margin-bottom:36px}
@@ -18,7 +18,7 @@ footer{border-top:1px solid #e6e6e6;margin-top:48px;padding-top:20px;font-family
 <div class="top"><a href="index.html">← Artigos</a><span><a href="../../artigos/contrato-primeiro.html">EN</a> · <strong>PT-BR</strong></span></div>
 <h1>Contrato primeiro: a API que não quebra o parceiro</h1>
 <p><em>Uma API é uma promessa. O contrato escreve exatamente o que você prometeu.</em></p>
-<p><img src="../../img/thiago.svg" alt="Thiago Alessandro" style="width:36px;height:36px;border-radius:50%;object-fit:cover;vertical-align:middle;margin:0 8px 0 0"><strong>Thiago Alessandro · <time datetime="2026-07-21">21 jul 2026</time> · 4 min de leitura</strong></p>
+<p><img src="../../img/thiago.svg" alt="Thiago Alessandro" style="width:36px;height:36px;border-radius:50%;object-fit:cover;vertical-align:middle;margin:0 8px 0 0"><strong>Thiago Alessandro · <time datetime="2023-08-24">24 ago 2023</time> · 4 min de leitura</strong></p>
 <p><img src="../../img/contrato-primeiro.webp" alt="Cover"></p>
 <blockquote><strong>TL;DR — Pyramid Principle</strong><br><strong>Conclusão:</strong> escreva campos, semântica e erros antes do endpoint — e torne a promessa executável.<br><strong>Por quê:</strong> 1) integrações quebram no significado e na falha, não no nome do campo; 2) testes de contrato pegam a quebra no pipeline, não pelo cliente; 3) contrato estável deixa a implementação melhorar livremente atrás dele.</blockquote>
 <hr>
@@ -30,15 +30,15 @@ footer{border-top:1px solid #e6e6e6;margin-top:48px;padding-top:20px;font-family
 <p>São decisões de produto vestidas de técnica.</p><p>Três detalhes que nunca deixo implícitos:<br><strong>idempotência, tempo, ordenação.</strong></p><p>A rede dá timeout depois que o outro lado já conseguiu.<br>Isso não é caso extremo. É terça-feira.</p><hr>
 <h2>Torne a promessa executável</h2><p>Contrato que nada verifica é um desejo.</p><p><img src="../../diagramas-visuais/contrato-primeiro-02-pt.svg" alt="Uma nova integração"></p>
 <ol><li><strong>Validação de schema</strong> — os dois lados, testes e borda.</li><li><strong>Testes de contrato</strong> — expectativas do consumidor rodam no pipeline do provedor.</li><li><strong>Exemplos como fixtures</strong> — divergência quebra um teste, não um parceiro.</li></ol>
-<p>Agentes cabem aqui, com um limite.<br>Um agente gera um cliente em minutos.<br>Só o contrato decide se ele está certo.</p><hr>
+<p>Geração de código cabe aqui, com um limite.<br>Um gerador produz um cliente em minutos.<br>Só o contrato decide se ele está certo.</p><hr>
 <h2>Mudar sem quebrar</h2><ul><li><strong>Aditivo é seguro</strong> — campos opcionais novos; valores desconhecidos tratados com tolerância, desde o dia um.</li><li><strong>Quebra ganha versão nova</strong> — janela de migração, data de deprecação, anúncio cedo.</li><li><strong>Significado nunca muda em silêncio</strong> — mesmo nome, novo significado é quebra disfarçada.</li></ul>
 <hr>
 <h2>Situações práticas</h2>
-<p><strong>Situação 1 — o campo de baixa confiança.</strong> Um fluxo de extração de faturas devolve dados estruturados de documentos. O payload estava combinado; a semântica, não. Um consumidor tratava campo ausente como zero, outro como “não está no documento”. A correção foi uma decisão de contrato: valor, confiança e fonte em cada campo; abaixo de um limite, explicitamente incerto — nunca ausente em silêncio.</p>
+<p><strong>Situação 1 — o campo ausente.</strong> Uma integração de parceiro devolve dados estruturados de um pedido. O payload estava combinado; a semântica, não. Um consumidor tratava campo ausente como zero, outro como “não se aplica”. A correção foi uma decisão de contrato: valor, fonte e estado explícito em cada campo; desconhecido marcado explicitamente — nunca ausente em silêncio.</p>
 <p><strong>Situação 2 — o timeout que cobrou duas vezes.</strong> Nosso lado dá timeout, tenta de novo, e o parceiro processa outra vez. Com chave de idempotência no contrato, o retry devolve o pagamento original. Duplicidade vira uma resposta segura e sem graça.</p>
-<p><strong>Situação 3 — a troca de modelo que ninguém notou.</strong> Atrás de um contrato estável, um eval comparou modelos em custo, latência e precisão e a implementação mudou. Consumidores nunca se importaram com qual modelo gerou o resultado. Contrato estável, implementação livre.</p><hr>
+<p><strong>Situação 3 — a troca de implementação que ninguém notou.</strong> Atrás de um contrato estável, o provedor substituiu sua implementação interna. Consumidores nunca se importaram com como o resultado era gerado. Contrato estável, implementação livre.</p><hr>
 <h2>Resultados</h2><p><img src="../../diagramas-visuais/contrato-primeiro-03-pt.svg" alt="Resultados, em %"></p>
-<p><strong>-52%</strong> suporte · completude <strong>até 92,5%</strong> · custo por documento <strong>-35%</strong></p>
+<p>automação em <strong>90%</strong> dos repositórios · <strong>80%</strong> de cobertura de testes · <strong>-90%</strong> bugs de rollout</p>
 <p>Erros claros: qual campo, qual regra, o que fazer depois.</p><hr>
 <h2>Checklist</h2><p><img src="../../diagramas-visuais/contrato-primeiro-04-pt.svg" alt="Antes de chamar a API de pronta"></p>
 <ul><li>☐ Semântica escrita — finalidade, unidades, tempo, null vs ausente?</li><li>☐ Todo erro classificado: retry, corrigir ou escalar?</li><li>☐ Seguro repetir, com chave de idempotência?</li><li>☐ Testes de contrato rodando no pipeline do provedor?</li><li>☐ Um parceiro novo integra só com contrato + sandbox?</li></ul>

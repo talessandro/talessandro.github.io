@@ -1,7 +1,7 @@
 <!DOCTYPE html><html lang="en"><head><meta charset="utf-8"><meta http-equiv="Cache-Control" content="no-cache, no-store, must-revalidate"><meta name="viewport" content="width=device-width, initial-scale=1">
 <title>Evals and guardrails: tests and fences for probabilistic software — Thiago Alessandro</title>
 <meta name="description" content="Evals and guardrails explained: golden datasets, graders, deterministic checks and human approval for AI features.">
-<meta property="og:type" content="article"><meta property="article:published_time" content="2026-06-15"><meta property="article:section" content="AI concepts"><meta property="og:title" content="Evals and guardrails: tests and fences for probabilistic software"><meta property="og:image" content="https://talessandro.github.io/img/evals-guardrails-conceito.svg">
+<meta property="og:type" content="article"><meta property="article:published_time" content="2026-04-11"><meta property="article:section" content="AI concepts"><meta property="og:title" content="Evals and guardrails: tests and fences for probabilistic software"><meta property="og:image" content="https://talessandro.github.io/img/evals-guardrails-conceito.svg">
 <style>body{margin:0;background:#fff;color:#222;font-family:Georgia,serif;line-height:1.75;font-size:19px}
 main{max-width:680px;margin:0 auto;padding:48px 22px 72px}
 .top{display:flex;justify-content:space-between;font-family:-apple-system,sans-serif;font-size:14px;color:#666;border-bottom:1px solid #e6e6e6;padding-bottom:14px;margin-bottom:36px}
@@ -28,7 +28,7 @@ footer{border-top:1px solid #e6e6e6;margin-top:48px;padding-top:20px;font-family
 <div class="top"><a href="index.html">← Articles</a><span><strong>EN</strong> · <a href="../pt/artigos/evals-guardrails-conceito.html">PT-BR</a></span></div>
 <h1>Evals and guardrails: tests and fences for probabilistic software</h1>
 <p><em>Evals tell you if it got better. Guardrails stop it from doing harm while you find out.</em></p>
-<p><img src="../img/thiago.svg" alt="Thiago Alessandro" style="width:36px;height:36px;border-radius:50%;object-fit:cover;vertical-align:middle;margin:0 8px 0 0"><strong>Thiago Alessandro · <time datetime="2026-06-15">Jun 15, 2026</time> · 4 min read</strong></p>
+<p><img src="../img/thiago.svg" alt="Thiago Alessandro" style="width:36px;height:36px;border-radius:50%;object-fit:cover;vertical-align:middle;margin:0 8px 0 0"><strong>Thiago Alessandro · <time datetime="2026-04-11">Apr 11, 2026</time> · 4 min read</strong></p>
 <p><img src="../img/evals-guardrails-conceito.svg" alt="Capa"></p>
 <blockquote><strong>TL;DR — Pyramid Principle</strong><br><strong>Conclusion:</strong> ship no AI feature without an eval set and deterministic guardrails — vibes are not a test strategy<br><strong>Why:</strong> 1) model output is probabilistic, so single examples prove nothing; 2) evals turn “seems better” into a number you can regress against; 3) guardrails belong in code, not in the prompt, wherever the rule is hard.</blockquote>
 <hr>

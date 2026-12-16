@@ -1,7 +1,7 @@
 <!DOCTYPE html><html lang="pt-BR"><head><meta charset="utf-8"><meta http-equiv="Cache-Control" content="no-cache, no-store, must-revalidate"><meta name="viewport" content="width=device-width, initial-scale=1">
 <title>Notas re:Invent 2025: Graviton5 e custo-performance como arquitetura — Thiago Alessandro</title>
 <meta name="description" content="Graviton5 como arquitetura: benchmark do seu workload em Arm, migre a maioria portável com rollback — custo de nuvem -20%, latência mantida.">
-<meta property="og:type" content="article"><meta property="article:published_time" content="2026-04-24"><meta property="og:title" content="Notas re:Invent 2025: Graviton5 e custo-performance como arquitetura"><meta property="og:description" content="Graviton5 como arquitetura: benchmark do seu workload em Arm, migre a maioria portável com rollback — custo de nuvem -20%, latência mantida."><meta property="og:image" content="https://talessandro.github.io/img/reinvent25-graviton5.svg">
+<meta property="og:type" content="article"><meta property="article:published_time" content="2026-01-15"><meta property="og:title" content="Notas re:Invent 2025: Graviton5 e custo-performance como arquitetura"><meta property="og:description" content="Graviton5 como arquitetura: benchmark do seu workload em Arm, migre a maioria portável com rollback — custo de nuvem -20%, latência mantida."><meta property="og:image" content="https://talessandro.github.io/img/reinvent25-graviton5.svg">
 <style>body{margin:0;background:#fff;color:#222;font-family:Georgia,serif;line-height:1.75;font-size:19px}
 main{max-width:680px;margin:0 auto;padding:48px 22px 72px}
 .top{display:flex;justify-content:space-between;font-family:-apple-system,sans-serif;font-size:14px;color:#666;border-bottom:1px solid #e6e6e6;padding-bottom:14px;margin-bottom:36px}
@@ -19,7 +19,7 @@ footer{border-top:1px solid #e6e6e6;margin-top:48px;padding-top:20px;font-family
 <div class="top"><a href="index.html">← Artigos</a><span><a href="../../artigos/reinvent25-graviton5.html">EN</a> · <strong>PT-BR</strong></span></div>
 <h1>Notas re:Invent 2025: Graviton5 e custo-performance como arquitetura</h1>
 <p><em>AWS re:Invent · A performance mais barata é a instância que você mediu, não a que presumiu.</em></p>
-<p><img src="../../img/thiago.svg" alt="Thiago Alessandro" style="width:36px;height:36px;border-radius:50%;object-fit:cover;vertical-align:middle;margin:0 8px 0 0"><strong>Thiago Alessandro · <time datetime="2026-04-24">24 abr 2026</time> · 4 min de leitura</strong></p>
+<p><img src="../../img/thiago.svg" alt="Thiago Alessandro" style="width:36px;height:36px;border-radius:50%;object-fit:cover;vertical-align:middle;margin:0 8px 0 0"><strong>Thiago Alessandro · <time datetime="2026-01-15">15 jan 2026</time> · 4 min de leitura</strong></p>
 <p><img src="../../img/reinvent25-graviton5.svg" alt="Capa"></p>
 <blockquote><strong>TL;DR — Pyramid Principle</strong><br><strong>Conclusão:</strong> trate o Graviton5 como decisão de arquitetura, não truque de compra: faça benchmark do seu workload em Arm, migre o que é portável e colha custo-performance que você consegue provar.<br><strong>Por quê:</strong> 1) custo por requisição é métrica de design, como latência; 2) a maioria dos workloads modernos é portável, o resto é uma lista conhecida; 3) na minha prática, otimização de nuvem guiada por arquitetura veio com custo de nuvem -20%.</blockquote>
 <hr>

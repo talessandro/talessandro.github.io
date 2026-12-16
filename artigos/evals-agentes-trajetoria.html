@@ -1,7 +1,7 @@
 <!DOCTYPE html><html lang="en"><head><meta charset="utf-8"><meta http-equiv="Cache-Control" content="no-cache, no-store, must-revalidate"><meta name="viewport" content="width=device-width, initial-scale=1">
 <title>Grading the trajectory, not just the final answer — Thiago Alessandro</title>
 <meta name="description" content="Agent evals must grade the trajectory — tool selection, arguments, retries and state changes — not only the final answer the user sees.">
-<meta property="og:type" content="article"><meta property="article:published_time" content="2026-09-16"><meta property="og:title" content="Grading the trajectory, not just the final answer"><meta property="og:image" content="https://talessandro.github.io/img/evals-agentes-trajetoria.svg">
+<meta property="og:type" content="article"><meta property="article:published_time" content="2026-07-11"><meta property="og:title" content="Grading the trajectory, not just the final answer"><meta property="og:image" content="https://talessandro.github.io/img/evals-agentes-trajetoria.svg">
 <style>body{margin:0;background:#fff;color:#222;font-family:Georgia,serif;line-height:1.75;font-size:19px}
 main{max-width:680px;margin:0 auto;padding:48px 22px 72px}
 .top{display:flex;justify-content:space-between;font-family:-apple-system,sans-serif;font-size:14px;color:#666;border-bottom:1px solid #e6e6e6;padding-bottom:14px;margin-bottom:36px}
@@ -28,7 +28,7 @@ footer{border-top:1px solid #e6e6e6;margin-top:48px;padding-top:20px;font-family
 <div class="top"><a href="index.html">← Articles</a><span><strong>EN</strong> · <a href="../pt/artigos/evals-agentes-trajetoria.html">PT-BR</a></span></div>
 <h1>Grading the trajectory, not just the final answer</h1>
 <p><em>An agent can reach the right answer by a wrong, expensive or unsafe path. Grade the path too.</em></p>
-<p><img src="../img/thiago.svg" alt="Thiago Alessandro" style="width:36px;height:36px;border-radius:50%;object-fit:cover;vertical-align:middle;margin:0 8px 0 0"><strong>Thiago Alessandro · <time datetime="2026-09-16">Sep 16, 2026</time> · 7 min read</strong></p>
+<p><img src="../img/thiago.svg" alt="Thiago Alessandro" style="width:36px;height:36px;border-radius:50%;object-fit:cover;vertical-align:middle;margin:0 8px 0 0"><strong>Thiago Alessandro · <time datetime="2026-07-11">Jul 11, 2026</time> · 7 min read</strong></p>
 <p><img src="../img/evals-agentes-trajetoria.svg" alt="Cover"></p>
 <blockquote><strong>TL;DR — Pyramid Principle</strong><br><strong>Conclusion:</strong> grade agent outcomes first and trajectories second — the final answer alone hides wrong tools, wasted calls and unsafe paths<br><strong>Why:</strong> 1) a right answer reached by the wrong tool is a latent bug that breaks when the environment shifts; 2) tool calls change state; side effects, retries and loops are quality dimensions users feel as cost and risk; 3) trajectory data is what turns a failed eval into a debuggable failure instead of a shrug.</blockquote>
 <hr>

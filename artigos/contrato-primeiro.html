@@ -1,7 +1,7 @@
 <!DOCTYPE html><html lang="en"><head><meta charset="utf-8"><meta http-equiv="Cache-Control" content="no-cache, no-store, must-revalidate"><meta name="viewport" content="width=device-width, initial-scale=1">
 <title>Contract first: the API that doesn&#x27;t break the partner — Thiago Alessandro</title>
 <meta name="description" content="An API is a promise. The contract writes down exactly what you promised.">
-<meta property="og:type" content="article"><meta property="article:published_time" content="2026-07-21"><meta property="og:title" content="Contract first: the API that doesn&#x27;t break the partner"><meta property="og:image" content="https://talessandro.github.io/img/contrato-primeiro.webp">
+<meta property="og:type" content="article"><meta property="article:published_time" content="2023-08-24"><meta property="og:title" content="Contract first: the API that doesn&#x27;t break the partner"><meta property="og:image" content="https://talessandro.github.io/img/contrato-primeiro.webp">
 <style>body{margin:0;background:#fff;color:#222;font-family:Georgia,serif;line-height:1.75;font-size:19px}
 main{max-width:680px;margin:0 auto;padding:48px 22px 72px}
 .top{display:flex;justify-content:space-between;font-family:-apple-system,sans-serif;font-size:14px;color:#666;border-bottom:1px solid #e6e6e6;padding-bottom:14px;margin-bottom:36px}
@@ -18,7 +18,7 @@ footer{border-top:1px solid #e6e6e6;margin-top:48px;padding-top:20px;font-family
 <div class="top"><a href="index.html">← Articles</a><span><strong>EN</strong> · <a href="../pt/artigos/contrato-primeiro.html">PT-BR</a></span></div>
 <h1>Contract first: the API that doesn&#x27;t break the partner</h1>
 <p><em>An API is a promise. The contract writes down exactly what you promised.</em></p>
-<p><img src="../img/thiago.svg" alt="Thiago Alessandro" style="width:36px;height:36px;border-radius:50%;object-fit:cover;vertical-align:middle;margin:0 8px 0 0"><strong>Thiago Alessandro · <time datetime="2026-07-21">Jul 21, 2026</time> · 4 min read</strong></p>
+<p><img src="../img/thiago.svg" alt="Thiago Alessandro" style="width:36px;height:36px;border-radius:50%;object-fit:cover;vertical-align:middle;margin:0 8px 0 0"><strong>Thiago Alessandro · <time datetime="2023-08-24">Aug 24, 2023</time> · 4 min read</strong></p>
 <p><img src="../img/contrato-primeiro.webp" alt="Cover"></p>
 <blockquote><strong>TL;DR — Pyramid Principle</strong><br><strong>Conclusion:</strong> write fields, semantics and errors before the endpoint — and make the promise executable.<br><strong>Why:</strong> 1) integrations break on meaning and failure, not field names; 2) contract tests catch breakage in the pipeline, not from customers; 3) a stable contract lets the implementation improve freely behind it.</blockquote>
 <hr>
@@ -30,15 +30,15 @@ footer{border-top:1px solid #e6e6e6;margin-top:48px;padding-top:20px;font-family
 <p>These are product decisions wearing technical clothes.</p><p>Three details I never leave implicit:<br><strong>idempotency, time, ordering.</strong></p><p>Networks time out after the other side succeeded.<br>That is not an edge case. It is Tuesday.</p><hr>
 <h2>Make the promise executable</h2><p>A contract nothing verifies is a wish.</p><p><img src="../diagramas-visuais/contrato-primeiro-02.svg" alt="A new partner integration"></p>
 <ol><li><strong>Schema validation</strong> — both sides, tests and boundary.</li><li><strong>Contract tests</strong> — consumer expectations run in the provider pipeline.</li><li><strong>Examples as fixtures</strong> — divergence fails a test, not a partner.</li></ol>
-<p>Agents fit here, with a boundary.<br>An agent generates a client in minutes.<br>Only the contract decides if it is correct.</p><hr>
+<p>Code generation fits here, with a boundary.<br>A generator produces a client in minutes.<br>Only the contract decides if it is correct.</p><hr>
 <h2>Change without breaking</h2><ul><li><strong>Additive is safe</strong> — new optional fields; unknown values handled gracefully, from day one.</li><li><strong>Breaking gets a new version</strong> — migration window, deprecation date, announced early.</li><li><strong>Meaning never changes silently</strong> — same name, new meaning is a breaking change in disguise.</li></ul>
 <p>Partners plan roadmaps around your API.<br>Every surprise break teaches them to build defensively against you.</p><hr>
 <h2>Practical situations</h2>
-<p><strong>Situation 1 — the low-confidence field.</strong> An invoice-extraction flow returns structured data from documents. The payload was agreed; the semantics were not. One consumer treated a missing field as zero, another as “not in the document.” The fix was a contract decision: value, confidence and source on every field; below a threshold, explicitly uncertain — never silently absent.</p>
+<p><strong>Situation 1 — the missing field.</strong> A partner integration returns structured data about an order. The payload was agreed; the semantics were not. One consumer treated a missing field as zero, another as “not applicable.” The fix was a contract decision: value, source and explicit state on every field; unknown explicitly marked — never silently absent.</p>
 <p><strong>Situation 2 — the timeout that charged twice.</strong> Our side times out, retries, and the partner processes again. With an idempotency key in the contract, the retry returns the original payment. Duplicate becomes a safe, boring response.</p>
-<p><strong>Situation 3 — the model swap nobody noticed.</strong> Behind a stable contract, an eval compared models on cost, latency and accuracy and the implementation changed. Consumers never cared which model produced a result. Contract stable, implementation free.</p><hr>
+<p><strong>Situation 3 — the implementation swap nobody noticed.</strong> Behind a stable contract, the provider replaced its internal implementation. Consumers never cared how the result was produced. Contract stable, implementation free.</p><hr>
 <h2>Results</h2><p><img src="../diagramas-visuais/contrato-primeiro-03.svg" alt="Results, in %"></p>
-<p><strong>-52%</strong> support · completeness <strong>up to 92.5%</strong> · cost per document <strong>-35%</strong></p>
+<p>automation in <strong>90%</strong> of repositories · <strong>80%</strong> test coverage · <strong>-90%</strong> rollout bugs</p>
 <p>Clear errors are the cheapest support team you will build.<br>Which field, what rule, what to do next.</p><hr>
 <h2>Checklist</h2><p><img src="../diagramas-visuais/contrato-primeiro-04.svg" alt="Before calling an API ready"></p>
 <ul><li>☐ Semantics written — finality, units, time, null vs missing?</li><li>☐ Every error classified: retry, fix, or escalate?</li><li>☐ Safe to repeat, with an idempotency key?</li><li>☐ Contract tests running in the provider pipeline?</li><li>☐ Can a new partner integrate from contract + sandbox alone?</li></ul>

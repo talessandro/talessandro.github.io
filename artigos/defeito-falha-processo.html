@@ -1,7 +1,7 @@
 <!DOCTYPE html><html lang="en"><head><meta charset="utf-8"><meta http-equiv="Cache-Control" content="no-cache, no-store, must-revalidate"><meta name="viewport" content="width=device-width, initial-scale=1">
 <title>A production defect is a process failure — Thiago Alessandro</title>
 <meta name="description" content="Fixing the bug is cheap. Fixing the process that allowed it is the value.">
-<meta property="og:type" content="article"><meta property="article:published_time" content="2026-06-30"><meta property="og:title" content="A production defect is a process failure"><meta property="og:image" content="https://talessandro.github.io/img/defeito-falha-processo.svg">
+<meta property="og:type" content="article"><meta property="article:published_time" content="2024-11-10"><meta property="og:title" content="A production defect is a process failure"><meta property="og:image" content="https://talessandro.github.io/img/defeito-falha-processo.svg">
 <style>body{margin:0;background:#fff;color:#222;font-family:Georgia,serif;line-height:1.75;font-size:19px}
 main{max-width:680px;margin:0 auto;padding:48px 22px 72px}
 .top{display:flex;justify-content:space-between;font-family:-apple-system,sans-serif;font-size:14px;color:#666;border-bottom:1px solid #e6e6e6;padding-bottom:14px;margin-bottom:36px}
@@ -18,10 +18,10 @@ footer{border-top:1px solid #e6e6e6;margin-top:48px;padding-top:20px;font-family
 <div class="top"><a href="index.html">← Articles</a><span><strong>EN</strong> · <a href="../pt/artigos/defeito-falha-processo.html">PT-BR</a></span></div>
 <h1>A production defect is a process failure</h1>
 <p><em>Fixing the bug is cheap. Fixing the process that allowed it is the value.</em></p>
-<p><img src="../img/thiago.svg" alt="Thiago Alessandro" style="width:36px;height:36px;border-radius:50%;object-fit:cover;vertical-align:middle;margin:0 8px 0 0"><strong>Thiago Alessandro · <time datetime="2026-06-30">Jun 30, 2026</time> · 4 min read</strong></p>
+<p><img src="../img/thiago.svg" alt="Thiago Alessandro" style="width:36px;height:36px;border-radius:50%;object-fit:cover;vertical-align:middle;margin:0 8px 0 0"><strong>Thiago Alessandro · <time datetime="2024-11-10">Nov 10, 2024</time> · 4 min read</strong></p>
 <p><img src="../img/defeito-falha-processo.svg" alt="Cover"></p>
 
-<blockquote><strong>TL;DR — Pyramid Principle</strong><br><strong>Conclusion:</strong> a production defect is a process failure: trace requirement → scenario → evidence → defect → cause, and fix the weakest link.<br><strong>Why:</strong> 1) fixing only the bug repeats the whole class; 2) traceability shows exactly where evidence was missing; 3) in practice, bugs fell ~-50% and incidents ~-95% — and regulated environments value that evidence.</blockquote>
+<blockquote><strong>TL;DR — Pyramid Principle</strong><br><strong>Conclusion:</strong> a production defect is a process failure: trace requirement → scenario → evidence → defect → cause, and fix the weakest link.<br><strong>Why:</strong> 1) fixing only the bug repeats the whole class; 2) traceability shows exactly where evidence was missing; 3) in practice, bugs fell ~-50% — and regulated environments value that evidence.</blockquote>
 <hr>
 <p>A bug reaches production.</p>
 <p>The fix takes an hour. Everyone relaxes.</p>
@@ -55,8 +55,8 @@ footer{border-top:1px solid #e6e6e6;margin-top:48px;padding-top:20px;font-family
 <hr>
 <h2>What it delivered</h2>
 <p><img src="../diagramas-visuais/defeito-falha-processo-03.svg" alt="Results in %"></p>
-<p><strong>~-50%</strong> bugs · <strong>~-95%</strong> incidents</p>
-<p>Half the bugs. A fraction of the incidents.</p>
+<p><strong>~-50%</strong> bugs</p>
+<p>Half the bugs. And escapes stopped repeating as a class.</p>
 <p>And an evidence chain that answers auditors<br>before they finish the question.</p>
 <hr>
 <h2>Trade-offs, honestly</h2>

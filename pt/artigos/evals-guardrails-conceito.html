@@ -1,7 +1,7 @@
 <!DOCTYPE html><html lang="pt-BR"><head><meta charset="utf-8"><meta http-equiv="Cache-Control" content="no-cache, no-store, must-revalidate"><meta name="viewport" content="width=device-width, initial-scale=1">
 <title>Evals e guardrails: testes e cercas para software probabilístico — Thiago Alessandro</title>
 <meta name="description" content="Evals e guardrails explicados: datasets de ouro, graders, checagens determinísticas e aprovação humana para features de IA.">
-<meta property="og:type" content="article"><meta property="article:published_time" content="2026-06-15"><meta property="article:section" content="Conceitos de IA"><meta property="og:title" content="Evals e guardrails: testes e cercas para software probabilístico"><meta property="og:image" content="https://talessandro.github.io/img/evals-guardrails-conceito.svg">
+<meta property="og:type" content="article"><meta property="article:published_time" content="2026-04-11"><meta property="article:section" content="Conceitos de IA"><meta property="og:title" content="Evals e guardrails: testes e cercas para software probabilístico"><meta property="og:image" content="https://talessandro.github.io/img/evals-guardrails-conceito.svg">
 <style>body{margin:0;background:#fff;color:#222;font-family:Georgia,serif;line-height:1.75;font-size:19px}
 main{max-width:680px;margin:0 auto;padding:48px 22px 72px}
 .top{display:flex;justify-content:space-between;font-family:-apple-system,sans-serif;font-size:14px;color:#666;border-bottom:1px solid #e6e6e6;padding-bottom:14px;margin-bottom:36px}
@@ -28,7 +28,7 @@ footer{border-top:1px solid #e6e6e6;margin-top:48px;padding-top:20px;font-family
 <div class="top"><a href="index.html">← Artigos</a><span><a href="../../artigos/evals-guardrails-conceito.html">EN</a> · <strong>PT-BR</strong></span></div>
 <h1>Evals e guardrails: testes e cercas para software probabilístico</h1>
 <p><em>Evals dizem se melhorou. Guardrails impedem o dano enquanto você descobre.</em></p>
-<p><img src="../../img/thiago.svg" alt="Thiago Alessandro" style="width:36px;height:36px;border-radius:50%;object-fit:cover;vertical-align:middle;margin:0 8px 0 0"><strong>Thiago Alessandro · <time datetime="2026-06-15">15 de jun de 2026</time> · 4 min de leitura</strong></p>
+<p><img src="../../img/thiago.svg" alt="Thiago Alessandro" style="width:36px;height:36px;border-radius:50%;object-fit:cover;vertical-align:middle;margin:0 8px 0 0"><strong>Thiago Alessandro · <time datetime="2026-04-11">11 abr 2026</time> · 4 min de leitura</strong></p>
 <p><img src="../../img/evals-guardrails-conceito.svg" alt="Capa"></p>
 <blockquote><strong>TL;DR — Princípio da Pirâmide</strong><br><strong>Conclusão:</strong> não entregue feature de IA sem conjunto de evals e guardrails determinísticos — sensação não é estratégia de teste<br><strong>Por quê:</strong> 1) a saída do modelo é probabilística, então exemplos isolados não provam nada; 2) evals transformam “parece melhor” num número contra o qual regredir; 3) guardrails moram no código, não no prompt, onde a regra é dura.</blockquote>
 <hr>

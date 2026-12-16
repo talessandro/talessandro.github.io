@@ -1,7 +1,7 @@
 <!DOCTYPE html><html lang="pt-BR"><head><meta charset="utf-8"><meta http-equiv="Cache-Control" content="no-cache, no-store, must-revalidate"><meta name="viewport" content="width=device-width, initial-scale=1">
 <title>Notas re:Invent 2024: Q Developer e a era do assistente de código — Thiago Alessandro</title>
 <meta name="description" content="O assistente escreve. O time ainda decide.">
-<meta property="og:type" content="article"><meta property="article:published_time" content="2026-03-27"><meta property="og:title" content="Notas re:Invent 2024: Q Developer e a era do assistente de código"><meta property="og:description" content="O assistente escreve. O time ainda decide."><meta property="og:image" content="https://talessandro.github.io/img/reinvent24-q-developer.svg">
+<meta property="og:type" content="article"><meta property="article:published_time" content="2025-01-28"><meta property="og:title" content="Notas re:Invent 2024: Q Developer e a era do assistente de código"><meta property="og:description" content="O assistente escreve. O time ainda decide."><meta property="og:image" content="https://talessandro.github.io/img/reinvent24-q-developer.svg">
 <style>body{margin:0;background:#fff;color:#222;font-family:Georgia,serif;line-height:1.75;font-size:19px}
 main{max-width:680px;margin:0 auto;padding:48px 22px 72px}
 .top{display:flex;justify-content:space-between;font-family:-apple-system,sans-serif;font-size:14px;color:#666;border-bottom:1px solid #e6e6e6;padding-bottom:14px;margin-bottom:36px}
@@ -19,10 +19,10 @@ footer{border-top:1px solid #e6e6e6;margin-top:48px;padding-top:20px;font-family
 <p><strong>AWS re:Invent</strong></p>
 <h1>Notas re:Invent 2024: Q Developer e a era do assistente de código</h1>
 <p><em>O assistente escreve. O time ainda decide.</em></p>
-<p><img src="../../img/thiago.svg" alt="Thiago Alessandro" style="width:36px;height:36px;border-radius:50%;object-fit:cover;vertical-align:middle;margin:0 8px 0 0"><strong>Thiago Alessandro · <time datetime="2026-03-27">27 mar 2026</time> · 4 min de leitura</strong></p>
+<p><img src="../../img/thiago.svg" alt="Thiago Alessandro" style="width:36px;height:36px;border-radius:50%;object-fit:cover;vertical-align:middle;margin:0 8px 0 0"><strong>Thiago Alessandro · <time datetime="2025-01-28">28 jan 2025</time> · 4 min de leitura</strong></p>
 <p><img src="../../img/reinvent24-q-developer.svg" alt="Capa"></p>
 
-<blockquote><strong>TL;DR — Pyramid Principle</strong><br><strong>Conclusão:</strong> assistente de código paga quando absorve testes, documentação e tarefas de review dentro de fluxo com dono humano.<br><strong>Por quê:</strong> 1) agentes de testes unitários, documentação e code review atacam o trabalho ao redor do código, não só o código; 2) agentes de transformação mostram o mesmo padrão em escala de migração, supervisionados passo a passo por times; 3) na prática, squad de agentes com merge humano veio com throughput +80%+.</blockquote>
+<blockquote><strong>TL;DR — Pyramid Principle</strong><br><strong>Conclusão:</strong> assistente de código paga quando absorve testes, documentação e tarefas de review dentro de fluxo com dono humano.<br><strong>Por quê:</strong> 1) agentes de testes unitários, documentação e code review atacam o trabalho ao redor do código, não só o código; 2) agentes de transformação mostram o mesmo padrão em escala de migração, supervisionados passo a passo por times; 3) o ganho a medir é capacidade de teste e review liberada para o julgamento humano, não volume bruto de saída.</blockquote>
 <hr>
 <h2>Assista à sessão</h2>
 <div class="video-embed" style="position:relative;aspect-ratio:16/9;margin:1.2em 0;background:#000"><iframe src="https://www.youtube-nocookie.com/embed/LY7m5LQliAo?rel=0" title="AWS re:Invent 2024 - CEO Keynote with Matt Garman" loading="lazy" allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture; web-share" allowfullscreen referrerpolicy="strict-origin-when-cross-origin" style="position:absolute;inset:0;width:100%;height:100%;border:0"></iframe></div>
@@ -40,8 +40,8 @@ footer{border-top:1px solid #e6e6e6;margin-top:48px;padding-top:20px;font-family
 <h2>Situações práticas</h2>
 <p><strong>Situação 1 — módulo legado, zero testes.</strong> Ninguém ousa refatorar o módulo que todo mundo teme. O assistente rascunha testes de caracterização; humanos revisam quais comportamentos são promessa para cliente e quais são acidente.</p><p><strong>Situação 2 — arqueologia de documentação.</strong> Pessoa nova pergunta como um serviço funciona e recebe três wikis velhas. Documentação gerada do código e revisada pelo dono vence folclore confiante.</p><p><strong>Situação 3 — a fila de review à meia-noite.</strong> Review automatizado de primeira passada captura duplicação e vulnerabilidades óbvias antes de humanos gastarem atenção escassa. Review humano fica mais curto e afiado, focado em intenção.</p><hr>
 <h2>O que entregou</h2>
-<p><img src="../../diagramas-visuais/reinvent24-q-developer-03-pt.svg" alt="O que entregou"></p><p><strong>+80%+ throughput</strong></p>
-<p>O throughput subiu <strong>+80%+</strong> com entregas semanais de uma squad de agentes e review humano em todo merge. O assistente multiplicou o rascunho; a disciplina multiplicou a entrega. Sem a segunda metade.</p><p>Note o que não mudou: um humano ainda decidiu o que entrava em produção.</p><hr>
+<p><img src="../../diagramas-visuais/reinvent24-q-developer-03-pt.svg" alt="O que entregou"></p><p><strong>testes e docs rascunhados pelo assistente · merge decidido por humanos</strong></p>
+<p>Usado assim, o assistente multiplica o rascunho; a disciplina é o que multiplica a entrega. Sem a segunda metade, a primeira é só um jeito mais rápido de encher a fila de review. Meça trabalho mergeado e revisado — não linhas geradas — antes de afirmar que o throughput se moveu.</p><p>Note o que não mudou: um humano ainda decidiu o que entrava em produção.</p><hr>
 <h2>Trade-offs, honestamente</h2>
 <table><thead><tr><th>Mais autonomia do assistente</th><th>Mais controle humano</th></tr></thead><tbody>
 <tr><td>rascunhos e tarefas mais rápidos</td><td>merges mais lentos e seguros</td></tr><tr><td>risco: código errado plausível</td><td>risco: gargalo nos revisores</td></tr><tr><td>precisa de testes fortes</td><td>precisa de paciência forte</td></tr><tr><td>escala geração</td><td>escala responsabilidade</td></tr></tbody></table>

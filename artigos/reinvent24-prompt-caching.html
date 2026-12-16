@@ -1,7 +1,7 @@
 <!DOCTYPE html><html lang="en"><head><meta charset="utf-8"><meta http-equiv="Cache-Control" content="no-cache, no-store, must-revalidate"><meta name="viewport" content="width=device-width, initial-scale=1">
 <title>re:Invent 2024 notes: prompt caching and the cost of context — Thiago Alessandro</title>
 <meta name="description" content="Most prompts repeat themselves. Caching the stable prefix stops paying full price for context the model already read.">
-<meta property="og:type" content="article"><meta property="article:published_time" content="2026-02-27"><meta property="og:title" content="re:Invent 2024 notes: prompt caching and the cost of context"><meta property="og:description" content="Most prompts repeat themselves. Caching the stable prefix stops paying full price for context the model already read."><meta property="og:image" content="https://talessandro.github.io/img/reinvent24-prompt-caching.svg">
+<meta property="og:type" content="article"><meta property="article:published_time" content="2025-01-14"><meta property="og:title" content="re:Invent 2024 notes: prompt caching and the cost of context"><meta property="og:description" content="Most prompts repeat themselves. Caching the stable prefix stops paying full price for context the model already read."><meta property="og:image" content="https://talessandro.github.io/img/reinvent24-prompt-caching.svg">
 <style>body{margin:0;background:#fff;color:#222;font-family:Georgia,serif;line-height:1.75;font-size:19px}
 main{max-width:680px;margin:0 auto;padding:48px 22px 72px}
 .top{display:flex;justify-content:space-between;font-family:-apple-system,sans-serif;font-size:14px;color:#666;border-bottom:1px solid #e6e6e6;padding-bottom:14px;margin-bottom:36px}
@@ -19,10 +19,10 @@ footer{border-top:1px solid #e6e6e6;margin-top:48px;padding-top:20px;font-family
 <p><strong>AWS re:Invent</strong></p>
 <h1>re:Invent 2024 notes: prompt caching and the cost of context</h1>
 <p><em>Most prompts repeat themselves. Caching the stable prefix stops paying full price for context the model already read.</em></p>
-<p><img src="../img/thiago.svg" alt="Thiago Alessandro" style="width:36px;height:36px;border-radius:50%;object-fit:cover;vertical-align:middle;margin:0 8px 0 0"><strong>Thiago Alessandro · <time datetime="2026-02-27">Feb 27, 2026</time> · 4 min read</strong></p>
+<p><img src="../img/thiago.svg" alt="Thiago Alessandro" style="width:36px;height:36px;border-radius:50%;object-fit:cover;vertical-align:middle;margin:0 8px 0 0"><strong>Thiago Alessandro · <time datetime="2025-01-14">Jan 14, 2025</time> · 4 min read</strong></p>
 <p><img src="../img/reinvent24-prompt-caching.svg" alt="Cover"></p>
 
-<blockquote><strong>TL;DR — Pyramid Principle</strong><br><strong>Conclusion:</strong> structure the prompt so the stable part comes first and gets cached; the dynamic part stays small, last and cheap to process.<br><strong>Why:</strong> 1) system prompts, tool definitions and reference documents repeat on nearly every call; 2) reprocessing identical context is pure waste in cost and latency; 3) in practice, caching the stable prefix cut cost by -35%.</blockquote>
+<blockquote><strong>TL;DR — Pyramid Principle</strong><br><strong>Conclusion:</strong> structure the prompt so the stable part comes first and gets cached; the dynamic part stays small, last and cheap to process.<br><strong>Why:</strong> 1) system prompts, tool definitions and reference documents repeat on nearly every call; 2) reprocessing identical context is pure waste in cost and latency; 3) the win is measurable per call: same prompt, same answers, fewer tokens reprocessed.</blockquote>
 <hr>
 <h2>Watch the session</h2>
 <div class="video-embed" style="position:relative;aspect-ratio:16/9;margin:1.2em 0;background:#000"><iframe src="https://www.youtube-nocookie.com/embed/LY7m5LQliAo?rel=0" title="AWS re:Invent 2024 keynote — CEO Matt Garman" loading="lazy" allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture; web-share" allowfullscreen referrerpolicy="strict-origin-when-cross-origin" style="position:absolute;inset:0;width:100%;height:100%;border:0"></iframe></div>
@@ -44,8 +44,8 @@ footer{border-top:1px solid #e6e6e6;margin-top:48px;padding-top:20px;font-family
 <h2>Practical situations</h2>
 <p><strong>Situation 1 — the agent that re-read its manual.</strong> an agent sent the same long instructions and tool definitions on every call. Moving them into a cached prefix changed nothing about behavior — and removed a repeated tax from every single request.</p><p><strong>Situation 2 — the timestamp that killed the cache.</strong> a prompt starting with the current time looked harmless and silently prevented every hit. Moving dynamic fields after the checkpoint turned a permanently cold cache into a working one.</p><p><strong>Situation 3 — the document everyone asks about.</strong> repeated questions over the same reference material reprocessed the document each time. Caching the stable document prefix made follow-up questions cheaper without touching answer quality.</p><hr>
 <h2>What it delivered</h2>
-<p><img src="../diagramas-visuais/reinvent24-prompt-caching-03.svg" alt="What it delivered"></p><p><strong>cost -35%</strong></p>
-<p>Caching the stable prefix delivered cost <strong>-35%</strong> on repeated-context workloads, with the same prompts and the same answers. No model change, no quality trade — just refusing to pay again for context already read.</p><p>Prompt structure became an economic decision. Where a token sits in the prompt now matters as much as what it says.</p><hr>
+<p><img src="../diagramas-visuais/reinvent24-prompt-caching-03.svg" alt="What it delivered"></p><p><strong>repeated context paid once · same prompts, same answers</strong></p>
+<p>Caching the stable prefix should cut the cost of repeated-context workloads, with the same prompts and the same answers — measure cache-hit rate and cost per call before quoting a saving. No model change, no quality trade — just refusing to pay again for context already read.</p><p>Prompt structure became an economic decision. Where a token sits in the prompt now matters as much as what it says.</p><hr>
 <h2>Trade-offs, honestly</h2>
 <table><thead><tr><th>Cache aggressively</th><th>Cache selectively</th></tr></thead><tbody>
 <tr><td>maximum reuse of prefixes</td><td>only proven-repeated context</td></tr>

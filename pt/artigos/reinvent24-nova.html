@@ -1,7 +1,7 @@
 <!DOCTYPE html><html lang="pt-BR"><head><meta charset="utf-8"><meta http-equiv="Cache-Control" content="no-cache, no-store, must-revalidate"><meta name="viewport" content="width=device-width, initial-scale=1">
 <title>Notas re:Invent 2024: Amazon Nova e escolher modelo por eval — Thiago Alessandro</title>
 <meta name="description" content="Família nova só paga quando seu eval — não o keynote — escolhe o tier de cada tarefa.">
-<meta property="og:type" content="article"><meta property="article:published_time" content="2026-02-06"><meta property="og:title" content="Notas re:Invent 2024: Amazon Nova e escolher modelo por eval"><meta property="og:description" content="Família nova só paga quando seu eval — não o keynote — escolhe o tier de cada tarefa."><meta property="og:image" content="https://talessandro.github.io/img/reinvent24-nova.svg">
+<meta property="og:type" content="article"><meta property="article:published_time" content="2025-01-03"><meta property="og:title" content="Notas re:Invent 2024: Amazon Nova e escolher modelo por eval"><meta property="og:description" content="Família nova só paga quando seu eval — não o keynote — escolhe o tier de cada tarefa."><meta property="og:image" content="https://talessandro.github.io/img/reinvent24-nova.svg">
 <style>body{margin:0;background:#fff;color:#222;font-family:Georgia,serif;line-height:1.75;font-size:19px}
 main{max-width:680px;margin:0 auto;padding:48px 22px 72px}
 .top{display:flex;justify-content:space-between;font-family:-apple-system,sans-serif;font-size:14px;color:#666;border-bottom:1px solid #e6e6e6;padding-bottom:14px;margin-bottom:36px}
@@ -19,10 +19,10 @@ footer{border-top:1px solid #e6e6e6;margin-top:48px;padding-top:20px;font-family
 <p><strong>AWS re:Invent</strong></p>
 <h1>Notas re:Invent 2024: Amazon Nova e escolher modelo por eval</h1>
 <p><em>Família nova só paga quando seu eval — não o keynote — escolhe o tier de cada tarefa.</em></p>
-<p><img src="../../img/thiago.svg" alt="Thiago Alessandro" style="width:36px;height:36px;border-radius:50%;object-fit:cover;vertical-align:middle;margin:0 8px 0 0"><strong>Thiago Alessandro · <time datetime="2026-02-06">6 fev 2026</time> · 4 min de leitura</strong></p>
+<p><img src="../../img/thiago.svg" alt="Thiago Alessandro" style="width:36px;height:36px;border-radius:50%;object-fit:cover;vertical-align:middle;margin:0 8px 0 0"><strong>Thiago Alessandro · <time datetime="2025-01-03">3 jan 2025</time> · 4 min de leitura</strong></p>
 <p><img src="../../img/reinvent24-nova.svg" alt="Capa"></p>
 
-<blockquote><strong>TL;DR — Pyramid Principle</strong><br><strong>Conclusão:</strong> escolha o tier por eval nos seus documentos, não pelo ranking do lançamento — o menor que sustenta a completude é o padrão certo.<br><strong>Por quê:</strong> 1) tiers existem para tarefa simples parar de pagar preço de fronteira; 2) benchmark público não conhece seus documentos nem custo do erro; 3) tier por eval cortou custo de IA/documento em -35%, completude ~90%.</blockquote>
+<blockquote><strong>TL;DR — Pyramid Principle</strong><br><strong>Conclusão:</strong> escolha o tier por eval nos seus documentos, não pelo ranking do lançamento — o menor que sustenta a completude é o padrão certo.<br><strong>Por quê:</strong> 1) tiers existem para tarefa simples parar de pagar preço de fronteira; 2) benchmark público não conhece seus documentos nem custo do erro; 3) a tabela do eval — não a demo — é o que deveria convencer um time a mover uma tarefa para um tier menor.</blockquote>
 <hr>
 <h2>Assista à sessão</h2>
 <div class="video-embed" style="position:relative;aspect-ratio:16/9;margin:1.2em 0;background:#000"><iframe src="https://www.youtube-nocookie.com/embed/Xx4D6TqXuG0?rel=0" title="Introducing Amazon Nova at re:Invent 2024" loading="lazy" allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture; web-share" allowfullscreen referrerpolicy="strict-origin-when-cross-origin" style="position:absolute;inset:0;width:100%;height:100%;border:0"></iframe></div>
@@ -33,7 +33,7 @@ footer{border-top:1px solid #e6e6e6;margin-top:48px;padding-top:20px;font-family
 <p>Time escolhe o maior modelo primeiro e promete otimizar depois. Depois raramente chega: prompt e orçamento crescem em volta do padrão caro.</p><p>O erro gêmeo é confiar em leaderboard. Vencedor de benchmark pode perder campo nas suas faturas ou custar mais por resposta certa que um tier menor.</p><p><img src="../../diagramas-visuais/reinvent24-nova-01-pt.svg" alt="Maior primeiro, eval nunca"></p>
 <hr>
 <h2>Como aplicar</h2>
-<p>Comece pela tarefa. Monte golden set com documentos reais — incluindo os feios — e pontue cada tier em completude, acurácia, latência e custo/documento. O eval é configurável por caso de uso, porque o custo do campo errado muda o trade-off.</p><p>Roteie: tier barato cuida do volume; baixa confiança escala para modelo forte ou humano. Rode de novo a cada tier, prompt ou formato novo; escolha de modelo vira regressão, não opinião.</p><table><thead><tr><th>Etapa</th><th>O que você mede</th><th>Decisão</th></tr></thead><tbody>
+<p>Comece pela tarefa. Monte golden set com documentos reais — incluindo os feios — e pontue cada tier em completude, acurácia, latência e custo/documento. Torne o eval configurável por caso de uso, porque o custo do campo errado muda o trade-off.</p><p>Roteie: tier barato cuida do volume; baixa confiança escala para modelo forte ou humano. Rode de novo a cada tier, prompt ou formato novo; escolha de modelo vira regressão, não opinião.</p><table><thead><tr><th>Etapa</th><th>O que você mede</th><th>Decisão</th></tr></thead><tbody>
 <tr><td>Golden set</td><td>documentos reais, campos</td><td>o que é “bom”</td></tr>
 <tr><td>Tiers candidatos</td><td>completude, acurácia, latência</td><td>quem é elegível</td></tr>
 <tr><td>Custo por documento</td><td>tokens, retries, taxa de escalação</td><td>elegível mais barato</td></tr>
@@ -42,10 +42,10 @@ footer{border-top:1px solid #e6e6e6;margin-top:48px;padding-top:20px;font-family
 <p><img src="../../diagramas-visuais/reinvent24-nova-02-pt.svg" alt="Eval escolhe o tier"></p>
 <hr>
 <h2>Situações práticas</h2>
-<p><strong>Situação 1 — o extrator de faturas.</strong> uma prova de conceito de extração só virou produto depois que o eval comparou modelos em custo, latência e acurácia. A demo não convenceu ninguém; a tabela convenceu.</p><p><strong>Situação 2 — a maioria fácil.</strong> a maioria dos documentos é limpa e repetitiva. Um tier menor igualou o grande — o modelo caro ficou para a minoria bagunçada.</p><p><strong>Situação 3 — o formato que mudou.</strong> um layout novo derrubou a completude em silêncio. O eval pegou no score antes da reclamação, e o roteamento apertou até o prompt alcançar.</p><hr>
+<p><strong>Situação 1 — o extrator de faturas (ilustrativo).</strong> imagine uma prova de conceito de extração: ela só deveria virar produto depois que um eval comparasse modelos em custo, latência e acurácia. A demo não convence ninguém; a tabela deveria convencer.</p><p><strong>Situação 2 — a maioria fácil (ilustrativo).</strong> se a maioria dos documentos é limpa e repetitiva, um tier menor pode igualar o grande — reserve o modelo caro para a minoria bagunçada.</p><p><strong>Situação 3 — o formato que mudou (ilustrativo).</strong> um layout novo pode derrubar a completude em silêncio. O eval deveria pegar no score antes da reclamação; aperte o roteamento até o prompt alcançar.</p><hr>
 <h2>O que entregou</h2>
-<p><img src="../../diagramas-visuais/reinvent24-nova-03-pt.svg" alt="O que entregou"></p><p><strong>custo de IA por documento -35% · completude ~90%</strong></p>
-<p>Tier por eval: <strong>-35%</strong> de custo de IA/documento, completude <strong>~90%</strong>. A economia veio de saber, por tarefa, onde a qualidade quebrava.</p><p>Esse conhecimento é o ativo: um eval que fala a língua dos seus documentos deixa adotar cada modelo novo com evidência, não entusiasmo.</p><hr>
+<p><img src="../../diagramas-visuais/reinvent24-nova-03-pt.svg" alt="O que entregou"></p><p><strong>tier mais barato onde a qualidade se sustenta · escalação onde não se sustenta</strong></p>
+<p>Bem feito, tier por eval deveria baixar o custo de IA por documento mantendo a completude acima da régua definida — meça os dois nos seus documentos antes de citar um número. A economia viria de saber, por tarefa, onde a qualidade quebra.</p><p>Esse conhecimento é o ativo: um eval que fala a língua dos seus documentos deixa adotar cada modelo novo com evidência, não entusiasmo.</p><hr>
 <h2>Trade-offs, honestamente</h2>
 <table><thead><tr><th>Maior tier em tudo</th><th>Tier por eval</th></tr></thead><tbody>
 <tr><td>modelo mental mais simples</td><td>roteamento e gates para manter</td></tr>

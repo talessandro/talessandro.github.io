@@ -1,7 +1,7 @@
 <!DOCTYPE html><html lang="pt-BR"><head><meta charset="utf-8"><meta http-equiv="Cache-Control" content="no-cache, no-store, must-revalidate"><meta name="viewport" content="width=device-width, initial-scale=1">
 <title>Especificidade é superpoder de Staff — Thiago Alessandro</title>
 <meta name="description" content="Uma história específica, uma decisão escrita, uma pergunta precisa.">
-<meta property="og:type" content="article"><meta property="article:published_time" content="2026-07-14"><meta property="og:title" content="Especificidade é superpoder de Staff"><meta property="og:image" content="https://talessandro.github.io/img/especificidade-staff.svg">
+<meta property="og:type" content="article"><meta property="article:published_time" content="2023-08-10"><meta property="og:title" content="Especificidade é superpoder de Staff"><meta property="og:image" content="https://talessandro.github.io/img/especificidade-staff.svg">
 <style>body{margin:0;background:#fff;color:#222;font-family:Georgia,serif;line-height:1.75;font-size:19px}
 main{max-width:680px;margin:0 auto;padding:48px 22px 72px}
 .top{display:flex;justify-content:space-between;font-family:-apple-system,sans-serif;font-size:14px;color:#666;border-bottom:1px solid #e6e6e6;padding-bottom:14px;margin-bottom:36px}
@@ -18,9 +18,9 @@ footer{border-top:1px solid #e6e6e6;margin-top:48px;padding-top:20px;font-family
 <div class="top"><a href="index.html">← Artigos</a><span><a href="../../artigos/especificidade-staff.html">EN</a> · <strong>PT-BR</strong></span></div>
 <h1>Especificidade é superpoder de Staff</h1>
 <p><em>Uma história específica, uma decisão escrita, uma pergunta precisa.</em></p>
-<p><img src="../../img/thiago.svg" alt="Thiago Alessandro" style="width:36px;height:36px;border-radius:50%;object-fit:cover;vertical-align:middle;margin:0 8px 0 0"><strong>Thiago Alessandro · <time datetime="2026-07-14">14 jul 2026</time> · 4 min de leitura</strong></p>
+<p><img src="../../img/thiago.svg" alt="Thiago Alessandro" style="width:36px;height:36px;border-radius:50%;object-fit:cover;vertical-align:middle;margin:0 8px 0 0"><strong>Thiago Alessandro · <time datetime="2023-08-10">10 ago 2023</time> · 4 min de leitura</strong></p>
 <p><img src="../../img/especificidade-staff.svg" alt="Capa"></p>
-<blockquote><strong>TL;DR — Pyramid Principle</strong><br><strong>Conclusão:</strong> a influência de Staff viaja pela especificidade — história de 90 segundos com número, decisão escrita com trade-off e pergunta precisa em vez de opinião genérica.<br><strong>Por quê:</strong> 1) opinião genérica é fácil de ignorar; 2) exemplo específico dá a outras squads algo para copiar; 3) na prática, decisões escritas assim viraram padrão entre squads, num período em que o throughput subiu +80%+.</blockquote>
+<blockquote><strong>TL;DR — Pyramid Principle</strong><br><strong>Conclusão:</strong> a influência de Staff viaja pela especificidade — história de 90 segundos com número, decisão escrita com trade-off e pergunta precisa em vez de opinião genérica.<br><strong>Por quê:</strong> 1) opinião genérica é fácil de ignorar; 2) exemplo específico dá a outras squads algo para copiar; 3) na prática, decisões escritas assim viraram padrão entre squads, num período em que os bugs de rollout caíram -90%.</blockquote>
 <hr>
 <p>O review de arquitetura travou.</p>
 <p>“Precisamos melhorar a qualidade.” “Precisamos de mais alinhamento.” Todo mundo concorda. Nada muda.</p>
@@ -40,18 +40,18 @@ footer{border-top:1px solid #e6e6e6;margin-top:48px;padding-top:20px;font-family
 <p>Pergunta precisa — qual borda, qual cliente, qual custo — move uma sala mais que opinião genérica.</p>
 <h2>Como funciona na prática</h2>
 <p><img src="../../diagramas-visuais/especificidade-staff-02-pt.svg" alt="Formas de especificidade"></p>
-<table><thead><tr><th>Forma</th><th>Genérico</th><th>Específico</th></tr></thead><tbody><tr><td>História</td><td>Melhoramos a entrega</td><td>Throughput +80%+ depois de limitar a fila de review</td></tr><tr><td>Decisão</td><td>Use contratos</td><td>Contrato na borda da fatia; custo é versionar</td></tr><tr><td>Pergunta</td><td>Isso escala?</td><td>O que quebra com dez vezes o volume de hoje?</td></tr><tr><td>Pedido</td><td>Mais alinhamento</td><td>Dono nomeado para esta fila hoje</td></tr></tbody></table>
+<table><thead><tr><th>Forma</th><th>Genérico</th><th>Específico</th></tr></thead><tbody><tr><td>História</td><td>Melhoramos a entrega</td><td>Bugs de rollout -90% depois de reduzir os lotes de release</td></tr><tr><td>Decisão</td><td>Use contratos</td><td>Contrato na borda da fatia; custo é versionar</td></tr><tr><td>Pergunta</td><td>Isso escala?</td><td>O que quebra com dez vezes o volume de hoje?</td></tr><tr><td>Pedido</td><td>Mais alinhamento</td><td>Dono nomeado para esta fila hoje</td></tr></tbody></table>
 <p>Três regras fizeram a diferença:</p>
 <ul><li><strong>História em 90 segundos:</strong> problema, decisão, resultado em %, trade-off — ensaiada até caber.</li><li><strong>Decisão escrita:</strong> contexto, opções, escolha, trade-off e o que me faria mudar de ideia.</li><li><strong>Pergunta precisa:</strong> nomeie a borda, o cliente ou o custo que preocupa você.</li></ul>
 <hr>
 <h2>Situações práticas</h2>
-<p><strong>Situação 1 — a história que substituiu um deck.</strong> Em vez de apresentar princípios, contei uma história de 90 segundos: a fila, o limite que colocamos, throughput +80%+. Outra squad copiou o limite na mesma semana. O número e o mecanismo viajaram; os princípios sozinhos nunca viajaram.</p>
+<p><strong>Situação 1 — a história que substituiu um deck.</strong> Em vez de apresentar princípios, contei uma história de 90 segundos: o rollout, os lotes menores que definimos, bugs -90%. Outra squad copiou os lotes menores na mesma semana. O número e o mecanismo viajaram; os princípios sozinhos nunca viajaram.</p>
 <p><strong>Situação 2 — a decisão que virou padrão.</strong> Uma decisão escrita — contexto, opções, trade-off — passou a ser linkada em reviews entre squads. Engenheiros novos liam em vez de rediscutir. Especificidade transformou a escolha de um time no padrão de todos.</p>
-<p><strong>Situação 3 — a pergunta que destravou a sala.</strong> “Isso é seguro?” travava um review. “O que acontece com o faturamento se este evento chegar duas vezes?” teve resposta em minutos. Pergunta precisa respeita o tempo da sala e expõe o risco real.</p>
+<p><strong>Situação 3 — a pergunta que destravou a sala.</strong> “Isso é seguro?” travava um review. “O que acontece com o checkout se este evento chegar duas vezes?” teve resposta em minutos. Pergunta precisa respeita o tempo da sala e expõe o risco real.</p>
 <hr>
 <h2>O que entregou</h2>
 <p><img src="../../diagramas-visuais/especificidade-staff-03-pt.svg" alt="Resultados em %"></p>
-<p><strong>+80%+</strong> throughput no período · decisões viraram padrão entre squads</p>
+<p><strong>-90%</strong> bugs de rollout no período · decisões viraram padrão entre squads</p>
 <p>Sem cargo novo. Sem voz mais alta. Histórias específicas, decisões escritas, perguntas precisas.</p>
 <p>Influência em nível Staff é <strong>clareza que viaja</strong>.</p>
 <hr>

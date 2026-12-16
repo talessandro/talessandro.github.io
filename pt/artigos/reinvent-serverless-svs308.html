@@ -1,7 +1,7 @@
 <!DOCTYPE html><html lang="pt-BR"><head><meta charset="utf-8"><meta http-equiv="Cache-Control" content="no-cache, no-store, must-revalidate"><meta name="viewport" content="width=device-width, initial-scale=1">
 <title>Notas do re:Invent: serverless, baixa latência e eventos (SVS308) — Thiago Alessandro</title>
-<meta name="description" content="Notas sobre a SVS308 do AWS re:Invent 2023: desenho serverless orientado a eventos que elevou o faturamento automático de ~45% para ~85%.">
-<meta property="og:type" content="article"><meta property="article:published_time" content="2026-07-17"><meta property="og:title" content="Notas do re:Invent: serverless, baixa latência e eventos (SVS308)"><meta property="og:description" content="Notas sobre a SVS308 do AWS re:Invent 2023: desenho serverless orientado a eventos que elevou o faturamento automático de ~45% para ~85%."><meta property="og:image" content="https://talessandro.github.io/img/reinvent-serverless-svs308.svg">
+<meta name="description" content="Notas sobre a SVS308 do AWS re:Invent 2023: desenho serverless orientado a eventos que move a espera para filas e torna retries seguros.">
+<meta property="og:type" content="article"><meta property="article:published_time" content="2024-01-08"><meta property="og:title" content="Notas do re:Invent: serverless, baixa latência e eventos (SVS308)"><meta property="og:description" content="Notas sobre a SVS308 do AWS re:Invent 2023: desenho serverless orientado a eventos que move a espera para filas e torna retries seguros."><meta property="og:image" content="https://talessandro.github.io/img/reinvent-serverless-svs308.svg">
 <style>body{margin:0;background:#fff;color:#222;font-family:Georgia,serif;line-height:1.75;font-size:19px}
 main{max-width:680px;margin:0 auto;padding:48px 22px 72px}
 .top{display:flex;justify-content:space-between;font-family:-apple-system,sans-serif;font-size:14px;color:#666;border-bottom:1px solid #e6e6e6;padding-bottom:14px;margin-bottom:36px}
@@ -18,12 +18,12 @@ footer{border-top:1px solid #e6e6e6;margin-top:48px;padding-top:20px;font-family
 <div class="top"><a href="index.html">← Artigos</a><span><a href="../../artigos/reinvent-serverless-svs308.html">EN</a> · <strong>PT-BR</strong></span></div>
 <h1>Notas do re:Invent: serverless, baixa latência e eventos (SVS308)</h1>
 <p><em>Latência é decisão de desenho: reaja a fatos, encurte o caminho, torne retry inofensivo.</em></p>
-<p><img src="../../img/thiago.svg" alt="Thiago Alessandro" style="width:36px;height:36px;border-radius:50%;object-fit:cover;vertical-align:middle;margin:0 8px 0 0"><strong>Thiago Alessandro · <time datetime="2026-07-17">17 jul 2026</time> · 4 min de leitura</strong></p>
+<p><img src="../../img/thiago.svg" alt="Thiago Alessandro" style="width:36px;height:36px;border-radius:50%;object-fit:cover;vertical-align:middle;margin:0 8px 0 0"><strong>Thiago Alessandro · <time datetime="2024-01-08">8 jan 2024</time> · 4 min de leitura</strong></p>
 <p><img src="../../img/reinvent-serverless-svs308.svg" alt="Capa"></p>
 
-<blockquote><strong>TL;DR — Pyramid Principle</strong><br><strong>Conclusão:</strong> desenhe para o evento, não para a requisição — caminhos reativos curtos, consumidores idempotentes e filas onde esperar é aceitável.<br><strong>Por quê:</strong> 1) a maior parte da latência é espera, não computação; 2) eventos desacoplam produtores de consumidores lentos; 3) na prática, o faturamento automático subiu de ~45% para ~85%.</blockquote>
+<blockquote><strong>TL;DR — Pyramid Principle</strong><br><strong>Conclusão:</strong> desenhe para o evento, não para a requisição — caminhos reativos curtos, consumidores idempotentes e filas onde esperar é aceitável.<br><strong>Por quê:</strong> 1) a maior parte da latência é espera, não computação; 2) eventos desacoplam produtores de consumidores lentos; 3) na prática, as etapas manuais que restaram viraram exceções visíveis, não a norma.</blockquote>
 <hr>
-<p>O faturamento esperava lotes, arquivos e pessoas. O trabalho era rápido; a espera entre etapas era a experiência. É a esse problema que a sessão responde.</p>
+<p>Um fluxo de documentos esperava lotes, arquivos e pessoas. O trabalho era rápido; a espera entre etapas era a experiência. É a esse problema que a sessão responde.</p>
 <hr>
 <h2>Assista à sessão</h2>
 <div class="video-embed" style="position:relative;aspect-ratio:16/9;margin:1.2em 0;background:#000"><iframe src="https://www.youtube-nocookie.com/embed/vVXS7L2ez2s?rel=0" title="Building low-latency, event-driven applications" loading="lazy" allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture; web-share" allowfullscreen referrerpolicy="strict-origin-when-cross-origin" style="position:absolute;inset:0;width:100%;height:100%;border:0"></iframe></div>
@@ -38,20 +38,20 @@ footer{border-top:1px solid #e6e6e6;margin-top:48px;padding-top:20px;font-family
 <p>A pergunta de desenho não é “síncrono ou assíncrono?” É “quem pode esperar, e pelo quê?”</p>
 <hr>
 <h2>Como funciona na prática</h2>
-<p>Tratamos cada etapa do faturamento como reação a um fato: documento recebido, dado validado, cobrança emitida. Consumidores idempotentes: retry nunca cobrava duas vezes.</p>
+<p>Tratamos cada etapa como reação a um fato: documento recebido, dado validado, resultado emitido. Consumidores idempotentes: retry nunca processava duas vezes.</p>
 <table><thead><tr><th>Elemento</th><th>Regra</th><th>Por quê</th></tr></thead><tbody><tr><td>Evento</td><td>fato no passado, payload pequeno</td><td>consumidor reage sem callback</td></tr><tr><td>Consumidor</td><td>idempotente, registra ids processados</td><td>retry vira inofensivo</td></tr><tr><td>Fila</td><td>absorve picos e etapas lentas</td><td>latência para de cascatear</td></tr><tr><td>Chamada síncrona</td><td>só onde o usuário espera</td><td>resposta imediata, caminho curto</td></tr></tbody></table>
 <p>A observabilidade fechou o ciclo: rastrear o evento entre saltos, alertar em dead letters e medir o tempo de ponta a ponta — não só o tempo da função.</p>
-<p><img src="../../diagramas-visuais/reinvent-serverless-svs308-02-pt.svg" alt="Faturamento reagindo a fatos"></p>
+<p><img src="../../diagramas-visuais/reinvent-serverless-svs308-02-pt.svg" alt="Fluxo de documentos reagindo a fatos"></p>
 <hr>
 <h2>Situações práticas</h2>
-<p><strong>Situação 1 — o lote que virou reação.</strong> Etapas de faturamento que esperavam um lote agendado passaram a reagir a cada documento ao chegar. A fila absorvia picos; ninguém mais olhava para o relógio.</p>
-<p><strong>Situação 2 — o duplicado que não cobrou ninguém.</strong> Um retry entregou o mesmo evento duas vezes. O consumidor reconheceu o id processado e pulou. A idempotência transformou incidente em linha de log.</p>
+<p><strong>Situação 1 — o lote que virou reação.</strong> Etapas que esperavam um lote agendado passaram a reagir a cada documento ao chegar. A fila absorvia picos; ninguém mais olhava para o relógio.</p>
+<p><strong>Situação 2 — o duplicado que não mudou nada.</strong> Um retry entregou o mesmo evento duas vezes. O consumidor reconheceu o id processado e pulou. A idempotência transformou incidente em linha de log.</p>
 <p><strong>Situação 3 — a etapa lenta que isolamos.</strong> Uma validação dependia de resposta externa. Movê-la para trás de uma fila manteve o resto do fluxo rápido e tornou a espera visível, em vez de contagiosa.</p>
 <hr>
 <h2>O que entregou</h2>
-<p><img src="../../diagramas-visuais/reinvent-serverless-svs308-03-pt.svg" alt="Resultado de faturamento automático em percentual"></p>
-<p><strong>~45% → ~85% de faturamento automático</strong></p>
-<p>O faturamento automático subiu porque a espera foi para as filas e o retry ficou seguro. As exceções restantes eram genuínas — e visíveis.</p>
+<p><img src="../../diagramas-visuais/reinvent-serverless-svs308-03-pt.svg" alt="A espera foi para as filas"></p>
+<p><strong>A espera foi para as filas</strong></p>
+<p>O fluxo acelerou porque a espera foi para as filas e o retry ficou seguro. As exceções restantes eram genuínas — e visíveis.</p>
 <hr>
 <h2>Trade-offs, honestamente</h2>
 <table><thead><tr><th>Cadeia síncrona</th><th>Caminho orientado a eventos</th></tr></thead><tbody><tr><td>usuário espera o salto mais lento</td><td>espera absorvida pelas filas</td></tr><tr><td>retry arrisca efeito duplicado</td><td>consumidor idempotente absorve retry</td></tr><tr><td>simples de rastrear, frágil para crescer</td><td>mais difícil de rastrear, fácil de escalar</td></tr></tbody></table>

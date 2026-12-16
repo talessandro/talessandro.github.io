@@ -1,7 +1,7 @@
 <!DOCTYPE html><html lang="en"><head><meta charset="utf-8"><meta http-equiv="Cache-Control" content="no-cache, no-store, must-revalidate"><meta name="viewport" content="width=device-width, initial-scale=1">
 <title>re:Invent notes: Kubernetes with less cluster to babysit (KUB204) — Thiago Alessandro</title>
 <meta name="description" content="EKS Auto Mode moves node care to AWS. Your job becomes declaring intent, not tending machines.">
-<meta property="og:type" content="article"><meta property="article:published_time" content="2026-08-28"><meta property="og:title" content="re:Invent notes: Kubernetes with less cluster to babysit (KUB204)"><meta property="og:description" content="EKS Auto Mode moves node care to AWS. Your job becomes declaring intent, not tending machines."><meta property="og:image" content="https://talessandro.github.io/img/reinvent-kubernetes-eks.svg">
+<meta property="og:type" content="article"><meta property="article:published_time" content="2025-01-12"><meta property="og:title" content="re:Invent notes: Kubernetes with less cluster to babysit (KUB204)"><meta property="og:description" content="EKS Auto Mode moves node care to AWS. Your job becomes declaring intent, not tending machines."><meta property="og:image" content="https://talessandro.github.io/img/reinvent-kubernetes-eks.svg">
 <style>body{margin:0;background:#fff;color:#222;font-family:Georgia,serif;line-height:1.75;font-size:19px}
 main{max-width:680px;margin:0 auto;padding:48px 22px 72px}
 .top{display:flex;justify-content:space-between;font-family:-apple-system,sans-serif;font-size:14px;color:#666;border-bottom:1px solid #e6e6e6;padding-bottom:14px;margin-bottom:36px}
@@ -19,7 +19,7 @@ footer{border-top:1px solid #e6e6e6;margin-top:48px;padding-top:20px;font-family
 <p><strong>AWS re:Invent</strong></p>
 <h1>re:Invent notes: Kubernetes with less cluster to babysit (KUB204)</h1>
 <p><em>EKS Auto Mode moves node care to AWS. Your job becomes declaring intent, not tending machines.</em></p>
-<p><img src="../img/thiago.svg" alt="Thiago Alessandro" style="width:36px;height:36px;border-radius:50%;object-fit:cover;vertical-align:middle;margin:0 8px 0 0"><strong>Thiago Alessandro · <time datetime="2026-08-28">Aug 28, 2026</time> · 4 min read</strong></p>
+<p><img src="../img/thiago.svg" alt="Thiago Alessandro" style="width:36px;height:36px;border-radius:50%;object-fit:cover;vertical-align:middle;margin:0 8px 0 0"><strong>Thiago Alessandro · <time datetime="2025-01-12">Jan 12, 2025</time> · 4 min read</strong></p>
 <p><img src="../img/reinvent-kubernetes-eks.svg" alt="Cover"></p>
 
 <blockquote><strong>TL;DR — Pyramid Principle</strong><br><strong>Conclusion:</strong> the win in EKS Auto Mode is not a new Kubernetes feature, it is deleting a whole class of node operations from your team — if you replace hand-tuned node groups with declared intent and guardrails.<br><strong>Why:</strong> 1) compute, storage and networking for nodes are automated by AWS instead of assembled by you; 2) scaling and patching stop being calendar work and become continuous, policy-driven behavior; 3) in practice, availability held at 99%+ while the team stopped babysitting the cluster.</blockquote>

@@ -1,7 +1,7 @@
 <!DOCTYPE html><html lang="pt-BR"><head><meta charset="utf-8"><meta http-equiv="Cache-Control" content="no-cache, no-store, must-revalidate"><meta name="viewport" content="width=device-width, initial-scale=1">
 <title>Vertical slice: arquitetura que cabe na cabeça — Thiago Alessandro</title>
 <meta name="description" content="Fatie pela jornada do cliente, não pela camada técnica.">
-<meta property="og:type" content="article"><meta property="article:published_time" content="2026-07-28"><meta property="og:title" content="Vertical slice: arquitetura que cabe na cabeça"><meta property="og:image" content="https://talessandro.github.io/img/vertical-slice.svg">
+<meta property="og:type" content="article"><meta property="article:published_time" content="2023-09-10"><meta property="og:title" content="Vertical slice: arquitetura que cabe na cabeça"><meta property="og:image" content="https://talessandro.github.io/img/vertical-slice.svg">
 <style>body{margin:0;background:#fff;color:#222;font-family:Georgia,serif;line-height:1.75;font-size:19px}
 main{max-width:680px;margin:0 auto;padding:48px 22px 72px}
 .top{display:flex;justify-content:space-between;font-family:-apple-system,sans-serif;font-size:14px;color:#666;border-bottom:1px solid #e6e6e6;padding-bottom:14px;margin-bottom:36px}
@@ -18,12 +18,12 @@ footer{border-top:1px solid #e6e6e6;margin-top:48px;padding-top:20px;font-family
 <div class="top"><a href="index.html">← Artigos</a><span><a href="../../artigos/vertical-slice.html">EN</a> · <strong>PT-BR</strong></span></div>
 <h1>Vertical slice: arquitetura que cabe na cabeça</h1>
 <p><em>Fatie pela jornada do cliente, não pela camada técnica.</em></p>
-<p><img src="../../img/thiago.svg" alt="Thiago Alessandro" style="width:36px;height:36px;border-radius:50%;object-fit:cover;vertical-align:middle;margin:0 8px 0 0"><strong>Thiago Alessandro · <time datetime="2026-07-28">28 jul 2026</time> · 4 min de leitura</strong></p>
+<p><img src="../../img/thiago.svg" alt="Thiago Alessandro" style="width:36px;height:36px;border-radius:50%;object-fit:cover;vertical-align:middle;margin:0 8px 0 0"><strong>Thiago Alessandro · <time datetime="2023-09-10">10 set 2023</time> · 4 min de leitura</strong></p>
 <p><img src="../../img/vertical-slice.svg" alt="Capa"></p>
-<blockquote><strong>TL;DR — Pyramid Principle</strong><br><strong>Conclusão:</strong> fatie o sistema pela jornada do cliente — faturar, cobrar, conectar parceiro — com um dono ponta a ponta, e a arquitetura volta a caber numa cabeça só.<br><strong>Por quê:</strong> 1) camadas espalham uma mudança por muitos lugares; 2) a fatia mantém junto o que muda junto; 3) na prática, o faturamento automático cresceu para quase 2x quando a jornada teve um dono só.</blockquote>
+<blockquote><strong>TL;DR — Pyramid Principle</strong><br><strong>Conclusão:</strong> fatie o sistema pela jornada do cliente — fazer o pedido, pagar, acompanhar a entrega — com um dono ponta a ponta, e a arquitetura volta a caber numa cabeça só.<br><strong>Por quê:</strong> 1) camadas espalham uma mudança por muitos lugares; 2) a fatia mantém junto o que muda junto; 3) na prática, as ativações subiram +24% quando a jornada teve um dono só.</blockquote>
 <hr>
 <p>Chega um pedido de mudança simples.</p>
-<p>“Quando o faturamento falhar, tente de novo e avise o cliente.”</p>
+<p>“Quando o checkout falhar, tente de novo e avise o cliente.”</p>
 <p>Três times. Quatro repositórios. Duas semanas de alinhamento.</p>
 <p>Ninguém é lento.<br>A arquitetura é que está <strong>espalhada</strong>.</p>
 <hr>
@@ -33,7 +33,7 @@ footer{border-top:1px solid #e6e6e6;margin-top:48px;padding-top:20px;font-family
 <blockquote>“Nossas camadas são limpas.”</blockquote>
 <p><img src="../../diagramas-visuais/vertical-slice-01-pt.svg" alt="Camada espalha, fatia junta"></p>
 <p>Camadas limpas. Jornadas caras.</p>
-<p>O cliente não vive camadas.<br>O cliente vive <strong>faturamento</strong>.</p>
+<p>O cliente não vive camadas.<br>O cliente vive <strong>checkout</strong>.</p>
 <hr>
 <h2>Por que camadas sobrecarregam a cabeça</h2>
 <p>Para mudar uma regra, você segura o mapa inteiro na mente. Qual serviço é dono? Qual contrato quebra? Quem aprova?</p>
@@ -41,19 +41,19 @@ footer{border-top:1px solid #e6e6e6;margin-top:48px;padding-top:20px;font-family
 <p>A fatia vertical corta as camadas para uma jornada. Interface, regra, dado e evento vivem perto. Um dono explica tudo numa tela só.</p>
 <h2>Como funciona na prática</h2>
 <p><img src="../../diagramas-visuais/vertical-slice-02-pt.svg" alt="Fluxo da fatia vertical"></p>
-<table><thead><tr><th>Fatia</th><th>Dono</th><th>Regra</th></tr></thead><tbody><tr><td>Faturar</td><td>Uma squad</td><td>Jornada ponta a ponta</td></tr><tr><td>Cobrar</td><td>Uma squad</td><td>Falha e retry dentro</td></tr><tr><td>Conectar parceiro</td><td>Uma squad</td><td>Contrato na borda</td></tr><tr><td>Compartilhado</td><td>Dono nomeado</td><td>Só o que repete de verdade</td></tr></tbody></table>
+<table><thead><tr><th>Fatia</th><th>Dono</th><th>Regra</th></tr></thead><tbody><tr><td>Checkout</td><td>Uma squad</td><td>Jornada ponta a ponta</td></tr><tr><td>Pagar</td><td>Uma squad</td><td>Falha e retry dentro</td></tr><tr><td>Acompanhar entrega</td><td>Uma squad</td><td>Contrato na borda</td></tr><tr><td>Compartilhado</td><td>Dono nomeado</td><td>Só o que repete de verdade</td></tr></tbody></table>
 <p>Três regras fizeram a diferença:</p>
 <ul><li><strong>Fatie pela jornada:</strong> nomeie fatias com verbos que o cliente reconhece, não substantivos da stack.</li><li><strong>Mantenha a mudança junta:</strong> o que muda junto vive junto, mesmo duplicando um pouco de código.</li><li><strong>Contrato na borda:</strong> fatias conversam por contratos e eventos explícitos, nunca pela tabela uma da outra.</li></ul>
 <hr>
 <h2>Situações práticas</h2>
-<p><strong>Situação 1 — o retry que precisava de três times.</strong> Um retry de faturamento tocava interface, serviço e dado, cada um com um dono. Movemos a jornada inteira para uma fatia com um dono só. A mudança seguinte de retry saiu num review só, porque quem mudava via o caminho inteiro.</p>
-<p><strong>Situação 2 — a fila de integração de parceiros.</strong> Todo parceiro novo esperava uma camada de integração compartilhada. Fatiar pela jornada do parceiro, com contrato na borda, deixou cada conexão andar no seu ritmo. As conexões com parceiros seguiram em alta sem gargalo central.</p>
+<p><strong>Situação 1 — o retry que precisava de três times.</strong> Um retry de checkout tocava interface, serviço e dado, cada um com um dono. Movemos a jornada inteira para uma fatia com um dono só. A mudança seguinte de retry saiu num review só, porque quem mudava via o caminho inteiro.</p>
+<p><strong>Situação 2 — a fila de integração compartilhada.</strong> Todo canal novo esperava uma camada de integração compartilhada. Fatiar pela jornada do canal, com contrato na borda, deixou cada canal andar no seu ritmo, sem gargalo central.</p>
 <p><strong>Situação 3 — a armadilha do código compartilhado.</strong> Duas fatias precisavam da mesma validação. Extrair na hora criou uma biblioteca compartilhada sem dono. Duplicamos primeiro, e só extraímos quando uma terceira fatia provou o padrão. Duplicar foi mais barato que abstrair errado.</p>
 <hr>
 <h2>O que entregou</h2>
 <p><img src="../../diagramas-visuais/vertical-slice-03-pt.svg" alt="Resultados em %"></p>
-<p><strong>quase 2x</strong> faturamento automático · conexões com parceiros em alta</p>
-<p>Uma jornada. Um dono. O faturamento parou de esperar alinhamento.</p>
+<p><strong>+24%</strong> ativações · um dono por jornada</p>
+<p>Uma jornada. Um dono. O checkout parou de esperar alinhamento.</p>
 <p>A arquitetura não ficou mais inteligente.<br>Ficou <strong>menor na cabeça</strong>.</p>
 <hr>
 <h2>Trade-offs, honestamente</h2>
@@ -73,7 +73,7 @@ footer{border-top:1px solid #e6e6e6;margin-top:48px;padding-top:20px;font-family
 <p><strong>Passos</strong></p>
 <ol><li><strong>Mapeie as jornadas:</strong> liste as cinco jornadas que o cliente realmente sente.</li><li><strong>Escolha uma fatia:</strong> comece onde a mudança dói mais, não onde está mais limpo.</li><li><strong>Mova o caminho:</strong> interface, regra, dado e evento daquela jornada, juntos.</li><li><strong>Corte as bordas:</strong> troque acesso a tabela por contrato ou evento.</li><li><strong>Meça a mudança:</strong> conte times tocados por mudança, antes e depois.</li></ol>
 <p><strong>Verifique se funciona</strong></p>
-<ul><li>Mudança típica toca uma fatia e um dono</li><li>Pessoa nova explica a jornada depois de uma leitura</li><li>Mudanças de parceiro ou faturamento param de esperar alinhamento</li></ul>
+<ul><li>Mudança típica toca uma fatia e um dono</li><li>Pessoa nova explica a jornada depois de uma leitura</li><li>Mudanças de checkout ou canal param de esperar alinhamento</li></ul>
 <p><strong>Se der errado — rollback</strong></p>
 <ul><li>Mantenha o caminho antigo atrás de flag até a fatia se provar.</li><li>Volte o tráfego se o contrato quebrar; corrija o contrato, não o cliente.</li><li>Não extraia código compartilhado no rollback — estabilize primeiro.</li></ul>
 <hr>

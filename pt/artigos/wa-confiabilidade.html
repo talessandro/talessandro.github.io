@@ -1,7 +1,7 @@
 <!DOCTYPE html><html lang="pt-BR"><head><meta charset="utf-8"><meta http-equiv="Cache-Control" content="no-cache, no-store, must-revalidate"><meta name="viewport" content="width=device-width, initial-scale=1">
 <title>Confiabilidade: projete para a falha que você terá — Thiago Alessandro</title>
 <meta name="description" content="Retry com idempotência, degradação graciosa e recuperação que foi testada de verdade.">
-<meta property="og:type" content="article"><meta property="article:published_time" content="2026-04-14"><meta property="og:title" content="Confiabilidade: projete para a falha que você terá"><meta property="og:image" content="https://talessandro.github.io/img/wa-confiabilidade.svg">
+<meta property="og:type" content="article"><meta property="article:published_time" content="2025-05-24"><meta property="og:title" content="Confiabilidade: projete para a falha que você terá"><meta property="og:image" content="https://talessandro.github.io/img/wa-confiabilidade.svg">
 <style>body{margin:0;background:#fff;color:#222;font-family:Georgia,serif;line-height:1.75;font-size:19px}
 main{max-width:680px;margin:0 auto;padding:48px 22px 72px}
 .top{display:flex;justify-content:space-between;font-family:-apple-system,sans-serif;font-size:14px;color:#666;border-bottom:1px solid #e6e6e6;padding-bottom:14px;margin-bottom:36px}
@@ -18,10 +18,10 @@ footer{border-top:1px solid #e6e6e6;margin-top:48px;padding-top:20px;font-family
 <div class="top"><a href="index.html">← Artigos</a><span><a href="../../artigos/wa-confiabilidade.html">EN</a> · <strong>PT-BR</strong></span></div>
 <h1>Confiabilidade: projete para a falha que você terá</h1>
 <p><em>Retry com idempotência, degradação graciosa e recuperação que foi testada de verdade.</em></p>
-<p><img src="../../img/thiago.svg" alt="Thiago Alessandro" style="width:36px;height:36px;border-radius:50%;object-fit:cover;vertical-align:middle;margin:0 8px 0 0"><strong>Thiago Alessandro · <time datetime="2026-04-14">14 abr 2026</time> · 4 min de leitura</strong></p>
+<p><img src="../../img/thiago.svg" alt="Thiago Alessandro" style="width:36px;height:36px;border-radius:50%;object-fit:cover;vertical-align:middle;margin:0 8px 0 0"><strong>Thiago Alessandro · <time datetime="2025-05-24">24 mai 2025</time> · 4 min de leitura</strong></p>
 <p><img src="../../img/wa-confiabilidade.svg" alt="Capa"></p>
 
-<blockquote><strong>TL;DR — Pyramid Principle</strong><br><strong>Conclusão:</strong> assuma que a falha vai acontecer e desenhe a resposta: retries idempotentes, degradação planejada e recuperação testada.<br><strong>Por quê:</strong> 1) dependência falha no pior momento, não no conveniente; 2) retry sem idempotência transforma uma falha em efeito duplicado; 3) na prática, a disponibilidade se manteve em 99%+ e os incidentes caíram ~-95%.</blockquote>
+<blockquote><strong>TL;DR — Pyramid Principle</strong><br><strong>Conclusão:</strong> assuma que a falha vai acontecer e desenhe a resposta: retries idempotentes, degradação planejada e recuperação testada.<br><strong>Por quê:</strong> 1) dependência falha no pior momento, não no conveniente; 2) retry sem idempotência transforma uma falha em efeito duplicado; 3) na prática, a disponibilidade se manteve em 99,7%.</blockquote>
 <hr>
 <p>A dependência ficou lenta.</p>
 <p>Não caiu — ficou lenta. Requisições empilharam, retries multiplicaram, e um problema parcial virou total.</p>
@@ -49,7 +49,7 @@ footer{border-top:1px solid #e6e6e6;margin-top:48px;padding-top:20px;font-family
 <hr>
 <h2>O que entregou</h2>
 <p><img src="../../diagramas-visuais/wa-confiabilidade-03-pt.svg" alt="Resultados em %"></p>
-<p><strong>99%+</strong> de disponibilidade · <strong>~-95%</strong> incidentes</p>
+<p><strong>99,7%</strong> de disponibilidade · falha parcial continuou parcial</p>
 <p>A disponibilidade se manteve porque falha parcial continuou parcial.</p>
 <p>Os incidentes caíram porque as falhas comuns tinham resposta desenhada, não improvisada.</p>
 <hr>
