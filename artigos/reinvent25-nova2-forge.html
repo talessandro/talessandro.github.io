@@ -1,0 +1,78 @@
+<!DOCTYPE html><html lang="en"><head><meta charset="utf-8"><meta http-equiv="Cache-Control" content="no-cache, no-store, must-revalidate"><meta name="viewport" content="width=device-width, initial-scale=1">
+<title>re:Invent 2025 notes: Nova 2, Nova Forge and your own frontier — Thiago Alessandro</title>
+<meta name="description" content="Nova 2 and Nova Forge: blend proprietary data through training checkpoints when domain knowledge is the moat — cost -35%, completeness ~90%, evals before and after.">
+<meta property="og:type" content="article"><meta property="article:published_time" content="2026-04-17"><meta property="og:title" content="re:Invent 2025 notes: Nova 2, Nova Forge and your own frontier"><meta property="og:description" content="Nova 2 and Nova Forge: blend proprietary data through training checkpoints when domain knowledge is the moat — cost -35%, completeness ~90%, evals before and after."><meta property="og:image" content="https://talessandro.github.io/img/reinvent25-nova2-forge.svg">
+<style>body{margin:0;background:#fff;color:#222;font-family:Georgia,serif;line-height:1.75;font-size:19px}
+main{max-width:680px;margin:0 auto;padding:48px 22px 72px}
+.top{display:flex;justify-content:space-between;font-family:-apple-system,sans-serif;font-size:14px;color:#666;border-bottom:1px solid #e6e6e6;padding-bottom:14px;margin-bottom:36px}
+.top a{color:#222;text-decoration:none}
+h1{font-family:-apple-system,sans-serif;font-weight:650;font-size:40px;line-height:1.15;letter-spacing:-.02em}
+h2{font-family:-apple-system,sans-serif;font-weight:650;font-size:24px;margin:40px 0 12px}
+h3{font-family:-apple-system,sans-serif;font-weight:650;font-size:19px;margin:28px 0 8px}
+p{margin:0 0 20px;text-align:justify;text-justify:inter-word}li{text-align:justify}img{width:100%;border-radius:6px;margin:8px 0 28px}
+table{width:100%;border-collapse:collapse;font-family:-apple-system,sans-serif;font-size:15px;margin:20px 0}
+th,td{border-bottom:1px solid #e6e6e6;padding:10px;text-align:left}th{font-weight:650}
+blockquote{border-left:3px solid #222;margin:28px 0;padding:2px 0 2px 18px}
+hr{border:0;border-top:1px solid #e6e6e6;margin:36px 0}
+code{background:#f5f5f5;padding:2px 6px;border-radius:4px;font-size:16px}
+footer{border-top:1px solid #e6e6e6;margin-top:48px;padding-top:20px;font-family:-apple-system,sans-serif;font-size:14px;color:#666}</style></head><body><main>
+<div class="top"><a href="index.html">← Articles</a><span><strong>EN</strong> · <a href="../pt/artigos/reinvent25-nova2-forge.html">PT-BR</a></span></div>
+<h1>re:Invent 2025 notes: Nova 2, Nova Forge and your own frontier</h1>
+<p><em>AWS re:Invent · When your data is the product, fine-tuning at the end may not be enough.</em></p>
+<p><strong>Thiago Alessandro · <time datetime="2026-04-17">Apr 17, 2026</time> · 4 min read</strong></p>
+<p><img src="../img/reinvent25-nova2-forge.svg" alt="Cover"></p>
+<blockquote><strong>TL;DR — Pyramid Principle</strong><br><strong>Conclusion:</strong> Nova Forge matters when domain knowledge must live inside the model — start from Nova checkpoints and blend proprietary data through training, instead of bolting context on at runtime.<br><strong>Why:</strong> 1) prompting and retrieval rent knowledge per request; training owns it; 2) blending curated data protects general ability while your data teaches the domain; 3) in my practice, choosing the right model per task with evals came with cost -35% and answer completeness ~90%.</blockquote>
+<hr>
+<h2>Watch the session</h2>
+<p><a href="https://www.youtube.com/watch?v=osY67gy-BT4">AWS re:Invent 2025 - Amazon Nova Forge: Build your own frontier models using Amazon Nova (AIM3325)</a></p>
+<ul><li>Nova 2 is the new family — Lite for fast everyday reasoning, Pro for complex work, Sonic for voice, Omni for multimodal — and Forge is the way to make one of them yours.</li><li>Instead of only fine-tuning at the end, Forge opens checkpoints at pre-training, mid-training and post-training, so proprietary data can be blended with curated Nova data at the stage where it teaches most.</li><li>Training runs with managed recipes, reinforcement learning in your own environments and safety controls, and the resulting custom model is hosted privately on Bedrock.</li></ul>
+<hr>
+<h2>The common mistake</h2>
+<p>Teams jump to “our own model” because it sounds strategic, before proving that prompting, retrieval or a smaller model cannot do the job.</p><p>The opposite mistake is just as common: stuffing ever more context into every request to compensate for knowledge the model never learned, then paying for those tokens forever while completeness quietly degrades.</p>
+<hr>
+<h2>How to apply it</h2>
+<p>Climb the ladder in order: prompt, retrieval, fine-tune, then Forge — and only climb when an eval shows the current rung failing on your real cases.</p><p>If you reach Forge, treat data as the product: curate proprietary examples, blend them with curated data to avoid catastrophic forgetting, and evaluate before and after on completeness, cost per task and safety.</p>
+<table><thead><tr><th>Rung</th><th>Knowledge lives</th><th>Use when</th></tr></thead><tbody><tr><td>Prompt</td><td>In the request</td><td>Exploring, low volume</td></tr><tr><td>RAG</td><td>In retrieved documents</td><td>Knowledge changes often</td></tr><tr><td>Fine-tune</td><td>In final adjustments</td><td>Style and format dominate</td></tr><tr><td>Nova Forge</td><td>Through training</td><td>Domain expertise is the moat</td></tr></tbody></table>
+<p><img src="../diagramas-visuais/reinvent25-nova2-forge-02.svg" alt="How to apply it"></p>
+<hr>
+<h2>Practical situations</h2>
+<p><strong>Situation 1 — the domain the model never met.</strong> Internal codes, product rules and jargon appear in every request as pasted context. Training that knowledge in removes the paste, shortens prompts and makes answers consistent instead of improvised.</p><p><strong>Situation 2 — extraction that must be complete.</strong> Reading documents and returning every field is unforgiving: missing one value is a wrong answer. A model shaped on your document types, judged by completeness evals, beats a bigger general model guessing.</p><p><strong>Situation 3 — cost at scale.</strong> A frontier model on every trivial task is a budget leak. Routing by task — small or custom model for the routine, frontier for the hard — is where cost falls without completeness falling with it.</p>
+<hr>
+<h2>What it delivered</h2>
+<p><img src="../diagramas-visuais/reinvent25-nova2-forge-03.svg" alt="What it delivered"></p>
+<p><strong>-35%</strong> cost · <strong>~90%</strong> answer completeness</p>
+<p>That came from an eval comparing models on cost, latency and accuracy per task, then routing each job to the cheapest model that stayed complete.</p>
+<hr>
+<h2>Trade-offs, honestly</h2>
+<table><thead><tr><th>Rent knowledge (RAG)</th><th>Own knowledge (Forge)</th></tr></thead><tbody><tr><td>updates in minutes</td><td>updates need training</td></tr><tr><td>pay per request, forever</td><td>pay to train, save per request</td></tr><tr><td>risk: context bloat</td><td>risk: lock-in and stale weights</td></tr></tbody></table>
+<p>My split: retrieval for knowledge that changes, training for knowledge that defines the product. And never either without an eval — completeness and cost per task, measured on cases that look like production, before and after every change.</p>
+<hr>
+<h2>Before you forge your own frontier</h2>
+<ul><li>☐ Did cheaper rungs fail a real eval?</li><li>☐ Is the domain stable and valuable?</li><li>☐ Is proprietary data curated, consented and clean?</li><li>☐ Will blending protect general ability from forgetting?</li><li>☐ Completeness and cost measured, before and after?</li></ul>
+<hr>
+<h2>The rule I keep</h2>
+<blockquote>Rent what changes. Own what defines you.<br>Prove it with an eval either way.</blockquote>
+<hr>
+<h2>Runbook: apply this in your team</h2>
+<p><strong>Prerequisites</strong></p>
+<ul><li>An eval set of real cases with completeness criteria</li><li>Curated proprietary data with clear usage rights</li><li>A baseline: current model, cost per task, completeness</li></ul>
+<p><strong>Steps</strong></p>
+<ol><li><strong>Baseline first:</strong> measure the current approach on the eval set.</li><li><strong>Climb one rung:</strong> try the cheapest customization that could work.</li><li><strong>Blend, don’t dump:</strong> mix proprietary data with curated data at the right checkpoint.</li><li><strong>Evaluate again:</strong> completeness, cost per task and safety, same cases.</li><li><strong>Ship privately:</strong> host the custom model with access controls and monitoring.</li></ol>
+<p><strong>Verify it works</strong></p>
+<ul><li>Completeness holds or improves on the same eval set</li><li>Cost per task falls without quality falling</li></ul>
+<p><strong>If it goes wrong — rollback</strong></p>
+<ul><li>Route traffic back to the previous model version.</li><li>Keep the eval set; it is your regression contract.</li></ul>
+<hr>
+<h2>Concepts</h2>
+<ul><li><a href="https://aws.amazon.com/nova/forge">Amazon Nova Forge</a></li><li><strong>Amazon Nova 2</strong></li><li><strong>Open training / checkpoints</strong></li><li><strong>Catastrophic forgetting</strong></li></ul>
+<hr>
+<h2>Lessons: good practices and mistakes</h2>
+<h3>Good practices</h3>
+<ul><li>Climb customization rungs only when an eval demands it.</li><li>Treat proprietary data curation as product work, not prep work.</li></ul>
+<h3>Mistakes</h3>
+<ul><li>Building a custom model for status before proving the need.</li><li>Pasting the domain into every prompt and paying forever.</li></ul>
+<hr>
+<h2>References</h2>
+<ul><li><a href="https://www.youtube.com/watch?v=osY67gy-BT4">Watch the session — AWS re:Invent 2025 - Amazon Nova Forge: Build your own frontier models using Amazon Nova (AIM3325)</a></li><li><a href="https://aws.amazon.com/nova/forge">AWS — Amazon Nova Forge</a></li></ul>
+<footer>Thiago Alessandro · thiago.alessandro@gmail.com · <a href="https://calendar.app.google/2dbU6kWQRWoRL78C8" target="_blank" rel="noopener">Schedule a chat</a></footer>
+</main></body></html>

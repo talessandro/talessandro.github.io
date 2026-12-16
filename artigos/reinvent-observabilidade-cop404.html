@@ -1,0 +1,78 @@
+<!DOCTYPE html><html lang="en"><head><meta charset="utf-8"><meta http-equiv="Cache-Control" content="no-cache, no-store, must-revalidate"><meta name="viewport" content="width=device-width, initial-scale=1">
+<title>re:Invent notes: observability for generative AI (COP404) — Thiago Alessandro</title>
+<meta name="description" content="A model call is not a function call: observe prompts, retrieval, tokens, quality and cost as one trace.">
+<meta property="og:type" content="article"><meta property="article:published_time" content="2026-10-09"><meta property="og:title" content="re:Invent notes: observability for generative AI (COP404)"><meta property="og:description" content="A model call is not a function call: observe prompts, retrieval, tokens, quality and cost as one trace."><meta property="og:image" content="https://talessandro.github.io/img/reinvent-observabilidade-cop404.svg">
+<style>body{margin:0;background:#fff;color:#222;font-family:Georgia,serif;line-height:1.75;font-size:19px}
+main{max-width:680px;margin:0 auto;padding:48px 22px 72px}
+.top{display:flex;justify-content:space-between;font-family:-apple-system,sans-serif;font-size:14px;color:#666;border-bottom:1px solid #e6e6e6;padding-bottom:14px;margin-bottom:36px}
+.top a{color:#222;text-decoration:none}
+h1{font-family:-apple-system,sans-serif;font-weight:650;font-size:40px;line-height:1.15;letter-spacing:-.02em}
+h2{font-family:-apple-system,sans-serif;font-weight:650;font-size:24px;margin:40px 0 12px}
+p{margin:0 0 20px;text-align:justify;text-justify:inter-word}li{text-align:justify}img{width:100%;border-radius:6px;margin:8px 0 28px}
+table{width:100%;border-collapse:collapse;font-family:-apple-system,sans-serif;font-size:15px;margin:20px 0}
+th,td{border-bottom:1px solid #e6e6e6;padding:10px;text-align:left}th{font-weight:650}
+blockquote{border-left:3px solid #222;margin:28px 0;padding:2px 0 2px 18px}
+hr{border:0;border-top:1px solid #e6e6e6;margin:36px 0}
+code{background:#f5f5f5;padding:2px 6px;border-radius:4px;font-size:16px}
+footer{border-top:1px solid #e6e6e6;margin-top:48px;padding-top:20px;font-family:-apple-system,sans-serif;font-size:14px;color:#666}</style></head><body><main>
+<div class="top"><a href="index.html">← Articles</a><span><strong>EN</strong> · <a href="../pt/artigos/reinvent-observabilidade-cop404.html">PT-BR</a></span></div>
+<p><strong>AWS re:Invent</strong></p>
+<h1>re:Invent notes: observability for generative AI (COP404)</h1>
+<p><em>A model call is not a function call: observe prompts, retrieval, tokens, quality and cost as one trace.</em></p>
+<p><strong>Thiago Alessandro · <time datetime="2026-10-09">Oct 9, 2026</time> · 4 min read</strong></p>
+<p><img src="../img/reinvent-observabilidade-cop404.svg" alt="Cover"></p>
+
+<blockquote><strong>TL;DR — Pyramid Principle</strong><br><strong>Conclusion:</strong> generative AI observability means tracing the whole lifecycle — prompt, retrieval, model, output quality and cost — because when an answer goes wrong, latency graphs alone cannot tell you why.<br><strong>Why:</strong> 1) LLM and RAG patterns fail in ways classic metrics do not describe; 2) metrics, logs and distributed tracing must cover the AI lifecycle, not just the API; 3) in practice, incidents fell ~-95% and resolution time ~-95% once AI calls were observable end to end.</blockquote>
+<hr>
+<h2>Watch the session</h2>
+<p><strong>Best practices for generative AI observability (COP404)</strong><br>AWS re:Invent 2024 · COP404<br><a href="https://www.youtube.com/watch?v=sRjm6HS6yYU" target="_blank" rel="noopener">https://www.youtube.com/watch?v=sRjm6HS6yYU</a></p><p>What the video shows:</p>
+<ul><li>the observability challenges of LLM, RAG and other generative AI patterns</li><li>using Amazon CloudWatch metrics, logs and distributed tracing across the AI workload lifecycle</li><li>combining frameworks like LangChain with Amazon Bedrock and SageMaker to instrument development and deployment</li></ul>
+<hr>
+<h2>The common mistake</h2>
+<p>Teams instrument the API and call the AI observed: request count, latency, error rate — all green while answers quietly degrade. A retrieval change, a prompt edit or a model swap alters behavior without moving a single classic metric, and the first signal is a user complaint.</p><p>Logging everything is the twin mistake: full prompts and outputs dumped without structure, privacy review or a question they answer. Unstructured volume is not observability; it is a liability you search during incidents.</p><p><img src="../diagramas-visuais/reinvent-observabilidade-cop404-01.svg" alt="Green API, wrong answers"></p>
+<hr>
+<h2>How to apply it</h2>
+<p>Trace one user request end to end: prompt version, retrieved chunks, model and parameters, tokens, latency, cost and an output quality signal. Give that trace an ID a support conversation can quote. When something degrades, you replay the exact path instead of guessing which layer moved.</p><p>Then alert on AI-shaped signals: quality eval scores, retrieval hit quality, token and cost per request, refusal and fallback rates.</p><table><thead><tr><th>Signal</th><th>Question it answers</th><th>Where</th></tr></thead><tbody>
+<tr><td>Prompt version</td><td>which instructions produced this?</td><td>trace attributes</td></tr><tr><td>Retrieval quality</td><td>was the right context found?</td><td>RAG spans + evals</td></tr><tr><td>Tokens and cost</td><td>what did this answer cost?</td><td>per-request metrics</td></tr><tr><td>Output quality</td><td>was the answer good?</td><td>evals, sampled review</td></tr><tr><td>Fallback rate</td><td>how often do we give up?</td><td>metrics + alerts</td></tr></tbody></table>
+<p><img src="../diagramas-visuais/reinvent-observabilidade-cop404-02.svg" alt="One trace, whole lifecycle"></p>
+<hr>
+<h2>Practical situations</h2>
+<p><strong>Situation 1 — answers degrade, dashboards green.</strong> A prompt edit ships and quality drops while latency improves. With prompt version on every trace and eval scores alerting.</p><p><strong>Situation 2 — retrieval silently empties.</strong> An index change returns weaker chunks; the model answers fluently from thin context. Retrieval quality signals catch the drift before users.</p><p><strong>Situation 3 — cost spike with no traffic spike.</strong> Token counts per request climb after a template change. Per-request cost in the trace attributes the spike to a prompt version, and the fix is measured in cost per answer.</p><hr>
+<h2>What it delivered</h2>
+<p><img src="../diagramas-visuais/reinvent-observabilidade-cop404-03.svg" alt="What it delivered"></p><p><strong>incidents ~-95% · resolution ~-95%</strong></p>
+<p>With AI calls observable end to end, incidents fell <strong>~-95%</strong> and resolution time fell <strong>~-95%</strong>. Most of that is not fewer failures — it is failures that explain themselves: the trace names the layer, the version and the change.</p><p>That changes on-call psychology.</p><hr>
+<h2>Trade-offs, honestly</h2>
+<table><thead><tr><th>More instrumentation</th><th>Less instrumentation</th></tr></thead><tbody>
+<tr><td>every answer replayable by trace ID</td><td>cheaper, simpler pipelines</td></tr><tr><td>quality and cost alerted early</td><td>degradation found by users</td></tr><tr><td>risk: sensitive data in logs</td><td>risk: blind rollback decisions</td></tr><tr><td>needs evals maintained as code</td><td>needs luck during incidents</td></tr></tbody></table>
+<p>My split: instrument the lifecycle with structured, privacy-reviewed signals — versions, scores, tokens, cost — and sample content only where review justifies it. Observe behavior always; store text deliberately.</p>
+<hr>
+<h2>Before you call the AI observable</h2>
+<ul><li>☐ Can one trace replay prompt, retrieval, model and output?</li><li>☐ Are prompt and model versions recorded on every call?</li><li>☐ Do evals alert on quality, not just errors and latency?</li><li>☐ Are tokens and cost visible per request?</li><li>☐ Is logged content privacy-reviewed and sampled deliberately?</li></ul>
+<hr>
+<h2>The rule I keep</h2>
+<blockquote>If you cannot replay the answer, you cannot operate the AI.<br>Trace the lifecycle, not just the API.</blockquote>
+<hr>
+<h2>Runbook: apply this in your team</h2>
+<p><strong>Prerequisites</strong></p>
+<ul><li>Distributed tracing across the request path</li><li>Versioned prompts and recorded model parameters</li><li>An eval set that scores output quality</li></ul>
+<p><strong>Steps</strong></p>
+<ol><li><strong>Trace end to end:</strong> prompt, retrieval, model, output in one trace ID.</li><li><strong>Record versions:</strong> prompt, model and index version on every call.</li><li><strong>Add AI signals:</strong> quality, retrieval score, tokens, cost, fallback rate.</li><li><strong>Alert on degradation:</strong> eval and retrieval thresholds page a human.</li><li><strong>Close the loop:</strong> every incident adds an eval or a signal.</li></ol>
+<p><strong>Verify it works</strong></p>
+<ul><li>A bad answer can be replayed from its trace ID</li><li>Quality regressions alert before user complaints</li><li>Cost per answer is visible per prompt version</li></ul>
+<p><strong>If it goes wrong — rollback</strong></p>
+<ul><li>Roll back the prompt or model version the trace indicts.</li><li>Disable the degraded retrieval path; serve a safe fallback.</li><li>Keep traces and evals — they are the evidence for the fix.</li></ul>
+<hr>
+<h2>Concepts</h2>
+<p><strong>CloudWatch generative AI observability.</strong> AWS&#x27;s framing: metrics, logs and traces purpose-built for AI workloads, covering model invocation and the surrounding application lifecycle.</p><p><strong>Bedrock model invocation logging.</strong> Recording invocation inputs and outputs under your control — the raw material for replay, with privacy decisions made explicitly.</p><p><strong>OpenTelemetry.</strong> Vendor-neutral traces, metrics and logs.</p><p><strong>Observability Engineering.</strong> Majors, Fong-Jones and Miranda on high-cardinality, explorable data: the ability to ask new questions of production.</p><hr>
+<h2>Lessons learned</h2>
+<p><strong>Good practices</strong></p>
+<ul><li>Version prompts and models; record both on every trace.</li><li>Alert on quality and retrieval, not only latency and errors.</li><li>Every incident leaves behind an eval or a new signal.</li></ul>
+<p><strong>Common errors</strong></p>
+<ul><li>Instrumenting the API and calling the AI observed.</li><li>Dumping full prompts without structure or privacy review.</li><li>Rolling back blind because no trace names the layer.</li></ul>
+<hr>
+<h2>References</h2>
+<ul><li><a href="https://www.youtube.com/watch?v=sRjm6HS6yYU">Video: Best practices for generative AI observability (COP404) — AWS re:Invent 2024 · COP404</a></li><li><a href="https://docs.aws.amazon.com/AmazonCloudWatch/latest/monitoring/GenAI-observability.html">AWS documentation — CloudWatch generative AI observability</a></li><li><a href="https://docs.aws.amazon.com/bedrock/latest/userguide/model-invocation-logging.html">AWS documentation — Bedrock model invocation logging</a></li><li><a href="https://opentelemetry.io/docs/">OpenTelemetry — documentation</a></li><li><a href="https://www.oreilly.com/library/view/observability-engineering/9781492076438/">Observability Engineering — Majors, Fong-Jones, Miranda</a></li></ul>
+<p><em>Topic references — the experience and conclusions are mine.</em></p>
+
+<footer>Thiago Alessandro · thiago.alessandro@gmail.com · <a href="https://calendar.app.google/2dbU6kWQRWoRL78C8" target="_blank" rel="noopener">Schedule a chat</a></footer>
+</main></body></html>

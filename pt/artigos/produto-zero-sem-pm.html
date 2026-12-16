@@ -1,0 +1,91 @@
+<!DOCTYPE html><html lang="pt-BR"><head><meta charset="utf-8"><meta http-equiv="Cache-Control" content="no-cache, no-store, must-revalidate"><meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Produto 0→1 sem PM — Thiago Alessandro</title>
+<meta name="description" content="Uma cabeça para negócio e técnica funciona — se a decisão é escrita e existe critério de matar.">
+<meta property="og:type" content="article"><meta property="article:published_time" content="2026-05-19"><meta property="og:title" content="Produto 0→1 sem PM"><meta property="og:image" content="https://talessandro.github.io/img/produto-zero-sem-pm.svg">
+<style>body{margin:0;background:#fff;color:#222;font-family:Georgia,serif;line-height:1.75;font-size:19px}
+main{max-width:680px;margin:0 auto;padding:48px 22px 72px}
+.top{display:flex;justify-content:space-between;font-family:-apple-system,sans-serif;font-size:14px;color:#666;border-bottom:1px solid #e6e6e6;padding-bottom:14px;margin-bottom:36px}
+.top a{color:#222;text-decoration:none}
+h1{font-family:-apple-system,sans-serif;font-weight:650;font-size:40px;line-height:1.15;letter-spacing:-.02em}
+h2{font-family:-apple-system,sans-serif;font-weight:650;font-size:24px;margin:40px 0 12px}
+p{margin:0 0 20px;text-align:justify;text-justify:inter-word}li{text-align:justify}img{width:100%;border-radius:6px;margin:8px 0 28px}
+table{width:100%;border-collapse:collapse;font-family:-apple-system,sans-serif;font-size:15px;margin:20px 0}
+th,td{border-bottom:1px solid #e6e6e6;padding:10px;text-align:left}th{font-weight:650}
+blockquote{border-left:3px solid #222;margin:28px 0;padding:2px 0 2px 18px}
+hr{border:0;border-top:1px solid #e6e6e6;margin:36px 0}
+code{background:#f5f5f5;padding:2px 6px;border-radius:4px;font-size:16px}
+footer{border-top:1px solid #e6e6e6;margin-top:48px;padding-top:20px;font-family:-apple-system,sans-serif;font-size:14px;color:#666}</style></head><body><main>
+<div class="top"><a href="index.html">← Artigos</a><span><a href="../../artigos/produto-zero-sem-pm.html">EN</a> · <strong>PT-BR</strong></span></div>
+<h1>Produto 0→1 sem PM</h1>
+<p><em>Uma cabeça para negócio e técnica funciona — se a decisão é escrita e existe critério de matar.</em></p>
+<p><strong>Thiago Alessandro · <time datetime="2026-05-19">19 mai 2026</time> · 4 min de leitura</strong></p>
+<p><img src="../../img/produto-zero-sem-pm.svg" alt="Capa"></p>
+
+<blockquote><strong>TL;DR — Pyramid Principle</strong><br><strong>Conclusão:</strong> construir 0→1 sem PM funciona quando decisão de negócio e técnica mora numa cabeça só — e fica escrita para o time nunca travar.<br><strong>Por quê:</strong> 1) sem passagem de bastão, sem perder contexto entre problema e solução; 2) o risco é virar gargalo, resolvido com registro de decisões e critério de matar; 3) na prática, uma carteira chegou a ~40% da base ativa e o faturamento automático foi de ~45% para ~85%.</blockquote>
+<hr>
+<p>O produto não existe.</p>
+<p>Não tem PM. Tem um usuário que não consegue terminar de pagar, e um time esperando uma spec.</p>
+<p>Alguém precisa decidir: qual problema, para quem, a que preço, em qual fatia.</p>
+<p>Esse alguém era eu.</p>
+<hr>
+<h2>O erro comum</h2>
+<p>Dois erros comuns, em direções opostas.</p>
+<blockquote>&quot;Espera a spec perfeita.&quot; / &quot;Só constrói feature rápido.&quot;</blockquote>
+<p>Esperar perde o mercado. Construir cego perde o time.</p>
+<p>0→1 precisa de decisão na velocidade do aprendizado.<br>Escrita, para sobreviver à reunião.</p>
+<p><img src="../../diagramas-visuais/produto-zero-sem-pm-01-pt.svg" alt="Do problema à medida"></p>
+<p>Uma cabeça só é vantagem apenas se não virar fila.</p>
+<hr>
+<h2>Como funciona na prática</h2>
+<p>Rodei decisão de negócio e técnica no mesmo ciclo, por escrito.</p>
+<table><thead><tr><th>Etapa</th><th>Decisão</th><th>Escrito como</th></tr></thead><tbody>
+<tr><td>Problema</td><td>Dor de quem, com que frequência</td><td>Um parágrafo, com evidência</td></tr>
+<tr><td>Oferta</td><td>O que muda para o usuário</td><td>Promessa na língua do usuário</td></tr>
+<tr><td>Fatia</td><td>Menor versão usável</td><td>Escopo e não-objetivos</td></tr>
+<tr><td>Faturamento</td><td>Como o dinheiro anda</td><td>Automático por padrão</td></tr>
+<tr><td>Critério de matar</td><td>Quando parar</td><td>Números combinados antes de construir</td></tr></tbody></table>
+<p><img src="../../diagramas-visuais/produto-zero-sem-pm-02-pt.svg" alt="Gargalo versus decisão escrita"></p>
+<p>Três regras impediram uma cabeça de virar gargalo:</p>
+<ul><li><strong>Registro de decisões:</strong> toda decisão, contexto e data, legível por qualquer pessoa.</li><li><strong>Critério de matar primeiro:</strong> combinado antes de construir, não inventado depois.</li><li><strong>Delegar o reversível:</strong> o time decide o que pode ser desfeito; eu fico com o irreversível.</li></ul>
+<hr>
+<h2>Situações práticas</h2>
+<p><strong>Situação 1 — a feature que ninguém usou.</strong> Uma fatia entrou e a adoção ficou parada. O critério de matar, escrito antes, tornou a decisão chata: parar, aprender, seguir. Sem ele, teríamos defendido a feature por meses.</p>
+<p><strong>Situação 2 — faturamento manual.</strong> O dinheiro andava na mão e o erro vinha atrás. Tornar o faturamento automático por padrão levou de ~45% para ~85% automático — e liberou o time do trabalho de conciliação.</p>
+<p><strong>Situação 3 — a fila de decisões.</strong> Perguntas esperavam por mim e o trabalho travava. O registro de decisões mais a delegação do reversível destravou o time. A velocidade veio da escrita, não de reunião.</p>
+<hr>
+<h2>O que entregou</h2>
+<p><img src="../../diagramas-visuais/produto-zero-sem-pm-03-pt.svg" alt="Resultados em %"></p>
+<p><strong>~40%</strong> da base ativa na carteira · faturamento automático <strong>de ~45% para ~85%</strong></p>
+<p>Um produto do zero, adotado por uma fatia grande da base ativa.</p>
+<p>Faturamento que roda quase sozinho.<br>Decisões que o time lia, em vez de adivinhar.</p>
+<hr>
+<h2>Trade-offs, honestamente</h2>
+<table><thead><tr><th>Uma cabeça decide</th><th>PM e técnica separados</th></tr></thead><tbody>
+<tr><td>sem perda na passagem</td><td>mais perspectivas</td></tr>
+<tr><td>rápido no 0→1</td><td>melhor em escala</td></tr>
+<tr><td>risco: gargalo</td><td>risco: passagem lenta</td></tr>
+<tr><td>exige disciplina de escrita</td><td>exige rituais de alinhamento</td></tr></tbody></table>
+<p>Minha divisão: uma cabeça enquanto o produto está sendo descoberto. Quando a fila de decisões passa de uma pessoa, esse é o sinal de trazer um PM parceiro — não antes.</p>
+<hr>
+<h2>Antes de construir 0→1 sozinho</h2>
+<ul><li>☐ O problema está escrito num parágrafo, com evidência?</li><li>☐ O critério de matar foi combinado antes de construir?</li><li>☐ Existe registro de decisões que qualquer pessoa lê?</li><li>☐ O time decide o reversível sem você?</li><li>☐ O faturamento é automático por padrão?</li></ul>
+<hr>
+<h2>A regra que eu mantenho</h2>
+<blockquote>Se eu não consigo escrever o critério de matar,<br>ainda não entendi o produto.</blockquote>
+<hr>
+<h2>Runbook: aplique no seu time</h2>
+<p><strong>Pré-requisitos</strong></p>
+<ul><li>Acesso a usuários reais e às evidências deles</li><li>Registro de decisões que o time inteiro lê</li><li>Acordo sobre quem decide o irreversível</li></ul>
+<p><strong>Passos</strong></p>
+<ol><li><strong>Escreva o problema:</strong> dor de quem, com que frequência, com evidência.</li><li><strong>Defina o critério de matar:</strong> os números que fariam você parar.</li><li><strong>Corte a menor fatia:</strong> usável de ponta a ponta, não-objetivos explícitos.</li><li><strong>Automatize o dinheiro:</strong> faturamento automático por padrão desde o primeiro dia.</li><li><strong>Registre toda decisão:</strong> contexto, escolha, data; revise semanalmente contra os critérios.</li></ol>
+<p><strong>Verifique se funciona</strong></p>
+<ul><li>Adoção cresce como % da base ativa</li><li>% de faturamento automático sobe; trabalho manual cai</li><li>Time entrega sem esperar suas decisões</li></ul>
+<p><strong>Se der errado — rollback</strong></p>
+<ul><li>Se o critério de matar disparar, pare a fatia; mantenha o aprendizado.</li><li>Reverta mudança de preço ou faturamento que machuque a adoção; registre o porquê.</li><li>Se você virar a fila, delegue o reversível imediatamente.</li></ul>
+<hr>
+<h2>Referências</h2>
+<ul><li><a href="https://www.svpg.com/">Silicon Valley Product Group — descoberta de produto</a></li><li><a href="https://refactoring.fm/">Refactoring — liderança de produto e engenharia</a></li><li><a href="https://martinfowler.com/">Martin Fowler — engenharia orientada a produto</a></li><li><a href="https://dora.dev/">DORA — performance de entrega</a></li></ul>
+<p><em>Referências do tema — a experiência e as conclusões são minhas.</em></p>
+
+<footer>Thiago Alessandro · thiago.alessandro@gmail.com · <a href="https://calendar.app.google/2dbU6kWQRWoRL78C8" target="_blank" rel="noopener">Agendar papo</a></footer>
+</main></body></html>

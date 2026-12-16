@@ -1,0 +1,87 @@
+<!DOCTYPE html><html lang="en"><head><meta charset="utf-8"><meta http-equiv="Cache-Control" content="no-cache, no-store, must-revalidate"><meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Observability for AI in production — Thiago Alessandro</title>
+<meta name="description" content="Uptime says the agent answered. Observability says whether the answer was worth anything.">
+<meta property="og:type" content="article"><meta property="article:published_time" content="2026-10-23"><meta property="og:title" content="Observability for AI in production"><meta property="og:image" content="https://talessandro.github.io/img/observabilidade-ia.svg">
+<style>body{margin:0;background:#fff;color:#222;font-family:Georgia,serif;line-height:1.75;font-size:19px}
+main{max-width:680px;margin:0 auto;padding:48px 22px 72px}
+.top{display:flex;justify-content:space-between;font-family:-apple-system,sans-serif;font-size:14px;color:#666;border-bottom:1px solid #e6e6e6;padding-bottom:14px;margin-bottom:36px}
+.top a{color:#222;text-decoration:none}
+h1{font-family:-apple-system,sans-serif;font-weight:650;font-size:40px;line-height:1.15;letter-spacing:-.02em}
+h2{font-family:-apple-system,sans-serif;font-weight:650;font-size:24px;margin:40px 0 12px}
+p{margin:0 0 20px;text-align:justify;text-justify:inter-word}li{text-align:justify}img{width:100%;border-radius:6px;margin:8px 0 28px}
+table{width:100%;border-collapse:collapse;font-family:-apple-system,sans-serif;font-size:15px;margin:20px 0}
+th,td{border-bottom:1px solid #e6e6e6;padding:10px;text-align:left}th{font-weight:650}
+blockquote{border-left:3px solid #222;margin:28px 0;padding:2px 0 2px 18px}
+hr{border:0;border-top:1px solid #e6e6e6;margin:36px 0}
+code{background:#f5f5f5;padding:2px 6px;border-radius:4px;font-size:16px}
+footer{border-top:1px solid #e6e6e6;margin-top:48px;padding-top:20px;font-family:-apple-system,sans-serif;font-size:14px;color:#666}</style></head><body><main>
+<div class="top"><a href="index.html">← Articles</a><span><strong>EN</strong> · <a href="../pt/artigos/observabilidade-ia.html">PT-BR</a></span></div>
+<h1>Observability for AI in production</h1>
+<p><em>Uptime says the agent answered. Observability says whether the answer was worth anything.</em></p>
+<p><strong>Thiago Alessandro · <time datetime="2026-10-23">Oct 23, 2026</time> · 4 min read</strong></p>
+<p><img src="../img/observabilidade-ia.svg" alt="Cover"></p>
+
+<blockquote><strong>TL;DR — Pyramid Principle</strong><br><strong>Conclusion:</strong> AI observability means tracing prompt, model, cost, latency and quality per case — and alerting on business outcomes, not only uptime.<br><strong>Why:</strong> 1) an agent can be up, fast and wrong at the same time; 2) without a trace per case, every incident is archaeology; 3) in practice, this came with incidents down ~-95% and resolution time down ~-95%.</blockquote>
+<hr>
+<p>The dashboard is green.</p>
+<p>Latency fine. Errors near zero. The agent answering everything.</p>
+<p>And the answers are getting worse — a little worse every week, in a way no uptime chart will ever show.</p>
+<p>If you only observe availability, you are watching the door while the product leaks through the floor.</p>
+<hr>
+<h2>The common mistake</h2>
+<p>Teams instrument AI like a web server.</p>
+<p>Requests, status codes, latency percentiles. All necessary, none sufficient. The failure mode of an agent is not crashing — it is answering plausibly and wrongly, at scale, with confidence.</p>
+<p>You cannot alert on what you do not record. And most teams record nothing about the answer itself.</p>
+<p><img src="../diagramas-visuais/observabilidade-ia-01.svg" alt="Tracing every answer"></p>
+<hr>
+<h2>How it works in practice</h2>
+<p>Every case leaves a <strong>trace</strong>: input, prompt version, model, tools called, output, cost, latency and a quality signal — eval score, validation result or human verdict. Traces join into trends: quality by prompt version, cost by model, latency by case type.</p>
+<p>Alerts sit on <strong>business outcomes</strong>: completeness dropping, rework rising, cost per correct case climbing. Uptime still matters. It is just the floor, not the ceiling.</p>
+<p><img src="../diagramas-visuais/observabilidade-ia-02.svg" alt="Results, in %"></p>
+<table><thead><tr><th>Trace field</th><th>Question it answers</th><th>Alert example</th></tr></thead><tbody>
+<tr><td>Prompt + model version</td><td>What changed when quality moved?</td><td>Quality drop after a version change</td></tr>
+<tr><td>Cost + latency per case</td><td>What does a correct answer cost?</td><td>Cost per correct case climbing</td></tr>
+<tr><td>Quality signal</td><td>Was the answer good?</td><td>Completeness below the bar</td></tr>
+<tr><td>Business outcome</td><td>Did it help or create rework?</td><td>Rework rate rising</td></tr></tbody></table>
+<hr>
+<h2>Practical situations</h2>
+<p><strong>Situation 1 — green dashboard, bad answers.</strong> Availability is perfect while completeness quietly falls after a prompt change. The quality trend alerts before customers do. Rollback is one version, identified in minutes because every case carries its prompt version.</p>
+<p><strong>Situation 2 — the expensive easy case.</strong> Cost per case looks fine on average and terrible on simple inputs routed to a premium model. The trace shows where money buys nothing. Routing changes, quality holds, cost follows evidence.</p>
+<p><strong>Situation 3 — incident without archaeology.</strong> A bad output reaches a customer. Instead of guessing, you open the trace: input, prompt, model, tools, output. The cause is visible in one screen. Resolution stops being a search party and becomes a fix.</p>
+<hr>
+<h2>What it delivered</h2>
+<p><img src="../diagramas-visuais/observabilidade-ia-03.svg" alt="Observability checklist"></p>
+<p><strong>~-95%</strong> incidents · <strong>~-95%</strong> resolution time</p>
+<p>Most incidents were not prevented by heroics. They were prevented by seeing drift early, and resolved fast because the trace already contained the story.</p>
+<p>Observability turned a black box into a system we could operate.</p>
+<hr>
+<h2>Trade-offs, honestly</h2>
+<table><thead><tr><th>Uptime only</th><th>Full AI observability</th></tr></thead><tbody>
+<tr><td>simple dashboards</td><td>traces, trends and quality signals</td></tr>
+<tr><td>green while quality falls</td><td>alerts on outcomes that matter</td></tr>
+<tr><td>incidents are archaeology</td><td>incidents open with the full story</td></tr>
+<tr><td>risk: silent degradation</td><td>risk: logging cost and privacy care</td></tr></tbody></table>
+<p>My split: trace everything about the decision, protect the content. Metadata, versions, cost and quality always; raw inputs only with retention and access rules. Observability without care becomes a liability of its own.</p>
+<hr>
+<h2>Before you call it production-ready</h2>
+<ul><li>☐ Does every case leave a trace?</li><li>☐ Can you name prompt and model per answer?</li><li>☐ Do alerts fire on quality and rework?</li><li>☐ Do you know cost per correct case?</li><li>☐ Can an incident open with the full story?</li></ul>
+<hr>
+<h2>The rule I keep</h2>
+<blockquote>Up is not good.<br>Observe the answer, its cost and its outcome — or you are guessing.</blockquote>
+<hr>
+<h2>Runbook: apply this in your team</h2>
+<p><strong>Prerequisites</strong></p>
+<ul><li>Case-level logging with prompt and model version</li><li>A quality signal per case, even a simple one</li><li>Retention and access rules for traced content</li></ul>
+<p><strong>Steps</strong></p>
+<ol><li><strong>Trace every case:</strong> input reference, prompt, model, tools, output, cost, latency.</li><li><strong>Add a quality signal:</strong> validation, eval score or human verdict.</li><li><strong>Trend by version:</strong> quality and cost per prompt and model change.</li><li><strong>Alert on outcomes:</strong> completeness, rework and cost per correct case.</li><li><strong>Review weekly:</strong> worst traces first; turn repeats into eval cases.</li></ol>
+<p><strong>Verify it works</strong></p>
+<ul><li>A quality drop alerts before a customer reports it</li><li>Any bad answer can be replayed from its trace</li><li>Cost per correct case is visible by model and version</li></ul>
+<p><strong>If it goes wrong — rollback</strong></p>
+<ul><li>If quality alerts fire, roll back the prompt or model version in the trace.</li><li>If logging costs spike, sample traces — never drop quality signals.</li><li>If content exposure is a risk, tighten retention before expanding tracing.</li></ul>
+<hr>
+<h2>References</h2>
+<ul><li><a href="https://sre.google/">Google SRE — observability and reliability</a></li><li><a href="https://dora.dev/">DORA — delivery performance and stability</a></li><li><a href="https://newsletter.pragmaticengineer.com/">The Pragmatic Engineer — AI in production</a></li><li><a href="https://refactoring.fm/">Refactoring — operating agents in teams</a></li></ul>
+<p><em>Topic references — the experience and conclusions are mine.</em></p>
+
+<footer>Thiago Alessandro · thiago.alessandro@gmail.com · <a href="https://calendar.app.google/2dbU6kWQRWoRL78C8" target="_blank" rel="noopener">Schedule a chat</a></footer>
+</main></body></html>

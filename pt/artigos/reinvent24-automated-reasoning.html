@@ -1,0 +1,78 @@
+<!DOCTYPE html><html lang="pt-BR"><head><meta charset="utf-8"><meta http-equiv="Cache-Control" content="no-cache, no-store, must-revalidate"><meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Notas re:Invent 2024: raciocínio automatizado como guardrail — Thiago Alessandro</title>
+<meta name="description" content="Quando a resposta precisa estar certa, probabilidade não é controle.">
+<meta property="og:type" content="article"><meta property="article:published_time" content="2026-03-06"><meta property="og:title" content="Notas re:Invent 2024: raciocínio automatizado como guardrail"><meta property="og:description" content="Quando a resposta precisa estar certa, probabilidade não é controle."><meta property="og:image" content="https://talessandro.github.io/img/reinvent24-automated-reasoning.svg">
+<style>body{margin:0;background:#fff;color:#222;font-family:Georgia,serif;line-height:1.75;font-size:19px}
+main{max-width:680px;margin:0 auto;padding:48px 22px 72px}
+.top{display:flex;justify-content:space-between;font-family:-apple-system,sans-serif;font-size:14px;color:#666;border-bottom:1px solid #e6e6e6;padding-bottom:14px;margin-bottom:36px}
+.top a{color:#222;text-decoration:none}
+h1{font-family:-apple-system,sans-serif;font-weight:650;font-size:40px;line-height:1.15;letter-spacing:-.02em}
+h2{font-family:-apple-system,sans-serif;font-weight:650;font-size:24px;margin:40px 0 12px}
+p{margin:0 0 20px;text-align:justify;text-justify:inter-word}li{text-align:justify}img{width:100%;border-radius:6px;margin:8px 0 28px}
+table{width:100%;border-collapse:collapse;font-family:-apple-system,sans-serif;font-size:15px;margin:20px 0}
+th,td{border-bottom:1px solid #e6e6e6;padding:10px;text-align:left}th{font-weight:650}
+blockquote{border-left:3px solid #222;margin:28px 0;padding:2px 0 2px 18px}
+hr{border:0;border-top:1px solid #e6e6e6;margin:36px 0}
+code{background:#f5f5f5;padding:2px 6px;border-radius:4px;font-size:16px}
+footer{border-top:1px solid #e6e6e6;margin-top:48px;padding-top:20px;font-family:-apple-system,sans-serif;font-size:14px;color:#666}</style></head><body><main>
+<div class="top"><a href="index.html">← Artigos</a><span><a href="../../artigos/reinvent24-automated-reasoning.html">EN</a> · <strong>PT-BR</strong></span></div>
+<p><strong>AWS re:Invent</strong></p>
+<h1>Notas re:Invent 2024: raciocínio automatizado como guardrail</h1>
+<p><em>Quando a resposta precisa estar certa, probabilidade não é controle.</em></p>
+<p><strong>Thiago Alessandro · <time datetime="2026-03-06">6 mar 2026</time> · 4 min de leitura</strong></p>
+<p><img src="../../img/reinvent24-automated-reasoning.svg" alt="Capa"></p>
+
+<blockquote><strong>TL;DR — Pyramid Principle</strong><br><strong>Conclusão:</strong> use raciocínio automatizado onde resposta errada quebra regra escrita, não em todo lugar onde o modelo fala.<br><strong>Por quê:</strong> 1) política vira lógica formal, então checar é verificar, não outra opinião probabilística; 2) o achado explica qual regra falhou, o que permite correção, escalação e auditoria; 3) na prática, guardrails com testes e merge humano vieram com incidentes ~-95%.</blockquote>
+<hr>
+<h2>Assista à sessão</h2>
+<p><strong>AIM393-NEW Introducing automated reasoning checks in Amazon Bedrock Guardrails</strong><br>AWS re:Invent 2024 · AIM393-NEW<br><a href="https://www.youtube.com/watch?v=VxkEFSWpBCs" target="_blank" rel="noopener">https://www.youtube.com/watch?v=VxkEFSWpBCs</a></p><p>O que o vídeo mostra:</p>
+<ul><li>codificar regras do domínio como variáveis e regras lógicas antes de julgar.</li><li>validar respostas do modelo contra essa política com raciocínio matemático.</li><li>explicar achados válidos, inválidos ou incertos apontando para a regra exata</li></ul>
+<hr>
+<h2>O erro comum</h2>
+<p>Times colocam um segundo modelo de linguagem na frente do primeiro, pedem para ele julgar segurança e chamam o arranjo de guardrail. Dois sistemas probabilísticos podem concordar calorosamente e continuar errados, principalmente quando elegibilidade, preço, prazo ou cobertura depende de condição enterrada num documento longo de política.</p><p>Se uma regra está escrita, o controle deveria provar conformidade com ela ou bloquear e escalar. Qualquer coisa mais macia é teatro com vocabulário melhor, e falha exatamente nos casos caros.</p><p><img src="../../diagramas-visuais/reinvent24-automated-reasoning-01-pt.svg" alt="Probabilidade propõe. Lógica decide."></p>
+<hr>
+<h2>Como aplicar</h2>
+<p>Comece por uma regra estreita e cara e escreva como política que o dono do domínio consegue ler, versionar e discutir. Teste essa política com exemplos válidos, inválidos e ambíguos antes de qualquer usuário ver.</p><p>Retrieval cuida de fatos; checagem de raciocínio cuida de regras.</p><table><thead><tr><th>Etapa</th><th>Dono</th><th>Regra</th></tr></thead><tbody>
+<tr><td>Política</td><td>Dono do domínio</td><td>regras escritas e versionadas</td></tr><tr><td>Testes</td><td>Time</td><td>casos válidos, inválidos e ambíguos</td></tr><tr><td>Sombra</td><td>Plataforma</td><td>checar respostas reais, bloquear nada</td></tr><tr><td>Aplicar</td><td>Plataforma</td><td>bloquear inválido, esclarecer ambíguo</td></tr><tr><td>Auditoria</td><td>Humano</td><td>revisar achados toda semana</td></tr></tbody></table>
+<p><img src="../../diagramas-visuais/reinvent24-automated-reasoning-02-pt.svg" alt="Política entra, resposta auditável sai"></p>
+<hr>
+<h2>Situações práticas</h2>
+<p><strong>Situação 1 — a resposta de elegibilidade.</strong> Cliente pergunta se um benefício se aplica e o modelo soa confiante trocando uma condição. A checagem captura a contradição antes do envio.</p><p><strong>Situação 2 — a política mudou ontem.</strong> O prompt ainda carrega a regra do mês passado porque ninguém lembra qual frase a codifica. Política versionada à parte torna atualizar uma regra e rodar seus.</p><p><strong>Situação 3 — a pergunta ambígua.</strong> A resposta honesta é &#x27;depende&#x27;, mas o modelo prefere um sim limpo. Um bom guardrail marca ambiguidade e faz pergunta de esclarecimento.</p><hr>
+<h2>O que entregou</h2>
+<p><img src="../../diagramas-visuais/reinvent24-automated-reasoning-03-pt.svg" alt="O que entregou"></p><p><strong>~-95% incidentes</strong></p>
+<p>Incidentes caíram <strong>~-95%</strong> onde guardrails, testes e review humano ficaram entre geração e produção. A métrica não é o modelo ter ficado mais inteligente; é menos coisa errada chegando ao usuário.</p><p>Essa trilha de auditoria muda a conversa depois do erro.</p><hr>
+<h2>Trade-offs, honestamente</h2>
+<table><thead><tr><th>Mais checagens</th><th>Menos checagens</th></tr></thead><tbody>
+<tr><td>respostas de regra mais seguras</td><td>fluxo mais rápido e simples</td></tr><tr><td>custo de manter política</td><td>risco escondido dentro de prompts</td></tr><tr><td>trilha de auditoria clara</td><td>debug por anedota</td></tr><tr><td>latência nos caminhos checados</td><td>velocidade em tudo, prova em nada</td></tr></tbody></table>
+<p>Minha divisão: checagem formal para regra com dinheiro, direito ou segurança; grounding leve e amostragem no resto. Verificação custa latência e manutenção.</p>
+<hr>
+<h2>Antes de colocar no ar</h2>
+<ul><li>☐ A regra está escrita e tem dono do domínio?</li><li>☐ Testes cobrem respostas válidas, inválidas e ambíguas?</li><li>☐ Inválido bloqueia ou escala, nunca passa em silêncio?</li><li>☐ Dá para auditar qual versão da política julgou a resposta?</li><li>☐ Existe rollback para resposta só humana?</li></ul>
+<hr>
+<h2>A regra que eu mantenho</h2>
+<blockquote>Se uma regra pode ser escrita,<br>não peça para a probabilidade aplicá-la.</blockquote>
+<hr>
+<h2>Runbook: aplique no seu time</h2>
+<p><strong>Pré-requisitos</strong></p>
+<ul><li>Uma regra estreita com dono do domínio nomeado</li><li>Exemplos de respostas certas, erradas e ambíguas</li><li>Caminho de fallback para humano ou pergunta de esclarecimento</li></ul>
+<p><strong>Passos</strong></p>
+<ol><li><strong>Codifique:</strong> transforme a regra em política versionada.</li><li><strong>Teste:</strong> rode casos válidos, inválidos e ambíguos antes do lançamento.</li><li><strong>Sombra:</strong> cheque respostas reais sem bloquear; revise achados todo dia.</li><li><strong>Aplique:</strong> bloqueie inválido, esclareça ambíguo, registre a versão da política.</li><li><strong>Revise:</strong> toda semana, transforme achados repetidos em correção de política ou prompt.</li></ol>
+<p><strong>Verifique se funciona</strong></p>
+<ul><li>Respostas inválidas param de chegar ao usuário</li><li>Casos ambíguos perguntam em vez de chutar</li><li>Achados são explicáveis para o dono do domínio</li></ul>
+<p><strong>Se der errado — rollback</strong></p>
+<ul><li>Voltar a aplicação para modo sombra</li><li>Rotear perguntas de regra para humanos</li><li>Manter logs; corrigir a política e reativar com testes</li></ul>
+<hr>
+<h2>Conceitos</h2>
+<p><strong>Automated Reasoning checks.</strong> Proteção do Bedrock Guardrails que valida a saída do modelo contra regras do domínio codificadas usando.</p><p><strong>Verificação formal.</strong> Provar que uma afirmação decorre de regras declaradas.</p><p><strong>Guardrails.</strong> Proteções modulares ao redor de IA generativa — filtros de conteúdo.</p><p><strong>Detecção de ambiguidade.</strong> Tratar &#x27;depende&#x27; como resultado de primeira classe que dispara esclarecimento.</p><hr>
+<h2>Lições aprendidas</h2>
+<p><strong>Boas práticas</strong></p>
+<ul><li>Começar estreito, versionar a política, testar os casos negativos.</li><li>Registrar todo veredito com a versão da política que o produziu.</li><li>Sombra antes de aplicar; deixar os achados ensinarem o time.</li></ul>
+<p><strong>Erros comuns</strong></p>
+<ul><li>Codificar política vaga e esperar proteção precisa.</li><li>Checar tudo, até latência e manutenção comerem o ganho.</li><li>Tratar um segundo modelo como prova.</li></ul>
+<hr>
+<h2>Referências</h2>
+<ul><li><a href="https://www.youtube.com/watch?v=VxkEFSWpBCs">Vídeo: AIM393-NEW Introducing automated reasoning checks in Amazon Bedrock Guardrails — AWS re:Invent 2024 · AIM393-NEW</a></li><li><a href="https://aws.amazon.com/about-aws/whats-new/2025/08/automated-reasoning-checks-amazon-bedrock-guardrails/">AWS — Automated Reasoning checks disponível no Amazon Bedrock Guardrails</a></li><li><a href="https://arxiv.org/html/2511.09008">A Neurosymbolic Approach to Natural Language Formalization and Verification</a></li><li><a href="https://www.nasdaq.com/press-release/aws-strengthens-amazon-bedrock-industry-first-ai-safeguard-new-agent-capability-and">AWS — cobertura do anúncio de Automated Reasoning checks no Bedrock</a></li></ul>
+<p><em>Referências do tema — a experiência e as conclusões são minhas.</em></p>
+
+<footer>Thiago Alessandro · thiago.alessandro@gmail.com · <a href="https://calendar.app.google/2dbU6kWQRWoRL78C8" target="_blank" rel="noopener">Agendar papo</a></footer>
+</main></body></html>

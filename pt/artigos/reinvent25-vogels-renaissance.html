@@ -1,0 +1,79 @@
+<!DOCTYPE html><html lang="pt-BR"><head><meta charset="utf-8"><meta http-equiv="Cache-Control" content="no-cache, no-store, must-revalidate"><meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Notas re:Invent 2025: Vogels e o renascimento do desenvolvedor — Thiago Alessandro</title>
+<meta name="description" content="Minha leitura do keynote de encerramento: agentes elevam o valor de curiosidade, pensamento sistêmico e ownership.">
+<meta property="og:type" content="article"><meta property="article:published_time" content="2026-05-22"><meta property="og:title" content="Notas re:Invent 2025: Vogels e o renascimento do desenvolvedor"><meta property="og:description" content="Minha leitura do keynote de encerramento: agentes elevam o valor de curiosidade, pensamento sistêmico e ownership."><meta property="og:image" content="https://talessandro.github.io/img/reinvent25-vogels-renaissance.svg">
+<style>body{margin:0;background:#fff;color:#222;font-family:Georgia,serif;line-height:1.75;font-size:19px}
+main{max-width:680px;margin:0 auto;padding:48px 22px 72px}
+.top{display:flex;justify-content:space-between;font-family:-apple-system,sans-serif;font-size:14px;color:#666;border-bottom:1px solid #e6e6e6;padding-bottom:14px;margin-bottom:36px}
+.top a{color:#222;text-decoration:none}
+h1{font-family:-apple-system,sans-serif;font-weight:650;font-size:40px;line-height:1.15;letter-spacing:-.02em}
+h2{font-family:-apple-system,sans-serif;font-weight:650;font-size:24px;margin:40px 0 12px}
+p{margin:0 0 20px;text-align:justify;text-justify:inter-word}li{text-align:justify}img{width:100%;border-radius:6px;margin:8px 0 28px}
+table{width:100%;border-collapse:collapse;font-family:-apple-system,sans-serif;font-size:15px;margin:20px 0}
+th,td{border-bottom:1px solid #e6e6e6;padding:10px;text-align:left}th{font-weight:650}
+blockquote{border-left:3px solid #222;margin:28px 0;padding:2px 0 2px 18px}
+hr{border:0;border-top:1px solid #e6e6e6;margin:36px 0}
+code{background:#f5f5f5;padding:2px 6px;border-radius:4px;font-size:16px}
+footer{border-top:1px solid #e6e6e6;margin-top:48px;padding-top:20px;font-family:-apple-system,sans-serif;font-size:14px;color:#666}</style></head><body><main>
+<div class="top"><a href="index.html">← Artigos</a><span><a href="../../artigos/reinvent25-vogels-renaissance.html">EN</a> · <strong>PT-BR</strong></span></div>
+<p><strong>AWS re:Invent</strong></p>
+<h1>Notas re:Invent 2025: Vogels e o renascimento do desenvolvedor</h1>
+<p><em>Minha leitura do keynote de encerramento: agentes elevam o valor de curiosidade, pensamento sistêmico e ownership.</em></p>
+<p><strong>Thiago Alessandro · <time datetime="2026-05-22">22 mai 2026</time> · 4 min de leitura</strong></p>
+<p><img src="../../img/reinvent25-vogels-renaissance.svg" alt="Cover"></p>
+<blockquote><strong>TL;DR — Pyramid Principle</strong><br><strong>Conclusão:</strong> Minha interpretação do tema renascimento de Vogels: quando agentes escrevem mais do código, o valor do desenvolvedor sobe — para curiosidade, pensamento sistêmico, comunicação precisa e ownership do resultado.<br><strong>Por quê:</strong> 1) o keynote enquadra este momento como um renascimento, com ferramentas novas mudando o que um construtor consegue fazer; 2) as cinco qualidades parecem uma descrição de cargo para a era dos agentes; 3) na prática, trabalhar assim entregou throughput +80%+ e incidentes ~-95%.</blockquote>
+<hr>
+<h2>Assista à sessão</h2>
+<p><strong>AWS re:Invent 2025 - Keynote with Dr. Werner Vogels</strong><br>AWS re:Invent 2025 · Keynote de encerramento<br><a href="https://www.youtube.com/watch?v=3Y1G9najGiI" target="_blank" rel="noopener">https://www.youtube.com/watch?v=3Y1G9najGiI</a></p>
+<p>O que o vídeo mostra:</p>
+<ul><li>Um keynote de encerramento construído ao redor do desenvolvedor renascentista, não de um lançamento.</li><li>Cinco qualidades: curiosidade, pensamento sistêmico, comunicação, ownership e amplitude polímata.</li><li>Ferramentas evoluem por décadas; julgamento e responsabilidade ficam com o construtor.</li></ul>
+<hr>
+<h2>O erro comum</h2>
+<p>O erro comum é ouvir renascimento como permissão para improvisar.</p><p>O erro oposto é a nostalgia defensiva — tratar agentes como ameaça ao ofício e recusar os instrumentos novos.</p>
+<p><img src="../../diagramas-visuais/reinvent25-vogels-renaissance-01-pt.svg" alt="Para onde o valor se move"></p>
+<hr>
+<h2>Como aplicar</h2>
+<p>Traduza as cinco qualidades em hábitos de time.</p><p>Ownership: quem faz merge é dono do resultado, escrito por agente ou não.</p>
+<table><thead><tr><th>Qualidade</th><th>Mecanismo</th><th>Evidência</th></tr></thead><tbody><tr><td>Curiosidade</td><td>experimentos semanais com agentes</td><td>aprendizados escritos</td></tr><tr><td>Pensamento sistêmico</td><td>revisão de desenho com modos de falha</td><td>riscos nomeados antes do código</td></tr><tr><td>Comunicação</td><td>specs com critérios de aceite</td><td>agentes executam, humanos revisam</td></tr><tr><td>Ownership</td><td>merge significa ser dono</td><td>incidentes têm dono nomeado</td></tr><tr><td>Polímata</td><td>rotação entre áreas</td><td>revisões além do conforto</td></tr></tbody></table>
+<p><img src="../../diagramas-visuais/reinvent25-vogels-renaissance-02-pt.svg" alt="Qualidades precisam de mecanismos"></p>
+<hr>
+<h2>Situações práticas</h2>
+<p><strong>Situação 1 — a mudança errada fluente.</strong> Um agente completa uma tarefa lindamente e altera, em silêncio, uma regra que ninguém pediu.</p><p><strong>Situação 2 — a spec vaga.</strong> Um ticket diz melhore a performance.</p><p><strong>Situação 3 — ownership depois do merge.</strong> Um incidente começa em código escrito por agente.</p><hr>
+<h2>O que entregou</h2>
+<p><img src="../../diagramas-visuais/reinvent25-vogels-renaissance-03-pt.svg" alt="O que entregou"></p>
+<p><strong>+80%+ throughput · ~-95% incidentes</strong></p>
+<p>Rodar a entrega como delegação com fronteira — agentes rascunhando, humanos especificando, revisando e sendo donos — entregou throughput +80%+ e incidentes ~-95%, com entregas semanais.</p>
+<hr>
+<h2>Trade-offs, sem romantizar</h2>
+<table><thead><tr><th>Mais velocidade de agente</th><th>Mais julgamento humano</th></tr></thead><tbody><tr><td>rascunhos chegam em paralelo</td><td>specs e revisões tomam tempo real</td></tr><tr><td>explorar fica barato</td><td>decidir vira o gargalo</td></tr><tr><td>risco: mudanças erradas fluentes</td><td>risco: fila de revisão cresce</td></tr><tr><td>precisa de guardrails e evals</td><td>precisa de capacidade de revisão diária</td></tr></tbody></table>
+<p>Minha divisão: agentes exploram e rascunham em velocidade de máquina; humanos investem o tempo economizado em specs, pensamento sistêmico e revisão.</p>
+<hr>
+<h2>Antes de começar</h2>
+<ul><li>☐ Agentes rascunham enquanto humanos são donos de spec, revisão e merge?</li><li>☐ As specs são precisas o bastante para executar e para julgar?</li><li>☐ Revisões de desenho nomeiam modos de falha e loops de feedback?</li><li>☐ Existe hábito semanal de experimento, com aprendizados escritos?</li><li>☐ Quem faz merge é dono do incidente, sem exceções?</li></ul>
+<hr>
+<h2>A regra que eu mantenho</h2>
+<blockquote>Agentes escrevem mais. Desenvolvedores precisam entender mais.<br>Você fez merge, você é dono — quem quer que tenha digitado.</blockquote>
+<hr>
+<h2>Runbook: aplique no seu time</h2>
+<p><strong>Pré-requisitos</strong></p>
+<ul><li>Um time disposto a delegar tarefas com fronteira a agentes</li><li>Testes e evals que julgam a saída do agente antes dos humanos</li><li>Hábito de revisão com donos nomeados e decisões no mesmo dia</li></ul>
+<p><strong>Passos</strong></p>
+<ol><li><strong>Delegue uma fatia:</strong> pequena, recorrente, com spec escrita.</li><li><strong>Revise pensando em sistemas:</strong> intenção, casos de borda, efeitos de segunda ordem.</li><li><strong>Seja dono do merge:</strong> humano nomeado, observável, reversível.</li><li><strong>Experimente toda semana:</strong> um uso novo de agente, aprendizado escrito.</li><li><strong>Rode a amplitude:</strong> pessoas revisam fora da zona de conforto.</li></ol>
+<p><strong>Verifique se funciona</strong></p>
+<ul><li>Throughput sobe enquanto incidentes caem ou seguram</li><li>A revisão pega erros de intenção, não só de estilo</li><li>Experimentos produzem mecanismos, não só demos</li></ul>
+<p><strong>Se der errado — rollback</strong></p>
+<ul><li>Pause a delegação no tipo de tarefa que falha; mantenha entrega humana.</li><li>Reverta merges errados; converta falhas em testes e specs.</li><li>Encolha o escopo do agente até a evidência de revisão voltar.</li></ul>
+<hr>
+<h2>Conceitos</h2>
+<p><strong>Desenvolvedor renascentista.</strong> O enquadramento de Vogels: curiosidade, pensamento sistêmico, comunicação, ownership e amplitude polímata na era dos agentes.</p><p><strong>Pensamento sistêmico.</strong> Enxergar loops de feedback e efeitos de segunda ordem, na tradição de Donella Meadows.</p><p><strong>Desenvolvimento guiado por spec.</strong> Especificações precisas como interface entre intenção humana e execução do agente.</p><p><strong>Ownership.</strong> O construtor que faz merge carrega o resultado, não importa quem ou o que digitou o código.</p><hr>
+<h2>Lições aprendidas</h2>
+<p><strong>Boas práticas</strong></p>
+<ul><li>Invista o tempo de digitação economizado em specs e revisão.</li><li>Transforme cada qualidade num mecanismo com cadência.</li><li>Meça throughput e incidentes juntos, em %.</li></ul>
+<p><strong>Erros comuns</strong></p>
+<ul><li>Ler renascimento como permissão para pular entendimento.</li><li>Recusar instrumentos novos por nostalgia.</li><li>Culpar o agente por um merge que um humano aprovou.</li></ul>
+<hr>
+<h2>Referências</h2>
+<ul><li><a href="https://www.youtube.com/watch?v=3Y1G9najGiI">Vídeo: AWS re:Invent 2025 - Keynote with Dr. Werner Vogels</a></li><li><a href="https://builder.aws.com/content/36VnnM7Ix5zBEOEHaNknawbmAzM/the-rise-of-the-renaissance-developer-key-insights-from-dr-werner-vogels-reinvent-keynote">AWS Builder Center — The Rise of the Renaissance Developer</a></li><li><a href="https://siliconangle.com/2025/12/05/amazon-cto-werner-vogels-foresees-rise-renaissance-developer-final-keynote-aws-reinvent/">SiliconANGLE — Vogels e o desenvolvedor renascentista</a></li><li><a href="https://dora.dev/">DORA — pesquisa e métricas</a></li></ul>
+<p><em>Referências do tema — a experiência e as conclusões são minhas.</em></p>
+<footer>Thiago Alessandro · thiago.alessandro@gmail.com · <a href="https://calendar.app.google/2dbU6kWQRWoRL78C8" target="_blank" rel="noopener">Agendar papo</a></footer>
+</main></body></html>

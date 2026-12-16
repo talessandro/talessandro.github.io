@@ -1,0 +1,79 @@
+<!DOCTYPE html><html lang="en"><head><meta charset="utf-8"><meta http-equiv="Cache-Control" content="no-cache, no-store, must-revalidate"><meta name="viewport" content="width=device-width, initial-scale=1">
+<title>re:Invent 2025 notes: Vogels and the developer renaissance — Thiago Alessandro</title>
+<meta name="description" content="My reading of the closing keynote: agents raise the value of curiosity, systems thinking and ownership.">
+<meta property="og:type" content="article"><meta property="article:published_time" content="2026-05-22"><meta property="og:title" content="re:Invent 2025 notes: Vogels and the developer renaissance"><meta property="og:description" content="My reading of the closing keynote: agents raise the value of curiosity, systems thinking and ownership."><meta property="og:image" content="https://talessandro.github.io/img/reinvent25-vogels-renaissance.svg">
+<style>body{margin:0;background:#fff;color:#222;font-family:Georgia,serif;line-height:1.75;font-size:19px}
+main{max-width:680px;margin:0 auto;padding:48px 22px 72px}
+.top{display:flex;justify-content:space-between;font-family:-apple-system,sans-serif;font-size:14px;color:#666;border-bottom:1px solid #e6e6e6;padding-bottom:14px;margin-bottom:36px}
+.top a{color:#222;text-decoration:none}
+h1{font-family:-apple-system,sans-serif;font-weight:650;font-size:40px;line-height:1.15;letter-spacing:-.02em}
+h2{font-family:-apple-system,sans-serif;font-weight:650;font-size:24px;margin:40px 0 12px}
+p{margin:0 0 20px;text-align:justify;text-justify:inter-word}li{text-align:justify}img{width:100%;border-radius:6px;margin:8px 0 28px}
+table{width:100%;border-collapse:collapse;font-family:-apple-system,sans-serif;font-size:15px;margin:20px 0}
+th,td{border-bottom:1px solid #e6e6e6;padding:10px;text-align:left}th{font-weight:650}
+blockquote{border-left:3px solid #222;margin:28px 0;padding:2px 0 2px 18px}
+hr{border:0;border-top:1px solid #e6e6e6;margin:36px 0}
+code{background:#f5f5f5;padding:2px 6px;border-radius:4px;font-size:16px}
+footer{border-top:1px solid #e6e6e6;margin-top:48px;padding-top:20px;font-family:-apple-system,sans-serif;font-size:14px;color:#666}</style></head><body><main>
+<div class="top"><a href="index.html">← Articles</a><span><strong>EN</strong> · <a href="../pt/artigos/reinvent25-vogels-renaissance.html">PT-BR</a></span></div>
+<p><strong>AWS re:Invent</strong></p>
+<h1>re:Invent 2025 notes: Vogels and the developer renaissance</h1>
+<p><em>My reading of the closing keynote: agents raise the value of curiosity, systems thinking and ownership.</em></p>
+<p><strong>Thiago Alessandro · <time datetime="2026-05-22">May 22, 2026</time> · 4 min read</strong></p>
+<p><img src="../img/reinvent25-vogels-renaissance.svg" alt="Cover"></p>
+<blockquote><strong>TL;DR — Pyramid Principle</strong><br><strong>Conclusion:</strong> My interpretation of Vogels&#x27; renaissance theme: when agents write more of the code, the developer&#x27;s value moves up — to curiosity, systems thinking, precise communication and owning the outcome.<br><strong>Why:</strong> 1) the keynote frames this moment as a renaissance, with new tools changing what one builder can do; 2) its five qualities read like a job description for the agent era; 3) in practice, working that way delivered throughput +80%+ and incidents ~-95%.</blockquote>
+<hr>
+<h2>Watch the session</h2>
+<p><strong>AWS re:Invent 2025 - Keynote with Dr. Werner Vogels</strong><br>AWS re:Invent 2025 · Closing keynote<br><a href="https://www.youtube.com/watch?v=3Y1G9najGiI" target="_blank" rel="noopener">https://www.youtube.com/watch?v=3Y1G9najGiI</a></p>
+<p>What the video shows:</p>
+<ul><li>A closing keynote built around the renaissance developer, not a product launch.</li><li>Five qualities: curiosity, systems thinking, communication, ownership and polymath breadth.</li><li>Tools evolve across decades; judgment and responsibility stay with the builder.</li></ul>
+<hr>
+<h2>The common mistake</h2>
+<p>The common mistake is hearing renaissance as permission to vibe.</p><p>The opposite mistake is defensive nostalgia — treating agents as a threat to craft and refusing the new instruments.</p>
+<p><img src="../diagramas-visuais/reinvent25-vogels-renaissance-01.svg" alt="Where value moves"></p>
+<hr>
+<h2>How to apply it</h2>
+<p>Translate the five qualities into team habits.</p><p>Ownership: whoever merges owns the outcome, agent-written or not.</p>
+<table><thead><tr><th>Quality</th><th>Mechanism</th><th>Evidence</th></tr></thead><tbody><tr><td>Curiosity</td><td>weekly agent experiments</td><td>learnings written down</td></tr><tr><td>Systems thinking</td><td>design review with failure modes</td><td>risks named before code</td></tr><tr><td>Communication</td><td>specs with acceptance criteria</td><td>agents execute, humans review</td></tr><tr><td>Ownership</td><td>merge means own the outcome</td><td>incidents have a named owner</td></tr><tr><td>Polymath</td><td>rotation across areas</td><td>reviews beyond comfort zone</td></tr></tbody></table>
+<p><img src="../diagramas-visuais/reinvent25-vogels-renaissance-02.svg" alt="Qualities need mechanisms"></p>
+<hr>
+<h2>Practical situations</h2>
+<p><strong>Situation 1 — the fluent wrong change.</strong> An agent completes a task beautifully and quietly alters a rule nobody asked for.</p><p><strong>Situation 2 — the vague spec.</strong> A ticket says improve performance.</p><p><strong>Situation 3 — ownership after merge.</strong> An incident starts in agent-written code.</p><hr>
+<h2>What it delivered</h2>
+<p><img src="../diagramas-visuais/reinvent25-vogels-renaissance-03.svg" alt="What it delivered"></p>
+<p><strong>+80%+ throughput · ~-95% incidents</strong></p>
+<p>Running delivery as bounded delegation — agents drafting, humans specifying, reviewing and owning — delivered throughput +80%+ and incidents ~-95%, with weekly deliveries.</p>
+<hr>
+<h2>Trade-offs, honestly</h2>
+<table><thead><tr><th>More agent speed</th><th>More human judgment</th></tr></thead><tbody><tr><td>drafts arrive in parallel</td><td>specs and reviews take real time</td></tr><tr><td>exploration gets cheap</td><td>deciding becomes the bottleneck</td></tr><tr><td>risk: fluent wrong changes</td><td>risk: review queue grows</td></tr><tr><td>needs guardrails and evals</td><td>needs reviewer capacity daily</td></tr></tbody></table>
+<p>My split: agents explore and draft at machine speed; humans invest the saved time in specs, systems thinking and review.</p>
+<hr>
+<h2>Before you start</h2>
+<ul><li>☐ Do agents draft while humans own spec, review and merge?</li><li>☐ Are specs precise enough to execute and to judge?</li><li>☐ Do design reviews name failure modes and feedback loops?</li><li>☐ Is there a weekly experiment habit, with learnings written?</li><li>☐ Does whoever merges own the incident, without exceptions?</li></ul>
+<hr>
+<h2>The rule I keep</h2>
+<blockquote>Agents write more. Developers must understand more.<br>You merge it, you own it — whoever typed it.</blockquote>
+<hr>
+<h2>Runbook: apply this in your team</h2>
+<p><strong>Prerequisites</strong></p>
+<ul><li>A team willing to delegate bounded tasks to agents</li><li>Tests and evals that judge agent output before humans</li><li>A review habit with named owners and same-day decisions</li></ul>
+<p><strong>Steps</strong></p>
+<ol><li><strong>Delegate one slice:</strong> small, recurring, with a written spec.</li><li><strong>Review for systems:</strong> intent, edge cases, second-order effects.</li><li><strong>Own the merge:</strong> named human, observable, reversible.</li><li><strong>Experiment weekly:</strong> one new agent use, learning written down.</li><li><strong>Rotate breadth:</strong> people review outside their comfort zone.</li></ol>
+<p><strong>Verify it works</strong></p>
+<ul><li>Throughput rises while incidents fall or hold</li><li>Review catches intent errors, not just style</li><li>Experiments produce mechanisms, not just demos</li></ul>
+<p><strong>If it goes wrong — rollback</strong></p>
+<ul><li>Pause delegation for the failing task type; keep human delivery.</li><li>Revert wrong merges; convert failures into tests and specs.</li><li>Shrink agent scope until review evidence recovers.</li></ul>
+<hr>
+<h2>Concepts</h2>
+<p><strong>Renaissance developer.</strong> Vogels&#x27; framing: curiosity, systems thinking, communication, ownership and polymath breadth in the agent era.</p><p><strong>Systems thinking.</strong> Seeing feedback loops and second-order effects, in the tradition of Donella Meadows.</p><p><strong>Spec-driven development.</strong> Precise specifications as the interface between human intent and agent execution.</p><p><strong>Ownership.</strong> The builder who merges carries the outcome, regardless of who or what typed the code.</p><hr>
+<h2>Lessons learned</h2>
+<p><strong>Good practices</strong></p>
+<ul><li>Invest saved typing time in specs and review.</li><li>Make each quality a mechanism with a cadence.</li><li>Measure throughput and incidents together, in %.</li></ul>
+<p><strong>Common errors</strong></p>
+<ul><li>Reading renaissance as permission to skip understanding.</li><li>Refusing new instruments out of nostalgia.</li><li>Blaming the agent for a merge a human approved.</li></ul>
+<hr>
+<h2>References</h2>
+<ul><li><a href="https://www.youtube.com/watch?v=3Y1G9najGiI">Video: AWS re:Invent 2025 - Keynote with Dr. Werner Vogels</a></li><li><a href="https://builder.aws.com/content/36VnnM7Ix5zBEOEHaNknawbmAzM/the-rise-of-the-renaissance-developer-key-insights-from-dr-werner-vogels-reinvent-keynote">AWS Builder Center — The Rise of the Renaissance Developer</a></li><li><a href="https://siliconangle.com/2025/12/05/amazon-cto-werner-vogels-foresees-rise-renaissance-developer-final-keynote-aws-reinvent/">SiliconANGLE — Vogels and the renaissance developer</a></li><li><a href="https://dora.dev/">DORA — research and metrics</a></li></ul>
+<p><em>Topic references — the experience and conclusions are mine.</em></p>
+<footer>Thiago Alessandro · thiago.alessandro@gmail.com · <a href="https://calendar.app.google/2dbU6kWQRWoRL78C8" target="_blank" rel="noopener">Schedule a chat</a></footer>
+</main></body></html>

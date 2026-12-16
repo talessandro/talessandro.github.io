@@ -1,0 +1,105 @@
+<!DOCTYPE html><html lang="en"><head><meta charset="utf-8"><meta http-equiv="Cache-Control" content="no-cache, no-store, must-revalidate"><meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Outbox and idempotency: the pair that saves billing — Thiago Alessandro</title>
+<meta name="description" content="Transactional outbox plus idempotency keys lifted automatic billing from ~45% to ~85% and cut incidents ~-95%.">
+<meta property="og:type" content="article"><meta property="article:published_time" content="2026-03-10"><meta property="og:title" content="Outbox and idempotency: the pair that saves billing"><meta property="og:image" content="https://talessandro.github.io/img/outbox-idempotencia.svg">
+<style>body{margin:0;background:#fff;color:#222;font-family:Georgia,serif;line-height:1.75;font-size:19px}
+main{max-width:680px;margin:0 auto;padding:48px 22px 72px}
+.top{display:flex;justify-content:space-between;font-family:-apple-system,sans-serif;font-size:14px;color:#666;border-bottom:1px solid #e6e6e6;padding-bottom:14px;margin-bottom:36px}
+.top a{color:#222;text-decoration:none}
+h1{font-family:-apple-system,sans-serif;font-weight:650;font-size:40px;line-height:1.15;letter-spacing:-.02em}
+h2{font-family:-apple-system,sans-serif;font-weight:650;font-size:24px;margin:40px 0 12px}
+p{margin:0 0 20px;text-align:justify;text-justify:inter-word}li{text-align:justify}img{width:100%;border-radius:6px;margin:8px 0 28px}
+table{width:100%;border-collapse:collapse;font-family:-apple-system,sans-serif;font-size:15px;margin:20px 0}
+th,td{border-bottom:1px solid #e6e6e6;padding:10px;text-align:left}th{font-weight:650}
+blockquote{border-left:3px solid #222;margin:28px 0;padding:2px 0 2px 18px}
+hr{border:0;border-top:1px solid #e6e6e6;margin:36px 0}
+code{background:#f5f5f5;padding:2px 6px;border-radius:4px;font-size:16px}
+footer{border-top:1px solid #e6e6e6;margin-top:48px;padding-top:20px;font-family:-apple-system,sans-serif;font-size:14px;color:#666}</style></head><body><main>
+<div class="top"><a href="index.html">← Articles</a><span><strong>EN</strong> · <a href="../pt/artigos/outbox-idempotencia.html">PT-BR</a></span></div>
+<h1>Outbox and idempotency: the pair that saves billing</h1>
+<p><em>One transaction, an idempotency key, and retries that never charge twice.</em></p>
+<p><strong>Thiago Alessandro · <time datetime="2026-03-10">Mar 10, 2026</time> · 4 min read</strong></p>
+<p><img src="../img/outbox-idempotencia.svg" alt="Cover"></p>
+
+<blockquote><strong>TL;DR — Pyramid Principle</strong><br><strong>Conclusion:</strong> pair the transactional outbox with idempotency keys — together they make billing retries safe instead of scary<br><strong>Why:</strong> 1) writing to the database and the broker separately will eventually disagree; 2) the outbox makes “saved and published” one atomic decision; 3) the idempotency key makes every retry prove it is not a second charge.</blockquote>
+<hr>
+<p>Billing failed in the two worst ways.</p>
+<p>Sometimes the charge existed and the event never left. Sometimes the event left twice and the customer was charged twice. Both came from the same root: two writes pretending to be one.</p>
+
+<hr>
+<h2>The common mistake</h2>
+<p>The common mistake is the dual write: save to the database, then publish to the broker, and hope nothing dies in between. Something always dies in between — a deploy, a timeout, a network blip at the worst moment.</p>
+<p>The second mistake is treating retry as the enemy. Teams disable retries to avoid duplicates, and then every transient failure becomes manual work. Retries are not the problem; unsafe retries are.</p>
+
+<p><img src="../diagramas-visuais/outbox-idempotencia-01.svg" alt="Transaction, outbox, relay, idempotent consumer"></p>
+<p>The fix is a pair, and it only works as a pair. The outbox guarantees the event exists if the business change exists. The idempotency key guarantees processing it twice charges once.</p>
+
+<hr>
+<h2>How it works in practice</h2>
+<p>In one database transaction, we saved the billing change and an outbox row describing the event. A relay read unpublished rows and published them, marking each as sent. Delivery became at-least-once by design — which is exactly why every consumer and every charge carried an idempotency key, checked before any money moved.</p>
+
+<table><thead><tr><th>Piece</th><th>Guarantee</th><th>Failure it removes</th></tr></thead><tbody><tr><td>Transaction + outbox</td><td>change and event commit together</td><td>saved but never published</td></tr><tr><td>Relay</td><td>publishes until acknowledged</td><td>event lost on deploy or crash</td></tr><tr><td>Idempotency key</td><td>same key, same result</td><td>retry charging twice</td></tr><tr><td>Consumer record</td><td>processed ids stored atomically</td><td>duplicate side effects</td></tr></tbody></table>
+
+<p>With both halves in place, automation stopped being brave. The system could retry aggressively, because the worst case of a retry was a polite no-op.</p>
+
+<p><img src="../diagramas-visuais/outbox-idempotencia-02.svg" alt="Dual write before, outbox after"></p>
+<hr>
+<h2>Practical situations</h2>
+<p><strong>Situation 1 — the deploy in the middle.</strong> A deploy landed between saving a charge and publishing its event. Before, that meant a silent inconsistency found by a customer. With the outbox, the relay simply published the pending row after the restart. Nobody noticed, which is the point.</p>
+<p><strong>Situation 2 — the retry storm.</strong> A downstream timeout triggered retries across the billing flow. Every attempt carried the same idempotency key, so the first success won and the rest returned the original result. No double charge, no manual reconciliation.</p>
+<p><strong>Situation 3 — the manual queue that shrank.</strong> Cases that used to wait for a human “just in case” started flowing automatically, because “just in case” now had a technical answer. The manual queue kept only genuinely ambiguous cases.</p>
+<hr>
+<h2>What it delivered</h2>
+<p><img src="../diagramas-visuais/outbox-idempotencia-03.svg" alt="Checklist and results"></p>
+<p><strong>~45% → ~85%</strong> automatic billing · <strong>~-95%</strong> incidents</p>
+<p>Automatic billing rose because safety stopped depending on nothing failing. Incidents collapsed because the two classic failure modes — lost event, duplicated charge — were designed out, not monitored for.</p>
+
+<hr>
+<h2>Trade-offs, honestly</h2>
+<table><thead><tr><th>Dual write + careful retries</th><th>Outbox + idempotency</th></tr></thead><tbody><tr><td>two writes, hope between them</td><td>one transaction, relay after</td></tr><tr><td>retry is a risk to manage</td><td>retry is a tool to use</td></tr><tr><td>reconciliation finds the damage</td><td>keys prevent the damage</td></tr></tbody></table>
+
+<p>The cost is a table, a relay and key discipline in every consumer. There is also a small publication delay. In billing, a second of delay is cheap; a duplicated charge is not.</p>
+
+<hr>
+<h2>Before you copy this</h2>
+<ul><li>☐ Is the outbox row written in the same transaction?</li><li>☐ Does every charge carry an idempotency key?</li><li>☐ Is the key checked before money moves?</li><li>☐ Can the relay republish safely after a crash?</li><li>☐ Is a duplicate delivery covered by a test?</li></ul>
+
+<hr>
+<h2>The rule I keep</h2>
+<blockquote>Commit the fact and the event together.<br>Make every retry prove it is not a second charge.</blockquote>
+<hr>
+<h2>Runbook: apply this in your team</h2>
+<p><strong>Prerequisites</strong></p>
+<ul><li>A relational database with transactions</li><li>A broker with at-least-once delivery</li><li>Agreement that consumers store processed keys</li></ul>
+
+<p><strong>Steps</strong></p>
+<ol><li><strong>Add the outbox table:</strong> event payload, aggregate id, published flag, created in the business transaction.</li><li><strong>Build the relay:</strong> poll or stream unpublished rows, publish, mark sent; safe to restart anytime.</li><li><strong>Key every charge:</strong> client-generated idempotency key, unique constraint in the database.</li><li><strong>Check before effect:</strong> consumer looks up the key before moving money; repeats return the stored result.</li><li><strong>Test the duplicates:</strong> deliver twice in CI and assert one charge.</li></ol>
+
+<p><strong>Verify it works</strong></p>
+<ul><li>Killing the relay mid-publish loses no event</li><li>The same key submitted twice creates one charge</li><li>Automatic billing share rises in % without incident growth</li></ul>
+
+<p><strong>If it goes wrong — rollback</strong></p>
+<ul><li>Stop the relay; outbox rows wait safely in the database</li><li>Keep idempotency checks on even if the relay is paused</li><li>Republish pending rows once the consumer is healthy again</li></ul>
+
+<hr>
+<h2>Concepts</h2>
+<p><strong>Transactional outbox.</strong> Instead of publishing directly, the service writes the event to an outbox table in the same local transaction as the business change; a relay publishes it afterwards. This removes the dual-write inconsistency at the root. <a href="https://microservices.io/patterns/data/transactional-outbox.html">Chris Richardson — microservices.io, Transactional Outbox</a>.</p>
+<p><strong>Idempotent consumer / idempotency key.</strong> Processing the same request more than once has the same effect as once, enforced by a unique key checked before the effect. It is what makes aggressive retries safe in money flows. <a href="https://microservices.io/patterns/communication-style/idempotent-consumer.html">Chris Richardson — microservices.io, Idempotent Consumer</a>.</p>
+<p><strong>At-least-once delivery.</strong> Brokers typically guarantee delivery at least once, not exactly once. Designing for duplicates — instead of promising they will not happen — is the mature position. <a href="https://www.enterpriseintegrationpatterns.com/">Gregor Hohpe & Bobby Woolf — Enterprise Integration Patterns</a>.</p>
+<p><strong>Saga and local transactions.</strong> In distributed systems each service commits locally and coordinates through events. The outbox is the reliable bridge between a local commit and the wider flow. <a href="https://samnewman.io/books/building_microservices_2nd_edition/">Sam Newman — Building Microservices</a>.</p>
+<hr>
+<h2>Lessons learned</h2>
+<p><strong>Good practices</strong></p>
+<ul><li>Write the outbox row inside the business transaction, always</li><li>Put a unique constraint on the idempotency key in the database</li><li>Return the original result on a repeated key, not an error</li><li>Alert on outbox age, not only on publish failures</li></ul>
+
+<p><strong>Common mistakes when applying it</strong></p>
+<ul><li>Publishing to the broker inside the request and hoping</li><li>Generating a new key on every retry attempt</li><li>Checking the key after the charge instead of before</li><li>Cleaning the outbox so aggressively that audit becomes impossible</li></ul>
+
+<hr>
+<h2>References</h2>
+<ul><li><a href="https://microservices.io/patterns/data/transactional-outbox.html">Chris Richardson — Transactional Outbox, microservices.io</a></li><li><a href="https://microservices.io/patterns/communication-style/idempotent-consumer.html">Chris Richardson — Idempotent Consumer, microservices.io</a></li><li><a href="https://samnewman.io/books/building_microservices_2nd_edition/">Sam Newman — Building Microservices</a></li><li><a href="https://www.enterpriseintegrationpatterns.com/">Gregor Hohpe — Enterprise Integration Patterns</a></li></ul>
+
+<p><em>Topic references — the experience and conclusions are mine.</em></p>
+
+<footer>Thiago Alessandro · thiago.alessandro@gmail.com · <a href="https://calendar.app.google/2dbU6kWQRWoRL78C8" target="_blank" rel="noopener">Schedule a chat</a></footer>
+</main></body></html>

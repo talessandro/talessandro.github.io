@@ -1,0 +1,105 @@
+<!DOCTYPE html><html lang="pt-BR"><head><meta charset="utf-8"><meta http-equiv="Cache-Control" content="no-cache, no-store, must-revalidate"><meta name="viewport" content="width=device-width, initial-scale=1">
+<title>DDD e Clean sem cerimônia — Thiago Alessandro</title>
+<meta name="description" content="Aplicar DDD e Clean só onde pagam alcançou ~90% de aderência a padrões nos serviços novos.">
+<meta property="og:type" content="article"><meta property="article:published_time" content="2026-03-31"><meta property="og:title" content="DDD e Clean sem cerimônia"><meta property="og:image" content="https://talessandro.github.io/img/ddd-clean-sem-cerimonia.svg">
+<style>body{margin:0;background:#fff;color:#222;font-family:Georgia,serif;line-height:1.75;font-size:19px}
+main{max-width:680px;margin:0 auto;padding:48px 22px 72px}
+.top{display:flex;justify-content:space-between;font-family:-apple-system,sans-serif;font-size:14px;color:#666;border-bottom:1px solid #e6e6e6;padding-bottom:14px;margin-bottom:36px}
+.top a{color:#222;text-decoration:none}
+h1{font-family:-apple-system,sans-serif;font-weight:650;font-size:40px;line-height:1.15;letter-spacing:-.02em}
+h2{font-family:-apple-system,sans-serif;font-weight:650;font-size:24px;margin:40px 0 12px}
+p{margin:0 0 20px;text-align:justify;text-justify:inter-word}li{text-align:justify}img{width:100%;border-radius:6px;margin:8px 0 28px}
+table{width:100%;border-collapse:collapse;font-family:-apple-system,sans-serif;font-size:15px;margin:20px 0}
+th,td{border-bottom:1px solid #e6e6e6;padding:10px;text-align:left}th{font-weight:650}
+blockquote{border-left:3px solid #222;margin:28px 0;padding:2px 0 2px 18px}
+hr{border:0;border-top:1px solid #e6e6e6;margin:36px 0}
+code{background:#f5f5f5;padding:2px 6px;border-radius:4px;font-size:16px}
+footer{border-top:1px solid #e6e6e6;margin-top:48px;padding-top:20px;font-family:-apple-system,sans-serif;font-size:14px;color:#666}</style></head><body><main>
+<div class="top"><a href="index.html">← Artigos</a><span><a href="../../artigos/ddd-clean-sem-cerimonia.html">EN</a> · <strong>PT-BR</strong></span></div>
+<h1>DDD e Clean sem cerimônia</h1>
+<p><em>Linguagem ubíqua e fronteiras onde elas pagam — não em CRUD.</em></p>
+<p><strong>Thiago Alessandro · <time datetime="2026-03-31">31 de mar de 2026</time> · 4 min de leitura</strong></p>
+<p><img src="../../img/ddd-clean-sem-cerimonia.svg" alt="Capa"></p>
+
+<blockquote><strong>TL;DR — Princípio da Pirâmide</strong><br><strong>Conclusão:</strong> use DDD e Clean onde as regras de negócio são ricas, e mantenha o CRUD simples — fronteira tem que pagar aluguel<br><strong>Por quê:</strong> 1) linguagem ubíqua elimina bugs de tradução entre negócio e código; 2) fronteiras protegem as regras centrais que mais mudam e mais importam; 3) cerimônia em CRUD ensina o time a ignorar os padrões em tudo.</blockquote>
+<hr>
+<p>Todo serviço novo tinha as mesmas pastas.</p>
+<p>Entidades, casos de uso, adaptadores, portas — até para um serviço que listava registros e salvava de volta. A arquitetura era impecável. Mudar qualquer coisa exigia um tour por cinco camadas.</p>
+
+<hr>
+<h2>O erro comum</h2>
+<p>O erro comum é aplicar o template completo em tudo, como se consistência significasse estrutura idêntica. Um serviço CRUD vestido de modelo de domínio não é clean; é um imposto sobre cada mudança, pago para sempre.</p>
+<p>O erro oposto é nenhum modelo: regras de negócio espalhadas por controllers e queries, cada tela inventando o próprio significado para a mesma palavra.</p>
+
+<p><img src="../../diagramas-visuais/ddd-clean-sem-cerimonia-01-pt.svg" alt="Linguagem, domínio, portas, CRUD simples"></p>
+<p>Mantivemos as partes que pagam: uma linguagem comum com o negócio, fronteiras em volta de regras reais, dependências apontando para dentro no núcleo. E permitimos explicitamente que serviços simples continuassem simples.</p>
+
+<hr>
+<h2>Como funciona na prática</h2>
+<p>O teste era econômico. Se uma regra tinha exceções, estados e discussões com o negócio, ela merecia um modelo, uma fronteira e testes em volta do domínio. Se era criar-ler-atualizar-apagar com validação, merecia um serviço direto — bem nomeado, bem testado, sem camadas falsas.</p>
+
+<table><thead><tr><th>Situação</th><th>Tratamento</th><th>Por quê</th></tr></thead><tbody><tr><td>Regras ricas, muitos estados</td><td>modelo DDD + fronteiras Clean</td><td>mudança frequente e arriscada</td></tr><tr><td>Borda cheia de integração</td><td>portas e adaptadores</td><td>fornecedores mudam, regras não deveriam</td></tr><tr><td>CRUD puro</td><td>serviço simples, nomes honestos</td><td>camadas só atrasariam a mudança</td></tr><tr><td>Vocabulário comum</td><td>linguagem ubíqua em tudo</td><td>palavras são baratas, bugs de tradução não</td></tr></tbody></table>
+
+<p>A aderência subiu quando o padrão virou um guia de decisão em vez de um template de pastas. Os times conseguiam defender um desenho simples e um modelado com o mesmo vocabulário.</p>
+
+<p><img src="../../diagramas-visuais/ddd-clean-sem-cerimonia-02-pt.svg" alt="Camadas em tudo antes, núcleo modelado depois"></p>
+<hr>
+<h2>Situações práticas</h2>
+<p><strong>Situação 1 — a palavra com três significados.</strong> “Ativação” significava três coisas diferentes em três serviços, e todo incidente começava com tradução. Nomear os conceitos com o negócio — e renomear o código — removeu uma classe inteira de mal-entendido antes de qualquer camada ser desenhada.</p>
+<p><strong>Situação 2 — o CRUD que perdeu as camadas.</strong> Um serviço de registros largou as camadas cerimoniais e virou um serviço claro, testado e simples. Mudanças que levavam dias de encanamento passaram a levar horas. Ninguém sentiu falta das pastas.</p>
+<p><strong>Situação 3 — o núcleo que mereceu a fronteira.</strong> As regras de precificação, cheias de estados e exceções, mantiveram uma fronteira de domínio estrita. Quando um canal novo chegou, as regras não se moveram; só um adaptador novo apareceu. Isso é uma fronteira pagando aluguel.</p>
+<hr>
+<h2>O que entregou</h2>
+<p><img src="../../diagramas-visuais/ddd-clean-sem-cerimonia-03-pt.svg" alt="Checklist e resultados"></p>
+<p><strong>~90%</strong> aderência a padrões nos serviços novos</p>
+<p>A aderência chegou a ~90% não por imposição, mas porque o padrão finalmente combinou com o trabalho: modelado onde as regras são ricas, simples onde não são. As revisões discutiam fronteiras e linguagem, não nomes de pastas.</p>
+
+<hr>
+<h2>Trade-offs, com honestidade</h2>
+<table><thead><tr><th>Template em tudo</th><th>Fronteiras onde pagam</th></tr></thead><tbody><tr><td>pastas idênticas, problemas diferentes</td><td>a estrutura segue as regras</td></tr><tr><td>CRUD paga imposto de cerimônia</td><td>simples continua simples</td></tr><tr><td>times contornam o padrão</td><td>times defendem o padrão</td></tr></tbody></table>
+
+<p>O risco é o julgamento: alguém precisa decidir o que é núcleo e o que é CRUD, e revisitar isso conforme o negócio cresce. Um serviço simples que ganha regras reais deve ser promovido a modelo — essa promoção é normal, não fracasso.</p>
+
+<hr>
+<h2>Antes de copiar isso</h2>
+<ul><li>☐ Código e negócio usam as mesmas palavras?</li><li>☐ Existe uma fronteira em volta das regras ricas?</li><li>☐ O CRUD está livre de camadas falsas de domínio?</li><li>☐ As dependências apontam para dentro no núcleo?</li><li>☐ O time consegue explicar por que cada fronteira existe?</li></ul>
+
+<hr>
+<h2>A regra que eu mantenho</h2>
+<blockquote>Modele onde as regras discutem de volta.<br>Mantenha o CRUD entediante.</blockquote>
+<hr>
+<h2>Runbook: aplique no seu time</h2>
+<p><strong>Pré-requisitos</strong></p>
+<ul><li>Um glossário comum com o negócio</li><li>Acordo sobre o que é núcleo vs CRUD</li><li>Revisões de arquitetura que discutem fronteiras, não pastas</li></ul>
+
+<p><strong>Passos</strong></p>
+<ol><li><strong>Comece pela linguagem:</strong> nomeie conceitos com o negócio; renomeie o código para combinar.</li><li><strong>Encontre o núcleo:</strong> regras com estados, exceções e mudança frequente.</li><li><strong>Desenhe fronteiras ali:</strong> modelo de domínio, portas nas bordas, testes em volta das regras.</li><li><strong>Simplifique o resto:</strong> CRUD como serviços honestos, testados e simples.</li><li><strong>Revise a aderência:</strong> amostre serviços novos trimestralmente, em %.</li></ol>
+
+<p><strong>Verifique se funciona</strong></p>
+<ul><li>Um canal novo adiciona um adaptador, não muda regras</li><li>Mudanças em CRUD vão sem tour pelas camadas</li><li>Palavras do negócio aparecem literalmente no código e nos testes</li></ul>
+
+<p><strong>Se der errado — rollback</strong></p>
+<ul><li>Colapse camadas que se provarem cerimoniais num serviço</li><li>Mantenha o glossário mesmo se uma fronteira for removida</li><li>Promova um serviço simples a modelo quando as regras chegarem</li></ul>
+
+<hr>
+<h2>Conceitos</h2>
+<p><strong>Linguagem ubíqua.</strong> Uma linguagem comum entre negócio e código, usada na conversa, nos documentos e nos nomes das classes. É a parte mais barata e de maior retorno do DDD, e a primeira que adotamos. <a href="https://www.domainlanguage.com/ddd/">Eric Evans — Domain-Driven Design</a>.</p>
+<p><strong>Contexto delimitado (bounded context).</strong> A fronteira dentro da qual um modelo se mantém consistente. Fronteiras seguem o significado do negócio, não camadas técnicas — por isso alguns serviços têm fronteiras e o CRUD não precisa delas. <a href="https://vaughnvernon.com/">Eric Evans — Domain-Driven Design; Vaughn Vernon — Implementing Domain-Driven Design</a>.</p>
+<p><strong>Clean Architecture.</strong> Dependências apontam para dentro: regras não dependem de frameworks, bancos ou mecanismos de entrega. Aplicamos a regra de dependência no núcleo e pulamos a cerimônia completa dos anéis no resto. <a href="https://blog.cleancoder.com/uncle-bob/2012/08/13/the-clean-architecture.html">Robert C. Martin — The Clean Architecture</a>.</p>
+<p><strong>Arquitetura evolucionária.</strong> Arquitetura como algo guiado e mudado ao longo do tempo, com funções de aptidão checando as qualidades que importam. Aderência medida em % foi nossa função de aptidão simples. <a href="https://nealford.com/">Neal Ford, Rebecca Parsons & Patrick Kua — Building Evolutionary Architectures</a>.</p>
+<hr>
+<h2>Lições aprendidas</h2>
+<p><strong>Boas práticas</strong></p>
+<ul><li>Adote a linguagem antes de desenhar qualquer camada</li><li>Deixe a estrutura seguir a riqueza das regras, serviço a serviço</li><li>Meça a aderência e discuta as exceções abertamente</li><li>Promova serviços simples a modelos quando as regras chegarem</li></ul>
+
+<p><strong>Erros comuns ao aplicar</strong></p>
+<ul><li>Copiar o template de pastas para todo serviço</li><li>Modelos anêmicos que são CRUD com passos extras</li><li>Fronteiras desenhadas em volta de camadas técnicas, não do significado do negócio</li><li>Tratar um desenho simples como violação do padrão</li></ul>
+
+<hr>
+<h2>Referências</h2>
+<ul><li><a href="https://www.domainlanguage.com/ddd/">Eric Evans — Domain-Driven Design</a></li><li><a href="https://vaughnvernon.com/">Vaughn Vernon — Implementing Domain-Driven Design</a></li><li><a href="https://blog.cleancoder.com/uncle-bob/2012/08/13/the-clean-architecture.html">Robert C. Martin — The Clean Architecture</a></li><li><a href="https://martinfowler.com/bliki/DomainDrivenDesign.html">Martin Fowler — Domain-Driven Design</a></li></ul>
+
+<p><em>Referências do tema — a experiência e as conclusões são minhas.</em></p>
+
+<footer>Thiago Alessandro · thiago.alessandro@gmail.com · <a href="https://calendar.app.google/2dbU6kWQRWoRL78C8" target="_blank" rel="noopener">Agendar papo</a></footer>
+</main></body></html>

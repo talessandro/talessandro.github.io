@@ -1,0 +1,91 @@
+<!DOCTYPE html><html lang="pt-BR"><head><meta charset="utf-8"><meta http-equiv="Cache-Control" content="no-cache, no-store, must-revalidate"><meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Confiabilidade: projete para a falha que você terá — Thiago Alessandro</title>
+<meta name="description" content="Retry com idempotência, degradação graciosa e recuperação que foi testada de verdade.">
+<meta property="og:type" content="article"><meta property="article:published_time" content="2026-04-14"><meta property="og:title" content="Confiabilidade: projete para a falha que você terá"><meta property="og:image" content="https://talessandro.github.io/img/wa-confiabilidade.svg">
+<style>body{margin:0;background:#fff;color:#222;font-family:Georgia,serif;line-height:1.75;font-size:19px}
+main{max-width:680px;margin:0 auto;padding:48px 22px 72px}
+.top{display:flex;justify-content:space-between;font-family:-apple-system,sans-serif;font-size:14px;color:#666;border-bottom:1px solid #e6e6e6;padding-bottom:14px;margin-bottom:36px}
+.top a{color:#222;text-decoration:none}
+h1{font-family:-apple-system,sans-serif;font-weight:650;font-size:40px;line-height:1.15;letter-spacing:-.02em}
+h2{font-family:-apple-system,sans-serif;font-weight:650;font-size:24px;margin:40px 0 12px}
+p{margin:0 0 20px;text-align:justify;text-justify:inter-word}li{text-align:justify}img{width:100%;border-radius:6px;margin:8px 0 28px}
+table{width:100%;border-collapse:collapse;font-family:-apple-system,sans-serif;font-size:15px;margin:20px 0}
+th,td{border-bottom:1px solid #e6e6e6;padding:10px;text-align:left}th{font-weight:650}
+blockquote{border-left:3px solid #222;margin:28px 0;padding:2px 0 2px 18px}
+hr{border:0;border-top:1px solid #e6e6e6;margin:36px 0}
+code{background:#f5f5f5;padding:2px 6px;border-radius:4px;font-size:16px}
+footer{border-top:1px solid #e6e6e6;margin-top:48px;padding-top:20px;font-family:-apple-system,sans-serif;font-size:14px;color:#666}</style></head><body><main>
+<div class="top"><a href="index.html">← Artigos</a><span><a href="../../artigos/wa-confiabilidade.html">EN</a> · <strong>PT-BR</strong></span></div>
+<h1>Confiabilidade: projete para a falha que você terá</h1>
+<p><em>Retry com idempotência, degradação graciosa e recuperação que foi testada de verdade.</em></p>
+<p><strong>Thiago Alessandro · <time datetime="2026-04-14">14 abr 2026</time> · 4 min de leitura</strong></p>
+<p><img src="../../img/wa-confiabilidade.svg" alt="Capa"></p>
+
+<blockquote><strong>TL;DR — Pyramid Principle</strong><br><strong>Conclusão:</strong> assuma que a falha vai acontecer e desenhe a resposta: retries idempotentes, degradação planejada e recuperação testada.<br><strong>Por quê:</strong> 1) dependência falha no pior momento, não no conveniente; 2) retry sem idempotência transforma uma falha em efeito duplicado; 3) na prática, a disponibilidade se manteve em 99%+ e os incidentes caíram ~-95%.</blockquote>
+<hr>
+<p>A dependência ficou lenta.</p>
+<p>Não caiu — ficou lenta. Requisições empilharam, retries multiplicaram, e um problema parcial virou total.</p>
+<p>A maioria das quedas não é causada pela primeira falha. É causada pela reação a ela.</p>
+<hr>
+<h2>O erro comum</h2>
+<p>Times desenham para o caminho feliz e tratam falha como exceção para depois. Timeout generoso, retry sem limite e recuperação num documento que ninguém executou.</p>
+<p>Então a primeira falha real testa tudo de uma vez — inclusive o backup que nunca foi restaurado.</p>
+<blockquote>&quot;Nunca caiu antes.&quot;</blockquote>
+<p><img src="../../diagramas-visuais/wa-confiabilidade-01-pt.svg" alt="Dependência lenta, retries multiplicados"></p>
+<p>Confiabilidade não é ausência de falha.</p>
+<p>É o comportamento do sistema enquanto a falha acontece.</p>
+<hr>
+<h2>Como funciona na prática</h2>
+<p>Toda chamada a dependência tem timeout, retry limitado com backoff e chave de idempotência onde o efeito importa — assim repetir a requisição é seguro. Quando uma dependência degrada, o sistema desliga o opcional e protege o fluxo crítico, em vez de falhar tudo por igual.</p>
+<table><thead><tr><th>Mecanismo</th><th>Protege contra</th><th>Regra</th></tr></thead><tbody><tr><td>Timeout</td><td>Esperar para sempre uma dependência lenta</td><td>Mais curto que a paciência de quem chama</td></tr><tr><td>Retry limitado com backoff</td><td>Falha transitória</td><td>Poucas tentativas, espaçadas, com jitter</td></tr><tr><td>Chave de idempotência</td><td>Efeito duplicado no retry</td><td>Mesma chave, mesmo resultado</td></tr><tr><td>Degradação graciosa</td><td>Queda total por falha parcial</td><td>Opcional desligado, crítico ligado</td></tr><tr><td>Recuperação testada</td><td>Backup que não restaura</td><td>Restauração ensaiada, com agenda</td></tr></tbody></table>
+<p><img src="../../diagramas-visuais/wa-confiabilidade-02-pt.svg" alt="Da falha à recuperação"></p>
+<p>Três regras fizeram a diferença:</p>
+<ul><li><strong>Retry só no que é seguro repetir:</strong> idempotência primeiro, retry depois.</li><li><strong>Degrade de propósito:</strong> decida antes o que desliga, em que ordem.</li><li><strong>Recuperação é ensaio:</strong> restauração não testada é hipótese, não plano.</li></ul>
+<hr>
+<h2>Situações práticas</h2>
+<p><strong>Situação 1 — a tempestade de retry.</strong> Uma dependência lenta recebeu mais tráfego de retries do que de usuários. Limitar tentativas, adicionar backoff e respeitar timeouts transformou a enchente autoinfligida de volta em lentidão administrável.</p>
+<p><strong>Situação 2 — a dependência que ficou fora.</strong> Em vez de errar a jornada inteira, o sistema serviu o fluxo crítico e estacionou as partes opcionais para depois. O usuário viu experiência reduzida, não quebrada.</p>
+<p><strong>Situação 3 — a restauração que ninguém tentou.</strong> O backup existia; a restauração nunca tinha rodado. Ensaiar expôs passos faltantes enquanto ainda havia tempo de corrigir com calma.</p>
+<hr>
+<h2>O que entregou</h2>
+<p><img src="../../diagramas-visuais/wa-confiabilidade-03-pt.svg" alt="Resultados em %"></p>
+<p><strong>99%+</strong> de disponibilidade · <strong>~-95%</strong> incidentes</p>
+<p>A disponibilidade se manteve porque falha parcial continuou parcial.</p>
+<p>Os incidentes caíram porque as falhas comuns tinham resposta desenhada, não improvisada.</p>
+<hr>
+<h2>Trade-offs, honestamente</h2>
+<table><thead><tr><th>Mais redundância</th><th>Mais simplicidade</th></tr></thead><tbody><tr><td>sobrevive à falha de componente</td><td>menos peças móveis para falhar</td></tr><tr><td>custo e complexidade sobem</td><td>pontos únicos permanecem</td></tr><tr><td>risco: a complexidade vira a falha</td><td>risco: uma falha leva tudo</td></tr></tbody></table>
+<p>Minha divisão: redundância onde o fluxo crítico exige, simplicidade no resto — e degradação planejada para os dois.</p>
+<hr>
+<h2>Antes de a falha chegar</h2>
+<ul><li>☐ Toda chamada a dependência tem timeout e retry limitado?</li><li>☐ Retry é idempotente onde o efeito importa?</li><li>☐ A ordem de degradação está decidida e escrita?</li><li>☐ A recuperação foi restaurada em ensaio, recentemente?</li><li>☐ Alerta dispara por impacto no usuário, não só por saúde de componente?</li></ul>
+<hr>
+<h2>A regra que eu mantenho</h2>
+<blockquote>Projete para a falha que você terá,<br>não para a disponibilidade que você espera.</blockquote>
+<hr>
+<h2>Runbook: aplique no seu time</h2>
+<p><strong>Pré-requisitos</strong></p>
+<ul><li>Mapa de dependências de cada fluxo crítico</li><li>Definição do que é crítico e do que é opcional</li><li>Procedimento de backup e restauração, escrito</li></ul>
+<p><strong>Passos</strong></p>
+<ol><li><strong>Limite toda chamada:</strong> timeout, retry limitado com backoff e jitter.</li><li><strong>Torne a repetição segura:</strong> chave de idempotência nos efeitos que não podem duplicar.</li><li><strong>Planeje a degradação:</strong> ordem em que funcionalidades opcionais desligam sob estresse.</li><li><strong>Ensaie a recuperação:</strong> restaure do backup num game day, cronometrado e observado.</li><li><strong>Observe o impacto no usuário:</strong> alerta no sucesso do fluxo, não só na saúde do componente.</li></ol>
+<p><strong>Verifique se funciona</strong></p>
+<ul><li>Dependência derrubada degrada a experiência em vez de quebrá-la</li><li>Retry nunca duplica efeito em teste nem em produção</li><li>Ensaio de restauração termina só com o procedimento escrito</li></ul>
+<p><strong>Se der errado — rollback</strong></p>
+<ul><li>Se retry amplificar carga, corte o retry primeiro e proteja o fluxo crítico.</li><li>Se a degradação esconder queda real, alerte mais alto no impacto ao usuário.</li><li>Se a restauração falhar no ensaio, trate como incidente até corrigir.</li></ul>
+<hr>
+<h2>Conceitos</h2>
+<p>Os princípios de desenho do pilar de confiabilidade são uma receita compacta para essa postura:</p>
+<ul><li><strong>Recupere-se automaticamente da falha:</strong> detecção e recuperação embutidas, não improvisadas à mão.</li><li><strong>Teste procedimentos de recuperação:</strong> o ensaio prova o plano; o documento sozinho não prova nada.</li><li><strong>Escale horizontalmente:</strong> muitos recursos menores absorvem falha melhor que um grande.</li><li><strong>Pare de chutar capacidade:</strong> demanda medida, folga deliberada, comportamento em sobrecarga desenhado.</li><li><strong>Gerencie mudança com automação:</strong> mudança pequena e automatizada falha menor e recupera mais rápido.</li><li><strong>Isolamento de falha:</strong> fronteiras que mantêm falha parcial sendo parcial.</li></ul>
+<hr>
+<h2>Lições aprendidas</h2>
+<p><strong>Boas práticas</strong></p>
+<ul><li>Limitar retry e combiná-lo com chave de idempotência.</li><li>Decidir a ordem de degradação antes de o incidente decidir.</li><li>Ensaiar restauração com agenda, com observador.</li></ul>
+<p><strong>Erros comuns</strong></p>
+<ul><li>Retry sem limite contra dependência sofrendo.</li><li>Backup celebrado, restauração nunca executada.</li><li>Toda funcionalidade tratada como crítica, então todas falham juntas.</li></ul>
+<hr>
+<h2>Referências</h2>
+<ul><li><a href="https://docs.aws.amazon.com/wellarchitected/latest/reliability-pillar/welcome.html">AWS Well-Architected — pilar de Confiabilidade</a></li><li><a href="https://docs.aws.amazon.com/wellarchitected/latest/framework/welcome.html">AWS Well-Architected Framework — boas-vindas</a></li><li><a href="https://sre.google/sre-book/table-of-contents/">Site Reliability Engineering — o livro de SRE</a></li><li><a href="https://pragprog.com/titles/mnee2/release-it-second-edition/">Release It! — Michael T. Nygard</a></li></ul>
+<p><em>Referências do tema — a experiência e as conclusões são minhas.</em></p>
+
+<footer>Thiago Alessandro · thiago.alessandro@gmail.com · <a href="https://calendar.app.google/2dbU6kWQRWoRL78C8" target="_blank" rel="noopener">Agendar papo</a></footer>
+</main></body></html>

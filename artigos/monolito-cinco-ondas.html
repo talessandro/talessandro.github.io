@@ -1,0 +1,105 @@
+<!DOCTYPE html><html lang="en"><head><meta charset="utf-8"><meta http-equiv="Cache-Control" content="no-cache, no-store, must-revalidate"><meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Retiring a monolith in five waves — Thiago Alessandro</title>
+<meta name="description" content="Retiring a monolith in five reversible waves cut legacy cost ~-80% without stopping operations.">
+<meta property="og:type" content="article"><meta property="article:published_time" content="2026-04-21"><meta property="og:title" content="Retiring a monolith in five waves"><meta property="og:image" content="https://talessandro.github.io/img/monolito-cinco-ondas.svg">
+<style>body{margin:0;background:#fff;color:#222;font-family:Georgia,serif;line-height:1.75;font-size:19px}
+main{max-width:680px;margin:0 auto;padding:48px 22px 72px}
+.top{display:flex;justify-content:space-between;font-family:-apple-system,sans-serif;font-size:14px;color:#666;border-bottom:1px solid #e6e6e6;padding-bottom:14px;margin-bottom:36px}
+.top a{color:#222;text-decoration:none}
+h1{font-family:-apple-system,sans-serif;font-weight:650;font-size:40px;line-height:1.15;letter-spacing:-.02em}
+h2{font-family:-apple-system,sans-serif;font-weight:650;font-size:24px;margin:40px 0 12px}
+p{margin:0 0 20px;text-align:justify;text-justify:inter-word}li{text-align:justify}img{width:100%;border-radius:6px;margin:8px 0 28px}
+table{width:100%;border-collapse:collapse;font-family:-apple-system,sans-serif;font-size:15px;margin:20px 0}
+th,td{border-bottom:1px solid #e6e6e6;padding:10px;text-align:left}th{font-weight:650}
+blockquote{border-left:3px solid #222;margin:28px 0;padding:2px 0 2px 18px}
+hr{border:0;border-top:1px solid #e6e6e6;margin:36px 0}
+code{background:#f5f5f5;padding:2px 6px;border-radius:4px;font-size:16px}
+footer{border-top:1px solid #e6e6e6;margin-top:48px;padding-top:20px;font-family:-apple-system,sans-serif;font-size:14px;color:#666}</style></head><body><main>
+<div class="top"><a href="index.html">← Articles</a><span><strong>EN</strong> · <a href="../pt/artigos/monolito-cinco-ondas.html">PT-BR</a></span></div>
+<h1>Retiring a monolith in five waves</h1>
+<p><em>Strangling by waves, operations never stop, every cut reversible.</em></p>
+<p><strong>Thiago Alessandro · <time datetime="2026-04-21">Apr 21, 2026</time> · 4 min read</strong></p>
+<p><img src="../img/monolito-cinco-ondas.svg" alt="Cover"></p>
+
+<blockquote><strong>TL;DR — Pyramid Principle</strong><br><strong>Conclusion:</strong> retire the monolith in reversible waves — never bet the operation on a big-bang rewrite<br><strong>Why:</strong> 1) each wave proves value before the next one starts; 2) a reversible cut turns migration risk into a routing decision; 3) operations keep running, so the business never pays for our architecture.</blockquote>
+<hr>
+<p>The monolith ran the operation. It also taxed every change.</p>
+<p>The rewrite proposal was beautiful, total and terrifying: freeze features, rebuild everything, switch on a chosen weekend. We chose waves instead.</p>
+
+<hr>
+<h2>The common mistake</h2>
+<p>The common mistake is the big bang: a parallel rewrite that must match years of accumulated behavior, including the bugs people depend on. It freezes the operation, doubles the cost for a while, and concentrates all risk into one cutover.</p>
+<p>The quieter mistake is strangling without an end: new services around the monolith forever, paying for both architectures and retiring neither.</p>
+
+<p><img src="../diagramas-visuais/monolito-cinco-ondas-01.svg" alt="Five waves from reads to retirement"></p>
+<p>Five waves, each with a defined scope, a reversible cut and a cost we could measure. The monolith shrank on a schedule the operation could feel as relief, not as risk.</p>
+
+<hr>
+<h2>How it works in practice</h2>
+<p>Wave one moved read paths, where mistakes are visible and cheap. Waves two and three moved whole journeys behind routing we controlled. Wave four switched the writes, with dual-running checks before each cut. Wave five retired what remained — by then, a small, understood core with no surprises left.</p>
+
+<table><thead><tr><th>Wave</th><th>Moves</th><th>Reversal</th></tr></thead><tbody><tr><td>1</td><td>read paths</td><td>route reads back</td></tr><tr><td>2–3</td><td>whole journeys</td><td>route the journey back</td></tr><tr><td>4</td><td>writes, with checks</td><td>pause switch, keep dual-run data</td></tr><tr><td>5</td><td>retirement of the remainder</td><td>archive stays readable</td></tr></tbody></table>
+
+<p>The rule for every wave: if we cannot describe how to go back in one paragraph, the wave is too big. That sentence sized the work better than any estimate.</p>
+
+<p><img src="../diagramas-visuais/monolito-cinco-ondas-02.svg" alt="Big bang before, five waves after"></p>
+<hr>
+<h2>Practical situations</h2>
+<p><strong>Situation 1 — the wave we rolled back.</strong> One journey behaved differently under real load. We routed it back the same day, fixed the difference with production data, and re-cut the following week. A rollback that boring is the whole strategy working.</p>
+<p><strong>Situation 2 — the behavior nobody documented.</strong> A pricing edge case existed only in the monolith code and in customers’ expectations. Dual-running caught the divergence before the write switch. The monolith, read carefully, was the specification.</p>
+<p><strong>Situation 3 — the last server.</strong> By wave five, the remainder was small enough to retire without ceremony. The cost line that had justified the program mostly disappeared — measured wave by wave, not promised at the end.</p>
+<hr>
+<h2>What it delivered</h2>
+<p><img src="../diagramas-visuais/monolito-cinco-ondas-03.svg" alt="Checklist and results"></p>
+<p><strong>~-80%</strong> legacy cost</p>
+<p>Legacy cost fell ~-80% because each wave removed real load, licenses, toil and change tax — and proved it before the next wave asked for budget. Operations never stopped; most customers never knew.</p>
+
+<hr>
+<h2>Trade-offs, honestly</h2>
+<table><thead><tr><th>Big-bang rewrite</th><th>Five reversible waves</th></tr></thead><tbody><tr><td>feature freeze, doubled cost</td><td>operation runs throughout</td></tr><tr><td>all risk in one cutover</td><td>risk sliced per wave</td></tr><tr><td>value at the end, maybe</td><td>value proven each wave</td></tr></tbody></table>
+
+<p>Waves take calendar time and demand routing, dual-running and discipline to finish. The failure mode is stopping at wave three and paying for two architectures forever — the retirement wave must be funded from day one.</p>
+
+<hr>
+<h2>Before you copy this</h2>
+<ul><li>☐ Can each wave be reversed in one paragraph?</li><li>☐ Do reads move before writes?</li><li>☐ Is dual-running checking behavior, not just data?</li><li>☐ Is legacy cost measured per wave in %?</li><li>☐ Is the final retirement wave funded from the start?</li></ul>
+
+<hr>
+<h2>The rule I keep</h2>
+<blockquote>Strangle in waves.<br>Never bet the operation on a weekend.</blockquote>
+<hr>
+<h2>Runbook: apply this in your team</h2>
+<p><strong>Prerequisites</strong></p>
+<ul><li>Routing control in front of the monolith</li><li>Observability comparing old and new behavior</li><li>Budget and mandate for all waves, including retirement</li></ul>
+
+<p><strong>Steps</strong></p>
+<ol><li><strong>Map the journeys:</strong> rank by value, risk and coupling to the monolith.</li><li><strong>Wave one, reads:</strong> move read paths; prove routing and rollback.</li><li><strong>Waves two and three, journeys:</strong> move whole journeys behind controlled routing.</li><li><strong>Wave four, writes:</strong> dual-run, compare, then switch writes with a pause plan.</li><li><strong>Wave five, retire:</strong> shut down the remainder, archive data, measure legacy cost in %.</li></ol>
+
+<p><strong>Verify it works</strong></p>
+<ul><li>A rolled-back wave returns traffic without data loss</li><li>Dual-run divergences trend to zero before write switches</li><li>Legacy cost drops measurably after each wave</li></ul>
+
+<p><strong>If it goes wrong — rollback</strong></p>
+<ul><li>Route the wave back to the monolith immediately</li><li>Keep dual-run data to reconcile any divergence</li><li>Shrink the next wave until its reversal fits one paragraph</li></ul>
+
+<hr>
+<h2>Concepts</h2>
+<p><strong>Strangler fig application.</strong> Gradually building the new system around the old one, intercepting and rerouting behavior piece by piece until the old system can be retired. Our five waves are this pattern with explicit funding and reversal rules. <a href="https://martinfowler.com/bliki/StranglerFigApplication.html">Martin Fowler — Strangler Fig Application</a>.</p>
+<p><strong>Branch by abstraction.</strong> Introduce an abstraction over the thing being replaced, migrate implementations behind it, then remove the old one. Routing in front of journeys played this role for us. <a href="https://martinfowler.com/articles/branch-by-abstraction.html">Martin Fowler — Branch by Abstraction</a>.</p>
+<p><strong>Evolutionary architecture.</strong> Guided, incremental change with fitness functions guarding the qualities that matter. Legacy cost per wave and rollback time were our fitness functions. <a href="https://nealford.com/">Neal Ford, Rebecca Parsons & Patrick Kua — Building Evolutionary Architectures</a>.</p>
+<p><strong>Monolith first / decomposition judgment.</strong> Newman warns that decomposition has real costs and should follow understood boundaries. Waves let boundaries emerge from real journeys instead of a diagram. <a href="https://samnewman.io/books/building_microservices_2nd_edition/">Sam Newman — Building Microservices</a>.</p>
+<hr>
+<h2>Lessons learned</h2>
+<p><strong>Good practices</strong></p>
+<ul><li>Move reads before writes; earn trust cheaply</li><li>Fund the retirement wave from day one</li><li>Dual-run to compare behavior, including undocumented edge cases</li><li>Measure legacy cost after every wave, in %</li></ul>
+
+<p><strong>Common mistakes when applying it</strong></p>
+<ul><li>Big-bang rewrite with a feature freeze</li><li>Strangling forever with no retirement wave</li><li>Cutting writes before behavior is proven under load</li><li>Sizing waves by team convenience instead of reversibility</li></ul>
+
+<hr>
+<h2>References</h2>
+<ul><li><a href="https://martinfowler.com/bliki/StranglerFigApplication.html">Martin Fowler — Strangler Fig Application</a></li><li><a href="https://martinfowler.com/articles/branch-by-abstraction.html">Martin Fowler — Branch by Abstraction</a></li><li><a href="https://samnewman.io/books/building_microservices_2nd_edition/">Sam Newman — Building Microservices</a></li><li><a href="https://nealford.com/">Neal Ford — Building Evolutionary Architectures</a></li></ul>
+
+<p><em>Topic references — the experience and conclusions are mine.</em></p>
+
+<footer>Thiago Alessandro · thiago.alessandro@gmail.com · <a href="https://calendar.app.google/2dbU6kWQRWoRL78C8" target="_blank" rel="noopener">Schedule a chat</a></footer>
+</main></body></html>

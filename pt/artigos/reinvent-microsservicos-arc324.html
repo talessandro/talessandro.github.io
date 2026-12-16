@@ -1,0 +1,92 @@
+<!DOCTYPE html><html lang="pt-BR"><head><meta charset="utf-8"><meta http-equiv="Cache-Control" content="no-cache, no-store, must-revalidate"><meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Notas do re:Invent: tamanho certo de microsserviço (ARC324) — Thiago Alessandro</title>
+<meta name="description" content="Notas sobre a ARC324 do AWS re:Invent 2024: serviços no tamanho certo ao redor de fronteiras reais, com legado ~-80%.">
+<meta property="og:type" content="article"><meta property="article:published_time" content="2026-08-07"><meta property="og:title" content="Notas do re:Invent: tamanho certo de microsserviço (ARC324)"><meta property="og:description" content="Notas sobre a ARC324 do AWS re:Invent 2024: serviços no tamanho certo ao redor de fronteiras reais, com legado ~-80%."><meta property="og:image" content="https://talessandro.github.io/img/reinvent-microsservicos-arc324.svg">
+<style>body{margin:0;background:#fff;color:#222;font-family:Georgia,serif;line-height:1.75;font-size:19px}
+main{max-width:680px;margin:0 auto;padding:48px 22px 72px}
+.top{display:flex;justify-content:space-between;font-family:-apple-system,sans-serif;font-size:14px;color:#666;border-bottom:1px solid #e6e6e6;padding-bottom:14px;margin-bottom:36px}
+.top a{color:#222;text-decoration:none}
+h1{font-family:-apple-system,sans-serif;font-weight:650;font-size:40px;line-height:1.15;letter-spacing:-.02em}
+h2{font-family:-apple-system,sans-serif;font-weight:650;font-size:24px;margin:40px 0 12px}
+p{margin:0 0 20px;text-align:justify;text-justify:inter-word}li{text-align:justify}img{width:100%;border-radius:6px;margin:8px 0 28px}
+table{width:100%;border-collapse:collapse;font-family:-apple-system,sans-serif;font-size:15px;margin:20px 0}
+th,td{border-bottom:1px solid #e6e6e6;padding:10px;text-align:left}th{font-weight:650}
+blockquote{border-left:3px solid #222;margin:28px 0;padding:2px 0 2px 18px}
+hr{border:0;border-top:1px solid #e6e6e6;margin:36px 0}
+code{background:#f5f5f5;padding:2px 6px;border-radius:4px;font-size:16px}
+footer{border-top:1px solid #e6e6e6;margin-top:48px;padding-top:20px;font-family:-apple-system,sans-serif;font-size:14px;color:#666}</style></head><body><main>
+<div class="top"><a href="index.html">← Artigos</a><span><a href="../../artigos/reinvent-microsservicos-arc324.html">EN</a> · <strong>PT-BR</strong></span></div>
+<h1>Notas do re:Invent: tamanho certo de microsserviço (ARC324)</h1>
+<p><em>O tamanho certo é o que seu time consegue mudar, deployar e entender sem reunião.</em></p>
+<p><strong>Thiago Alessandro · <time datetime="2026-08-07">7 ago 2026</time> · 4 min de leitura</strong></p>
+<p><img src="../../img/reinvent-microsservicos-arc324.svg" alt="Capa"></p>
+
+<blockquote><strong>TL;DR — Pyramid Principle</strong><br><strong>Conclusão:</strong> dimensione serviços por fronteira e ritmo de mudança, não por moda — junte peças tagarelas, separe só onde time ou escala realmente divergem.<br><strong>Por quê:</strong> 1) toda fronteira de serviço é um imposto sobre a mudança; 2) monolito distribuído paga o imposto sem os benefícios; 3) na prática, o legado caiu ~-80% quando as fronteiras ficaram honestas.</blockquote>
+<hr>
+<p>Tínhamos serviços que não deployavam sozinhos, mudavam juntos e paginavam juntos. Eram micro no nome e monolito no comportamento — a combinação mais cara disponível.</p>
+<hr>
+<h2>Assista à sessão</h2>
+<p><strong>Right-sizing your application services: Rethinking microservices</strong> — AWS re:Invent 2024 · ARC324.<br><a href="https://www.youtube.com/watch?v=ZOQwxxgvKJs" target="_blank" rel="noopener">Assista no YouTube (canal oficial da AWS)</a></p>
+<p>O que o vídeo mostra, em resumo:</p>
+<ul><li>Um repensar do tamanho de microsserviços: quando menor ajuda e quando só adiciona rede, latência e coordenação.</li><li>Como julgar uma fronteira por acoplamento, ritmo de mudança, necessidade de escala e ownership do time — não pela estética do diagrama.</li><li>Caminhos práticos para consolidar ou separar serviços sem reescrita big-bang.</li></ul>
+<hr>
+<h2>O erro comum</h2>
+<p>O erro comum é separar por camada técnica ou por boato de organograma: um serviço por tabela, por tela, por substantivo. Toda mudança cruza fronteiras, e o deploy vira coreografia.</p>
+<p>O erro oposto é o monolito gigante que ninguém ousa tocar, onde cada release é uma negociação. Os dois falham no mesmo teste: um time consegue mudar uma coisa com segurança?</p>
+<p><img src="../../diagramas-visuais/reinvent-microsservicos-arc324-01-pt.svg" alt="Fronteira, tamanho certo, mudança independente, resultado"></p>
+<p>Tamanho não é o objetivo. Mudança independente e segura é o objetivo; tamanho é consequência.</p>
+<hr>
+<h2>Como funciona na prática</h2>
+<p>Mapeamos quais peças mudavam juntas, deployavam juntas e falhavam juntas. Essas pertenciam juntas. Separações sobreviveram só onde escala ou ownership realmente divergiam.</p>
+<table><thead><tr><th>Sinal</th><th>Juntar</th><th>Separar</th></tr></thead><tbody><tr><td>Mudança</td><td>sempre muda junto</td><td>muda no seu próprio ritmo</td></tr><tr><td>Deploy</td><td>precisa de release coordenado</td><td>deploya de forma independente</td></tr><tr><td>Escala</td><td>mesmo perfil dos vizinhos</td><td>perfil de carga muito diferente</td></tr><tr><td>Dono</td><td>mesmo time, mesmo plantão</td><td>time diferente, contrato claro</td></tr></tbody></table>
+<p>A consolidação veio primeiro, no estilo strangler: rotear tráfego aos poucos, manter contratos estáveis e deletar o legado só quando nada mais o chamava.</p>
+<p><img src="../../diagramas-visuais/reinvent-microsservicos-arc324-02-pt.svg" alt="Sinais para juntar ou separar"></p>
+<hr>
+<h2>Situações práticas</h2>
+<p><strong>Situação 1 — o par tagarela que juntamos.</strong> Dois serviços se chamavam em toda requisição e lançavam em sincronia. Juntá-los removeu um salto de rede, um contrato e uma reunião recorrente.</p>
+<p><strong>Situação 2 — a separação que se pagou.</strong> Uma peça escalava e mudava num ritmo completamente diferente do resto. Separá-la, com contrato estável, deixou os dois lados se moverem sem negociar.</p>
+<p><strong>Situação 3 — legado deletado, não reescrito.</strong> Em vez de reescrever o núcleo antigo, estrangulamos rota a rota. Cada migração encolhia o legado; deletar, não heroísmo, era o marco.</p>
+<hr>
+<h2>O que entregou</h2>
+<p><img src="../../diagramas-visuais/reinvent-microsservicos-arc324-03-pt.svg" alt="Resultado de redução de legado em percentual"></p>
+<p><strong>~-80% de legado</strong></p>
+<p>O legado encolheu porque as fronteiras combinavam com o jeito que o sistema realmente mudava. Serviços em menor número e honestos tornaram cada deleção pequena, segura e definitiva.</p>
+<hr>
+<h2>Trade-offs, honestamente</h2>
+<table><thead><tr><th>Muitos serviços pequenos</th><th>Serviços no tamanho certo</th></tr></thead><tbody><tr><td>imposto de fronteira em toda mudança</td><td>imposto só onde a independência é real</td></tr><tr><td>deploys coordenados, chamadas tagarelas</td><td>mudança independente dentro da fronteira</td></tr><tr><td>granularidade de escala que ninguém precisa</td><td>escala onde o perfil difere</td></tr></tbody></table>
+<p>Tamanho certo não é evento único de arquitetura. Fronteiras derivam conforme o produto muda; revise quando o padrão de mudança se move, não pelo calendário.</p>
+<hr>
+<h2>Antes de copiar isso</h2>
+<ul><li>☐ Peças que mudam juntas vivem juntas?</li><li>☐ Cada serviço deploya sem coreografia?</li><li>☐ Toda separação tem motivo de escala ou ownership?</li><li>☐ Existe caminho strangler para o legado?</li><li>☐ Você mede o legado em %?</li></ul>
+<hr>
+<h2>A regra que eu mantenho</h2>
+<blockquote>Mudança independente e segura é o objetivo.<br>Tamanho é consequência.</blockquote>
+<hr>
+<h2>Runbook: ajuste uma fronteira por vez</h2>
+<p><strong>Pré-requisitos</strong></p>
+<ul><li>Mapa de acoplamento de mudança, deploy e falha</li><li>Contratos estáveis o bastante para rotear aos poucos</li><li>Acordo de deletar o legado, não só contorná-lo</li></ul>
+<p><strong>Passos</strong></p>
+<ol><li><strong>Mapeie o acoplamento:</strong> o que muda, deploya e falha junto.</li><li><strong>Escolha uma fronteira:</strong> junte o par mais tagarela ou separe a peça divergente.</li><li><strong>Estrangule aos poucos:</strong> roteie tráfego em fatias, mantenha contratos.</li><li><strong>Delete o caminho antigo:</strong> quando nada chama, remova.</li><li><strong>Meça o legado:</strong> legado restante em %, revisão mensal.</li></ol>
+<p><strong>Verifique se funciona</strong></p>
+<ul><li>Serviço juntado deploya sem coordenação</li><li>Peça separada muda no seu próprio ritmo</li><li>Legado deletado continua deletado — sem chamadores zumbis</li></ul>
+<p><strong>Se der errado — rollback</strong></p>
+<ul><li>Roteie o tráfego de volta ao caminho anterior</li><li>Mantenha contratos versionados até a fatia se provar</li><li>Pause a consolidação; rota meio estrangulada é estável</li></ul>
+<hr>
+<h2>Conceitos</h2>
+<p><strong>Bounded context.</strong> A fronteira do Domain-Driven Design onde um modelo e sua linguagem ficam consistentes — o melhor primeiro palpite para fronteira de serviço. <a href="https://www.domainlanguage.com/ddd/">Eric Evans — Domain-Driven Design</a>.</p>
+<p><strong>Strangler fig.</strong> Padrão de Fowler para substituir um legado aos poucos, rota a rota, em vez de reescrita big-bang. <a href="https://martinfowler.com/bliki/StranglerFigApplication.html">Martin Fowler — Strangler Fig Application</a>.</p>
+<p><strong>Building Microservices.</strong> Sam Newman sobre fronteiras, acoplamento e quando microsserviço não é a resposta. <a href="https://samnewman.io/books/building_microservices_2nd_edition/">Sam Newman — Building Microservices</a>.</p>
+<p><strong>Padrões de microsserviço.</strong> Catálogo de Chris Richardson de padrões de decomposição, dados e deploy, com trade-offs ditos claramente. <a href="https://microservices.io/">Chris Richardson — microservices.io</a>.</p>
+<hr>
+<h2>Lições aprendidas</h2>
+<p><strong>Boas práticas</strong></p>
+<ul><li>Dimensionar por fronteira, ritmo de mudança e ownership</li><li>Juntar peças que mudam e deployam juntas</li><li>Estrangular o legado rota a rota e deletar</li><li>Revisar fronteiras quando o padrão de mudança se move</li></ul>
+<p><strong>Erros comuns ao aplicar</strong></p>
+<ul><li>Um serviço por tabela, tela ou substantivo</li><li>Separar antes de entender as fronteiras</li><li>Reescrita big-bang do núcleo legado</li><li>Manter legado contornado vivo para sempre</li></ul>
+<hr>
+<h2>Referências</h2>
+<ul><li><a href="https://www.youtube.com/watch?v=ZOQwxxgvKJs">ARC324 — Right-sizing your application services: Rethinking microservices, AWS re:Invent 2024 (canal oficial da AWS)</a></li><li><a href="https://martinfowler.com/bliki/StranglerFigApplication.html">Martin Fowler — Strangler Fig Application</a></li><li><a href="https://samnewman.io/books/building_microservices_2nd_edition/">Building Microservices — Sam Newman</a></li><li><a href="https://microservices.io/">microservices.io — Chris Richardson</a></li></ul>
+<p><em>Referências do tema — a experiência e as conclusões são minhas.</em></p>
+
+<footer>Thiago Alessandro · thiago.alessandro@gmail.com · <a href="https://calendar.app.google/2dbU6kWQRWoRL78C8" target="_blank" rel="noopener">Agendar papo</a></footer>
+</main></body></html>

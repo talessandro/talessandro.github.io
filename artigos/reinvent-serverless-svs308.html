@@ -1,0 +1,92 @@
+<!DOCTYPE html><html lang="en"><head><meta charset="utf-8"><meta http-equiv="Cache-Control" content="no-cache, no-store, must-revalidate"><meta name="viewport" content="width=device-width, initial-scale=1">
+<title>re:Invent notes: serverless, low latency, event-driven (SVS308) — Thiago Alessandro</title>
+<meta name="description" content="Notes on SVS308 from AWS re:Invent 2023: event-driven serverless design that lifted automatic billing from ~45% to ~85%.">
+<meta property="og:type" content="article"><meta property="article:published_time" content="2026-07-17"><meta property="og:title" content="re:Invent notes: serverless, low latency, event-driven (SVS308)"><meta property="og:description" content="Notes on SVS308 from AWS re:Invent 2023: event-driven serverless design that lifted automatic billing from ~45% to ~85%."><meta property="og:image" content="https://talessandro.github.io/img/reinvent-serverless-svs308.svg">
+<style>body{margin:0;background:#fff;color:#222;font-family:Georgia,serif;line-height:1.75;font-size:19px}
+main{max-width:680px;margin:0 auto;padding:48px 22px 72px}
+.top{display:flex;justify-content:space-between;font-family:-apple-system,sans-serif;font-size:14px;color:#666;border-bottom:1px solid #e6e6e6;padding-bottom:14px;margin-bottom:36px}
+.top a{color:#222;text-decoration:none}
+h1{font-family:-apple-system,sans-serif;font-weight:650;font-size:40px;line-height:1.15;letter-spacing:-.02em}
+h2{font-family:-apple-system,sans-serif;font-weight:650;font-size:24px;margin:40px 0 12px}
+p{margin:0 0 20px;text-align:justify;text-justify:inter-word}li{text-align:justify}img{width:100%;border-radius:6px;margin:8px 0 28px}
+table{width:100%;border-collapse:collapse;font-family:-apple-system,sans-serif;font-size:15px;margin:20px 0}
+th,td{border-bottom:1px solid #e6e6e6;padding:10px;text-align:left}th{font-weight:650}
+blockquote{border-left:3px solid #222;margin:28px 0;padding:2px 0 2px 18px}
+hr{border:0;border-top:1px solid #e6e6e6;margin:36px 0}
+code{background:#f5f5f5;padding:2px 6px;border-radius:4px;font-size:16px}
+footer{border-top:1px solid #e6e6e6;margin-top:48px;padding-top:20px;font-family:-apple-system,sans-serif;font-size:14px;color:#666}</style></head><body><main>
+<div class="top"><a href="index.html">← Articles</a><span><strong>EN</strong> · <a href="../pt/artigos/reinvent-serverless-svs308.html">PT-BR</a></span></div>
+<h1>re:Invent notes: serverless, low latency, event-driven (SVS308)</h1>
+<p><em>Latency is a design decision: react to facts, keep the path short, make retries harmless.</em></p>
+<p><strong>Thiago Alessandro · <time datetime="2026-07-17">Jul 17, 2026</time> · 4 min read</strong></p>
+<p><img src="../img/reinvent-serverless-svs308.svg" alt="Cover"></p>
+
+<blockquote><strong>TL;DR — Pyramid Principle</strong><br><strong>Conclusion:</strong> design for the event, not the request — short reactive paths, idempotent consumers and queues where waiting is acceptable.<br><strong>Why:</strong> 1) most latency is waiting, not computing; 2) events decouple producers from slow consumers; 3) in practice, automatic billing rose from ~45% to ~85%.</blockquote>
+<hr>
+<p>Billing waited for batches, files and people. The work itself was fast; the waiting between steps was the product experience. That is the problem this session speaks to.</p>
+<hr>
+<h2>Watch the session</h2>
+<p><strong>Building low-latency, event-driven applications</strong> — AWS re:Invent 2023 · SVS308.<br><a href="https://www.youtube.com/watch?v=vVXS7L2ez2s" target="_blank" rel="noopener">Watch on YouTube (official AWS channel)</a></p>
+<p>What the video shows, in short:</p>
+<ul><li>How to build low-latency, event-driven applications from serverless building blocks instead of always-on servers.</li><li>Where synchronous calls earn their latency — and where an event or queue should absorb the wait instead.</li><li>The practical levers: right-sized functions, small payloads, concurrency and observability across asynchronous hops.</li></ul>
+<hr>
+<h2>The common mistake</h2>
+<p>The common mistake is serverless as hosting: the same synchronous chain of calls, now on functions. Every hop adds latency and a failure mode, and the user waits for the slowest link.</p>
+<p>The other mistake is events everywhere, including where the user needs an immediate answer. Asynchronous is a tool for waiting that can be hidden, not a religion.</p>
+<p><img src="../diagramas-visuais/reinvent-serverless-svs308-01.svg" alt="Event, reaction, queue, result"></p>
+<p>The design question is not “sync or async?” It is “who is allowed to wait, and for what?”</p>
+<hr>
+<h2>How it works in practice</h2>
+<p>We treated each billing step as a reaction to a fact: document received, data validated, charge issued. Consumers were idempotent, so a retry could never bill twice.</p>
+<table><thead><tr><th>Element</th><th>Rule</th><th>Why</th></tr></thead><tbody><tr><td>Event</td><td>past-tense fact, small payload</td><td>consumers react without callbacks</td></tr><tr><td>Consumer</td><td>idempotent, records processed ids</td><td>retries become harmless</td></tr><tr><td>Queue</td><td>absorbs spikes and slow steps</td><td>latency stops cascading</td></tr><tr><td>Sync call</td><td>only where the user waits</td><td>immediate answer, short path</td></tr></tbody></table>
+<p>Observability closed the loop: trace the event across hops, alert on dead letters, and measure end-to-end time — not function time alone.</p>
+<p><img src="../diagramas-visuais/reinvent-serverless-svs308-02.svg" alt="Billing flow reacting to facts"></p>
+<hr>
+<h2>Practical situations</h2>
+<p><strong>Situation 1 — the batch that became a reaction.</strong> Billing steps that waited for a scheduled batch started reacting to each document as it arrived. The queue absorbed peaks; nobody watched a clock anymore.</p>
+<p><strong>Situation 2 — the duplicate that billed nobody.</strong> A retry delivered the same event twice. The consumer recognized the processed id and skipped it. Idempotency turned an incident into a log line.</p>
+<p><strong>Situation 3 — the slow step we isolated.</strong> One validation depended on an external response. Moving it behind a queue kept the rest of the flow fast and made the wait visible instead of contagious.</p>
+<hr>
+<h2>What it delivered</h2>
+<p><img src="../diagramas-visuais/reinvent-serverless-svs308-03.svg" alt="Automatic billing result in percent"></p>
+<p><strong>~45% → ~85% automatic billing</strong></p>
+<p>Automatic billing rose because waiting moved into queues and retries became safe. The exceptions that remained were genuinely exceptional — and finally visible as exceptions.</p>
+<hr>
+<h2>Trade-offs, honestly</h2>
+<table><thead><tr><th>Synchronous chain</th><th>Event-driven path</th></tr></thead><tbody><tr><td>user waits for the slowest hop</td><td>wait absorbed by queues</td></tr><tr><td>retry risks double effects</td><td>idempotent consumer absorbs retries</td></tr><tr><td>simple to trace, brittle to grow</td><td>harder to trace, easier to scale</td></tr></tbody></table>
+<p>Events cost debugging simplicity. I pay it where volume and waiting dominate, and keep synchronous calls where a human is staring at a spinner.</p>
+<hr>
+<h2>Before you copy this</h2>
+<ul><li>☐ Is the event a past-tense fact with a small payload?</li><li>☐ Can every consumer run twice safely?</li><li>☐ Does a queue absorb the slow step?</li><li>☐ Is sync reserved for where the user waits?</li><li>☐ Can you trace one event across all hops?</li></ul>
+<hr>
+<h2>The rule I keep</h2>
+<blockquote>Most latency is waiting.<br>Design who waits, and where.</blockquote>
+<hr>
+<h2>Runbook: make a flow event-driven</h2>
+<p><strong>Prerequisites</strong></p>
+<ul><li>A flow with visible waiting between steps</li><li>A queue or event bus the team operates</li><li>A place to record processed event ids</li></ul>
+<p><strong>Steps</strong></p>
+<ol><li><strong>Name the facts:</strong> past tense, domain language, small payload.</li><li><strong>Make consumers idempotent:</strong> store processed ids with the effect.</li><li><strong>Queue the slow step:</strong> isolate external waits behind a queue.</li><li><strong>Trace end to end:</strong> lag, duplicates skipped, dead letters.</li><li><strong>Measure automation:</strong> automatic vs manual, in %, monthly.</li></ol>
+<p><strong>Verify it works</strong></p>
+<ul><li>Replaying an event changes nothing the second time</li><li>A spike fills the queue, not the error log</li><li>End-to-end time drops, not just function time</li></ul>
+<p><strong>If it goes wrong — rollback</strong></p>
+<ul><li>Pause consumers; events wait safely in the queue</li><li>Replay from a known point after fixing a consumer</li><li>Fall back to the batch while a step is repaired</li></ul>
+<hr>
+<h2>Concepts</h2>
+<p><strong>Event-driven architecture.</strong> Components react to facts instead of calling each other, so producers and consumers evolve independently. <a href="https://docs.aws.amazon.com/eventbridge/latest/userguide/eb-what-is.html">AWS documentation — Amazon EventBridge</a>.</p>
+<p><strong>AWS Lambda.</strong> Functions run in response to events without managing servers; latency work is about path design, not provisioning. <a href="https://docs.aws.amazon.com/lambda/latest/dg/welcome.html">AWS documentation — Lambda</a>.</p>
+<p><strong>Idempotency.</strong> Processing the same message twice must equal processing it once — the guarantee that makes retries safe. <a href="https://docs.aws.amazon.com/AWSSimpleQueueService/latest/SQSDeveloperGuide/welcome.html">AWS documentation — Amazon SQS</a>.</p>
+<p><strong>Designing event-driven systems.</strong> Ben Stopford’s book on events, streams and the trade-offs of asynchronous design. <a href="https://www.confluent.io/designing-event-driven-systems/">Ben Stopford — Designing Event-Driven Systems</a>.</p>
+<hr>
+<h2>Lessons learned</h2>
+<p><strong>Good practices</strong></p>
+<ul><li>Name events as past-tense facts</li><li>Record processed ids atomically with the effect</li><li>Queue slow external steps, keep sync short</li><li>Trace one event across every hop</li></ul>
+<p><strong>Common mistakes when applying it</strong></p>
+<ul><li>Rebuilding the synchronous chain on functions</li><li>Events where the user needs an immediate answer</li><li>Retries without idempotent consumers</li><li>Measuring function time instead of end-to-end time</li></ul>
+<hr>
+<h2>References</h2>
+<ul><li><a href="https://www.youtube.com/watch?v=vVXS7L2ez2s">SVS308 — Building low-latency, event-driven applications, AWS re:Invent 2023 (official AWS channel)</a></li><li><a href="https://docs.aws.amazon.com/lambda/latest/dg/welcome.html">AWS documentation — Lambda</a></li><li><a href="https://docs.aws.amazon.com/eventbridge/latest/userguide/eb-what-is.html">AWS documentation — EventBridge</a></li><li><a href="https://www.confluent.io/designing-event-driven-systems/">Designing Event-Driven Systems — Ben Stopford</a></li></ul>
+<p><em>Topic references — the experience and conclusions are mine.</em></p>
+
+<footer>Thiago Alessandro · thiago.alessandro@gmail.com · <a href="https://calendar.app.google/2dbU6kWQRWoRL78C8" target="_blank" rel="noopener">Schedule a chat</a></footer>
+</main></body></html>

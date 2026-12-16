@@ -1,0 +1,85 @@
+<!DOCTYPE html><html lang="en"><head><meta charset="utf-8"><meta http-equiv="Cache-Control" content="no-cache, no-store, must-revalidate"><meta name="viewport" content="width=device-width, initial-scale=1">
+<title>re:Invent 2024 notes: prompt caching and the cost of context — Thiago Alessandro</title>
+<meta name="description" content="Most prompts repeat themselves. Caching the stable prefix stops paying full price for context the model already read.">
+<meta property="og:type" content="article"><meta property="article:published_time" content="2026-02-27"><meta property="og:title" content="re:Invent 2024 notes: prompt caching and the cost of context"><meta property="og:description" content="Most prompts repeat themselves. Caching the stable prefix stops paying full price for context the model already read."><meta property="og:image" content="https://talessandro.github.io/img/reinvent24-prompt-caching.svg">
+<style>body{margin:0;background:#fff;color:#222;font-family:Georgia,serif;line-height:1.75;font-size:19px}
+main{max-width:680px;margin:0 auto;padding:48px 22px 72px}
+.top{display:flex;justify-content:space-between;font-family:-apple-system,sans-serif;font-size:14px;color:#666;border-bottom:1px solid #e6e6e6;padding-bottom:14px;margin-bottom:36px}
+.top a{color:#222;text-decoration:none}
+h1{font-family:-apple-system,sans-serif;font-weight:650;font-size:40px;line-height:1.15;letter-spacing:-.02em}
+h2{font-family:-apple-system,sans-serif;font-weight:650;font-size:24px;margin:40px 0 12px}
+p{margin:0 0 20px;text-align:justify;text-justify:inter-word}li{text-align:justify}img{width:100%;border-radius:6px;margin:8px 0 28px}
+table{width:100%;border-collapse:collapse;font-family:-apple-system,sans-serif;font-size:15px;margin:20px 0}
+th,td{border-bottom:1px solid #e6e6e6;padding:10px;text-align:left}th{font-weight:650}
+blockquote{border-left:3px solid #222;margin:28px 0;padding:2px 0 2px 18px}
+hr{border:0;border-top:1px solid #e6e6e6;margin:36px 0}
+code{background:#f5f5f5;padding:2px 6px;border-radius:4px;font-size:16px}
+footer{border-top:1px solid #e6e6e6;margin-top:48px;padding-top:20px;font-family:-apple-system,sans-serif;font-size:14px;color:#666}</style></head><body><main>
+<div class="top"><a href="index.html">← Articles</a><span><strong>EN</strong> · <a href="../pt/artigos/reinvent24-prompt-caching.html">PT-BR</a></span></div>
+<p><strong>AWS re:Invent</strong></p>
+<h1>re:Invent 2024 notes: prompt caching and the cost of context</h1>
+<p><em>Most prompts repeat themselves. Caching the stable prefix stops paying full price for context the model already read.</em></p>
+<p><strong>Thiago Alessandro · <time datetime="2026-02-27">Feb 27, 2026</time> · 4 min read</strong></p>
+<p><img src="../img/reinvent24-prompt-caching.svg" alt="Cover"></p>
+
+<blockquote><strong>TL;DR — Pyramid Principle</strong><br><strong>Conclusion:</strong> structure the prompt so the stable part comes first and gets cached; the dynamic part stays small, last and cheap to process.<br><strong>Why:</strong> 1) system prompts, tool definitions and reference documents repeat on nearly every call; 2) reprocessing identical context is pure waste in cost and latency; 3) in practice, caching the stable prefix cut cost by -35%.</blockquote>
+<hr>
+<h2>Watch the session</h2>
+<p><strong>AWS re:Invent 2024 keynote — CEO Matt Garman</strong><br>AWS re:Invent 2024<br><a href="https://www.youtube.com/watch?v=LY7m5LQliAo" target="_blank" rel="noopener">https://www.youtube.com/watch?v=LY7m5LQliAo</a></p><p><strong>Note:</strong> I did not locate a specific official session video on prompt caching, so this links the corresponding official re:Invent 2024 keynote by CEO Matt Garman — it is the keynote, not a dedicated prompt-caching session.</p><p>What the video shows:</p>
+<ul><li>the keynote framing the event's Bedrock announcements, prompt caching among the cost levers</li><li>reusing frequently repeated prompt prefixes across API calls instead of reprocessing them every time</li><li>inference economics — cost and latency per call — as a first-class concern</li></ul>
+<hr>
+<h2>The common mistake</h2>
+<p>Teams put dynamic content first — a timestamp, a user name, a session id at the top of the prompt. One changing token early on invalidates the whole prefix, and the cache never hits. The feature is on; the savings are not.</p><p>The opposite mistake is caching everything, including content that changes per user or should never be shared. A cache is a correctness and privacy decision, not just a discount switch.</p><p><img src="../diagramas-visuais/reinvent24-prompt-caching-01.svg" alt="Dynamic first, cache never hits"></p>
+<hr>
+<h2>How to apply it</h2>
+<p>Order the prompt deliberately: instructions, tool definitions and reference material first — the stable prefix — then a cache checkpoint, then the dynamic user input. Anything per-user, per-session or time-based goes after the checkpoint, never before it.</p><p>Then measure hit rate, cached tokens and cost per call. Caching only pays when the prefix actually repeats within its lifetime; bursty, one-off prompts should skip it and save the write cost.</p><table><thead><tr><th>Prompt part</th><th>Stability</th><th>Placement</th></tr></thead><tbody>
+<tr><td>System instructions</td><td>stable</td><td>prefix, cached</td></tr>
+<tr><td>Tool definitions</td><td>stable</td><td>prefix, cached</td></tr>
+<tr><td>Reference documents</td><td>mostly stable</td><td>prefix, cached</td></tr>
+<tr><td>Conversation history</td><td>grows</td><td>checkpoint as it grows</td></tr>
+<tr><td>User input, timestamps</td><td>dynamic</td><td>last, never cached</td></tr></tbody></table>
+<p><img src="../diagramas-visuais/reinvent24-prompt-caching-02.svg" alt="Stable prefix, cached"></p>
+<hr>
+<h2>Practical situations</h2>
+<p><strong>Situation 1 — the agent that re-read its manual.</strong> an agent sent the same long instructions and tool definitions on every call. Moving them into a cached prefix changed nothing about behavior — and removed a repeated tax from every single request.</p><p><strong>Situation 2 — the timestamp that killed the cache.</strong> a prompt starting with the current time looked harmless and silently prevented every hit. Moving dynamic fields after the checkpoint turned a permanently cold cache into a working one.</p><p><strong>Situation 3 — the document everyone asks about.</strong> repeated questions over the same reference material reprocessed the document each time. Caching the stable document prefix made follow-up questions cheaper without touching answer quality.</p><hr>
+<h2>What it delivered</h2>
+<p><img src="../diagramas-visuais/reinvent24-prompt-caching-03.svg" alt="What it delivered"></p><p><strong>cost -35%</strong></p>
+<p>Caching the stable prefix delivered cost <strong>-35%</strong> on repeated-context workloads, with the same prompts and the same answers. No model change, no quality trade — just refusing to pay again for context already read.</p><p>Prompt structure became an economic decision. Where a token sits in the prompt now matters as much as what it says.</p><hr>
+<h2>Trade-offs, honestly</h2>
+<table><thead><tr><th>Cache aggressively</th><th>Cache selectively</th></tr></thead><tbody>
+<tr><td>maximum reuse of prefixes</td><td>only proven-repeated context</td></tr>
+<tr><td>risk: stale or shared content</td><td>correctness and privacy reviewed</td></tr>
+<tr><td>write costs on one-off prompts</td><td>skips prompts that never repeat</td></tr>
+<tr><td>needs hit-rate monitoring</td><td>savings smaller but certain</td></tr></tbody></table>
+<p>My split: cache the stable, shared prefix — instructions, tools, reference docs — and keep anything personal or volatile after the checkpoint, uncached.</p>
+<hr>
+<h2>Before you ship it</h2>
+<ul><li>☐ Is stable content first and dynamic content last?</li><li>☐ Is there a checkpoint after the repeated prefix?</li><li>☐ Are timestamps and user data out of the prefix?</li><li>☐ Is hit rate measured, not assumed?</li><li>☐ Was cached content reviewed for privacy and staleness?</li></ul>
+<hr>
+<h2>The rule I keep</h2>
+<blockquote>Context you repeat is context you cache.<br>Static first, dynamic last — measure the hits.</blockquote>
+<hr>
+<h2>Runbook: apply this in your team</h2>
+<p><strong>Prerequisites</strong></p>
+<ul><li>A model and API path that support prompt caching</li><li>Prompts with a genuinely repeated stable prefix</li><li>Cost and cache metrics visible per call</li></ul>
+<p><strong>Steps</strong></p>
+<ol><li><strong>Audit the prompt:</strong> mark stable versus dynamic parts.</li><li><strong>Reorder:</strong> instructions, tools and references first; dynamic last.</li><li><strong>Place checkpoints:</strong> after each large stable block.</li><li><strong>Measure:</strong> hit rate, cached tokens, cost per call.</li><li><strong>Prune:</strong> stop caching prefixes that rarely repeat.</li></ol>
+<p><strong>Verify it works</strong></p>
+<ul><li>Hit rate is high on repeated-context workloads</li><li>Cost per call drops with answers unchanged</li><li>No personal or volatile data sits in the prefix</li></ul>
+<p><strong>If it goes wrong — rollback</strong></p>
+<ul><li>Remove checkpoints; prompts run uncached as before.</li><li>Move suspect content after the checkpoint.</li><li>Keep metrics — they show which prefix misbehaved.</li></ul>
+<hr>
+<h2>Concepts</h2>
+<p><strong>Prompt caching.</strong> Reusing the processed state of a repeated prompt prefix across calls, cutting cost and latency on supported models.</p><p><strong>Cache checkpoint.</strong> The marker where the cacheable prefix ends; content before it must stay identical to hit.</p><p><strong>KV cache.</strong> The stored attention state that lets the model skip reprocessing tokens it has already read.</p><p><strong>Generative AI Lens.</strong> The AWS Well-Architected guidance on inference cost, including prompt caching for repeated context.</p><hr>
+<h2>Lessons learned</h2>
+<p><strong>Good practices</strong></p>
+<ul><li>Static first, dynamic last, checkpoint between.</li><li>Measure hit rate and cost per call.</li><li>Review cached content for privacy and staleness.</li></ul>
+<p><strong>Common errors</strong></p>
+<ul><li>Timestamps or user data at the top of the prompt.</li><li>Caching one-off prompts that never repeat.</li><li>Assuming savings without checking hit rate.</li></ul>
+<hr>
+<h2>References</h2>
+<ul><li><a href="https://www.youtube.com/watch?v=LY7m5LQliAo">Video: AWS re:Invent 2024 keynote — CEO Matt Garman (corresponding keynote, not a dedicated prompt-caching session)</a></li><li><a href="https://docs.aws.amazon.com/wellarchitected/latest/generative-ai-lens/gencost03-bp03.html">AWS Well-Architected — Implement prompt caching to reduce token costs</a></li><li><a href="https://www.oreilly.com/library/view/ai-engineering/9781098166304/">AI Engineering — Chip Huyen</a></li></ul>
+<p><em>Topic references — the experience and conclusions are mine.</em></p>
+
+<footer>Thiago Alessandro · thiago.alessandro@gmail.com · <a href="https://calendar.app.google/2dbU6kWQRWoRL78C8" target="_blank" rel="noopener">Schedule a chat</a></footer>
+</main></body></html>

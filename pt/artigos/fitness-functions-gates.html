@@ -1,0 +1,78 @@
+<!DOCTYPE html><html lang="pt-BR"><head><meta charset="utf-8"><meta http-equiv="Cache-Control" content="no-cache, no-store, must-revalidate"><meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Fitness functions e gates que o time respeita — Thiago Alessandro</title>
+<meta name="description" content="Gate automático no CI, exceção com prazo e métrica que vira decisão.">
+<meta property="og:type" content="article"><meta property="article:published_time" content="2026-08-21"><meta property="og:title" content="Fitness functions e gates que o time respeita"><meta property="og:image" content="https://talessandro.github.io/img/fitness-functions-gates.svg">
+<style>body{margin:0;background:#fff;color:#222;font-family:Georgia,serif;line-height:1.75;font-size:19px}
+main{max-width:680px;margin:0 auto;padding:48px 22px 72px}
+.top{display:flex;justify-content:space-between;font-family:-apple-system,sans-serif;font-size:14px;color:#666;border-bottom:1px solid #e6e6e6;padding-bottom:14px;margin-bottom:36px}
+.top a{color:#222;text-decoration:none}
+h1{font-family:-apple-system,sans-serif;font-weight:650;font-size:40px;line-height:1.15;letter-spacing:-.02em}
+h2{font-family:-apple-system,sans-serif;font-weight:650;font-size:24px;margin:40px 0 12px}
+p{margin:0 0 20px;text-align:justify;text-justify:inter-word}li{text-align:justify}img{width:100%;border-radius:6px;margin:8px 0 28px}
+table{width:100%;border-collapse:collapse;font-family:-apple-system,sans-serif;font-size:15px;margin:20px 0}
+th,td{border-bottom:1px solid #e6e6e6;padding:10px;text-align:left}th{font-weight:650}
+blockquote{border-left:3px solid #222;margin:28px 0;padding:2px 0 2px 18px}
+hr{border:0;border-top:1px solid #e6e6e6;margin:36px 0}
+code{background:#f5f5f5;padding:2px 6px;border-radius:4px;font-size:16px}
+footer{border-top:1px solid #e6e6e6;margin-top:48px;padding-top:20px;font-family:-apple-system,sans-serif;font-size:14px;color:#666}</style></head><body><main>
+<div class="top"><a href="index.html">← Artigos</a><span><a href="../../artigos/fitness-functions-gates.html">EN</a> · <strong>PT-BR</strong></span></div>
+<h1>Fitness functions e gates que o time respeita</h1>
+<p><em>Gate automático no CI, exceção com prazo e métrica que vira decisão.</em></p>
+<p><strong>Thiago Alessandro · <time datetime="2026-08-21">21 ago 2026</time> · 4 min de leitura</strong></p>
+<p><img src="../../img/fitness-functions-gates.svg" alt="Capa"></p>
+<blockquote><strong>TL;DR — Pyramid Principle</strong><br><strong>Conclusão:</strong> gate que o time respeita é automático, rápido e explicável — e tem caminho de exceção com prazo, não é um muro.<br><strong>Por quê:</strong> 1) regra de arquitetura checada por humano no review chega tarde e desigual; 2) gate sem caminho de exceção ensina o time a contornar; 3) na prática, ~85% das vulnerabilidades críticas foram mitigadas com ~90% de aderência ao gate.</blockquote>
+<hr>
+<p>Toda revisão de arquitetura terminava com a mesma lista: nada de acesso direto ao banco de outro serviço, nada de vulnerabilidade crítica em produção, nada de segredo no código.</p><p>E todo trimestre a lista voltava. Movemos as regras para o CI como fitness functions: checagens automáticas que protegem uma característica da arquitetura, rodando a cada mudança.</p><p>A surpresa não foi o gate pegar problema. Foi o time passar a respeitar — quando o gate ficou rápido, passou a se explicar e permitiu exceção com data em vez de exigir perfeição.</p>
+<hr>
+<h2>O erro comum</h2>
+<p>O erro comum é o muro: gate que bloqueia tudo, não explica nada e demora uma eternidade. Ele agrupa mudanças, implora por liberação de administrador ou para de acreditar no sinal — e o achado crítico de verdade se afoga no ruído.</p><p>O erro oposto é o painel que ninguém usa: métrica exibida, decisão nunca tomada.</p>
+<p><img src="../../diagramas-visuais/fitness-functions-gates-01-pt.svg" alt="Regra checada tarde"></p>
+<p>Regra checada tarde por humano é sugestão com reunião anexada.</p>
+<hr>
+<h2>Como funciona na prática</h2>
+<p>Cada gate protegia uma característica e dizia isso em linguagem simples: esta checagem existe porque vulnerabilidade crítica em produção é incidente esperando data. Gates rodavam no CI a cada mudança, terminavam em minutos e linkavam a correção, não só a falha. Varredura de segurança, regras de dependência e fronteiras de arquitetura eram fitness functions no mesmo pipeline.</p><p>Exceção era cidadã de primeira classe: o time podia entregar com um problema conhecido registrando dono, motivo e data de expiração.</p>
+<p><img src="../../diagramas-visuais/fitness-functions-gates-02-pt.svg" alt="Gate com saída"></p>
+<table><thead><tr><th>Peça</th><th>Dono</th><th>Regra</th></tr></thead><tbody><tr><td>Fitness function</td><td>Arquitetura + time</td><td>Uma característica, checagem automática</td></tr><tr><td>Gate no CI</td><td>Plataforma</td><td>Rápido, se explica, linka a correção</td></tr><tr><td>Exceção</td><td>Time dono</td><td>Dono, motivo, expiração — ou bloqueia</td></tr><tr><td>Revisão da métrica</td><td>Time</td><td>Tendência vira decisão, todo mês</td></tr><tr><td>Achados críticos</td><td>Time</td><td>Mitigar ou exceção com prazo</td></tr></tbody></table>
+<ul><li><strong>Rápido ou ignorado:</strong> gate mais lento que a mudança que ele checa será contornado.</li><li><strong>Explique o porquê:</strong> toda falha linka a característica protegida e a correção.</li><li><strong>Exceção expira:</strong> exceção sem data é buraco permanente.</li></ul>
+<hr>
+<h2>Situações práticas</h2>
+<p><strong>Situação 1 — a dependência crítica.</strong> Um scanner apontou vulnerabilidade crítica numa biblioteca compartilhada. Em vez de pânico geral, o gate bloqueou entregas novas dos serviços afetados, exceções cobriram o resto com datas e a mitigação chegou a ~85% dos achados críticos no ciclo.</p><p><strong>Situação 2 — a fronteira que vazava.</strong> Serviços insistiam em acessar o banco um do outro. Uma fitness function checando regras de importação e conexão pegou isso no CI, em minutos, com o time dono nomeado — a lista da revisão de arquitetura finalmente encolheu.</p><p><strong>Situação 3 — a exceção que expirou.</strong> Um time entregou com exceção datada e depois esqueceu. O prazo fez o acompanhamento que reunião nunca fez.</p>
+<hr>
+<h2>O que entregou</h2>
+<p><img src="../../diagramas-visuais/fitness-functions-gates-03-pt.svg" alt="Resultados, em %"></p>
+<p><strong>~85%</strong> das vulnerabilidades críticas mitigadas · <strong>~90%</strong> de aderência ao gate</p>
+<p>Mitigar ~85% das vulnerabilidades críticas importou; fazer isso com ~90% de aderência importou mais, porque significou que o sistema, não o heroísmo, produziu o resultado. Os achados restantes eram conhecidos, com dono e data — um registro de risco, não uma surpresa.</p><p>A revisão de arquitetura mudou de caráter: menos policiamento, mais decisão sobre qual característica nova merecia a próxima fitness function.</p>
+<hr>
+<h2>Trade-offs, honestamente</h2>
+<table><thead><tr><th>Gate com exceção</th><th>Muro ou painel</th></tr></thead><tbody><tr><td>feedback rápido no CI</td><td>feedback tarde no review</td></tr><tr><td>exceção com prazo</td><td>liberação sem rastro</td></tr><tr><td>métrica vira decisão</td><td>métrica vira papel de parede</td></tr><tr><td>risco: ruído se mal ajustado</td><td>risco: contorno e descrença</td></tr></tbody></table>
+<p>Minha divisão: gate nas poucas características que causam incidente ou aprisionamento, e o resto como orientação.</p>
+<hr>
+<h2>Antes de começar</h2>
+<ul><li>☐ Cada gate protege uma característica de arquitetura nomeada?</li><li>☐ O gate roda no CI e termina em minutos?</li><li>☐ Toda falha explica o porquê e linka a correção?</li><li>☐ O time consegue exceção com dono, motivo e expiração?</li><li>☐ A revisão mensal da métrica transforma tendência em decisão?</li></ul>
+<hr>
+<h2>A regra que eu mantenho</h2>
+<blockquote>Gate sem saída ensina contorno.<br>Gate com prazo ensina dono.</blockquote>
+<hr>
+<h2>Runbook: aplique no seu time</h2>
+<p><strong>Pré-requisitos</strong></p>
+<ul><li>Pipeline de CI por onde toda mudança já passa</li><li>Acordo sobre as poucas características que merecem gate</li><li>Registro de exceção: dono, motivo, data de expiração</li></ul>
+<p><strong>Passos</strong></p>
+<ol><li><strong>Escolha as características:</strong> comece pelas que causaram incidente.</li><li><strong>Automatize como fitness functions:</strong> uma checagem por característica, no CI.</li><li><strong>Faça a falha explicar:</strong> por que importa, como corrigir, quem é o dono.</li><li><strong>Adicione exceção datada:</strong> entrega com dono e expiração, ou não entrega.</li><li><strong>Revise a métrica todo mês:</strong> aderência e achados viram decisão.</li></ol>
+<p><strong>Verifique se funciona</strong></p>
+<ul><li>Aderência ao gate se mantém perto de ~90% sem liberação manual</li><li>Exceção expirada volta a bloquear automaticamente</li><li>Achados críticos caem ciclo após ciclo</li></ul>
+<p><strong>Se der errado — rollback</strong></p>
+<ul><li>Rebaixe gate ruidoso para aviso enquanto ajusta; anuncie a data de volta.</li><li>Mantenha exceções e expirações mesmo com um gate pausado.</li><li>Nunca apague o histórico de achados; ele é a trilha de auditoria.</li></ul>
+<hr>
+<h2>Conceitos</h2>
+<p><strong>Fitness function.</strong> Neal Ford e coautores, em <em>Building Evolutionary Architectures</em>, definem como checagem automática que protege uma característica da arquitetura — segurança, fronteiras, desempenho — conforme o sistema evolui. Se não é automática, não é fitness function; é esperança.</p><p><strong>Gate de qualidade na integração contínua.</strong> Os textos de Martin Fowler sobre integração contínua insistem que a build precisa ser rápida e com testes próprios, porque feedback que chega tarde não muda nada. Gate é esse princípio aplicado à arquitetura, não só a testes.</p><p><strong>Métrica que decide.</strong> A pesquisa DORA liga desempenho de entrega a capacidades mensuráveis, não a intenções. A lição para gates: meça aderência e achados e aja sobre a tendência todo mês, ou a métrica é decoração.</p><p><strong>Segurança baseada em risco.</strong> As orientações da OWASP priorizam por severidade e exposição. Gate primeiro nas vulnerabilidades críticas — com exceção datada para o resto — é essa priorização tornada mecânica, em vez de discussão trimestral.</p>
+<h2>Lições aprendidas</h2>
+<p><strong>Boas práticas que se sustentaram:</strong></p>
+<ul><li>Poucos gates, cada um protegendo uma característica nomeada, todos rápidos.</li><li>Exceção com dono, motivo e expiração, cobrada automaticamente.</li><li>Revisão mensal onde a métrica vira decisão.</li></ul>
+<p><strong>Erros comuns ao aplicar este padrão:</strong></p>
+<ul><li>O muro: lento, sem explicação, sem saída — o time contorna.</li><li>O painel: medido, exibido, nunca usado para decidir.</li><li>Exceção sem expiração, virando buraco permanente em silêncio.</li></ul>
+<hr>
+<h2>Referências</h2>
+<ul><li><a href="https://www.oreilly.com/library/view/building-evolutionary-architectures/9781491986363/">Neal Ford et al. — Building Evolutionary Architectures</a></li><li><a href="https://dora.dev/">DORA — research and metrics</a></li><li><a href="https://owasp.org/">OWASP — application security guidance</a></li><li><a href="https://martinfowler.com/">Martin Fowler — continuous integration and quality gates</a></li></ul>
+<p><em>Referências do tema — a experiência e as conclusões são minhas.</em></p>
+<footer>Thiago Alessandro · thiago.alessandro@gmail.com · <a href="https://calendar.app.google/2dbU6kWQRWoRL78C8" target="_blank" rel="noopener">Agendar papo</a></footer>
+</main></body></html>

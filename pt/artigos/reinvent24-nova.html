@@ -1,0 +1,85 @@
+<!DOCTYPE html><html lang="pt-BR"><head><meta charset="utf-8"><meta http-equiv="Cache-Control" content="no-cache, no-store, must-revalidate"><meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Notas re:Invent 2024: Amazon Nova e escolher modelo por eval — Thiago Alessandro</title>
+<meta name="description" content="Família nova só paga quando seu eval — não o keynote — escolhe o tier de cada tarefa.">
+<meta property="og:type" content="article"><meta property="article:published_time" content="2026-02-06"><meta property="og:title" content="Notas re:Invent 2024: Amazon Nova e escolher modelo por eval"><meta property="og:description" content="Família nova só paga quando seu eval — não o keynote — escolhe o tier de cada tarefa."><meta property="og:image" content="https://talessandro.github.io/img/reinvent24-nova.svg">
+<style>body{margin:0;background:#fff;color:#222;font-family:Georgia,serif;line-height:1.75;font-size:19px}
+main{max-width:680px;margin:0 auto;padding:48px 22px 72px}
+.top{display:flex;justify-content:space-between;font-family:-apple-system,sans-serif;font-size:14px;color:#666;border-bottom:1px solid #e6e6e6;padding-bottom:14px;margin-bottom:36px}
+.top a{color:#222;text-decoration:none}
+h1{font-family:-apple-system,sans-serif;font-weight:650;font-size:40px;line-height:1.15;letter-spacing:-.02em}
+h2{font-family:-apple-system,sans-serif;font-weight:650;font-size:24px;margin:40px 0 12px}
+p{margin:0 0 20px;text-align:justify;text-justify:inter-word}li{text-align:justify}img{width:100%;border-radius:6px;margin:8px 0 28px}
+table{width:100%;border-collapse:collapse;font-family:-apple-system,sans-serif;font-size:15px;margin:20px 0}
+th,td{border-bottom:1px solid #e6e6e6;padding:10px;text-align:left}th{font-weight:650}
+blockquote{border-left:3px solid #222;margin:28px 0;padding:2px 0 2px 18px}
+hr{border:0;border-top:1px solid #e6e6e6;margin:36px 0}
+code{background:#f5f5f5;padding:2px 6px;border-radius:4px;font-size:16px}
+footer{border-top:1px solid #e6e6e6;margin-top:48px;padding-top:20px;font-family:-apple-system,sans-serif;font-size:14px;color:#666}</style></head><body><main>
+<div class="top"><a href="index.html">← Artigos</a><span><a href="../../artigos/reinvent24-nova.html">EN</a> · <strong>PT-BR</strong></span></div>
+<p><strong>AWS re:Invent</strong></p>
+<h1>Notas re:Invent 2024: Amazon Nova e escolher modelo por eval</h1>
+<p><em>Família nova só paga quando seu eval — não o keynote — escolhe o tier de cada tarefa.</em></p>
+<p><strong>Thiago Alessandro · <time datetime="2026-02-06">6 fev 2026</time> · 4 min de leitura</strong></p>
+<p><img src="../../img/reinvent24-nova.svg" alt="Capa"></p>
+
+<blockquote><strong>TL;DR — Pyramid Principle</strong><br><strong>Conclusão:</strong> escolha o tier por eval nos seus documentos, não pelo ranking do lançamento — o menor que sustenta a completude é o padrão certo.<br><strong>Por quê:</strong> 1) tiers existem para tarefa simples parar de pagar preço de fronteira; 2) benchmark público não conhece seus documentos nem custo do erro; 3) tier por eval cortou custo de IA/documento em -35%, completude ~90%.</blockquote>
+<hr>
+<h2>Assista à sessão</h2>
+<p><strong>Introducing Amazon Nova at re:Invent 2024</strong><br>AWS re:Invent 2024<br><a href="https://www.youtube.com/watch?v=Xx4D6TqXuG0" target="_blank" rel="noopener">https://www.youtube.com/watch?v=Xx4D6TqXuG0</a></p><p><strong>Sessão Amazon Nova AIM398 — AWS re:Invent 2024</strong><br>AWS re:Invent 2024<br><a href="https://www.youtube.com/watch?v=EAlOvEszNB8" target="_blank" rel="noopener">https://www.youtube.com/watch?v=EAlOvEszNB8</a></p><p>O que o vídeo mostra:</p>
+<ul><li>Amazon Nova como família de tiers — opções menores e mais rápidas ao lado de outras mais capazes, para texto e trabalho multimodal</li><li>entendimento de documento, imagem e vídeo para workloads corporativos no Bedrock</li><li>casar cada tarefa com o tier mais barato que passa na barra de qualidade</li></ul>
+<hr>
+<h2>O erro comum</h2>
+<p>Time escolhe o maior modelo primeiro e promete otimizar depois. Depois raramente chega: prompt e orçamento crescem em volta do padrão caro.</p><p>O erro gêmeo é confiar em leaderboard. Vencedor de benchmark pode perder campo nas suas faturas ou custar mais por resposta certa que um tier menor.</p><p><img src="../../diagramas-visuais/reinvent24-nova-01-pt.svg" alt="Maior primeiro, eval nunca"></p>
+<hr>
+<h2>Como aplicar</h2>
+<p>Comece pela tarefa. Monte golden set com documentos reais — incluindo os feios — e pontue cada tier em completude, acurácia, latência e custo/documento. O eval é configurável por caso de uso, porque o custo do campo errado muda o trade-off.</p><p>Roteie: tier barato cuida do volume; baixa confiança escala para modelo forte ou humano. Rode de novo a cada tier, prompt ou formato novo; escolha de modelo vira regressão, não opinião.</p><table><thead><tr><th>Etapa</th><th>O que você mede</th><th>Decisão</th></tr></thead><tbody>
+<tr><td>Golden set</td><td>documentos reais, campos</td><td>o que é “bom”</td></tr>
+<tr><td>Tiers candidatos</td><td>completude, acurácia, latência</td><td>quem é elegível</td></tr>
+<tr><td>Custo por documento</td><td>tokens, retries, taxa de escalação</td><td>elegível mais barato</td></tr>
+<tr><td>Roteamento</td><td>gates de confiança</td><td>quando escalar</td></tr>
+<tr><td>Regressão</td><td>mesmo eval em toda mudança</td><td>quando trocar de tier</td></tr></tbody></table>
+<p><img src="../../diagramas-visuais/reinvent24-nova-02-pt.svg" alt="Eval escolhe o tier"></p>
+<hr>
+<h2>Situações práticas</h2>
+<p><strong>Situação 1 — o extrator de faturas.</strong> uma prova de conceito de extração só virou produto depois que o eval comparou modelos em custo, latência e acurácia. A demo não convenceu ninguém; a tabela convenceu.</p><p><strong>Situação 2 — a maioria fácil.</strong> a maioria dos documentos é limpa e repetitiva. Um tier menor igualou o grande — o modelo caro ficou para a minoria bagunçada.</p><p><strong>Situação 3 — o formato que mudou.</strong> um layout novo derrubou a completude em silêncio. O eval pegou no score antes da reclamação, e o roteamento apertou até o prompt alcançar.</p><hr>
+<h2>O que entregou</h2>
+<p><img src="../../diagramas-visuais/reinvent24-nova-03-pt.svg" alt="O que entregou"></p><p><strong>custo de IA por documento -35% · completude ~90%</strong></p>
+<p>Tier por eval: <strong>-35%</strong> de custo de IA/documento, completude <strong>~90%</strong>. A economia veio de saber, por tarefa, onde a qualidade quebrava.</p><p>Esse conhecimento é o ativo: um eval que fala a língua dos seus documentos deixa adotar cada modelo novo com evidência, não entusiasmo.</p><hr>
+<h2>Trade-offs, honestamente</h2>
+<table><thead><tr><th>Maior tier em tudo</th><th>Tier por eval</th></tr></thead><tbody>
+<tr><td>modelo mental mais simples</td><td>roteamento e gates para manter</td></tr>
+<tr><td>folga de qualidade por padrão</td><td>qualidade provada por tarefa</td></tr>
+<tr><td>toda página paga preço máximo</td><td>volume roda barato, difícil escala</td></tr>
+<tr><td>trocar parece arriscado</td><td>trocar é rodar a regressão</td></tr></tbody></table>
+<p>Minha divisão: menor tier que passa no eval, escalação por confiança, modelo grande como exceção.</p>
+<hr>
+<h2>Antes de colocar em produção</h2>
+<ul><li>☐ Existe golden set com documentos reais e bagunçados?</li><li>☐ O eval pontua completude, latência e custo juntos?</li><li>☐ O tier padrão é o menor que passa?</li><li>☐ Caso de baixa confiança escala em vez de chutar?</li><li>☐ Toda mudança de modelo ou prompt roda o eval de novo?</li></ul>
+<hr>
+<h2>A regra que eu mantenho</h2>
+<blockquote>O keynote lança modelos.<br>Seu eval contrata — por tarefa, com evidência.</blockquote>
+<hr>
+<h2>Runbook: aplique no seu time</h2>
+<p><strong>Pré-requisitos</strong></p>
+<ul><li>Golden set de documentos reais</li><li>Tiers candidatos acessíveis atrás de uma interface</li><li>Custo e latência registrados por extração</li></ul>
+<p><strong>Passos</strong></p>
+<ol><li><strong>Monte o golden set:</strong> documentos reais, com falhas e bordas.</li><li><strong>Pontue cada tier:</strong> completude, acurácia, latência, custo por documento.</li><li><strong>Escolha o padrão:</strong> menor tier acima da barra.</li><li><strong>Adicione escalação:</strong> baixa confiança vai para modelo mais forte ou humano.</li><li><strong>Regressão em mudança:</strong> tier, prompt ou formato novo roda o eval.</li></ol>
+<p><strong>Verifique se funciona</strong></p>
+<ul><li>Custo por documento cai e completude se mantém</li><li>Escalações se concentram nos documentos realmente difíceis</li><li>Troca de modelo é decidida pela tabela do eval, não por debate</li></ul>
+<p><strong>Se der errado — rollback</strong></p>
+<ul><li>Volte ao tier anterior na mesma interface.</li><li>Aperte os gates até a completude recuperar.</li><li>Documentos que falharam entram no golden set.</li></ul>
+<hr>
+<h2>Conceitos</h2>
+<p><strong>Amazon Nova.</strong> Família da Amazon no Bedrock em tiers, trocando capacidade, latência e custo por tarefa.</p><p><strong>Avaliação de modelo.</strong> Pontuar modelos no seu dataset e critério antes de comprometer um workload.</p><p><strong>Tier e roteamento de modelo.</strong> Enviar cada requisição ao modelo mais barato que passa na barra, escalando só baixa confiança.</p><p><strong>AI Engineering.</strong> Chip Huyen: avaliação e custo por resultado certo como engenharia de primeira classe.</p><hr>
+<h2>Lições aprendidas</h2>
+<p><strong>Boas práticas</strong></p>
+<ul><li>Golden set primeiro; escolha de modelo depois.</li><li>Pontue custo por documento certo, não preço por token.</li><li>Escale o difícil em vez de promover tudo.</li></ul>
+<p><strong>Erros comuns</strong></p>
+<ul><li>Padrão no maior tier “por segurança”.</li><li>Escolher por benchmark que nunca viu seu dado.</li><li>Trocar de modelo sem rodar o eval de novo.</li></ul>
+<hr>
+<h2>Referências</h2>
+<ul><li><a href="https://www.youtube.com/watch?v=Xx4D6TqXuG0">Vídeo: Introducing Amazon Nova at re:Invent 2024</a></li><li><a href="https://www.youtube.com/watch?v=EAlOvEszNB8">Vídeo: sessão Amazon Nova AIM398 — AWS re:Invent 2024</a></li><li><a href="https://docs.aws.amazon.com/bedrock/latest/userguide/model-card-amazon-nova-micro.html">Documentação AWS — model card do Amazon Nova Micro</a></li><li><a href="https://www.oreilly.com/library/view/ai-engineering/9781098166304/">AI Engineering — Chip Huyen</a></li></ul>
+<p><em>Referências do tema — a experiência e as conclusões são minhas.</em></p>
+
+<footer>Thiago Alessandro · thiago.alessandro@gmail.com · <a href="https://calendar.app.google/2dbU6kWQRWoRL78C8" target="_blank" rel="noopener">Agendar papo</a></footer>
+</main></body></html>

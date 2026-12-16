@@ -1,0 +1,91 @@
+<!DOCTYPE html><html lang="pt-BR"><head><meta charset="utf-8"><meta http-equiv="Cache-Control" content="no-cache, no-store, must-revalidate"><meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Pilar de segurança: identidade primeiro, evidência sempre — Thiago Alessandro</title>
+<meta name="description" content="Menor privilégio, consentimento e exclusão por desenho, e gates que provam — não promessas.">
+<meta property="og:type" content="article"><meta property="article:published_time" content="2026-03-24"><meta property="og:title" content="Pilar de segurança: identidade primeiro, evidência sempre"><meta property="og:image" content="https://talessandro.github.io/img/wa-seguranca.svg">
+<style>body{margin:0;background:#fff;color:#222;font-family:Georgia,serif;line-height:1.75;font-size:19px}
+main{max-width:680px;margin:0 auto;padding:48px 22px 72px}
+.top{display:flex;justify-content:space-between;font-family:-apple-system,sans-serif;font-size:14px;color:#666;border-bottom:1px solid #e6e6e6;padding-bottom:14px;margin-bottom:36px}
+.top a{color:#222;text-decoration:none}
+h1{font-family:-apple-system,sans-serif;font-weight:650;font-size:40px;line-height:1.15;letter-spacing:-.02em}
+h2{font-family:-apple-system,sans-serif;font-weight:650;font-size:24px;margin:40px 0 12px}
+p{margin:0 0 20px;text-align:justify;text-justify:inter-word}li{text-align:justify}img{width:100%;border-radius:6px;margin:8px 0 28px}
+table{width:100%;border-collapse:collapse;font-family:-apple-system,sans-serif;font-size:15px;margin:20px 0}
+th,td{border-bottom:1px solid #e6e6e6;padding:10px;text-align:left}th{font-weight:650}
+blockquote{border-left:3px solid #222;margin:28px 0;padding:2px 0 2px 18px}
+hr{border:0;border-top:1px solid #e6e6e6;margin:36px 0}
+code{background:#f5f5f5;padding:2px 6px;border-radius:4px;font-size:16px}
+footer{border-top:1px solid #e6e6e6;margin-top:48px;padding-top:20px;font-family:-apple-system,sans-serif;font-size:14px;color:#666}</style></head><body><main>
+<div class="top"><a href="index.html">← Artigos</a><span><a href="../../artigos/wa-seguranca.html">EN</a> · <strong>PT-BR</strong></span></div>
+<h1>Pilar de segurança: identidade primeiro, evidência sempre</h1>
+<p><em>Menor privilégio, consentimento e exclusão por desenho, e gates que provam — não promessas.</em></p>
+<p><strong>Thiago Alessandro · <time datetime="2026-03-24">24 mar 2026</time> · 4 min de leitura</strong></p>
+<p><img src="../../img/wa-seguranca.svg" alt="Capa"></p>
+
+<blockquote><strong>TL;DR — Pyramid Principle</strong><br><strong>Conclusão:</strong> comece por identidade e menor privilégio, desenhe consentimento e exclusão desde o início e deixe gates automatizados produzirem a evidência.<br><strong>Por quê:</strong> 1) a maior parte do dano entra por uma permissão mais larga que o trabalho; 2) direitos de privacidade são funcionalidade: consentimento, acesso e exclusão precisam funcionar, não só existir no papel; 3) na prática, ~85% das vulnerabilidades críticas foram mitigadas com gates no pipeline.</blockquote>
+<hr>
+<p>A permissão era temporária.</p>
+<p>Foi concedida para destravar uma entrega, com promessa de estreitar depois. O depois nunca ganhou data.</p>
+<p>Dívida de segurança raramente se anuncia. Acumula em silêncio, uma exceção por vez.</p>
+<hr>
+<h2>O erro comum</h2>
+<p>Times colocam segurança no fim: revisão antes do lançamento, varredura antes da auditoria. Enquanto isso, identidades mantêm acesso amplo e dado pessoal se espalha sem mapa.</p>
+<p>Na LGPD, consentimento, finalidade e exclusão são comportamento que o sistema precisa executar, sob pedido, com evidência.</p>
+<blockquote>&quot;A gente estreita as permissões depois do lançamento.&quot;</blockquote>
+<p><img src="../../diagramas-visuais/wa-seguranca-01-pt.svg" alt="Permissão ampla, risco silencioso"></p>
+<p>Identidade é a porta da frente.</p>
+<p>Se todo mundo tem a chave mestra, a fechadura é enfeite.</p>
+<hr>
+<h2>Como funciona na prática</h2>
+<p>Cada identidade — pessoa, serviço ou integração com parceiro — recebe só o que o trabalho exige. Dado sensível compartilhado com parceiro viaja tokenizado: referência, não valor bruto. Gates no pipeline checam segredos, dependências e permissões antes do merge; os registros guardam a evidência.</p>
+<table><thead><tr><th>Controle</th><th>Pergunta que responde</th><th>Evidência</th></tr></thead><tbody><tr><td>Menor privilégio</td><td>Quem pode fazer exatamente o quê?</td><td>Revisão de permissão, registrada</td></tr><tr><td>Consentimento e finalidade</td><td>Por que guardamos este dado?</td><td>Registro de consentimento, por finalidade</td></tr><tr><td>Exclusão</td><td>Conseguimos apagar, em todo lugar?</td><td>Trilha de exclusão, verificável</td></tr><tr><td>Tokenização</td><td>O parceiro precisa do valor bruto?</td><td>Referência em vez de dado</td></tr><tr><td>Gates no pipeline</td><td>O que entrou em produção?</td><td>Registros de varredura e aprovação</td></tr></tbody></table>
+<p><img src="../../diagramas-visuais/wa-seguranca-02-pt.svg" alt="Identidade, dado e evidência"></p>
+<p>Três regras fizeram a diferença:</p>
+<ul><li><strong>Temporário tem data:</strong> toda exceção expira ou é renovada de propósito.</li><li><strong>Dado tem finalidade:</strong> se a finalidade acaba, o dado sai — exclusão incluída no desenho.</li><li><strong>Gate, não súplica:</strong> o que o pipeline pode checar, o pipeline deve checar.</li></ul>
+<hr>
+<h2>Situações práticas</h2>
+<p><strong>Situação 1 — a permissão ampla.</strong> Um serviço lia muito além do que o fluxo precisava. Registrar o uso real deixou o corte óbvio, e o raio de impacto encolheu.</p>
+<p><strong>Situação 2 — o pedido de exclusão.</strong> Uma pessoa pediu o apagamento dos seus dados. Com finalidade e localização mapeadas, a exclusão foi procedimento com trilha — não expedição entre sistemas.</p>
+<p><strong>Situação 3 — a integração com parceiro.</strong> O parceiro precisava conciliar registros, não guardar valores sensíveis. A tokenização deu referência estável e manteve o dado bruto do nosso lado.</p>
+<hr>
+<h2>O que entregou</h2>
+<p><img src="../../diagramas-visuais/wa-seguranca-03-pt.svg" alt="Resultados em %"></p>
+<p><strong>~85%</strong> das vulnerabilidades críticas mitigadas</p>
+<p>Achado crítico virou trabalho com dono, ordenado por exposição.</p>
+<p>A conversa de segurança mudou: menos opinião, mais evidência — quem acessou o quê, o que foi excluído e quando.</p>
+<hr>
+<h2>Trade-offs, honestamente</h2>
+<table><thead><tr><th>Mais proteção</th><th>Mais atrito</th></tr></thead><tbody><tr><td>acesso estreito, impacto menor</td><td>destravar fica mais lento, no início</td></tr><tr><td>gates pegam problema cedo</td><td>gate mal ajustado também bloqueia trabalho bom</td></tr><tr><td>evidência pronta para auditoria</td><td>evidência também precisa ser guardada e protegida</td></tr></tbody></table>
+<p>Minha divisão: atrito pertence ao gate, automatizado e rápido — não a uma fila esperando humano aprovar o óbvio.</p>
+<hr>
+<h2>Antes de chamar de seguro</h2>
+<ul><li>☐ Toda identidade tem só o acesso que o trabalho exige?</li><li>☐ Permissão temporária expira numa data, automaticamente?</li><li>☐ Consentimento, finalidade e exclusão aparecem com evidência?</li><li>☐ O parceiro recebe token em vez de dado sensível bruto?</li><li>☐ Gates no pipeline bloqueiam segredo e achado crítico antes do merge?</li></ul>
+<hr>
+<h2>A regra que eu mantenho</h2>
+<blockquote>Confiança não é controle.<br>Identidade, menor privilégio e evidência são.</blockquote>
+<hr>
+<h2>Runbook: aplique no seu time</h2>
+<p><strong>Pré-requisitos</strong></p>
+<ul><li>Inventário de identidades: pessoas, serviços e integrações com parceiro</li><li>Mapa de dado pessoal: finalidade, localização e retenção</li><li>Pipeline onde gates rodam antes do merge</li></ul>
+<p><strong>Passos</strong></p>
+<ol><li><strong>Estreite a identidade:</strong> registre o uso real e corte o acesso para a necessidade verdadeira do trabalho.</li><li><strong>Coloque data nas exceções:</strong> acesso temporário expira, salvo renovação com motivo.</li><li><strong>Desenhe consentimento e exclusão:</strong> finalidade registrada, apagamento testado de ponta a ponta.</li><li><strong>Tokenize a fronteira:</strong> integração com parceiro troca referência, não valor sensível bruto.</li><li><strong>Coloque gate no pipeline:</strong> segredo, dependência e achado crítico bloqueiam o merge, com registro guardado.</li></ol>
+<p><strong>Verifique se funciona</strong></p>
+<ul><li>Revisão de permissão mostra acesso estreito e atual</li><li>Pedido de exclusão termina com trilha verificável</li><li>Achados críticos caem, em %, com dono atribuído</li></ul>
+<p><strong>Se der errado — rollback</strong></p>
+<ul><li>Se um gate bloquear entrega por engano, ajuste a regra às claras — nunca contorne em silêncio.</li><li>Se estreitar quebrar um fluxo, restaure o acesso mínimo, com data, e corrija a causa.</li><li>Se a localização do dado é desconhecida, pare de compartilhá-lo até o mapa existir.</li></ul>
+<hr>
+<h2>Conceitos</h2>
+<p>Os princípios de desenho do pilar de segurança leem como uma lista para exatamente esses hábitos:</p>
+<ul><li><strong>Base forte de identidade:</strong> menor privilégio e separação de funções.</li><li><strong>Mantenha rastreabilidade:</strong> registre quem fez o quê, antes do pedido.</li><li><strong>Segurança em todas as camadas:</strong> rede, aplicação e dado carregam controles próprios.</li><li><strong>Automatize boas práticas de segurança:</strong> gates rodam sempre, não quando alguém lembra.</li><li><strong>Proteja dado em trânsito e em repouso:</strong> criptografia e tokenização limitam o que um vazamento expõe.</li><li><strong>Mantenha pessoas longe do dado:</strong> humano vê referência e agregado.</li><li><strong>Prepare-se para eventos de segurança:</strong> resposta ensaiada, papéis nomeados antes.</li></ul>
+<hr>
+<h2>Lições aprendidas</h2>
+<p><strong>Boas práticas</strong></p>
+<ul><li>Registrar o uso real de acesso antes de estreitar permissão.</li><li>Testar exclusão como funcionalidade, com trilha.</li><li>Tokenizar na fronteira em vez de confiar no outro lado.</li></ul>
+<p><strong>Erros comuns</strong></p>
+<ul><li>Acesso amplo temporário sem data de expiração.</li><li>Consentimento coletado sem finalidade, retenção ou caminho de exclusão.</li><li>Revisão de segurança só no lançamento, quando mudar custa mais caro.</li></ul>
+<hr>
+<h2>Referências</h2>
+<ul><li><a href="https://docs.aws.amazon.com/wellarchitected/latest/security-pillar/welcome.html">AWS Well-Architected — pilar de Segurança</a></li><li><a href="https://docs.aws.amazon.com/wellarchitected/latest/framework/welcome.html">AWS Well-Architected Framework — boas-vindas</a></li><li><a href="https://owasp.org/www-project-application-security-verification-standard/">OWASP Application Security Verification Standard</a></li><li><a href="https://www.planalto.gov.br/ccivil_03/_ato2015-2018/2018/lei/l13709.htm">LGPD — Lei nº 13.709/2018</a></li></ul>
+<p><em>Referências do tema — a experiência e as conclusões são minhas.</em></p>
+
+<footer>Thiago Alessandro · thiago.alessandro@gmail.com · <a href="https://calendar.app.google/2dbU6kWQRWoRL78C8" target="_blank" rel="noopener">Agendar papo</a></footer>
+</main></body></html>

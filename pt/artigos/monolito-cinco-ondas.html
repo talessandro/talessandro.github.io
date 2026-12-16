@@ -1,0 +1,105 @@
+<!DOCTYPE html><html lang="pt-BR"><head><meta charset="utf-8"><meta http-equiv="Cache-Control" content="no-cache, no-store, must-revalidate"><meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Desativar um monolito em cinco ondas — Thiago Alessandro</title>
+<meta name="description" content="Desativar um monolito em cinco ondas reversíveis reduziu o custo de legado ~-80% sem parar a operação.">
+<meta property="og:type" content="article"><meta property="article:published_time" content="2026-04-21"><meta property="og:title" content="Desativar um monolito em cinco ondas"><meta property="og:image" content="https://talessandro.github.io/img/monolito-cinco-ondas.svg">
+<style>body{margin:0;background:#fff;color:#222;font-family:Georgia,serif;line-height:1.75;font-size:19px}
+main{max-width:680px;margin:0 auto;padding:48px 22px 72px}
+.top{display:flex;justify-content:space-between;font-family:-apple-system,sans-serif;font-size:14px;color:#666;border-bottom:1px solid #e6e6e6;padding-bottom:14px;margin-bottom:36px}
+.top a{color:#222;text-decoration:none}
+h1{font-family:-apple-system,sans-serif;font-weight:650;font-size:40px;line-height:1.15;letter-spacing:-.02em}
+h2{font-family:-apple-system,sans-serif;font-weight:650;font-size:24px;margin:40px 0 12px}
+p{margin:0 0 20px;text-align:justify;text-justify:inter-word}li{text-align:justify}img{width:100%;border-radius:6px;margin:8px 0 28px}
+table{width:100%;border-collapse:collapse;font-family:-apple-system,sans-serif;font-size:15px;margin:20px 0}
+th,td{border-bottom:1px solid #e6e6e6;padding:10px;text-align:left}th{font-weight:650}
+blockquote{border-left:3px solid #222;margin:28px 0;padding:2px 0 2px 18px}
+hr{border:0;border-top:1px solid #e6e6e6;margin:36px 0}
+code{background:#f5f5f5;padding:2px 6px;border-radius:4px;font-size:16px}
+footer{border-top:1px solid #e6e6e6;margin-top:48px;padding-top:20px;font-family:-apple-system,sans-serif;font-size:14px;color:#666}</style></head><body><main>
+<div class="top"><a href="index.html">← Artigos</a><span><a href="../../artigos/monolito-cinco-ondas.html">EN</a> · <strong>PT-BR</strong></span></div>
+<h1>Desativar um monolito em cinco ondas</h1>
+<p><em>Estrangulamento por ondas, a operação não para, todo corte reversível.</em></p>
+<p><strong>Thiago Alessandro · <time datetime="2026-04-21">21 de abr de 2026</time> · 4 min de leitura</strong></p>
+<p><img src="../../img/monolito-cinco-ondas.svg" alt="Capa"></p>
+
+<blockquote><strong>TL;DR — Princípio da Pirâmide</strong><br><strong>Conclusão:</strong> aposente o monolito em ondas reversíveis — nunca aposte a operação numa reescrita big bang<br><strong>Por quê:</strong> 1) cada onda prova valor antes de a próxima começar; 2) um corte reversível transforma risco de migração em decisão de roteamento; 3) a operação segue rodando, então o negócio nunca paga pela nossa arquitetura.</blockquote>
+<hr>
+<p>O monolito tocava a operação. E também taxava cada mudança.</p>
+<p>A proposta de reescrita era linda, total e assustadora: congelar funcionalidades, reconstruir tudo, virar num fim de semana escolhido. Escolhemos ondas.</p>
+
+<hr>
+<h2>O erro comum</h2>
+<p>O erro comum é o big bang: uma reescrita paralela que precisa igualar anos de comportamento acumulado, incluindo os bugs dos quais as pessoas dependem. Ela congela a operação, dobra o custo por um tempo e concentra todo o risco num único corte.</p>
+<p>O erro mais silencioso é estrangular sem fim: serviços novos em volta do monolito para sempre, pagando pelas duas arquiteturas e aposentando nenhuma.</p>
+
+<p><img src="../../diagramas-visuais/monolito-cinco-ondas-01-pt.svg" alt="Cinco ondas, das leituras à aposentadoria"></p>
+<p>Cinco ondas, cada uma com escopo definido, corte reversível e um custo que podíamos medir. O monolito encolheu num ritmo que a operação sentiu como alívio, não como risco.</p>
+
+<hr>
+<h2>Como funciona na prática</h2>
+<p>A onda um moveu os caminhos de leitura, onde erros são visíveis e baratos. As ondas dois e três moveram jornadas inteiras atrás de um roteamento que controlávamos. A onda quatro virou as escritas, com checagens de execução dupla antes de cada corte. A onda cinco aposentou o que restava — a essa altura, um núcleo pequeno e entendido, sem surpresas.</p>
+
+<table><thead><tr><th>Onda</th><th>Move</th><th>Reversão</th></tr></thead><tbody><tr><td>1</td><td>caminhos de leitura</td><td>rotear as leituras de volta</td></tr><tr><td>2–3</td><td>jornadas inteiras</td><td>rotear a jornada de volta</td></tr><tr><td>4</td><td>escritas, com checagens</td><td>pausar a virada, manter dados da execução dupla</td></tr><tr><td>5</td><td>aposentadoria do restante</td><td>arquivo continua legível</td></tr></tbody></table>
+
+<p>A regra de cada onda: se não conseguimos descrever como voltar num parágrafo, a onda é grande demais. Essa frase dimensionou o trabalho melhor que qualquer estimativa.</p>
+
+<p><img src="../../diagramas-visuais/monolito-cinco-ondas-02-pt.svg" alt="Big bang antes, cinco ondas depois"></p>
+<hr>
+<h2>Situações práticas</h2>
+<p><strong>Situação 1 — a onda que revertemos.</strong> Uma jornada se comportou diferente sob carga real. Roteamos de volta no mesmo dia, corrigimos a diferença com dados de produção e recortamos na semana seguinte. Um rollback tão entediante é a estratégia inteira funcionando.</p>
+<p><strong>Situação 2 — o comportamento que ninguém documentou.</strong> Um caso de borda de precificação existia só no código do monolito e nas expectativas dos clientes. A execução dupla pegou a divergência antes da virada das escritas. O monolito, lido com cuidado, era a especificação.</p>
+<p><strong>Situação 3 — o último servidor.</strong> Na onda cinco, o restante era pequeno o bastante para aposentar sem cerimônia. A linha de custo que justificava o programa praticamente desapareceu — medida onda a onda, não prometida no fim.</p>
+<hr>
+<h2>O que entregou</h2>
+<p><img src="../../diagramas-visuais/monolito-cinco-ondas-03-pt.svg" alt="Checklist e resultados"></p>
+<p><strong>~-80%</strong> custo de legado</p>
+<p>O custo de legado caiu ~-80% porque cada onda removeu carga, licenças, toil e imposto de mudança reais — e provou isso antes de a próxima onda pedir orçamento. A operação nunca parou; a maioria dos clientes nunca soube.</p>
+
+<hr>
+<h2>Trade-offs, com honestidade</h2>
+<table><thead><tr><th>Reescrita big bang</th><th>Cinco ondas reversíveis</th></tr></thead><tbody><tr><td>congelamento, custo dobrado</td><td>operação roda o tempo todo</td></tr><tr><td>todo o risco num corte só</td><td>risco fatiado por onda</td></tr><tr><td>valor no fim, talvez</td><td>valor provado a cada onda</td></tr></tbody></table>
+
+<p>Ondas levam tempo de calendário e exigem roteamento, execução dupla e disciplina para terminar. O modo de falha é parar na onda três e pagar por duas arquiteturas para sempre — a onda de aposentadoria precisa estar financiada desde o primeiro dia.</p>
+
+<hr>
+<h2>Antes de copiar isso</h2>
+<ul><li>☐ Cada onda pode ser revertida num parágrafo?</li><li>☐ As leituras se movem antes das escritas?</li><li>☐ A execução dupla checa comportamento, não só dados?</li><li>☐ O custo de legado é medido por onda em %?</li><li>☐ A onda final de aposentadoria está financiada desde o início?</li></ul>
+
+<hr>
+<h2>A regra que eu mantenho</h2>
+<blockquote>Estrangule em ondas.<br>Nunca aposte a operação num fim de semana.</blockquote>
+<hr>
+<h2>Runbook: aplique no seu time</h2>
+<p><strong>Pré-requisitos</strong></p>
+<ul><li>Controle de roteamento na frente do monolito</li><li>Observabilidade comparando comportamento antigo e novo</li><li>Orçamento e mandato para todas as ondas, incluindo a aposentadoria</li></ul>
+
+<p><strong>Passos</strong></p>
+<ol><li><strong>Mapeie as jornadas:</strong> ordene por valor, risco e acoplamento ao monolito.</li><li><strong>Onda um, leituras:</strong> mova os caminhos de leitura; prove roteamento e rollback.</li><li><strong>Ondas dois e três, jornadas:</strong> mova jornadas inteiras atrás de roteamento controlado.</li><li><strong>Onda quatro, escritas:</strong> execute em dupla, compare e vire as escritas com plano de pausa.</li><li><strong>Onda cinco, aposente:</strong> desligue o restante, arquive os dados, meça o custo de legado em %.</li></ol>
+
+<p><strong>Verifique se funciona</strong></p>
+<ul><li>Uma onda revertida devolve o tráfego sem perda de dados</li><li>Divergências da execução dupla tendem a zero antes das viradas de escrita</li><li>O custo de legado cai de forma mensurável após cada onda</li></ul>
+
+<p><strong>Se der errado — rollback</strong></p>
+<ul><li>Roteie a onda de volta ao monolito imediatamente</li><li>Mantenha os dados da execução dupla para reconciliar divergências</li><li>Encolha a próxima onda até a reversão caber num parágrafo</li></ul>
+
+<hr>
+<h2>Conceitos</h2>
+<p><strong>Strangler fig (figueira estranguladora).</strong> Construir gradualmente o sistema novo em volta do antigo, interceptando e rerroteando comportamento pedaço a pedaço até o antigo poder ser aposentado. Nossas cinco ondas são esse padrão com financiamento e regras de reversão explícitos. <a href="https://martinfowler.com/bliki/StranglerFigApplication.html">Martin Fowler — Strangler Fig Application</a>.</p>
+<p><strong>Branch by abstraction.</strong> Introduzir uma abstração sobre o que será substituído, migrar as implementações atrás dela e depois remover a antiga. O roteamento na frente das jornadas fez esse papel para nós. <a href="https://martinfowler.com/articles/branch-by-abstraction.html">Martin Fowler — Branch by Abstraction</a>.</p>
+<p><strong>Arquitetura evolucionária.</strong> Mudança guiada e incremental, com funções de aptidão guardando as qualidades que importam. Custo de legado por onda e tempo de rollback foram nossas funções de aptidão. <a href="https://nealford.com/">Neal Ford, Rebecca Parsons & Patrick Kua — Building Evolutionary Architectures</a>.</p>
+<p><strong>Julgamento de decomposição.</strong> Newman alerta que decompor tem custos reais e deve seguir fronteiras entendidas. As ondas deixaram as fronteiras emergirem de jornadas reais em vez de um diagrama. <a href="https://samnewman.io/books/building_microservices_2nd_edition/">Sam Newman — Building Microservices</a>.</p>
+<hr>
+<h2>Lições aprendidas</h2>
+<p><strong>Boas práticas</strong></p>
+<ul><li>Mova leituras antes de escritas; ganhe confiança barato</li><li>Financie a onda de aposentadoria desde o primeiro dia</li><li>Execute em dupla para comparar comportamento, incluindo casos de borda não documentados</li><li>Meça o custo de legado depois de cada onda, em %</li></ul>
+
+<p><strong>Erros comuns ao aplicar</strong></p>
+<ul><li>Reescrita big bang com congelamento de funcionalidades</li><li>Estrangular para sempre sem onda de aposentadoria</li><li>Cortar escritas antes de provar o comportamento sob carga</li><li>Dimensionar ondas pela conveniência do time em vez da reversibilidade</li></ul>
+
+<hr>
+<h2>Referências</h2>
+<ul><li><a href="https://martinfowler.com/bliki/StranglerFigApplication.html">Martin Fowler — Strangler Fig Application</a></li><li><a href="https://martinfowler.com/articles/branch-by-abstraction.html">Martin Fowler — Branch by Abstraction</a></li><li><a href="https://samnewman.io/books/building_microservices_2nd_edition/">Sam Newman — Building Microservices</a></li><li><a href="https://nealford.com/">Neal Ford — Building Evolutionary Architectures</a></li></ul>
+
+<p><em>Referências do tema — a experiência e as conclusões são minhas.</em></p>
+
+<footer>Thiago Alessandro · thiago.alessandro@gmail.com · <a href="https://calendar.app.google/2dbU6kWQRWoRL78C8" target="_blank" rel="noopener">Agendar papo</a></footer>
+</main></body></html>

@@ -1,0 +1,79 @@
+<!DOCTYPE html><html lang="pt-BR"><head><meta charset="utf-8"><meta http-equiv="Cache-Control" content="no-cache, no-store, must-revalidate"><meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Notas re:Invent 2025: Lambda Managed Instances, força EC2 jeito serverless — Thiago Alessandro</title>
+<meta name="description" content="O movimento interessante não é mais compute; é remover a bifurcação entre simplicidade serverless e controle EC2.">
+<meta property="og:type" content="article"><meta property="article:published_time" content="2026-05-15"><meta property="og:title" content="Notas re:Invent 2025: Lambda Managed Instances, força EC2 jeito serverless"><meta property="og:description" content="O movimento interessante não é mais compute; é remover a bifurcação entre simplicidade serverless e controle EC2."><meta property="og:image" content="https://talessandro.github.io/img/reinvent25-lambda-managed.svg">
+<style>body{margin:0;background:#fff;color:#222;font-family:Georgia,serif;line-height:1.75;font-size:19px}
+main{max-width:680px;margin:0 auto;padding:48px 22px 72px}
+.top{display:flex;justify-content:space-between;font-family:-apple-system,sans-serif;font-size:14px;color:#666;border-bottom:1px solid #e6e6e6;padding-bottom:14px;margin-bottom:36px}
+.top a{color:#222;text-decoration:none}
+h1{font-family:-apple-system,sans-serif;font-weight:650;font-size:40px;line-height:1.15;letter-spacing:-.02em}
+h2{font-family:-apple-system,sans-serif;font-weight:650;font-size:24px;margin:40px 0 12px}
+p{margin:0 0 20px;text-align:justify;text-justify:inter-word}li{text-align:justify}img{width:100%;border-radius:6px;margin:8px 0 28px}
+table{width:100%;border-collapse:collapse;font-family:-apple-system,sans-serif;font-size:15px;margin:20px 0}
+th,td{border-bottom:1px solid #e6e6e6;padding:10px;text-align:left}th{font-weight:650}
+blockquote{border-left:3px solid #222;margin:28px 0;padding:2px 0 2px 18px}
+hr{border:0;border-top:1px solid #e6e6e6;margin:36px 0}
+code{background:#f5f5f5;padding:2px 6px;border-radius:4px;font-size:16px}
+footer{border-top:1px solid #e6e6e6;margin-top:48px;padding-top:20px;font-family:-apple-system,sans-serif;font-size:14px;color:#666}</style></head><body><main>
+<div class="top"><a href="index.html">← Artigos</a><span><a href="../../artigos/reinvent25-lambda-managed.html">EN</a> · <strong>PT-BR</strong></span></div>
+<p><strong>AWS re:Invent</strong></p>
+<h1>Notas re:Invent 2025: Lambda Managed Instances, força EC2 jeito serverless</h1>
+<p><em>O movimento interessante não é mais compute; é remover a bifurcação entre simplicidade serverless e controle EC2.</em></p>
+<p><strong>Thiago Alessandro · <time datetime="2026-05-15">15 mai 2026</time> · 4 min de leitura</strong></p>
+<p><img src="../../img/reinvent25-lambda-managed.svg" alt="Cover"></p>
+<blockquote><strong>TL;DR — Pyramid Principle</strong><br><strong>Conclusão:</strong> O Lambda Managed Instances remove uma falsa escolha: manter o modelo de programação do Lambda rodando em instâncias EC2 na sua conta, com a AWS ainda operando provisionamento, patch, balanceamento e escala.<br><strong>Por quê:</strong> 1) a sessão apresenta os capacity providers como o conceito novo: VPC, requisitos de instância e escala num lugar só; 2) multi-concorrência e ambientes pré-inicializados mudam a história de cold start e utilização; 3) na prática, remover bifurcações de plataforma entregou lead time ~-50%.</blockquote>
+<hr>
+<h2>Assista à sessão</h2>
+<p><strong>AWS re:Invent 2025 - Lambda Managed Instances: EC2 Power with Serverless Simplicity (CNS382)</strong><br>AWS re:Invent 2025 · Sessão CNS382<br><a href="https://www.youtube.com/watch?v=7mWa2HpCZfg" target="_blank" rel="noopener">https://www.youtube.com/watch?v=7mWa2HpCZfg</a></p>
+<p>O que o vídeo mostra:</p>
+<ul><li>Funções rodam em instâncias EC2 na sua conta e VPC, escolhidas por um capacity provider.</li><li>Um ambiente de execução pode atender várias invocações concorrentes, diferente do Lambda clássico.</li><li>A AWS continua operando a frota: ciclo de vida, patch de SO, balanceamento e auto scaling.</li></ul>
+<hr>
+<h2>O erro comum</h2>
+<p>Times tratam serverless e EC2 como religiões.</p><p>O erro mais sutil é escolher compute por hábito, não pelo formato da carga.</p>
+<p><img src="../../diagramas-visuais/reinvent25-lambda-managed-01-pt.svg" alt="A falsa bifurcação"></p>
+<hr>
+<h2>Como aplicar</h2>
+<p>Separe as cargas pelo formato antes de tocar em configuração.</p><p>Trate o capacity provider como fronteira de segurança e custo: posicionamento na VPC, famílias de instância permitidas e teto de escala, revisados como infraestrutura.</p>
+<table><thead><tr><th>Formato da carga</th><th>Encaixe</th><th>Por quê</th></tr></thead><tbody><tr><td>Picos, orientado a eventos</td><td>Lambda clássico</td><td>escala a zero, sem frota</td></tr><tr><td>Estável, alto volume</td><td>Managed Instances</td><td>concorrência e utilização</td></tr><tr><td>Hardware específico</td><td>Managed Instances</td><td>famílias que você escolhe</td></tr><tr><td>Preço previsível</td><td>Managed Instances</td><td>modelos de preço EC2 valem</td></tr><tr><td>Funções sem confiança juntas</td><td>Providers separados</td><td>provider é a fronteira</td></tr></tbody></table>
+<p><img src="../../diagramas-visuais/reinvent25-lambda-managed-02-pt.svg" alt="O formato decide o compute"></p>
+<hr>
+<h2>Situações práticas</h2>
+<p><strong>Situação 1 — a API estável.</strong> O tráfego é alto o dia todo, todo dia.</p><p><strong>Situação 2 — o requisito de hardware.</strong> Uma carga precisa de uma família de instância específica — otimizada para memória, ou uma geração Graviton mais nova.</p><p><strong>Situação 3 — a fronteira de confiança.</strong> Dois times querem compartilhar capacidade, mas as funções não deveriam compartilhar fronteira de segurança.</p><hr>
+<h2>O que entregou</h2>
+<p><img src="../../diagramas-visuais/reinvent25-lambda-managed-03-pt.svg" alt="O que entregou"></p>
+<p><strong>~-50% lead time</strong></p>
+<p>Remover bifurcações de plataforma — um modelo de programação, com escolhas de compute como configuração em vez de debate de arquitetura — entregou lead time ~-50%.</p>
+<hr>
+<h2>Trade-offs, sem romantizar</h2>
+<table><thead><tr><th>Lambda clássico em tudo</th><th>Managed Instances onde é estável</th></tr></thead><tbody><tr><td>modelo mental mais simples</td><td>escolha de instância e preço EC2</td></tr><tr><td>escala a zero para picos</td><td>frota existe mesmo com pouco tráfego</td></tr><tr><td>cobrança por duração da invocação</td><td>custo de instância para planejar</td></tr><tr><td>limites viram gambiarras</td><td>capacity provider para governar</td></tr></tbody></table>
+<p>Minha divisão: Lambda clássico por padrão; Managed Instances quando a carga é estável, volumosa ou específica de hardware.</p>
+<hr>
+<h2>Antes de começar</h2>
+<ul><li>☐ Cada carga está classificada pelo formato: picos ou estável?</li><li>☐ O capacity provider define VPC, instâncias e teto de escala?</li><li>☐ Funções sem confiança estão em providers diferentes?</li><li>☐ O custo é modelado como frota, não por invocação?</li><li>☐ A função consegue voltar ao Lambda clássico se o formato mudar?</li></ul>
+<hr>
+<h2>A regra que eu mantenho</h2>
+<blockquote>Mantenha um modelo de programação.<br>Deixe o formato da carga escolher a força embaixo.</blockquote>
+<hr>
+<h2>Runbook: aplique no seu time</h2>
+<p><strong>Pré-requisitos</strong></p>
+<ul><li>Uma VPC com subnets e security groups para o provider</li><li>Um papel IAM de operador para o Lambda gerenciar instâncias</li><li>Uma carga estável identificada como primeira candidata</li></ul>
+<p><strong>Passos</strong></p>
+<ol><li><strong>Classifique:</strong> separe funções por formato de tráfego e necessidade de hardware.</li><li><strong>Crie o provider:</strong> VPC, requisitos de instância, teto de escala.</li><li><strong>Anexe uma função:</strong> mesmo código, configuração de capacity provider adicionada.</li><li><strong>Publique e observe:</strong> concorrência, utilização, latência, custo por dia.</li><li><strong>Expanda pelo formato:</strong> mova só cargas cujo formato justifica.</li></ol>
+<p><strong>Verifique se funciona</strong></p>
+<ul><li>A latência segura ou melhora sob carga estável</li><li>A utilização sobe sem trabalho manual de frota</li><li>O custo por dia é previsível e revisado semanalmente</li></ul>
+<p><strong>Se der errado — rollback</strong></p>
+<ul><li>Aponte a função de volta à configuração do Lambda clássico.</li><li>Apague o capacity provider para encerrar as instâncias gerenciadas.</li><li>Mantenha o código intacto; só a configuração se move.</li></ul>
+<hr>
+<h2>Conceitos</h2>
+<p><strong>Lambda Managed Instances.</strong> Funções Lambda rodando em instâncias EC2 na sua conta, operadas pela AWS.</p><p><strong>Capacity provider.</strong> A configuração e fronteira de segurança: VPC, requisitos de instância, escala.</p><p><strong>Multi-concorrência.</strong> Um ambiente de execução atendendo várias invocações ao mesmo tempo.</p><p><strong>Cold start.</strong> Latência de inicialização antes da primeira resposta; ambientes pré-inicializados reduzem isso.</p><hr>
+<h2>Lições aprendidas</h2>
+<p><strong>Boas práticas</strong></p>
+<ul><li>Classifique pelo formato da carga antes de escolher compute.</li><li>Governe o capacity provider como fronteira, com teto.</li><li>Mantenha um modelo de programação nas duas opções.</li></ul>
+<p><strong>Erros comuns</strong></p>
+<ul><li>Mover cargas em picos para uma frota permanente.</li><li>Compartilhar provider entre fronteiras de confiança.</li><li>Escolher EC2 por hábito e reconstruir operação na mão.</li></ul>
+<hr>
+<h2>Referências</h2>
+<ul><li><a href="https://www.youtube.com/watch?v=7mWa2HpCZfg">Vídeo: AWS re:Invent 2025 - Lambda Managed Instances: EC2 Power with Serverless Simplicity (CNS382)</a></li><li><a href="https://docs.aws.amazon.com/lambda/latest/dg/lambda-managed-instances.html">Documentação AWS — Lambda Managed Instances</a></li><li><a href="https://aws.amazon.com/blogs/compute/build-high-performance-apps-with-aws-lambda-managed-instances">AWS Compute Blog — Apps de alta performance com Lambda Managed Instances</a></li><li><a href="https://repost.aws/articles/AR6dW5ie4oSFmpkrIoKcI3cg">AWS re:Post — notas da sessão Lambda Managed Instances</a></li></ul>
+<p><em>Referências do tema — a experiência e as conclusões são minhas.</em></p>
+<footer>Thiago Alessandro · thiago.alessandro@gmail.com · <a href="https://calendar.app.google/2dbU6kWQRWoRL78C8" target="_blank" rel="noopener">Agendar papo</a></footer>
+</main></body></html>

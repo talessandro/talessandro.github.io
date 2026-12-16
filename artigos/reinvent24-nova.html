@@ -1,0 +1,85 @@
+<!DOCTYPE html><html lang="en"><head><meta charset="utf-8"><meta http-equiv="Cache-Control" content="no-cache, no-store, must-revalidate"><meta name="viewport" content="width=device-width, initial-scale=1">
+<title>re:Invent 2024 notes: Amazon Nova and choosing models by eval — Thiago Alessandro</title>
+<meta name="description" content="A new model family only pays when your eval — not the keynote — picks the tier for each task.">
+<meta property="og:type" content="article"><meta property="article:published_time" content="2026-02-06"><meta property="og:title" content="re:Invent 2024 notes: Amazon Nova and choosing models by eval"><meta property="og:description" content="A new model family only pays when your eval — not the keynote — picks the tier for each task."><meta property="og:image" content="https://talessandro.github.io/img/reinvent24-nova.svg">
+<style>body{margin:0;background:#fff;color:#222;font-family:Georgia,serif;line-height:1.75;font-size:19px}
+main{max-width:680px;margin:0 auto;padding:48px 22px 72px}
+.top{display:flex;justify-content:space-between;font-family:-apple-system,sans-serif;font-size:14px;color:#666;border-bottom:1px solid #e6e6e6;padding-bottom:14px;margin-bottom:36px}
+.top a{color:#222;text-decoration:none}
+h1{font-family:-apple-system,sans-serif;font-weight:650;font-size:40px;line-height:1.15;letter-spacing:-.02em}
+h2{font-family:-apple-system,sans-serif;font-weight:650;font-size:24px;margin:40px 0 12px}
+p{margin:0 0 20px;text-align:justify;text-justify:inter-word}li{text-align:justify}img{width:100%;border-radius:6px;margin:8px 0 28px}
+table{width:100%;border-collapse:collapse;font-family:-apple-system,sans-serif;font-size:15px;margin:20px 0}
+th,td{border-bottom:1px solid #e6e6e6;padding:10px;text-align:left}th{font-weight:650}
+blockquote{border-left:3px solid #222;margin:28px 0;padding:2px 0 2px 18px}
+hr{border:0;border-top:1px solid #e6e6e6;margin:36px 0}
+code{background:#f5f5f5;padding:2px 6px;border-radius:4px;font-size:16px}
+footer{border-top:1px solid #e6e6e6;margin-top:48px;padding-top:20px;font-family:-apple-system,sans-serif;font-size:14px;color:#666}</style></head><body><main>
+<div class="top"><a href="index.html">← Articles</a><span><strong>EN</strong> · <a href="../pt/artigos/reinvent24-nova.html">PT-BR</a></span></div>
+<p><strong>AWS re:Invent</strong></p>
+<h1>re:Invent 2024 notes: Amazon Nova and choosing models by eval</h1>
+<p><em>A new model family only pays when your eval — not the keynote — picks the tier for each task.</em></p>
+<p><strong>Thiago Alessandro · <time datetime="2026-02-06">Feb 6, 2026</time> · 4 min read</strong></p>
+<p><img src="../img/reinvent24-nova.svg" alt="Cover"></p>
+
+<blockquote><strong>TL;DR — Pyramid Principle</strong><br><strong>Conclusion:</strong> choose the model tier by eval on your own documents, not by launch ranking — the smallest tier holding completeness is the right default.<br><strong>Why:</strong> 1) tiers exist so simple tasks stop paying frontier prices; 2) public benchmarks do not know your documents, fields or failure cost; 3) in practice, eval-driven tiering cut AI cost per document by -35% with completeness around ~90%.</blockquote>
+<hr>
+<h2>Watch the session</h2>
+<p><strong>Introducing Amazon Nova at re:Invent 2024</strong><br>AWS re:Invent 2024<br><a href="https://www.youtube.com/watch?v=Xx4D6TqXuG0" target="_blank" rel="noopener">https://www.youtube.com/watch?v=Xx4D6TqXuG0</a></p><p><strong>Amazon Nova session AIM398 — AWS re:Invent 2024</strong><br>AWS re:Invent 2024<br><a href="https://www.youtube.com/watch?v=EAlOvEszNB8" target="_blank" rel="noopener">https://www.youtube.com/watch?v=EAlOvEszNB8</a></p><p>What the video shows:</p>
+<ul><li>Amazon Nova as a family of tiers — smaller and faster options beside more capable ones, for text and multimodal work</li><li>document, image and video understanding for enterprise workloads on Bedrock</li><li>matching each task to the cheapest tier that meets the quality bar</li></ul>
+<hr>
+<h2>The common mistake</h2>
+<p>Teams pick the biggest model first and promise to optimize later. Later rarely comes: prompts and budgets grow around the expensive default.</p><p>The twin mistake is trusting a leaderboard. A benchmark winner can still miss fields in your invoices or cost more per correct answer than a smaller tier.</p><p><img src="../diagramas-visuais/reinvent24-nova-01.svg" alt="Biggest first, eval never"></p>
+<hr>
+<h2>How to apply it</h2>
+<p>Start from the task, not the model. Build a small golden set from real documents — including the ugly ones — and score every candidate tier on completeness, field accuracy, latency and cost per document. The eval is configurable per use case, because the cost of a wrong field changes the trade-off.</p><p>Then route: the cheap tier handles the bulk, low-confidence or incomplete extractions escalate to a stronger model or a human. Re-run it on every new tier, prompt or format; model choice becomes a regression test, not opinion.</p><table><thead><tr><th>Step</th><th>What you measure</th><th>Decision</th></tr></thead><tbody>
+<tr><td>Golden set</td><td>real documents, expected fields</td><td>what “good” means</td></tr>
+<tr><td>Candidate tiers</td><td>completeness, accuracy, latency</td><td>who is eligible</td></tr>
+<tr><td>Cost per document</td><td>tokens, retries, escalation rate</td><td>who is cheapest eligible</td></tr>
+<tr><td>Routing</td><td>confidence and completeness gates</td><td>when to escalate</td></tr>
+<tr><td>Regression</td><td>same eval on every change</td><td>when to switch tiers</td></tr></tbody></table>
+<p><img src="../diagramas-visuais/reinvent24-nova-02.svg" alt="Eval picks the tier"></p>
+<hr>
+<h2>Practical situations</h2>
+<p><strong>Situation 1 — the invoice extractor.</strong> an extraction proof of concept became a product only after the eval compared models on cost, latency and accuracy. The demo convinced nobody; the table did.</p><p><strong>Situation 2 — the easy majority.</strong> most documents are clean and repetitive. A smaller tier matched the big one — the expensive model was reserved for the messy minority.</p><p><strong>Situation 3 — the format that changed.</strong> a new layout quietly dropped completeness. The eval caught it in the score before complaints did, and routing tightened until the prompt caught up.</p><hr>
+<h2>What it delivered</h2>
+<p><img src="../diagramas-visuais/reinvent24-nova-03.svg" alt="What it delivered"></p><p><strong>AI cost per document -35% · completeness ~90%</strong></p>
+<p>Eval-driven tiering delivered <strong>-35%</strong> AI cost per document with completeness around <strong>~90%</strong>. The saving did not come from a cheaper model alone; it came from knowing, per task, where quality actually broke.</p><p>That knowledge is the asset: an eval that speaks your documents lets you adopt each new model with evidence, not enthusiasm.</p><hr>
+<h2>Trade-offs, honestly</h2>
+<table><thead><tr><th>Biggest tier everywhere</th><th>Tier by eval</th></tr></thead><tbody>
+<tr><td>simplest mental model</td><td>routing and gates to maintain</td></tr>
+<tr><td>quality headroom by default</td><td>quality proven per task</td></tr>
+<tr><td>every page pays top price</td><td>bulk runs cheap, hard cases escalate</td></tr>
+<tr><td>switching feels risky</td><td>switching is a regression run</td></tr></tbody></table>
+<p>My split: default to the smallest tier that passes the eval, escalate on confidence, and keep the big model as the exception path — not the front door.</p>
+<hr>
+<h2>Before you ship it</h2>
+<ul><li>☐ Is there a golden set from real, messy documents?</li><li>☐ Does the eval score completeness, latency and cost together?</li><li>☐ Is the default tier the smallest one that passes?</li><li>☐ Do low-confidence cases escalate instead of guessing?</li><li>☐ Does every model or prompt change re-run the eval?</li></ul>
+<hr>
+<h2>The rule I keep</h2>
+<blockquote>The keynote launches models.<br>Your eval hires them — per task, with evidence.</blockquote>
+<hr>
+<h2>Runbook: apply this in your team</h2>
+<p><strong>Prerequisites</strong></p>
+<ul><li>A golden set of real documents with expected fields</li><li>Candidate tiers accessible behind one interface</li><li>Cost and latency recorded per extraction</li></ul>
+<p><strong>Steps</strong></p>
+<ol><li><strong>Build the golden set:</strong> real documents, including failures and edge formats.</li><li><strong>Score every tier:</strong> completeness, accuracy, latency, cost per document.</li><li><strong>Pick the default:</strong> smallest tier above your quality bar.</li><li><strong>Add escalation:</strong> low confidence goes to a stronger model or a human.</li><li><strong>Regression-test changes:</strong> new tier, prompt or format re-runs the eval.</li></ol>
+<p><strong>Verify it works</strong></p>
+<ul><li>Cost per document drops while completeness holds</li><li>Escalations concentrate on genuinely hard documents</li><li>A model swap is decided by the eval table, not debate</li></ul>
+<p><strong>If it goes wrong — rollback</strong></p>
+<ul><li>Route back to the previous tier behind the same interface.</li><li>Tighten escalation gates until completeness recovers.</li><li>Keep the failing documents — they join the golden set.</li></ul>
+<hr>
+<h2>Concepts</h2>
+<p><strong>Amazon Nova.</strong> Amazon's Bedrock model family in tiers, trading capability, latency and cost per task.</p><p><strong>Model evaluation.</strong> Scoring models on your own dataset and criteria before committing a workload.</p><p><strong>Model tiering and routing.</strong> Sending each request to the cheapest model that meets the bar, escalating only low-confidence cases.</p><p><strong>AI Engineering.</strong> Chip Huyen: evaluation and cost per correct outcome as first-class engineering.</p><hr>
+<h2>Lessons learned</h2>
+<p><strong>Good practices</strong></p>
+<ul><li>Golden set first; model choice second.</li><li>Score cost per correct document, not price per token alone.</li><li>Escalate hard cases instead of upgrading every request.</li></ul>
+<p><strong>Common errors</strong></p>
+<ul><li>Defaulting to the biggest tier “for safety”.</li><li>Choosing from public benchmarks that never saw your data.</li><li>Swapping models without re-running the eval.</li></ul>
+<hr>
+<h2>References</h2>
+<ul><li><a href="https://www.youtube.com/watch?v=Xx4D6TqXuG0">Video: Introducing Amazon Nova at re:Invent 2024</a></li><li><a href="https://www.youtube.com/watch?v=EAlOvEszNB8">Video: Amazon Nova session AIM398 — AWS re:Invent 2024</a></li><li><a href="https://docs.aws.amazon.com/bedrock/latest/userguide/model-card-amazon-nova-micro.html">AWS documentation — Amazon Nova Micro model card</a></li><li><a href="https://www.oreilly.com/library/view/ai-engineering/9781098166304/">AI Engineering — Chip Huyen</a></li></ul>
+<p><em>Topic references — the experience and conclusions are mine.</em></p>
+
+<footer>Thiago Alessandro · thiago.alessandro@gmail.com · <a href="https://calendar.app.google/2dbU6kWQRWoRL78C8" target="_blank" rel="noopener">Schedule a chat</a></footer>
+</main></body></html>

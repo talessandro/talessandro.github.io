@@ -1,0 +1,78 @@
+<!DOCTYPE html><html lang="pt-BR"><head><meta charset="utf-8"><meta http-equiv="Cache-Control" content="no-cache, no-store, must-revalidate"><meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Shift-left sem virar gargalo — Thiago Alessandro</title>
+<meta name="description" content="QA cedo no planejamento, sem aprovar tudo.">
+<meta property="og:type" content="article"><meta property="article:published_time" content="2026-02-03"><meta property="og:title" content="Shift-left sem virar gargalo"><meta property="og:image" content="https://talessandro.github.io/img/shift-left-sem-gargalo.svg">
+<style>body{margin:0;background:#fff;color:#222;font-family:Georgia,serif;line-height:1.75;font-size:19px}
+main{max-width:680px;margin:0 auto;padding:48px 22px 72px}
+.top{display:flex;justify-content:space-between;font-family:-apple-system,sans-serif;font-size:14px;color:#666;border-bottom:1px solid #e6e6e6;padding-bottom:14px;margin-bottom:36px}
+.top a{color:#222;text-decoration:none}
+h1{font-family:-apple-system,sans-serif;font-weight:650;font-size:40px;line-height:1.15;letter-spacing:-.02em}
+h2{font-family:-apple-system,sans-serif;font-weight:650;font-size:24px;margin:40px 0 12px}
+p{margin:0 0 20px;text-align:justify;text-justify:inter-word}li{text-align:justify}img{width:100%;border-radius:6px;margin:8px 0 28px}
+table{width:100%;border-collapse:collapse;font-family:-apple-system,sans-serif;font-size:15px;margin:20px 0}
+th,td{border-bottom:1px solid #e6e6e6;padding:10px;text-align:left}th{font-weight:650}
+blockquote{border-left:3px solid #222;margin:28px 0;padding:2px 0 2px 18px}
+hr{border:0;border-top:1px solid #e6e6e6;margin:36px 0}
+code{background:#f5f5f5;padding:2px 6px;border-radius:4px;font-size:16px}
+footer{border-top:1px solid #e6e6e6;margin-top:48px;padding-top:20px;font-family:-apple-system,sans-serif;font-size:14px;color:#666}</style></head><body><main>
+<div class="top"><a href="index.html">← Artigos</a><span><a href="../../artigos/shift-left-sem-gargalo.html">EN</a> · <strong>PT-BR</strong></span></div>
+<h1>Shift-left sem virar gargalo</h1>
+<p><em>QA cedo no planejamento, sem aprovar tudo.</em></p>
+<p><strong>Thiago Alessandro · <time datetime="2026-02-03">3 fev 2026</time> · 4 min de leitura</strong></p>
+<p><img src="../../img/shift-left-sem-gargalo.svg" alt="Capa"></p>
+<blockquote><strong>TL;DR — Pyramid Principle</strong><br><strong>Conclusão:</strong> Shift-left funciona quando QA entra no planejamento para definir guardrails, não para aprovar cada passo e virar a nova fila.<br><strong>Por quê:</strong> 1) defeito é mais barato antes do código existir; 2) guardrails escalam, aprovações não; 3) na prática, isso veio com bugs ~-50% e lead time ~-50%.</blockquote>
+<hr>
+<p>A feature está pronta. QA vê pela primeira vez.</p>
+<p>O aceite era vago. Casos de borda nunca foram discutidos.<br>Agora tudo espera uma pessoa.</p>
+<p>Isso não é qualidade. É fila tardia.</p>
+<p>Shift-left corrige o momento.<br>Mal feito, só move a fila para mais cedo.</p>
+<hr>
+<h2>O erro comum</h2>
+<p>Times movem QA para mais cedo e mantêm o portão.</p>
+<blockquote>&quot;Nada sobe sem aprovação de QA.&quot;</blockquote>
+<p>Agora planejamento espera, refinamento espera, release espera.<br>Uma pessoa aprova tudo, mais devagar.</p>
+<p>Presença cedo não é controle cedo.<br>A diferença é guardrails versus portão.</p>
+<p><img src="../../diagramas-visuais/shift-left-sem-gargalo-01-pt.svg" alt="Cedo, sem portão"></p>
+<hr>
+<h2>Como funciona na prática</h2>
+<p>QA entra no planejamento com três contribuições: nomear o risco, afiar o critério de aceite e dar exemplos concretos de falha. Depois o time constrói e testa contra esses trilhos, sem esperar permissão a cada passo.</p>
+<p>Aprovação fica reservada para mudanças de alto risco. O resto flui por checagens automáticas, critério claro e revisão entre pares. Presença cedo, atrito baixo, qualidade do time inteiro.</p>
+<table><thead><tr><th>Momento</th><th>QA faz</th><th>Time faz</th></tr></thead><tbody><tr><td>Planejamento</td><td>Nomeia risco, afia o aceite</td><td>Assume critério testável</td></tr><tr><td>Construção</td><td>Pareia nos casos difíceis, revisa exemplos</td><td>Escreve testes com o código</td></tr><tr><td>Pré-release</td><td>Passada exploratória no alto risco</td><td>Corrige, retesta, documenta risco residual</td></tr></tbody></table>
+<p><img src="../../diagramas-visuais/shift-left-sem-gargalo-02-pt.svg" alt="Portão versus guardrails"></p>
+<hr>
+<h2>Situações práticas</h2>
+<p><strong>Situação 1 — aceite que não dava para testar.</strong> Uma história dizia que o fluxo devia ser rápido e intuitivo. No planejamento, QA transformou isso em exemplos com limites e casos de erro. Metade do retrabalho sumiu antes de qualquer código.</p>
+<p><strong>Situação 2 — o aprovador de férias.</strong> Quando uma pessoa aprovava tudo, uma semana fora congelava releases. Trocamos aprovação por guardrails e revisão por risco. O fluxo continuou, a qualidade se manteve.</p>
+<p><strong>Situação 3 — a mudança arriscada que precisava de portão.</strong> Uma mudança de cobrança carregava risco real de dinheiro. Ali, passada focada de QA antes do release era certa. O ponto é escolher o portão pelo risco, não pelo hábito.</p>
+<hr>
+<h2>O que entregou</h2>
+<p><img src="../../diagramas-visuais/shift-left-sem-gargalo-03-pt.svg" alt="Checklist de resultados"></p>
+<p><strong>~-50%</strong> bugs · <strong>~-50%</strong> lead time</p>
+<p>Bugs caíram porque a ambiguidade foi removida cedo, quando corrigir custava uma conversa em vez de uma reescrita.</p>
+<p>Lead time caiu pelo mesmo motivo.<br>Menos espera, menos retrabalho, menos surpresa tardia.</p>
+<hr>
+<h2>Trade-offs, honestamente</h2>
+<table><thead><tr><th>QA aprova tudo</th><th>Guardrails para o time</th></tr></thead><tbody><tr><td>parece controlado</td><td>parece compartilhado</td></tr><tr><td>fila numa pessoa</td><td>checagens em paralelo</td></tr><tr><td>risco: lento, depois carimbo</td><td>risco: trilhos frouxos no começo</td></tr></tbody></table>
+<p>Minha divisão: QA é rigoroso com risco e aceite, e solto sobre quem executa. Se os trilhos estão claros, o time não precisa de permissão para andar.</p>
+<hr>
+<h2>Antes de chamar de shift-left</h2>
+<ul><li>☐ QA está no planejamento, não só no teste?</li><li>☐ Critério de aceite é testável, com exemplos?</li><li>☐ Guardrails são automáticos onde dá?</li><li>☐ Aprovação está reservada ao alto risco?</li><li>☐ O fluxo continua quando uma pessoa está fora?</li></ul>
+<hr>
+<h2>A regra que eu mantenho</h2>
+<blockquote>Mova a qualidade para a esquerda.<br>Não mova a fila para a esquerda.</blockquote>
+<hr>
+<h2>Runbook: aplique no seu time</h2>
+<p><strong>Pré-requisitos</strong></p>
+<ul><li>Ritual de planejamento onde QA realmente fala</li><li>Critério de aceite escrito antes da construção começar</li><li>Checagens automáticas no pipeline para o óbvio</li></ul>
+<p><strong>Passos</strong></p>
+<ol><li><strong>Traga QA ao planejamento:</strong> risco e aceite são discutidos antes da estimativa endurecer.</li><li><strong>Escreva exemplos:</strong> sucesso, erro e borda em linguagem simples.</li><li><strong>Transforme trilhos em checagens:</strong> preocupações repetidas viram testes automáticos ou gates.</li><li><strong>Reserve a aprovação:</strong> só mudança de alto risco precisa de passada focada de QA.</li><li><strong>Meça o fluxo:</strong> acompanhe bugs e lead time em %, semanalmente.</li></ol>
+<p><strong>Verifique se funciona</strong></p>
+<ul><li>Menos defeitos são achados tarde, depois da construção</li><li>Lead time cai sem a qualidade cair</li><li>Releases não esperam um aprovador único</li></ul>
+<p><strong>Se der errado — rollback</strong></p>
+<ul><li>Aperte os guardrails na área que escapou, temporariamente.</li><li>Adicione o exemplo que faltou ao aceite e às checagens automáticas.</li><li>Restaure um portão focado para aquela classe de risco até estabilizar.</li></ul>
+<hr>
+<h2>Referências</h2>
+<ul><li><a href="https://martinfowler.com/articles/practical-test-pyramid.html">Martin Fowler — A pirâmide prática de testes</a></li><li><a href="https://newsletter.pragmaticengineer.com/">The Pragmatic Engineer — qualidade e fluxo de entrega</a></li><li><a href="https://cutlefish.substack.com/">John Cutler — The Beautiful Mess, fluxo e filas</a></li><li><a href="https://mauricioaniche.com/conteudo">Maurício Aniche — testes e qualidade de software</a></li></ul>
+<p><em>Referências do tema — a experiência e as conclusões são minhas.</em></p>
+<footer>Thiago Alessandro · thiago.alessandro@gmail.com · <a href="https://calendar.app.google/2dbU6kWQRWoRL78C8" target="_blank" rel="noopener">Agendar papo</a></footer>
+</main></body></html>

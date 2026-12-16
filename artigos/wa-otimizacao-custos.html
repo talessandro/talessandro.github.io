@@ -1,0 +1,78 @@
+<!DOCTYPE html><html lang="en"><head><meta charset="utf-8"><meta http-equiv="Cache-Control" content="no-cache, no-store, must-revalidate"><meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Cost optimization is deleting with confidence — Thiago Alessandro</title>
+<meta name="description" content="Cost per outcome, a named owner and ephemeral environments: cloud ~-20%, legacy ~-80% and AI cost per document ~-35%.">
+<meta property="og:type" content="article"><meta property="article:published_time" content="2026-06-16"><meta property="og:title" content="Cost optimization is deleting with confidence"><meta property="og:image" content="https://talessandro.github.io/img/wa-otimizacao-custos.svg">
+<style>body{margin:0;background:#fff;color:#222;font-family:Georgia,serif;line-height:1.75;font-size:19px}
+main{max-width:680px;margin:0 auto;padding:48px 22px 72px}
+.top{display:flex;justify-content:space-between;font-family:-apple-system,sans-serif;font-size:14px;color:#666;border-bottom:1px solid #e6e6e6;padding-bottom:14px;margin-bottom:36px}
+.top a{color:#222;text-decoration:none}
+h1{font-family:-apple-system,sans-serif;font-weight:650;font-size:40px;line-height:1.15;letter-spacing:-.02em}
+h2{font-family:-apple-system,sans-serif;font-weight:650;font-size:24px;margin:40px 0 12px}
+p{margin:0 0 20px;text-align:justify;text-justify:inter-word}li{text-align:justify}img{width:100%;border-radius:6px;margin:8px 0 28px}
+table{width:100%;border-collapse:collapse;font-family:-apple-system,sans-serif;font-size:15px;margin:20px 0}
+th,td{border-bottom:1px solid #e6e6e6;padding:10px;text-align:left}th{font-weight:650}
+blockquote{border-left:3px solid #222;margin:28px 0;padding:2px 0 2px 18px}
+hr{border:0;border-top:1px solid #e6e6e6;margin:36px 0}
+code{background:#f5f5f5;padding:2px 6px;border-radius:4px;font-size:16px}
+footer{border-top:1px solid #e6e6e6;margin-top:48px;padding-top:20px;font-family:-apple-system,sans-serif;font-size:14px;color:#666}</style></head><body><main>
+<div class="top"><a href="index.html">← Articles</a><span><strong>EN</strong> · <a href="../pt/artigos/wa-otimizacao-custos.html">PT-BR</a></span></div>
+<h1>Cost optimization is deleting with confidence</h1>
+<p><em>Cost per outcome, a named owner, and ephemeral environments — savings you can defend.</em></p>
+<p><strong>Thiago Alessandro · <time datetime="2026-06-16">Jun 16, 2026</time> · 4 min read</strong></p>
+<p><img src="../img/wa-otimizacao-custos.svg" alt="Cover"></p>
+
+<blockquote><strong>TL;DR — Pyramid Principle</strong><br><strong>Conclusion:</strong> cost optimization is not buying cheaper; it is deleting, shrinking and expiring with confidence. <strong>Why:</strong> 1) cost per outcome shows what spending actually buys; 2) every resource needs a named owner; 3) ephemeral environments cannot be forgotten. In practice: cloud <strong>~-20%</strong>, legacy <strong>~-80%</strong>, AI cost per document <strong>~-35%</strong>.</blockquote>
+<hr>
+<h2>The common mistake</h2>
+<p>The bill arrives, someone negotiates a discount, and the team declares victory. Meanwhile idle environments run through the night, legacy pieces nobody dares to touch keep billing, and every experiment leaves a permanent resource behind. The discount is real; the waste is bigger.</p>
+<p>Without an owner, nothing gets deleted. Deleting feels risky and personal, while keeping feels safe and free — until the invoice proves otherwise. Cost work fails when it is a finance exercise instead of an engineering habit with names attached.</p>
+<p><img src="../diagramas-visuais/wa-otimizacao-custos-01.svg" alt="Discounts hide the waste"></p>
+<hr>
+<h2>How it works in practice</h2>
+<p>Change the unit: not cost per resource, but cost per outcome — per document processed, per active user, per delivered result. That unit exposes what raw totals hide, including expensive AI calls that produce little value and cheap infrastructure that produces none.</p>
+<p>Then attach an owner to every significant resource and an expiry to every temporary one. Ephemeral environments die by default and are recreated on demand. Legacy gets a deletion path with evidence: what still calls it, what breaks without it, and who accepts the risk of switching it off.</p>
+<table><thead><tr><th>Practice</th><th>Question</th><th>Rule</th></tr></thead><tbody><tr><td>Cost per outcome</td><td>What does spend buy?</td><td>Unit is the result</td></tr><tr><td>Named owner</td><td>Who can delete this?</td><td>No owner, no resource</td></tr><tr><td>Ephemeral env</td><td>When does it expire?</td><td>Death by default</td></tr><tr><td>Legacy path</td><td>What still needs it?</td><td>Evidence before off</td></tr></tbody></table>
+<p><img src="../diagramas-visuais/wa-otimizacao-custos-02.svg" alt="Outcome, owner, expiry"></p>
+<hr>
+<h2>Practical situations</h2>
+<p><strong>Situation 1 — the environment nobody owned.</strong> A test environment ran continuously because turning it off was nobody's job and turning it back on sounded hard. Making it ephemeral — created on demand, expired by default — removed the fear and the idle cost together.</p>
+<p><strong>Situation 2 — legacy with a deletion path.</strong> An old component survived on caution, not usage. Mapping its real callers showed how little still depended on it, so it could be switched off in stages, with rollback ready, instead of living forever as insurance.</p>
+<p><strong>Situation 3 — AI cost per document.</strong> Looking at model spend per processed document, rather than the total, showed where a smaller model or a tighter prompt delivered the same outcome. The unit made the trade-off visible and negotiable.</p>
+<hr>
+<h2>What it delivered</h2>
+<p><img src="../diagramas-visuais/wa-otimizacao-custos-03.svg" alt="Results, simplified"></p>
+<p><strong>~-20%</strong> cloud · <strong>~-80%</strong> legacy · <strong>~-35%</strong> AI cost per document</p>
+<p>Savings came mostly from removal, not negotiation. And because each cut had an owner and evidence, the savings stayed — they did not quietly grow back in the following cycles.</p>
+<hr>
+<h2>Trade-offs, honestly</h2>
+<table><thead><tr><th>Keep everything</th><th>Delete with confidence</th></tr></thead><tbody><tr><td>feels safe, bills forever</td><td>feels risky, needs evidence</td></tr><tr><td>discounts mask waste</td><td>unit cost exposes waste</td></tr><tr><td>nobody owns the bill</td><td>every resource has a name</td></tr></tbody></table>
+<p>My split: keep what has an owner, a purpose and a review date. Everything else is a deletion candidate with a rollback plan, not a permanent resident.</p>
+<hr>
+<h2>Before you renew anything</h2>
+<ul><li>☐ Do you know cost per outcome, not just the total?</li><li>☐ Does every significant resource have a named owner?</li><li>☐ Do temporary environments expire by default?</li><li>☐ Is there a written deletion path for legacy pieces?</li><li>☐ Can each saving be defended with evidence?</li></ul>
+<hr>
+<h2>The rule I keep</h2>
+<blockquote>If nobody owns it,<br>it is already waste.</blockquote>
+<hr>
+<h2>Runbook: apply this in your team</h2>
+<p><strong>Prerequisites</strong></p>
+<ul><li>Spend visible by resource and by outcome</li><li>Owners identified for the largest resources</li><li>Rollback path for anything switched off</li></ul>
+<p><strong>Steps</strong></p>
+<ol><li><strong>Define the unit:</strong> cost per outcome the business recognizes.</li><li><strong>Name owners:</strong> one person can defend or delete each resource.</li><li><strong>Expire the temporary:</strong> ephemeral environments with death by default.</li><li><strong>Map legacy callers:</strong> evidence of what still depends on it.</li><li><strong>Delete in stages:</strong> switch off, watch, then remove for good.</li></ol>
+<p><strong>Verify it works</strong></p>
+<ul><li>Unit cost falls while outcomes hold</li><li>Idle resources disappear without incidents</li><li>Savings survive the next cycles, not just the first</li></ul>
+<p><strong>If it goes wrong — rollback</strong></p>
+<ul><li>Restore the resource from its definition, not from memory.</li><li>Extend expiry once, with a new date and owner.</li><li>Record what depended on it; update the deletion path.</li></ul>
+<hr>
+<h2>Concepts</h2>
+<p>The cost optimization pillar of the AWS Well-Architected Framework is about avoiding unnecessary cost while delivering business value. Its design principles include implementing cloud financial management, adopting a consumption model, measuring overall efficiency, stopping spending on undifferentiated heavy lifting, and analyzing and attributing expenditure. Attribution is the hinge: spend that cannot be attributed to an outcome or an owner cannot be optimized, only negotiated — and negotiation has a floor that waste does not.</p>
+<h2>Lessons learned</h2>
+<p><strong>Good practice:</strong> cost per outcome as the headline unit, named owners, expiry by default, staged deletion with rollback.</p>
+<p><strong>Common errors:</strong> celebrating discounts while idle resources run, cutting what is visible instead of what is useless, deleting without evidence, and treating cost as a finance problem that engineering merely observes.</p>
+<hr>
+<h2>References</h2>
+<ul><li><a href="https://docs.aws.amazon.com/well-architected/latest/framework/welcome.html">AWS Well-Architected Framework — welcome</a></li><li><a href="https://docs.aws.amazon.com/well-architected/latest/cost-optimization-pillar/welcome.html">AWS Well-Architected — Cost Optimization Pillar</a></li><li><a href="https://www.finops.org/framework/">FinOps Foundation — FinOps Framework</a></li></ul>
+<p><em>Topic references — the experience and conclusions are mine. Using the framework as a reference is not a certification claim.</em></p>
+
+<footer>Thiago Alessandro · thiago.alessandro@gmail.com · <a href="https://calendar.app.google/2dbU6kWQRWoRL78C8" target="_blank" rel="noopener">Schedule a chat</a></footer>
+</main></body></html>

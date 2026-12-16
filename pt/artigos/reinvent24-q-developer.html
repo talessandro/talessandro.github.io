@@ -1,0 +1,78 @@
+<!DOCTYPE html><html lang="pt-BR"><head><meta charset="utf-8"><meta http-equiv="Cache-Control" content="no-cache, no-store, must-revalidate"><meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Notas re:Invent 2024: Q Developer e a era do assistente de código — Thiago Alessandro</title>
+<meta name="description" content="O assistente escreve. O time ainda decide.">
+<meta property="og:type" content="article"><meta property="article:published_time" content="2026-03-27"><meta property="og:title" content="Notas re:Invent 2024: Q Developer e a era do assistente de código"><meta property="og:description" content="O assistente escreve. O time ainda decide."><meta property="og:image" content="https://talessandro.github.io/img/reinvent24-q-developer.svg">
+<style>body{margin:0;background:#fff;color:#222;font-family:Georgia,serif;line-height:1.75;font-size:19px}
+main{max-width:680px;margin:0 auto;padding:48px 22px 72px}
+.top{display:flex;justify-content:space-between;font-family:-apple-system,sans-serif;font-size:14px;color:#666;border-bottom:1px solid #e6e6e6;padding-bottom:14px;margin-bottom:36px}
+.top a{color:#222;text-decoration:none}
+h1{font-family:-apple-system,sans-serif;font-weight:650;font-size:40px;line-height:1.15;letter-spacing:-.02em}
+h2{font-family:-apple-system,sans-serif;font-weight:650;font-size:24px;margin:40px 0 12px}
+p{margin:0 0 20px;text-align:justify;text-justify:inter-word}li{text-align:justify}img{width:100%;border-radius:6px;margin:8px 0 28px}
+table{width:100%;border-collapse:collapse;font-family:-apple-system,sans-serif;font-size:15px;margin:20px 0}
+th,td{border-bottom:1px solid #e6e6e6;padding:10px;text-align:left}th{font-weight:650}
+blockquote{border-left:3px solid #222;margin:28px 0;padding:2px 0 2px 18px}
+hr{border:0;border-top:1px solid #e6e6e6;margin:36px 0}
+code{background:#f5f5f5;padding:2px 6px;border-radius:4px;font-size:16px}
+footer{border-top:1px solid #e6e6e6;margin-top:48px;padding-top:20px;font-family:-apple-system,sans-serif;font-size:14px;color:#666}</style></head><body><main>
+<div class="top"><a href="index.html">← Artigos</a><span><a href="../../artigos/reinvent24-q-developer.html">EN</a> · <strong>PT-BR</strong></span></div>
+<p><strong>AWS re:Invent</strong></p>
+<h1>Notas re:Invent 2024: Q Developer e a era do assistente de código</h1>
+<p><em>O assistente escreve. O time ainda decide.</em></p>
+<p><strong>Thiago Alessandro · <time datetime="2026-03-27">27 mar 2026</time> · 4 min de leitura</strong></p>
+<p><img src="../../img/reinvent24-q-developer.svg" alt="Capa"></p>
+
+<blockquote><strong>TL;DR — Pyramid Principle</strong><br><strong>Conclusão:</strong> assistente de código paga quando absorve testes, documentação e tarefas de review dentro de fluxo com dono humano.<br><strong>Por quê:</strong> 1) agentes de testes unitários, documentação e code review atacam o trabalho ao redor do código, não só o código; 2) agentes de transformação mostram o mesmo padrão em escala de migração, supervisionados passo a passo por times; 3) na prática, squad de agentes com merge humano veio com throughput +80%+.</blockquote>
+<hr>
+<h2>Assista à sessão</h2>
+<p><strong>AWS re:Invent 2024 - CEO Keynote with Matt Garman</strong><br>Keynote oficial correspondente — nenhum vídeo oficial específico de sessão localizado para este tema<br><a href="https://www.youtube.com/watch?v=LY7m5LQliAo" target="_blank" rel="noopener">https://www.youtube.com/watch?v=LY7m5LQliAo</a></p><p>O que o vídeo mostra:</p>
+<ul><li>além do autocomplete: agentes gerando testes unitários.</li><li>transformação como produto: agentes supervisionados modernizando cargas .NET, VMware e mainframe</li><li>o assistente em IDE, console e plataforma DevOps, onde devs já trabalham</li></ul>
+<hr>
+<h2>O erro comum</h2>
+<p>Liderança mede sugestões aceitas, linhas geradas ou licenças ativadas e chama o número de produtividade. Código aceito que ninguém revisou é estoque, não entrega, e estoque vira risco em silêncio: plausível, bem formatado, errado de jeitos que testes nunca foram pedidos para capturar.</p><p>A era do assistente recompensa time com testes fortes, fatias pequenas e fila de review com dono nomeado. Ela pune o resto com pilhas mais rápidas e erros mais confiantes.</p><p><img src="../../diagramas-visuais/reinvent24-q-developer-01-pt.svg" alt="Assistente rascunha. Humanos decidem."></p>
+<hr>
+<h2>Como aplicar</h2>
+<p>Dê as tarefas chatas ao assistente primeiro: testes unitários para código sem cobertura, documentação que derivou da realidade, primeira passada de review para duplicação, smells e problemas óbvios de segurança. Humanos ficam com intenção, arquitetura, trade-offs e todo merge, porque responsabilidade não tem autocomplete e julgamento também não.</p><p>Meça entregas mergeadas e defeitos escapados toda semana.</p><table><thead><tr><th>Tarefa</th><th>Assistente</th><th>Humano</th></tr></thead><tbody>
+<tr><td>Testes unitários</td><td>rascunha casos</td><td>julga o que importa</td></tr><tr><td>Documentação</td><td>gera e atualiza</td><td>é dono da verdade</td></tr><tr><td>Code review</td><td>achados de primeira passada</td><td>decide e mergeia</td></tr><tr><td>Transformação</td><td>propõe mudanças</td><td>aprova cada passo</td></tr></tbody></table>
+<p><img src="../../diagramas-visuais/reinvent24-q-developer-02-pt.svg" alt="Tarefas chatas primeiro, features depois"></p>
+<hr>
+<h2>Situações práticas</h2>
+<p><strong>Situação 1 — módulo legado, zero testes.</strong> Ninguém ousa refatorar o módulo que todo mundo teme. O assistente rascunha testes de caracterização; humanos revisam quais comportamentos são promessa para cliente e quais são acidente.</p><p><strong>Situação 2 — arqueologia de documentação.</strong> Pessoa nova pergunta como um serviço funciona e recebe três wikis velhas. Documentação gerada do código e revisada pelo dono vence folclore confiante.</p><p><strong>Situação 3 — a fila de review à meia-noite.</strong> Review automatizado de primeira passada captura duplicação e vulnerabilidades óbvias antes de humanos gastarem atenção escassa. Review humano fica mais curto e afiado, focado em intenção.</p><hr>
+<h2>O que entregou</h2>
+<p><img src="../../diagramas-visuais/reinvent24-q-developer-03-pt.svg" alt="O que entregou"></p><p><strong>+80%+ throughput</strong></p>
+<p>O throughput subiu <strong>+80%+</strong> com entregas semanais de uma squad de agentes e review humano em todo merge. O assistente multiplicou o rascunho; a disciplina multiplicou a entrega. Sem a segunda metade.</p><p>Note o que não mudou: um humano ainda decidiu o que entrava em produção.</p><hr>
+<h2>Trade-offs, honestamente</h2>
+<table><thead><tr><th>Mais autonomia do assistente</th><th>Mais controle humano</th></tr></thead><tbody>
+<tr><td>rascunhos e tarefas mais rápidos</td><td>merges mais lentos e seguros</td></tr><tr><td>risco: código errado plausível</td><td>risco: gargalo nos revisores</td></tr><tr><td>precisa de testes fortes</td><td>precisa de paciência forte</td></tr><tr><td>escala geração</td><td>escala responsabilidade</td></tr></tbody></table>
+<p>Minha divisão: assistentes rascunham e checam; humanos decidem e mergeiam. Autonomia cresce só onde testes provam o trabalho, fatia a fatia.</p>
+<hr>
+<h2>Antes de escalar</h2>
+<ul><li>☐ Testes rejeitam o óbvio sem humano?</li><li>☐ Review é no dia, com dono nomeado?</li><li>☐ Tarefas do assistente são chatas primeiro, features depois?</li><li>☐ Você mede entregas mergeadas, não linhas geradas?</li><li>☐ Qualquer mudança do assistente pode ser revertida limpa?</li></ul>
+<hr>
+<h2>A regra que eu mantenho</h2>
+<blockquote>O assistente escreve rápido.<br>O time ainda é dono do merge.</blockquote>
+<hr>
+<h2>Runbook: aplique no seu time</h2>
+<p><strong>Pré-requisitos</strong></p>
+<ul><li>Proteção de branch com review humano obrigatório</li><li>Testes que rodam em todo pull request, sozinhos</li><li>Um backlog de tarefas chatas: testes, docs ou achados de review</li></ul>
+<p><strong>Passos</strong></p>
+<ol><li><strong>Comece pelas tarefas chatas:</strong> testes e docs de um módulo delimitado.</li><li><strong>Revise tudo:</strong> saída do assistente é rascunho, nunca merge.</li><li><strong>Meça entrega:</strong> fatias mergeadas e defeitos escapados, toda semana.</li><li><strong>Expanda por prova:</strong> mais autonomia só onde testes são fortes.</li><li><strong>Retrospectiva:</strong> transforme erros repetidos do assistente em regras e checagens.</li></ol>
+<p><strong>Verifique se funciona</strong></p>
+<ul><li>Entregas mergeadas sobem e defeitos não</li><li>Review continua no dia enquanto rascunho cresce</li><li>Backlog de tarefas chatas encolhe visivelmente</li></ul>
+<p><strong>Se der errado — rollback</strong></p>
+<ul><li>Pausar geração do assistente; limpar a fila de review</li><li>Reverter merges sem review; manter os logs</li><li>Voltar a só tarefas chatas até testes alcançarem</li></ul>
+<hr>
+<h2>Conceitos</h2>
+<p><strong>Agentes do Amazon Q Developer.</strong> Agentes que geram documentação, rodam code reviews e criam testes unitários em IDEs e plataformas DevOps.</p><p><strong>Agentes de transformação.</strong> Agentes supervisionados que analisam cargas legadas, propõem mudanças de modernização e executam após aprovação do time.</p><p><strong>Assistente de código.</strong> Ferramenta que rascunha código e artefatos ao redor.</p><p><strong>Testes de caracterização.</strong> Testes que fixam o comportamento atual antes de refatorar, separando promessas de acidentes com julgamento humano.</p><hr>
+<h2>Lições aprendidas</h2>
+<p><strong>Boas práticas</strong></p>
+<ul><li>Tarefas chatas primeiro, fatias pequenas, merge humano, sempre.</li><li>Medir entrega e defeitos escapados, não geração.</li><li>Transformar erros repetidos do assistente em checagens automatizadas.</li></ul>
+<p><strong>Erros comuns</strong></p>
+<ul><li>Celebrar aceitação de sugestão enquanto review afoga.</li><li>Deixar teste gerado abençoar bug atual como intenção.</li><li>Escalar geração além da capacidade da fila de review.</li></ul>
+<hr>
+<h2>Referências</h2>
+<ul><li><a href="https://www.youtube.com/watch?v=LY7m5LQliAo">Vídeo: AWS re:Invent 2024 - CEO Keynote with Matt Garman — Keynote oficial correspondente — nenhum vídeo oficial específico de sessão localizado para este tema</a></li><li><a href="https://aws.amazon.com/blogs/aws/new-amazon-q-developer-agent-capabilities-include-generating-documentation-code-reviews-and-unit-tests">AWS News Blog — New Amazon Q Developer agent capabilities: documentation, code reviews and unit tests</a></li><li><a href="https://aws.amazon.com/blogs/aws/top-announcements-of-aws-reinvent-2024">AWS — Top announcements of AWS re:Invent 2024</a></li><li><a href="https://thenewstack.io/amazon-q-developer-now-handles-your-entire-code-pipeline/">The New Stack — Amazon Q Developer Now Handles Your Entire Code Pipeline</a></li></ul>
+<p><em>Referências do tema — a experiência e as conclusões são minhas.</em></p>
+
+<footer>Thiago Alessandro · thiago.alessandro@gmail.com · <a href="https://calendar.app.google/2dbU6kWQRWoRL78C8" target="_blank" rel="noopener">Agendar papo</a></footer>
+</main></body></html>

@@ -1,0 +1,78 @@
+<!DOCTYPE html><html lang="en"><head><meta charset="utf-8"><meta http-equiv="Cache-Control" content="no-cache, no-store, must-revalidate"><meta name="viewport" content="width=device-width, initial-scale=1">
+<title>re:Invent 2025 notes: Graviton5 and price-performance as architecture — Thiago Alessandro</title>
+<meta name="description" content="Graviton5 as architecture: benchmark your own workload on Arm, migrate the portable majority with rollback — cloud cost -20%, latency held.">
+<meta property="og:type" content="article"><meta property="article:published_time" content="2026-04-24"><meta property="og:title" content="re:Invent 2025 notes: Graviton5 and price-performance as architecture"><meta property="og:description" content="Graviton5 as architecture: benchmark your own workload on Arm, migrate the portable majority with rollback — cloud cost -20%, latency held."><meta property="og:image" content="https://talessandro.github.io/img/reinvent25-graviton5.svg">
+<style>body{margin:0;background:#fff;color:#222;font-family:Georgia,serif;line-height:1.75;font-size:19px}
+main{max-width:680px;margin:0 auto;padding:48px 22px 72px}
+.top{display:flex;justify-content:space-between;font-family:-apple-system,sans-serif;font-size:14px;color:#666;border-bottom:1px solid #e6e6e6;padding-bottom:14px;margin-bottom:36px}
+.top a{color:#222;text-decoration:none}
+h1{font-family:-apple-system,sans-serif;font-weight:650;font-size:40px;line-height:1.15;letter-spacing:-.02em}
+h2{font-family:-apple-system,sans-serif;font-weight:650;font-size:24px;margin:40px 0 12px}
+h3{font-family:-apple-system,sans-serif;font-weight:650;font-size:19px;margin:28px 0 8px}
+p{margin:0 0 20px;text-align:justify;text-justify:inter-word}li{text-align:justify}img{width:100%;border-radius:6px;margin:8px 0 28px}
+table{width:100%;border-collapse:collapse;font-family:-apple-system,sans-serif;font-size:15px;margin:20px 0}
+th,td{border-bottom:1px solid #e6e6e6;padding:10px;text-align:left}th{font-weight:650}
+blockquote{border-left:3px solid #222;margin:28px 0;padding:2px 0 2px 18px}
+hr{border:0;border-top:1px solid #e6e6e6;margin:36px 0}
+code{background:#f5f5f5;padding:2px 6px;border-radius:4px;font-size:16px}
+footer{border-top:1px solid #e6e6e6;margin-top:48px;padding-top:20px;font-family:-apple-system,sans-serif;font-size:14px;color:#666}</style></head><body><main>
+<div class="top"><a href="index.html">← Articles</a><span><strong>EN</strong> · <a href="../pt/artigos/reinvent25-graviton5.html">PT-BR</a></span></div>
+<h1>re:Invent 2025 notes: Graviton5 and price-performance as architecture</h1>
+<p><em>AWS re:Invent · The cheapest performance is the instance you measured, not the one you assumed.</em></p>
+<p><strong>Thiago Alessandro · <time datetime="2026-04-24">Apr 24, 2026</time> · 4 min read</strong></p>
+<p><img src="../img/reinvent25-graviton5.svg" alt="Cover"></p>
+<blockquote><strong>TL;DR — Pyramid Principle</strong><br><strong>Conclusion:</strong> treat Graviton5 as an architecture decision, not a purchasing trick: benchmark your own workload on Arm, migrate what is portable, and bank price-performance you can prove.<br><strong>Why:</strong> 1) cost per request is a design metric, like latency; 2) most modern workloads are portable, the rest are a known list; 3) in my practice, architecture-led cloud optimization came with cloud cost -20%.</blockquote>
+<hr>
+<h2>Watch the session</h2>
+<p><a href="https://www.youtube.com/watch?v=3Gt-30Fm38U">AWS re:Invent 2025 - AWS Graviton: The best price performance for your AWS workloads (CMP307)</a></p>
+<ul><li>Graviton5 is presented as AWS’s most powerful and efficient CPU, powering new EC2 instances aimed at broad workloads — web applications, databases, analytics and the concurrent environments agentic systems create.</li><li>The session’s argument is price-performance, not raw speed: more work per dollar and per watt, with the Nitro system providing isolation between virtual machines.</li><li>Customer migration stories carry the proof pattern: measure the real workload, compare generations honestly, and let the numbers — not the datasheet — decide.</li></ul>
+<hr>
+<h2>The common mistake</h2>
+<p>Teams treat instance choice as procurement: pick a familiar x86 size, over-provision for safety, and revisit only when finance complains.</p><p>The mirror mistake is migrating on a vendor benchmark. Synthetic numbers do not run your code, your queries or your traffic shape. Price-performance only exists on your workload, measured your way.</p>
+<hr>
+<h2>How to apply it</h2>
+<p>Start with an inventory: what runs where, what it costs per request or per job, and what blocks Arm — native dependencies, old runtimes, single-architecture images.</p><p>Build multi-architecture images, benchmark with realistic load, and roll out gradually with rollback ready.</p>
+<table><thead><tr><th>Step</th><th>Question</th><th>Evidence</th></tr></thead><tbody><tr><td>Inventory</td><td>What runs, what blocks Arm?</td><td>List with owners</td></tr><tr><td>Benchmark</td><td>Faster or cheaper on our load?</td><td>Cost per request, latency</td></tr><tr><td>Build</td><td>Images for both architectures?</td><td>CI produces multi-arch</td></tr><tr><td>Roll out</td><td>Safe to shift traffic?</td><td>Gradual shift, rollback ready</td></tr></tbody></table>
+<p><img src="../diagramas-visuais/reinvent25-graviton5-02.svg" alt="How to apply it"></p>
+<hr>
+<h2>Practical situations</h2>
+<p><strong>Situation 1 — the always-on API.</strong> A stateless service on over-provisioned instances burns money at idle and at peak. Right-sizing plus Graviton is unglamorous — and exactly why it works: same product, lower cost per request.</p><p><strong>Situation 2 — the database that dominates the bill.</strong> When one workload is the budget, a generation jump measured with your queries matters more than a fleet-wide discount negotiated blind. Benchmark first, then commit.</p><p><strong>Situation 3 — agent fleets.</strong> Agents create many concurrent, bursty environments. Efficient cores and fast inter-core communication stop being a datasheet detail and become the difference between scaling the fleet and scaling the invoice.</p>
+<hr>
+<h2>What it delivered</h2>
+<p><img src="../diagramas-visuais/reinvent25-graviton5-03.svg" alt="What it delivered"></p>
+<p><strong>-20%</strong> cloud cost</p>
+<p>That came from treating cost as architecture: measuring cost per workload, right-sizing, and moving portable services to better price-performance — the same discipline a Graviton migration demands. The saving was not a discount; it was a design property, verified under load.</p>
+<hr>
+<h2>Trade-offs, honestly</h2>
+<table><thead><tr><th>Stay on familiar x86</th><th>Move to Graviton</th></tr></thead><tbody><tr><td>zero migration effort</td><td>better price-performance</td></tr><tr><td>risk: paying for habit</td><td>risk: native dependency surprises</td></tr><tr><td>fits exotic binaries</td><td>fits portable modern stacks</td></tr></tbody></table>
+<p>My split: default new, portable workloads to Graviton and make x86 the exception that needs a reason. Keep multi-architecture builds so the decision stays reversible — portability is what turns a chip choice into an option instead of a trap.</p>
+<hr>
+<h2>Before you migrate for price-performance</h2>
+<ul><li>☐ Do you know cost per request or per job today?</li><li>☐ Did you benchmark your workload, not a datasheet?</li><li>☐ Do images build for both architectures in CI?</li><li>☐ Is the rollout gradual, with rollback ready?</li><li>☐ Are the non-portable exceptions listed with owners?</li></ul>
+<hr>
+<h2>The rule I keep</h2>
+<blockquote>Cost per request is architecture.<br>Measure it like latency.</blockquote>
+<hr>
+<h2>Runbook: apply this in your team</h2>
+<p><strong>Prerequisites</strong></p>
+<ul><li>Inventory of workloads, costs and Arm blockers</li><li>Multi-architecture image builds in CI</li><li>A load test that resembles production traffic</li></ul>
+<p><strong>Steps</strong></p>
+<ol><li><strong>Measure:</strong> baseline cost per request and latency per workload.</li><li><strong>Benchmark:</strong> run the same load on Graviton5 instances; compare honestly.</li><li><strong>Migrate the portable:</strong> stateless and managed workloads first.</li><li><strong>Roll out gradually:</strong> shift traffic in steps, watch latency and errors.</li><li><strong>Bank and repeat:</strong> record savings in %, then take the next workload.</li></ol>
+<p><strong>Verify it works</strong></p>
+<ul><li>Cost per request falls while latency holds</li><li>Error rates stay flat through the traffic shift</li></ul>
+<p><strong>If it goes wrong — rollback</strong></p>
+<ul><li>Shift traffic back to the previous instance family.</li><li>Keep multi-arch images; never burn the bridge.</li></ul>
+<hr>
+<h2>Concepts</h2>
+<ul><li><a href="https://www.aboutamazon.com/news/aws/aws-graviton-5-cpu-amazon-ec2">AWS Graviton5</a></li><li><a href="https://docs.aws.amazon.com/prescriptive-guidance/latest/optimize-costs-microsoft-workloads/net-graviton.html?tag=sekin0c-20">Price-performance</a></li><li><strong>Arm portability</strong></li><li><strong>AWS Nitro System</strong></li><li><strong>Cost per request</strong></li></ul>
+<hr>
+<h2>Lessons: good practices and mistakes</h2>
+<h3>Good practices</h3>
+<ul><li>Benchmark your workload; vendor numbers are a starting hint.</li><li>Default portable workloads to better price-performance.</li></ul>
+<h3>Mistakes</h3>
+<ul><li>Over-provisioning familiar instances and calling it safety.</li><li>Migrating on synthetic benchmarks without realistic load.</li></ul>
+<hr>
+<h2>References</h2>
+<ul><li><a href="https://www.youtube.com/watch?v=3Gt-30Fm38U">Watch the session — AWS re:Invent 2025 - AWS Graviton: The best price performance for your AWS workloads (CMP307)</a></li><li><a href="https://www.aboutamazon.com/news/aws/aws-graviton-5-cpu-amazon-ec2">About Amazon — AWS Graviton5</a></li><li><a href="https://docs.aws.amazon.com/prescriptive-guidance/latest/optimize-costs-microsoft-workloads/net-graviton.html?tag=sekin0c-20">AWS Prescriptive Guidance — Graviton instances and containers</a></li></ul>
+<footer>Thiago Alessandro · thiago.alessandro@gmail.com · <a href="https://calendar.app.google/2dbU6kWQRWoRL78C8" target="_blank" rel="noopener">Schedule a chat</a></footer>
+</main></body></html>

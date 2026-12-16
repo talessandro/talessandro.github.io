@@ -1,0 +1,78 @@
+<!DOCTYPE html><html lang="en"><head><meta charset="utf-8"><meta http-equiv="Cache-Control" content="no-cache, no-store, must-revalidate"><meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Closing the series: my Well-Architected scorecard — Thiago Alessandro</title>
+<meta name="description" content="Closing the series with a living scorecard by pillar: adherence ~90%, incidents ~-95% and critical vulnerabilities mitigated ~85%.">
+<meta property="og:type" content="article"><meta property="article:published_time" content="2026-12-11"><meta property="og:title" content="Closing the series: my Well-Architected scorecard"><meta property="og:image" content="https://talessandro.github.io/img/wa-scorecard-fechamento.svg">
+<style>body{margin:0;background:#fff;color:#222;font-family:Georgia,serif;line-height:1.75;font-size:19px}
+main{max-width:680px;margin:0 auto;padding:48px 22px 72px}
+.top{display:flex;justify-content:space-between;font-family:-apple-system,sans-serif;font-size:14px;color:#666;border-bottom:1px solid #e6e6e6;padding-bottom:14px;margin-bottom:36px}
+.top a{color:#222;text-decoration:none}
+h1{font-family:-apple-system,sans-serif;font-weight:650;font-size:40px;line-height:1.15;letter-spacing:-.02em}
+h2{font-family:-apple-system,sans-serif;font-weight:650;font-size:24px;margin:40px 0 12px}
+p{margin:0 0 20px;text-align:justify;text-justify:inter-word}li{text-align:justify}img{width:100%;border-radius:6px;margin:8px 0 28px}
+table{width:100%;border-collapse:collapse;font-family:-apple-system,sans-serif;font-size:15px;margin:20px 0}
+th,td{border-bottom:1px solid #e6e6e6;padding:10px;text-align:left}th{font-weight:650}
+blockquote{border-left:3px solid #222;margin:28px 0;padding:2px 0 2px 18px}
+hr{border:0;border-top:1px solid #e6e6e6;margin:36px 0}
+code{background:#f5f5f5;padding:2px 6px;border-radius:4px;font-size:16px}
+footer{border-top:1px solid #e6e6e6;margin-top:48px;padding-top:20px;font-family:-apple-system,sans-serif;font-size:14px;color:#666}</style></head><body><main>
+<div class="top"><a href="index.html">← Articles</a><span><strong>EN</strong> · <a href="../pt/artigos/wa-scorecard-fechamento.html">PT-BR</a></span></div>
+<h1>Closing the series: my Well-Architected scorecard</h1>
+<p><em>A living scorecard by pillar, a quarterly review, and accepted risk in writing.</em></p>
+<p><strong>Thiago Alessandro · <time datetime="2026-12-11">Dec 11, 2026</time> · 4 min read</strong></p>
+<p><img src="../img/wa-scorecard-fechamento.svg" alt="Cover"></p>
+
+<blockquote><strong>TL;DR — Pyramid Principle</strong><br><strong>Conclusion:</strong> the framework only pays when it becomes a living scorecard, reviewed on a cadence, with accepted risk written down. <strong>Why:</strong> 1) a score by pillar makes trade-offs visible; 2) quarterly review keeps it honest as the system changes; 3) written risk acceptance ends silent drift. In practice: adherence <strong>~90%</strong>, incidents <strong>~-95%</strong>, critical vulnerabilities mitigated <strong>~85%</strong>.</blockquote>
+<hr>
+<h2>The common mistake</h2>
+<p>A review happens once, produces a long list of findings, and dies in a document nobody reopens. The next review starts from zero, rediscovers the same gaps, and calls it progress. The framework was used as an event, not as an operating habit.</p>
+<p>The opposite mistake is chasing a perfect score. Pillars trade off against each other — cost against reliability, performance against sustainability — so a flawless scorecard usually means someone stopped being honest about the tensions.</p>
+<p><img src="../diagramas-visuais/wa-scorecard-fechamento-01.svg" alt="A one-off review dies in a document"></p>
+<hr>
+<h2>How it works in practice</h2>
+<p>Keep one scorecard with a line per pillar: current state, evidence, next improvement, and the risk consciously accepted until then. The score matters less than the evidence behind it; a number without evidence is decoration, and decoration does not survive an incident.</p>
+<p>Review it quarterly, in the open, with the people who own the trade-offs. Each review either improves a line, renews an accepted risk with a fresh date, or escalates it. Nothing stays accepted by inertia — that single rule is what keeps the scorecard alive.</p>
+<table><thead><tr><th>Element</th><th>Question</th><th>Rule</th></tr></thead><tbody><tr><td>Score by pillar</td><td>Where do we stand?</td><td>Evidence behind the number</td></tr><tr><td>Quarterly review</td><td>What changed?</td><td>Cadence, not event</td></tr><tr><td>Accepted risk</td><td>What are we tolerating?</td><td>Written, dated, owned</td></tr><tr><td>Next improvement</td><td>What moves next?</td><td>One line at a time</td></tr></tbody></table>
+<p><img src="../diagramas-visuais/wa-scorecard-fechamento-02.svg" alt="Score, review, write the risk"></p>
+<hr>
+<h2>Practical situations</h2>
+<p><strong>Situation 1 — the risk everyone knew.</strong> A known weakness lived in conversation but never on paper, so it had no owner and no expiry. Writing it into the scorecard as accepted risk — with a date to revisit — turned folklore into a decision someone could defend or overturn.</p>
+<p><strong>Situation 2 — pillars in tension.</strong> A cost cut would have weakened reliability; a reliability improvement would have raised cost. The scorecard did not resolve the tension, but it made both sides visible in one place, so the choice was explicit instead of accidental.</p>
+<p><strong>Situation 3 — the quarterly reckoning.</strong> Reviewing the same lines each quarter showed which improvements actually landed and which kept slipping. Slippage, repeated in the open, is hard to ignore — it either gets resources or gets honestly reclassified as accepted risk.</p>
+<hr>
+<h2>What it delivered</h2>
+<p><img src="../diagramas-visuais/wa-scorecard-fechamento-03.svg" alt="Results, simplified"></p>
+<p><strong>~90%</strong> adherence · <strong>~-95%</strong> incidents · <strong>~85%</strong> critical vulnerabilities mitigated</p>
+<p>Not perfection — adherence with the gaps named. The remaining distance is written down as accepted risk with owners and dates, which is exactly why the score can be trusted at all.</p>
+<hr>
+<h2>Trade-offs, honestly</h2>
+<table><thead><tr><th>Perfect score</th><th>Honest scorecard</th></tr></thead><tbody><tr><td>looks finished, hides tension</td><td>looks unfinished, shows tension</td></tr><tr><td>review as ceremony</td><td>review as operating habit</td></tr><tr><td>risk stays silent</td><td>risk gets a date and owner</td></tr></tbody></table>
+<p>My split: aim for high adherence with named gaps over a perfect score nobody believes. The scorecard is a decision tool, not a trophy.</p>
+<hr>
+<h2>Before you close the review</h2>
+<ul><li>☐ Does every pillar have a score backed by evidence?</li><li>☐ Is the next quarterly review already scheduled?</li><li>☐ Is accepted risk written, dated and owned?</li><li>☐ Are pillar trade-offs visible in one place?</li><li>☐ Does each line have a next improvement or a renewed risk?</li></ul>
+<hr>
+<h2>The rule I keep</h2>
+<blockquote>A risk written down is a decision.<br>A risk left silent is drift.</blockquote>
+<hr>
+<h2>Runbook: apply this in your team</h2>
+<p><strong>Prerequisites</strong></p>
+<ul><li>One scorecard document the team actually opens</li><li>Owners for each pillar line</li><li>A quarterly slot protected on the calendar</li></ul>
+<p><strong>Steps</strong></p>
+<ol><li><strong>Score each pillar:</strong> state, evidence and next improvement in one line.</li><li><strong>Write accepted risk:</strong> what is tolerated, by whom, until when.</li><li><strong>Review quarterly:</strong> improve, renew or escalate every line.</li><li><strong>Make trade-offs explicit:</strong> when pillars conflict, record the choice.</li><li><strong>Track movement:</strong> adherence and outcomes in %, simplified, over time.</li></ol>
+<p><strong>Verify it works</strong></p>
+<ul><li>No accepted risk survives past its date unreviewed</li><li>Improvements land or are honestly reclassified</li><li>Incidents and critical vulnerabilities trend down in %</li></ul>
+<p><strong>If it goes wrong — rollback</strong></p>
+<ul><li>If the scorecard becomes ceremony, cut it to the lines with real risk.</li><li>If a score lacks evidence, mark it unknown until measured.</li><li>Reopen any risk that expired silently; assign owner and date.</li></ul>
+<hr>
+<h2>Concepts</h2>
+<p>The AWS Well-Architected Framework organizes architecture review around six pillars: operational excellence, security, reliability, performance efficiency, cost optimization and sustainability. No pillar wins alone; the framework's value is in the trade-offs between them, made deliberately. A scorecard is simply that idea operationalized — each pillar scored with evidence, reviewed on cadence, with the residual risk accepted in writing rather than absorbed in silence. That is the thread through this whole series.</p>
+<h2>Lessons learned</h2>
+<p><strong>Good practice:</strong> living scorecard by pillar, quarterly review, evidence behind every score, accepted risk written with owner and date.</p>
+<p><strong>Common errors:</strong> one-off reviews that die in documents, chasing a perfect score, scoring without evidence, and letting accepted risk renew itself by inertia. Silence is how drift disguises itself as stability.</p>
+<hr>
+<h2>References</h2>
+<ul><li><a href="https://docs.aws.amazon.com/well-architected/latest/framework/welcome.html">AWS Well-Architected Framework — welcome</a></li><li><a href="https://docs.aws.amazon.com/wellarchitected/latest/userguide/intro.html">AWS Well-Architected Tool — User Guide</a></li><li><a href="https://itrevolution.com/product/accelerate/">Accelerate — Forsgren, Humble and Kim</a></li></ul>
+<p><em>Topic references — the experience and conclusions are mine. Using the framework as a reference is not a certification claim.</em></p>
+
+<footer>Thiago Alessandro · thiago.alessandro@gmail.com · <a href="https://calendar.app.google/2dbU6kWQRWoRL78C8" target="_blank" rel="noopener">Schedule a chat</a></footer>
+</main></body></html>

@@ -1,0 +1,91 @@
+<!DOCTYPE html><html lang="en"><head><meta charset="utf-8"><meta http-equiv="Cache-Control" content="no-cache, no-store, must-revalidate"><meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Operational excellence: run it like you built it — Thiago Alessandro</title>
+<meta name="description" content="The team that builds the system should be able to operate it at 3 a.m., half asleep.">
+<meta property="og:type" content="article"><meta property="article:published_time" content="2026-02-17"><meta property="og:title" content="Operational excellence: run it like you built it"><meta property="og:image" content="https://talessandro.github.io/img/wa-excelencia-operacional.svg">
+<style>body{margin:0;background:#fff;color:#222;font-family:Georgia,serif;line-height:1.75;font-size:19px}
+main{max-width:680px;margin:0 auto;padding:48px 22px 72px}
+.top{display:flex;justify-content:space-between;font-family:-apple-system,sans-serif;font-size:14px;color:#666;border-bottom:1px solid #e6e6e6;padding-bottom:14px;margin-bottom:36px}
+.top a{color:#222;text-decoration:none}
+h1{font-family:-apple-system,sans-serif;font-weight:650;font-size:40px;line-height:1.15;letter-spacing:-.02em}
+h2{font-family:-apple-system,sans-serif;font-weight:650;font-size:24px;margin:40px 0 12px}
+p{margin:0 0 20px;text-align:justify;text-justify:inter-word}li{text-align:justify}img{width:100%;border-radius:6px;margin:8px 0 28px}
+table{width:100%;border-collapse:collapse;font-family:-apple-system,sans-serif;font-size:15px;margin:20px 0}
+th,td{border-bottom:1px solid #e6e6e6;padding:10px;text-align:left}th{font-weight:650}
+blockquote{border-left:3px solid #222;margin:28px 0;padding:2px 0 2px 18px}
+hr{border:0;border-top:1px solid #e6e6e6;margin:36px 0}
+code{background:#f5f5f5;padding:2px 6px;border-radius:4px;font-size:16px}
+footer{border-top:1px solid #e6e6e6;margin-top:48px;padding-top:20px;font-family:-apple-system,sans-serif;font-size:14px;color:#666}</style></head><body><main>
+<div class="top"><a href="index.html">← Articles</a><span><strong>EN</strong> · <a href="../pt/artigos/wa-excelencia-operacional.html">PT-BR</a></span></div>
+<h1>Operational excellence: run it like you built it</h1>
+<p><em>The team that builds the system should be able to operate it at 3 a.m., half asleep.</em></p>
+<p><strong>Thiago Alessandro · <time datetime="2026-02-17">Feb 17, 2026</time> · 4 min read</strong></p>
+<p><img src="../img/wa-excelencia-operacional.svg" alt="Cover"></p>
+
+<blockquote><strong>TL;DR — Pyramid Principle</strong><br><strong>Conclusion:</strong> treat operation as part of the product: runbooks, postmortems and operation as code, owned by whoever builds.<br><strong>Why:</strong> 1) an alert without a runbook is just anxiety with a timestamp; 2) small, reversible changes make failure cheap to undo; 3) in practice, incidents fell ~-95% and resolution time fell ~-95%.</blockquote>
+<hr>
+<p>The alert fires.</p>
+<p>Whoever is on call opens the dashboard, then the chat, then memory: who knows how this thing works?</p>
+<p>If the answer is one person, you do not have operations. You have a dependency.</p>
+<hr>
+<h2>The common mistake</h2>
+<p>Teams design for the launch and improvise the operation. Knowledge stays in heads, routines stay manual, and every incident starts from zero.</p>
+<p>Then the postmortem, when it happens, looks for a culprit instead of a cause — so people stop reporting, and the system stops learning.</p>
+<blockquote>&quot;Only she knows how to restart that.&quot;</blockquote>
+<p><img src="../diagramas-visuais/wa-excelencia-operacional-01.svg" alt="Knowledge in one head"></p>
+<p>Operational excellence is not heroics.</p>
+<p>It is making the right action the easy action, written down and rehearsed.</p>
+<hr>
+<h2>How it works in practice</h2>
+<p>Every critical flow gets a runbook linked from the alert itself: what it means, what to check, what to do, when to escalate. Routines that repeat become code — reviewed, versioned and tested like any feature.</p>
+<table><thead><tr><th>Practice</th><th>What it replaces</th><th>Rule</th></tr></thead><tbody><tr><td>Runbook</td><td>Memory and chat archaeology</td><td>Linked from the alert</td></tr><tr><td>Operation as code</td><td>Manual routine, done differently each time</td><td>Reviewed like a feature</td></tr><tr><td>Small reversible change</td><td>Big bang deploy</td><td>Undo is one step</td></tr><tr><td>Blameless postmortem</td><td>Culprit hunt</td><td>Cause and fix, with owner</td></tr><tr><td>Game day</td><td>Hope</td><td>Failure rehearsed, on purpose</td></tr></tbody></table>
+<p><img src="../diagramas-visuais/wa-excelencia-operacional-02.svg" alt="From alert to learning"></p>
+<p>Three rules made the difference:</p>
+<ul><li><strong>Alert implies action:</strong> if nobody should act, it is not an alert, it is noise.</li><li><strong>Who builds, operates:</strong> the pain of running it returns to whoever designed it.</li><li><strong>Every incident teaches:</strong> postmortem ends with a fix, an owner and a date — or it did not happen.</li></ul>
+<hr>
+<h2>Practical situations</h2>
+<p><strong>Situation 1 — the alert with no next step.</strong> On call received a red graph and no instruction. We wrote the runbook from that night's improvisation, linked it to the alert, and the next occurrence became a procedure instead of a panic.</p>
+<p><strong>Situation 2 — the manual routine.</strong> A recurring operational task lived in a checklist and in one person's habits. Turned into code, it ran the same way every time, left a log, and stopped depending on who was available.</p>
+<p><strong>Situation 3 — the repeated incident.</strong> The same failure returned wearing a different costume. The postmortem traced both to one cause, and the fix went to the cause — not to another layer of vigilance.</p>
+<hr>
+<h2>What it delivered</h2>
+<p><img src="../diagramas-visuais/wa-excelencia-operacional-03.svg" alt="Results in %"></p>
+<p><strong>~-95%</strong> incidents · <strong>~-95%</strong> resolution time</p>
+<p>Fewer incidents, and the ones that remained were resolved from a written procedure instead of improvisation.</p>
+<p>Operation stopped being the tax after delivery. It became part of delivery.</p>
+<hr>
+<h2>Trade-offs, honestly</h2>
+<table><thead><tr><th>More automation</th><th>More manual control</th></tr></thead><tbody><tr><td>same action, every time</td><td>judgment in the moment</td></tr><tr><td>log and audit trail</td><td>knowledge in heads</td></tr><tr><td>risk: automating the wrong thing</td><td>risk: depending on one person</td></tr></tbody></table>
+<p>My split: automate what repeats and is understood; keep humans where judgment matters, with a runbook beside them.</p>
+<hr>
+<h2>Before the next on-call shift</h2>
+<ul><li>☐ Does every alert link to a runbook with a next step?</li><li>☐ Can someone new operate the critical flow from the written procedure?</li><li>☐ Are recurring routines code, reviewed and logged?</li><li>☐ Did the last postmortem end with fix, owner and date?</li><li>☐ Was failure rehearsed before users rehearsed it for you?</li></ul>
+<hr>
+<h2>The rule I keep</h2>
+<blockquote>If only one person can operate it,<br>the system is not finished.</blockquote>
+<hr>
+<h2>Runbook: apply this in your team</h2>
+<p><strong>Prerequisites</strong></p>
+<ul><li>List of critical flows and who feels their failure</li><li>Alerts inventoried, each with an owner</li><li>A place for runbooks, linked from the alerts</li></ul>
+<p><strong>Steps</strong></p>
+<ol><li><strong>Write the runbook:</strong> meaning, checks, action, escalation — from the last real incident.</li><li><strong>Automate the routine:</strong> turn the repeated manual task into reviewed code.</li><li><strong>Shrink changes:</strong> small, reversible, with undo rehearsed.</li><li><strong>Postmortem without blame:</strong> timeline, cause, fix, owner, date.</li><li><strong>Rehearse:</strong> game day on the failure you fear most.</li></ol>
+<p><strong>Verify it works</strong></p>
+<ul><li>On call resolves from the runbook, not from memory</li><li>Repeated incidents stop repeating</li><li>Resolution time trends down, in %</li></ul>
+<p><strong>If it goes wrong — rollback</strong></p>
+<ul><li>If automation misbehaves, disable it and return to the written manual procedure.</li><li>If an alert has no action, silence it until it earns one.</li><li>If postmortems turn into blame, stop and reset the format with the team.</li></ul>
+<hr>
+<h2>Concepts</h2>
+<p>The operational excellence pillar rests on a few design principles that translate directly into daily practice:</p>
+<ul><li><strong>Perform operations as code:</strong> routines become reviewed, versioned automation instead of habits.</li><li><strong>Frequent, small, reversible changes:</strong> failure gets cheap when undo is one step.</li><li><strong>Refine procedures frequently:</strong> runbooks evolve with every incident and every change.</li><li><strong>Anticipate failure:</strong> assume things break and rehearse the response before it is real.</li><li><strong>Learn from operational events:</strong> incidents and metrics feed improvement, not blame.</li><li><strong>Observability for action:</strong> telemetry exists to support a decision, not to decorate a dashboard.</li></ul>
+<hr>
+<h2>Lessons learned</h2>
+<p><strong>Good practices</strong></p>
+<ul><li>Link the runbook from the alert, where the pain happens.</li><li>Let whoever builds feel the operation, in rotation.</li><li>Close every postmortem with fix, owner and date.</li></ul>
+<p><strong>Common errors</strong></p>
+<ul><li>Alerts that demand attention but suggest no action.</li><li>Postmortems that hunt culprits and teach silence.</li><li>Manual routines known by one person, documented nowhere.</li></ul>
+<hr>
+<h2>References</h2>
+<ul><li><a href="https://docs.aws.amazon.com/wellarchitected/latest/operational-excellence-pillar/welcome.html">AWS Well-Architected — Operational Excellence pillar</a></li><li><a href="https://docs.aws.amazon.com/wellarchitected/latest/framework/welcome.html">AWS Well-Architected Framework — welcome</a></li><li><a href="https://sre.google/sre-book/table-of-contents/">Site Reliability Engineering — the SRE Book</a></li><li><a href="https://sre.google/workbook/table-of-contents/">The Site Reliability Workbook</a></li></ul>
+<p><em>Topic references — the experience and conclusions are mine.</em></p>
+
+<footer>Thiago Alessandro · thiago.alessandro@gmail.com · <a href="https://calendar.app.google/2dbU6kWQRWoRL78C8" target="_blank" rel="noopener">Schedule a chat</a></footer>
+</main></body></html>

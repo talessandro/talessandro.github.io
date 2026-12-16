@@ -1,0 +1,78 @@
+<!DOCTYPE html><html lang="en"><head><meta charset="utf-8"><meta http-equiv="Cache-Control" content="no-cache, no-store, must-revalidate"><meta name="viewport" content="width=device-width, initial-scale=1">
+<title>re:Invent notes: Kubernetes with less cluster to babysit (KUB204) — Thiago Alessandro</title>
+<meta name="description" content="EKS Auto Mode moves node care to AWS. Your job becomes declaring intent, not tending machines.">
+<meta property="og:type" content="article"><meta property="article:published_time" content="2026-08-28"><meta property="og:title" content="re:Invent notes: Kubernetes with less cluster to babysit (KUB204)"><meta property="og:description" content="EKS Auto Mode moves node care to AWS. Your job becomes declaring intent, not tending machines."><meta property="og:image" content="https://talessandro.github.io/img/reinvent-kubernetes-eks.svg">
+<style>body{margin:0;background:#fff;color:#222;font-family:Georgia,serif;line-height:1.75;font-size:19px}
+main{max-width:680px;margin:0 auto;padding:48px 22px 72px}
+.top{display:flex;justify-content:space-between;font-family:-apple-system,sans-serif;font-size:14px;color:#666;border-bottom:1px solid #e6e6e6;padding-bottom:14px;margin-bottom:36px}
+.top a{color:#222;text-decoration:none}
+h1{font-family:-apple-system,sans-serif;font-weight:650;font-size:40px;line-height:1.15;letter-spacing:-.02em}
+h2{font-family:-apple-system,sans-serif;font-weight:650;font-size:24px;margin:40px 0 12px}
+p{margin:0 0 20px;text-align:justify;text-justify:inter-word}li{text-align:justify}img{width:100%;border-radius:6px;margin:8px 0 28px}
+table{width:100%;border-collapse:collapse;font-family:-apple-system,sans-serif;font-size:15px;margin:20px 0}
+th,td{border-bottom:1px solid #e6e6e6;padding:10px;text-align:left}th{font-weight:650}
+blockquote{border-left:3px solid #222;margin:28px 0;padding:2px 0 2px 18px}
+hr{border:0;border-top:1px solid #e6e6e6;margin:36px 0}
+code{background:#f5f5f5;padding:2px 6px;border-radius:4px;font-size:16px}
+footer{border-top:1px solid #e6e6e6;margin-top:48px;padding-top:20px;font-family:-apple-system,sans-serif;font-size:14px;color:#666}</style></head><body><main>
+<div class="top"><a href="index.html">← Articles</a><span><strong>EN</strong> · <a href="../pt/artigos/reinvent-kubernetes-eks.html">PT-BR</a></span></div>
+<p><strong>AWS re:Invent</strong></p>
+<h1>re:Invent notes: Kubernetes with less cluster to babysit (KUB204)</h1>
+<p><em>EKS Auto Mode moves node care to AWS. Your job becomes declaring intent, not tending machines.</em></p>
+<p><strong>Thiago Alessandro · <time datetime="2026-08-28">Aug 28, 2026</time> · 4 min read</strong></p>
+<p><img src="../img/reinvent-kubernetes-eks.svg" alt="Cover"></p>
+
+<blockquote><strong>TL;DR — Pyramid Principle</strong><br><strong>Conclusion:</strong> the win in EKS Auto Mode is not a new Kubernetes feature, it is deleting a whole class of node operations from your team — if you replace hand-tuned node groups with declared intent and guardrails.<br><strong>Why:</strong> 1) compute, storage and networking for nodes are automated by AWS instead of assembled by you; 2) scaling and patching stop being calendar work and become continuous, policy-driven behavior; 3) in practice, availability held at 99%+ while the team stopped babysitting the cluster.</blockquote>
+<hr>
+<h2>Watch the session</h2>
+<p><strong>KUB204-NEW — Automate your entire Kubernetes cluster with Amazon EKS Auto Mode</strong><br>AWS re:Invent 2024 · KUB204-NEW<br><a href="https://www.youtube.com/watch?v=a_aDPo9oTMo" target="_blank" rel="noopener">https://www.youtube.com/watch?v=a_aDPo9oTMo</a></p><p>What the video shows:</p>
+<ul><li>how Auto Mode automates node provisioning, scaling and lifecycle inside EKS</li><li>what AWS manages for you — compute, block storage and load balancing plumbing.</li><li>thinking in workload intent and node pools, not fixed node groups</li></ul>
+<hr>
+<h2>The common mistake</h2>
+<p>Teams adopt Kubernetes and then operate it like a fleet of pets: hand-sized node groups, manual upgrades postponed for fear, capacity planned in spreadsheets. The cluster becomes a second product that nobody roadmaped, maintained by whoever is least afraid of it.</p><p>Auto Mode only pays off if you actually let go. Keeping every manual knob, pinning nodes and freezing versions recreates the old burden on top of the new automation.</p><p><img src="../diagramas-visuais/reinvent-kubernetes-eks-01.svg" alt="From pets to declared intent"></p>
+<hr>
+<h2>How to apply it</h2>
+<p>Start with one non-critical cluster or node pool and write down what you are handing over: provisioning, scaling, patching and node replacement. Then write down what you keep: workload requests and limits, disruption budgets, network policy and cost guardrails. That boundary, in writing, is the adoption.</p><p>Treat the first weeks as a behavior study, not a migration party.</p><table><thead><tr><th>Layer</th><th>AWS operates</th><th>You still own</th></tr></thead><tbody>
+<tr><td>Nodes</td><td>provisioning, patching, replacement</td><td>node pool intent and constraints</td></tr><tr><td>Scaling</td><td>capacity following demand</td><td>requests, limits, disruption budgets</td></tr><tr><td>Networking</td><td>load balancing plumbing</td><td>ingress rules and network policy</td></tr><tr><td>Storage</td><td>block storage for nodes</td><td>data durability and backup policy</td></tr><tr><td>Cost</td><td>right-sized capacity behavior</td><td>budgets, alerts, unit cost review</td></tr></tbody></table>
+<p><img src="../diagramas-visuais/reinvent-kubernetes-eks-02.svg" alt="The boundary, in writing"></p>
+<hr>
+<h2>Practical situations</h2>
+<p><strong>Situation 1 — the upgrade nobody schedules.</strong> Node upgrades slip quarter after quarter because every window risks the weekend. With lifecycle automated, patching becomes routine churn absorbed by disruption budgets.</p><p><strong>Situation 2 — the launch spike.</strong> Traffic jumps and the old answer was a bigger node group bought in advance. Declared intent lets capacity follow demand.</p><p><strong>Situation 3 — the noisy neighbor.</strong> One workload with no limits starves the rest during rescheduling. Auto Mode does not fix missing requests and limits; it exposes them faster.</p><hr>
+<h2>What it delivered</h2>
+<p><img src="../diagramas-visuais/reinvent-kubernetes-eks-03.svg" alt="What it delivered"></p><p><strong>99%+ availability</strong></p>
+<p>Availability held at <strong>99%+</strong> while node care stopped being a recurring team chore. The real delivery is attention: hours that went to cluster upkeep moved to the product, and upgrade fear stopped setting the calendar.</p><p>That trade only holds with guardrails.</p><hr>
+<h2>Trade-offs, honestly</h2>
+<table><thead><tr><th>More automation</th><th>More manual control</th></tr></thead><tbody>
+<tr><td>nodes patched and replaced continuously</td><td>versions frozen until someone dares</td></tr><tr><td>capacity follows demand</td><td>capacity bought for the worst day</td></tr><tr><td>less control over each node</td><td>full control, full blame</td></tr><tr><td>risk: surprise churn</td><td>risk: silent drift and stale nodes</td></tr></tbody></table>
+<p>My split: automate the node lifecycle completely, keep a hard grip on intent — requests, limits, disruption budgets, network policy and cost alerts. Control the contract, not the machine.</p>
+<hr>
+<h2>Before you hand over the nodes</h2>
+<ul><li>☐ Are requests and limits honest for every workload?</li><li>☐ Does every service declare a disruption budget?</li><li>☐ Can each workload survive a node disappearing mid-day?</li><li>☐ Are cost budgets and alerts set per team or service?</li><li>☐ Is the AWS-vs-you boundary written down and agreed?</li></ul>
+<hr>
+<h2>The rule I keep</h2>
+<blockquote>Operate the contract, not the cluster.<br>If a human tends nodes weekly, the platform is unfinished.</blockquote>
+<hr>
+<h2>Runbook: apply this in your team</h2>
+<p><strong>Prerequisites</strong></p>
+<ul><li>An EKS cluster you can experiment on without production risk</li><li>Workloads with declared requests, limits and disruption budgets</li><li>Cost visibility per service or team, with alerts</li></ul>
+<p><strong>Steps</strong></p>
+<ol><li><strong>Pick one pool:</strong> enable Auto Mode on a non-critical node pool first.</li><li><strong>Write the boundary:</strong> list what AWS operates and what the team keeps.</li><li><strong>Watch churn:</strong> observe node replacement and pod rescheduling under real load.</li><li><strong>Fix declarations:</strong> correct requests, limits and budgets the churn exposes.</li><li><strong>Expand gradually:</strong> move pools one at a time, reviewing cost and availability.</li></ol>
+<p><strong>Verify it works</strong></p>
+<ul><li>Nodes patch and replace without a human scheduling windows</li><li>Availability holds while capacity follows demand</li><li>Cost per request is reviewed, not just total spend</li></ul>
+<p><strong>If it goes wrong — rollback</strong></p>
+<ul><li>Move the pool back to managed node groups if behavior surprises you.</li><li>Freeze expansion; keep workloads on the known configuration.</li><li>Keep the written boundary — it is useful either way.</li></ul>
+<hr>
+<h2>Concepts</h2>
+<p><strong>EKS Auto Mode.</strong> AWS documents Auto Mode as automating cluster infrastructure — compute, storage and networking — so teams focus on workloads.</p><p><strong>Karpenter.</strong> The open-source node provisioning project behind much of this thinking: capacity follows pending pods, consolidation removes waste.</p><p><strong>Pod Disruption Budgets.</strong> Kubernetes&#x27; own contract for voluntary disruption: how many replicas may be unavailable during drains and upgrades.</p><p><strong>SRE and toil.</strong> The SRE book names repetitive operational work as toil and budgets it.</p><hr>
+<h2>Lessons learned</h2>
+<p><strong>Good practices</strong></p>
+<ul><li>Write the AWS-vs-you boundary before enabling anything.</li><li>Treat node replacement as a routine event workloads must survive.</li><li>Review cost per request after capacity starts following demand.</li></ul>
+<p><strong>Common errors</strong></p>
+<ul><li>Enabling automation while keeping every manual knob pinned.</li><li>Missing requests and limits, exposed faster by churn.</li><li>Freezing versions out of fear and calling it stability.</li></ul>
+<hr>
+<h2>References</h2>
+<ul><li><a href="https://www.youtube.com/watch?v=a_aDPo9oTMo">Video: KUB204-NEW — Automate your entire Kubernetes cluster with Amazon EKS Auto Mode — AWS re:Invent 2024 · KUB204-NEW</a></li><li><a href="https://docs.aws.amazon.com/eks/latest/userguide/automode.html">AWS documentation — Amazon EKS Auto Mode</a></li><li><a href="https://karpenter.sh/docs/">Karpenter — documentation</a></li><li><a href="https://kubernetes.io/docs/concepts/workloads/pods/disruptions/">Kubernetes — Pod Disruption Budgets</a></li><li><a href="https://sre.google/sre-book/table-of-contents/">Site Reliability Engineering — the SRE Book</a></li></ul>
+<p><em>Topic references — the experience and conclusions are mine.</em></p>
+
+<footer>Thiago Alessandro · thiago.alessandro@gmail.com · <a href="https://calendar.app.google/2dbU6kWQRWoRL78C8" target="_blank" rel="noopener">Schedule a chat</a></footer>
+</main></body></html>

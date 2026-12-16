@@ -1,0 +1,78 @@
+<!DOCTYPE html><html lang="pt-BR"><head><meta charset="utf-8"><meta http-equiv="Cache-Control" content="no-cache, no-store, must-revalidate"><meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Capacity planning antes do pico, não durante — Thiago Alessandro</title>
+<meta name="description" content="Teste de carga, orçamento de erro e degradação graciosa — decididos enquanto ainda há tempo.">
+<meta property="og:type" content="article"><meta property="article:published_time" content="2026-06-23"><meta property="og:title" content="Capacity planning antes do pico, não durante"><meta property="og:image" content="https://talessandro.github.io/img/capacity-planning.svg">
+<style>body{margin:0;background:#fff;color:#222;font-family:Georgia,serif;line-height:1.75;font-size:19px}
+main{max-width:680px;margin:0 auto;padding:48px 22px 72px}
+.top{display:flex;justify-content:space-between;font-family:-apple-system,sans-serif;font-size:14px;color:#666;border-bottom:1px solid #e6e6e6;padding-bottom:14px;margin-bottom:36px}
+.top a{color:#222;text-decoration:none}
+h1{font-family:-apple-system,sans-serif;font-weight:650;font-size:40px;line-height:1.15;letter-spacing:-.02em}
+h2{font-family:-apple-system,sans-serif;font-weight:650;font-size:24px;margin:40px 0 12px}
+p{margin:0 0 20px;text-align:justify;text-justify:inter-word}li{text-align:justify}img{width:100%;border-radius:6px;margin:8px 0 28px}
+table{width:100%;border-collapse:collapse;font-family:-apple-system,sans-serif;font-size:15px;margin:20px 0}
+th,td{border-bottom:1px solid #e6e6e6;padding:10px;text-align:left}th{font-weight:650}
+blockquote{border-left:3px solid #222;margin:28px 0;padding:2px 0 2px 18px}
+hr{border:0;border-top:1px solid #e6e6e6;margin:36px 0}
+code{background:#f5f5f5;padding:2px 6px;border-radius:4px;font-size:16px}
+footer{border-top:1px solid #e6e6e6;margin-top:48px;padding-top:20px;font-family:-apple-system,sans-serif;font-size:14px;color:#666}</style></head><body><main>
+<div class="top"><a href="index.html">← Artigos</a><span><a href="../../artigos/capacity-planning.html">EN</a> · <strong>PT-BR</strong></span></div>
+<h1>Capacity planning antes do pico, não durante</h1>
+<p><em>Teste de carga, orçamento de erro e degradação graciosa — decididos enquanto ainda há tempo.</em></p>
+<p><strong>Thiago Alessandro · <time datetime="2026-06-23">23 jun 2026</time> · 4 min de leitura</strong></p>
+<p><img src="../../img/capacity-planning.svg" alt="Capa"></p>
+<blockquote><strong>TL;DR — Pyramid Principle</strong><br><strong>Conclusão:</strong> capacity é decisão que se toma antes do pico, com teste de carga e plano de degradação, não descoberta que se faz durante ele.<br><strong>Por quê:</strong> 1) pico costuma estar no calendário muito antes de estar no gráfico; 2) o gargalo raramente é onde a intuição aponta; 3) na prática, a disponibilidade se manteve em 99%+ com capacidade para 4x o pico.</blockquote>
+<hr>
+<p>O pico não foi surpresa. Estava no calendário, no plano de marketing e nos gráficos do ano anterior.</p><p>O que faltava não era aviso. Sem esse número, capacity planning era esperança com autoscaling.</p><p>Tratamos capacity como entrega de engenharia com data: prever o pico, testar carga em múltiplos dele, corrigir o que quebrava e decidir antes o que degradaria com graça em vez de cair.</p>
+<hr>
+<h2>O erro comum</h2>
+<p>O erro comum é escalar o que você enxerga. Você paga mais e cai no mesmo lugar.</p><p>O segundo erro é testar exatamente no pico esperado.</p>
+<p><img src="../../diagramas-visuais/capacity-planning-01-pt.svg" alt="Esperança não é capacity"></p>
+<p>Autoscaling sem limite conhecido só move a falha para o próximo componente.</p>
+<hr>
+<h2>Como funciona na prática</h2>
+<p>Começamos pelo calendário do negócio: datas de campanha, ciclos de faturamento, picos sazonais e o formato do ano anterior multiplicado pelo crescimento. Isso deu uma previsão em faixa, não um ponto. Depois, testes de carga rodaram em múltiplos da previsão — até 4x — num ambiente que respeitava os limites de produção, principalmente banco de dados e cotas de parceiros.</p><p>Cada teste produzia uma lista de gargalos ordenada pela carga em que cada um quebrava.</p>
+<p><img src="../../diagramas-visuais/capacity-planning-02-pt.svg" alt="Prever, testar, degradar"></p>
+<table><thead><tr><th>Peça</th><th>Dono</th><th>Regra</th></tr></thead><tbody><tr><td>Previsão</td><td>Produto + engenharia</td><td>Faixa a partir do calendário, não chute</td></tr><tr><td>Teste de carga</td><td>Engenharia</td><td>Testar em múltiplos, até 4x</td></tr><tr><td>Gargalos</td><td>Engenharia</td><td>Corrigir na ordem da carga de quebra</td></tr><tr><td>Degradação</td><td>Produto + engenharia</td><td>Decidida antes do pico</td></tr><tr><td>Orçamento de erro</td><td>Time</td><td>Risco combinado com calma</td></tr></tbody></table>
+<ul><li><strong>Teste além da previsão:</strong> passar em 1x não prova nada; saiba onde quebra.</li><li><strong>Grafique as filas:</strong> o limite que você não mede é o que te acorda.</li><li><strong>Degrade por desenho:</strong> escolha o que fica lento antes de o pico escolher por você.</li></ul>
+<hr>
+<h2>Situações práticas</h2>
+<p><strong>Situação 1 — o pool, não a CPU.</strong> O teste de carga mostrou instâncias ociosas enquanto requisições enfileiravam num pool de conexões dimensionado para o ano anterior. Uma mudança de configuração, achada em teste, substituiu um incidente de produção que autoscaling nunca corrigiria.</p><p><strong>Situação 2 — o limite do parceiro.</strong> Nossa capacidade estava bem; a cota de um parceiro, não. Testar até 4x expôs isso semanas antes, enquanto ainda havia tempo de negociar o limite e adicionar uma fila com backpressure para o excesso.</p><p><strong>Situação 3 — degradação que o cliente perdoou.</strong> Durante o pico, recomendações e outras funcionalidades não críticas cederam carga automaticamente. O checkout continuou rápido, a disponibilidade se manteve em 99%+ e ninguém abriu chamado por uma caixa de sugestões ausente.</p>
+<hr>
+<h2>O que entregou</h2>
+<p><img src="../../diagramas-visuais/capacity-planning-03-pt.svg" alt="Resultados"></p>
+<p><strong>99%+</strong> de disponibilidade · capacidade para <strong>4x</strong> o pico</p>
+<p>Disponibilidade de 99%+ durante o pico foi o resultado visível. O invisível foi calma: o time assistiu aos painéis em vez de improvisar, porque as decisões tinham sido tomadas semanas antes.</p><p>Capacidade para 4x não foi desperdício.</p>
+<hr>
+<h2>Trade-offs, honestamente</h2>
+<table><thead><tr><th>Planejar capacity cedo</th><th>Reagir durante o pico</th></tr></thead><tbody><tr><td>gargalo achado em teste</td><td>gargalo achado pelo cliente</td></tr><tr><td>degradação escolhida com calma</td><td>degradação escolhida pela falha</td></tr><tr><td>folga provada até 4x</td><td>folga presumida</td></tr><tr><td>risco: custo de provisionar demais</td><td>risco: queda na receita máxima</td></tr></tbody></table>
+<p>Minha divisão: planeje em múltiplo da previsão para caminhos críticos de receita e deixe ferramenta interna ser apenas adequada.</p>
+<hr>
+<h2>Antes de começar</h2>
+<ul><li>☐ A previsão do pico é uma faixa ligada ao calendário do negócio?</li><li>☐ Você testou carga em múltiplo da previsão, não só até ela?</li><li>☐ Você sabe qual componente quebra primeiro, e com que carga?</li><li>☐ A degradação graciosa está desenhada e testada, funcionalidade a funcionalidade?</li><li>☐ Existe orçamento de erro combinado antes do pico?</li></ul>
+<hr>
+<h2>A regra que eu mantenho</h2>
+<blockquote>O pico está no calendário.<br>Capacity também deveria estar.</blockquote>
+<hr>
+<h2>Runbook: aplique no seu time</h2>
+<p><strong>Pré-requisitos</strong></p>
+<ul><li>Calendário do negócio com picos de campanha e faturamento</li><li>Ambiente de teste de carga respeitando cotas de produção</li><li>Painéis para filas, pools e limites de parceiros</li></ul>
+<p><strong>Passos</strong></p>
+<ol><li><strong>Preveja em faixa:</strong> formato do ano anterior, crescimento, eventos do calendário.</li><li><strong>Teste em múltiplos:</strong> até 4x, olhando pools e filas, não só CPU.</li><li><strong>Ordene gargalos:</strong> corrija na ordem da carga em que cada um quebra.</li><li><strong>Desenhe a degradação:</strong> ceda primeiro o não crítico; teste essa cessão.</li><li><strong>Combine o orçamento de erro:</strong> decida o risco aceitável com todo mundo calmo.</li></ol>
+<p><strong>Verifique se funciona</strong></p>
+<ul><li>Sistema aguenta 4x a previsão com a degradação se comportando como desenhado</li><li>O primeiro componente a quebrar é conhecido, nomeado e tem dono</li><li>Painéis do pico mostram filas e pools, não só CPU e memória</li></ul>
+<p><strong>Se der errado — rollback</strong></p>
+<ul><li>Ceda funcionalidades não críticas manualmente se a automação falhar.</li><li>Escale primeiro o gargalo conhecido; não escale no escuro.</li><li>Congele entregas na janela do pico; proteja o orçamento de erro.</li></ul>
+<hr>
+<h2>Conceitos</h2>
+<p><strong>O método USE.</strong> Para cada recurso, cheque utilização, saturação e erros. O método de Brendan Gregg existe porque médias escondem filas: um recurso pode parecer meio ocupado enquanto trabalho espera atrás dele, que é exatamente como surpresas de capacity acontecem.</p><p><strong>Orçamento de erro.</strong> Os livros de SRE do Google definem orçamento de erro como a indisponibilidade permitida derivada da sua meta de disponibilidade. Ele transforma “quanto risco?” em aritmética combinada antes, em vez de discussão durante o incidente.</p><p><strong>Backpressure e degradação graciosa.</strong> Quando a carga passa da capacidade, algo precisa ceder: enfileirar, descartar ou desacelerar. Martin Kleppmann, em <em>Designing Data-Intensive Applications</em>, trata lidar com sobrecarga como decisão de desenho — a única escolha é se você decide ou a falha decide por você.</p><p><strong>Lei de Little, na prática.</strong> Concorrência é vazão vezes latência. Se a latência dobra sob carga, você precisa do dobro de concorrência para a mesma vazão — por isso pools e filas, não CPU, costumam definir o limite real.</p>
+<h2>Lições aprendidas</h2>
+<p><strong>Boas práticas que se sustentaram:</strong></p>
+<ul><li>Teste de carga em múltiplos da previsão, em ambiente que respeita cotas.</li><li>Gargalos ordenados pela carga de quebra e corrigidos nessa ordem.</li><li>Degradação desenhada com produto e testada antes do pico.</li></ul>
+<p><strong>Erros comuns ao aplicar este padrão:</strong></p>
+<ul><li>Escalar o visível enquanto pool ou cota é o limite real.</li><li>Testar exatamente na previsão e chamar de prova.</li><li>Deixar a falha escolher o que degrada, na frente do cliente.</li></ul>
+<hr>
+<h2>Referências</h2>
+<ul><li><a href="https://www.brendangregg.com/">Brendan Gregg — systems performance and USE method</a></li><li><a href="https://sre.google/books/">Google SRE — Site Reliability Engineering books</a></li><li><a href="https://dataintensive.net/">Martin Kleppmann — Designing Data-Intensive Applications</a></li><li><a href="https://dora.dev/">DORA — research and metrics</a></li></ul>
+<p><em>Referências do tema — a experiência e as conclusões são minhas.</em></p>
+<footer>Thiago Alessandro · thiago.alessandro@gmail.com · <a href="https://calendar.app.google/2dbU6kWQRWoRL78C8" target="_blank" rel="noopener">Agendar papo</a></footer>
+</main></body></html>

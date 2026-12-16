@@ -1,0 +1,79 @@
+<!DOCTYPE html><html lang="pt-BR"><head><meta charset="utf-8"><meta http-equiv="Cache-Control" content="no-cache, no-store, must-revalidate"><meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Notas re:Invent 2025: AWS Transform e migração com agentes — Thiago Alessandro</title>
+<meta name="description" content="Migração deixa de ser projeto de planilha quando agentes fazem a descoberta e humanos são donos das ondas.">
+<meta property="og:type" content="article"><meta property="article:published_time" content="2026-05-08"><meta property="og:title" content="Notas re:Invent 2025: AWS Transform e migração com agentes"><meta property="og:description" content="Migração deixa de ser projeto de planilha quando agentes fazem a descoberta e humanos são donos das ondas."><meta property="og:image" content="https://talessandro.github.io/img/reinvent25-transform.svg">
+<style>body{margin:0;background:#fff;color:#222;font-family:Georgia,serif;line-height:1.75;font-size:19px}
+main{max-width:680px;margin:0 auto;padding:48px 22px 72px}
+.top{display:flex;justify-content:space-between;font-family:-apple-system,sans-serif;font-size:14px;color:#666;border-bottom:1px solid #e6e6e6;padding-bottom:14px;margin-bottom:36px}
+.top a{color:#222;text-decoration:none}
+h1{font-family:-apple-system,sans-serif;font-weight:650;font-size:40px;line-height:1.15;letter-spacing:-.02em}
+h2{font-family:-apple-system,sans-serif;font-weight:650;font-size:24px;margin:40px 0 12px}
+p{margin:0 0 20px;text-align:justify;text-justify:inter-word}li{text-align:justify}img{width:100%;border-radius:6px;margin:8px 0 28px}
+table{width:100%;border-collapse:collapse;font-family:-apple-system,sans-serif;font-size:15px;margin:20px 0}
+th,td{border-bottom:1px solid #e6e6e6;padding:10px;text-align:left}th{font-weight:650}
+blockquote{border-left:3px solid #222;margin:28px 0;padding:2px 0 2px 18px}
+hr{border:0;border-top:1px solid #e6e6e6;margin:36px 0}
+code{background:#f5f5f5;padding:2px 6px;border-radius:4px;font-size:16px}
+footer{border-top:1px solid #e6e6e6;margin-top:48px;padding-top:20px;font-family:-apple-system,sans-serif;font-size:14px;color:#666}</style></head><body><main>
+<div class="top"><a href="index.html">← Artigos</a><span><a href="../../artigos/reinvent25-transform.html">EN</a> · <strong>PT-BR</strong></span></div>
+<p><strong>AWS re:Invent</strong></p>
+<h1>Notas re:Invent 2025: AWS Transform e migração com agentes</h1>
+<p><em>Migração deixa de ser projeto de planilha quando agentes fazem a descoberta e humanos são donos das ondas.</em></p>
+<p><strong>Thiago Alessandro · <time datetime="2026-05-08">8 mai 2026</time> · 4 min de leitura</strong></p>
+<p><img src="../../img/reinvent25-transform.svg" alt="Cover"></p>
+<blockquote><strong>TL;DR — Pyramid Principle</strong><br><strong>Conclusão:</strong> O AWS Transform importa porque ataca o gargalo real da migração — descoberta, mapeamento de dependências e planejamento em ondas — com agentes especializados, deixando para humanos decidir ordem, risco e cutover.<br><strong>Por quê:</strong> 1) a sessão apresenta o Transform como serviço agêntico para a jornada inteira, não uma ferramenta de lift-and-shift; 2) agentes especializados cobrem descoberta, planejamento, conversão de rede e caminhos de modernização; 3) na prática, tratar a redução de legado como programa assistido por agentes entregou legado ~-80%.</blockquote>
+<hr>
+<h2>Assista à sessão</h2>
+<p><strong>AWS re:Invent 2025 - Accelerate Your Cloud Journey with AWS Transform (TNC208)</strong><br>AWS re:Invent 2025 · Sessão TNC208<br><a href="https://www.youtube.com/watch?v=1xJ6xAhHzso" target="_blank" rel="noopener">https://www.youtube.com/watch?v=1xJ6xAhHzso</a></p>
+<p>O que o vídeo mostra:</p>
+<ul><li>Um caminho agêntico pela jornada: avaliar, planejar em ondas, migrar e então modernizar o que chegou.</li><li>Agentes especializados para o trabalho pesado — inventário, dependências, tradução de rede, transformação de código.</li><li>Colaboração humana embutida: planos são revisados e ajustados, não executados cegamente.</li></ul>
+<hr>
+<h2>O erro comum</h2>
+<p>Programas de migração morrem na fase da planilha.</p><p>O outro erro é fazer lift-and-shift de tudo e chamar de transformação.</p>
+<p><img src="../../diagramas-visuais/reinvent25-transform-01-pt.svg" alt="Onde a migração trava"></p>
+<hr>
+<h2>Como aplicar</h2>
+<p>Use agentes onde o trabalho é largo e repetitivo: descoberta, mapeamento de dependências, conversão de rede, rascunhos de transformação de código.</p><p>Trabalhe em ondas com placar visível: aplicações movidas, superfície legada restante, incidentes por cutover.</p>
+<table><thead><tr><th>Etapa</th><th>Agentes fazem</th><th>Humanos decidem</th></tr></thead><tbody><tr><td>Descobrir</td><td>inventário e dependências</td><td>o que entra no escopo</td></tr><tr><td>Planejar</td><td>propostas de ondas e TCO</td><td>ordem e risco</td></tr><tr><td>Migrar</td><td>mecânica de rede e rehost</td><td>janelas de cutover</td></tr><tr><td>Modernizar</td><td>rascunhos de transformação</td><td>revisão e merge</td></tr><tr><td>Aposentar</td><td>evidência de uso</td><td>o que realmente morre</td></tr></tbody></table>
+<p><img src="../../diagramas-visuais/reinvent25-transform-02-pt.svg" alt="Agentes no largo, humanos decidem"></p>
+<hr>
+<h2>Situações práticas</h2>
+<p><strong>Situação 1 — a dependência invisível.</strong> Um batch silencioso fala com um banco que ninguém documentou.</p><p><strong>Situação 2 — o refém da licença.</strong> Um parque Windows sobrevive porque ninguém tem tempo de portar.</p><p><strong>Situação 3 — ondas por política.</strong> Todo time quer ir por último.</p><hr>
+<h2>O que entregou</h2>
+<p><img src="../../diagramas-visuais/reinvent25-transform-03-pt.svg" alt="O que entregou"></p>
+<p><strong>~-80% legado</strong></p>
+<p>Rodar a redução de legado como programa em ondas — inventário primeiro, transformação assistida por agentes, cutovers aprovados por humanos, aposentadoria como entrega — entregou legado ~-80%.</p>
+<hr>
+<h2>Trade-offs, sem romantizar</h2>
+<table><thead><tr><th>Agentes transformam no largo</th><th>Humanos travam cada onda</th></tr></thead><tbody><tr><td>descoberta em dias, não trimestres</td><td>risco de cutover continua com dono</td></tr><tr><td>rascunhos de transformação consistentes</td><td>capacidade de revisão vira o limite</td></tr><tr><td>mapas de dependência sempre atuais</td><td>ordem das ondas pede decisão real</td></tr><tr><td>risco: mapeamento errado confiante</td><td>risco: fila de aprovação trava ondas</td></tr></tbody></table>
+<p>Minha divisão: agentes varrem, mapeiam e rascunham transformações na escala do parque; humanos aprovam ondas, revisam diffs e são donos do cutover.</p>
+<hr>
+<h2>Antes de começar</h2>
+<ul><li>☐ O inventário é descoberto por agentes e atualizado sempre?</li><li>☐ As dependências estão mapeadas antes do planejamento das ondas?</li><li>☐ Cada onda aposenta algo nomeado, não só move?</li><li>☐ Humanos aprovam o cutover com rollback ensaiado?</li><li>☐ A superfície legada é medida, em %, depois de cada onda?</li></ul>
+<hr>
+<h2>A regra que eu mantenho</h2>
+<blockquote>Migre em ondas. Aposente em toda onda.<br>Agentes mapeiam o parque; humanos são donos do risco.</blockquote>
+<hr>
+<h2>Runbook: aplique no seu time</h2>
+<p><strong>Pré-requisitos</strong></p>
+<ul><li>Acesso às fontes de inventário: CMDB, hipervisor, dados de rede</li><li>Uma landing zone com contas, rede e guardrails prontos</li><li>Donos nomeados para decisão de onda e aprovação de cutover</li></ul>
+<p><strong>Passos</strong></p>
+<ol><li><strong>Descubra:</strong> deixe agentes construírem inventário e mapa de dependências.</li><li><strong>Planeje ondas:</strong> agrupe por dependência e risco de negócio; humanos aprovam a ordem.</li><li><strong>Transforme:</strong> agentes rascunham rede e código; humanos revisam.</li><li><strong>Faça o cutover:</strong> janela ensaiada, validações, rollback pronto.</li><li><strong>Aposente:</strong> descomissione a origem e registre a redução de legado.</li></ol>
+<p><strong>Verifique se funciona</strong></p>
+<ul><li>A superfície legada cai de forma mensurável a cada onda</li><li>Cutovers passam na validação sem fins de semana heroicos</li><li>Surpresas de dependência tendem a zero por onda</li></ul>
+<p><strong>Se der errado — rollback</strong></p>
+<ul><li>Volte para o sistema de origem dentro da janela de cutover.</li><li>Mantenha a replicação até a validação passar; depois descomissione.</li><li>Pause a próxima onda; corrija o mapa antes de mover mais.</li></ul>
+<hr>
+<h2>Conceitos</h2>
+<p><strong>AWS Transform.</strong> Serviço de IA agêntica da AWS para migração e modernização de VMware, mainframe, Windows e código customizado.</p><p><strong>Planejamento em ondas.</strong> Agrupar aplicações por dependência e risco para cada onda de migração ser sobrevivível.</p><p><strong>Strangler fig.</strong> Substituir um sistema legado aos poucos pelas bordas, em vez de um big bang.</p><p><strong>Landing zone.</strong> A fundação governada de múltiplas contas onde as cargas pousam, antes de qualquer movimento.</p><hr>
+<h2>Lições aprendidas</h2>
+<p><strong>Boas práticas</strong></p>
+<ul><li>Descubra com agentes; decida ondas com humanos.</li><li>Faça da aposentadoria uma entrega de cada onda.</li><li>Meça a superfície legada restante, em %, publicamente.</li></ul>
+<p><strong>Erros comuns</strong></p>
+<ul><li>Lift-and-shift de tudo chamando de transformação.</li><li>Planejar ondas a partir de planilhas velhas.</li><li>Migrar sistemas que deveriam ter sido aposentados.</li></ul>
+<hr>
+<h2>Referências</h2>
+<ul><li><a href="https://www.youtube.com/watch?v=1xJ6xAhHzso">Vídeo: AWS re:Invent 2025 - Accelerate Your Cloud Journey with AWS Transform (TNC208)</a></li><li><a href="https://docs.aws.amazon.com/transform/latest/userguide/what-is-service.html">Documentação AWS — O que é o AWS Transform?</a></li><li><a href="https://docs.aws.amazon.com/transform/latest/launchguide/aws-transform.html">Documentação AWS — Guia de lançamento de migração do AWS Transform</a></li><li><a href="https://martinfowler.com/bliki/StranglerFigApplication.html">Martin Fowler — Strangler Fig Application</a></li></ul>
+<p><em>Referências do tema — a experiência e as conclusões são minhas.</em></p>
+<footer>Thiago Alessandro · thiago.alessandro@gmail.com · <a href="https://calendar.app.google/2dbU6kWQRWoRL78C8" target="_blank" rel="noopener">Agendar papo</a></footer>
+</main></body></html>

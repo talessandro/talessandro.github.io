@@ -1,0 +1,91 @@
+<!DOCTYPE html><html lang="en"><head><meta charset="utf-8"><meta http-equiv="Cache-Control" content="no-cache, no-store, must-revalidate"><meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Getting out of reactive operations — Thiago Alessandro</title>
+<meta name="description" content="Incidents stop repeating when each one becomes a system, not a story.">
+<meta property="og:type" content="article"><meta property="article:published_time" content="2026-04-28"><meta property="og:title" content="Getting out of reactive operations"><meta property="og:image" content="https://talessandro.github.io/img/sair-operacao-reativa.svg">
+<style>body{margin:0;background:#fff;color:#222;font-family:Georgia,serif;line-height:1.75;font-size:19px}
+main{max-width:680px;margin:0 auto;padding:48px 22px 72px}
+.top{display:flex;justify-content:space-between;font-family:-apple-system,sans-serif;font-size:14px;color:#666;border-bottom:1px solid #e6e6e6;padding-bottom:14px;margin-bottom:36px}
+.top a{color:#222;text-decoration:none}
+h1{font-family:-apple-system,sans-serif;font-weight:650;font-size:40px;line-height:1.15;letter-spacing:-.02em}
+h2{font-family:-apple-system,sans-serif;font-weight:650;font-size:24px;margin:40px 0 12px}
+p{margin:0 0 20px;text-align:justify;text-justify:inter-word}li{text-align:justify}img{width:100%;border-radius:6px;margin:8px 0 28px}
+table{width:100%;border-collapse:collapse;font-family:-apple-system,sans-serif;font-size:15px;margin:20px 0}
+th,td{border-bottom:1px solid #e6e6e6;padding:10px;text-align:left}th{font-weight:650}
+blockquote{border-left:3px solid #222;margin:28px 0;padding:2px 0 2px 18px}
+hr{border:0;border-top:1px solid #e6e6e6;margin:36px 0}
+code{background:#f5f5f5;padding:2px 6px;border-radius:4px;font-size:16px}
+footer{border-top:1px solid #e6e6e6;margin-top:48px;padding-top:20px;font-family:-apple-system,sans-serif;font-size:14px;color:#666}</style></head><body><main>
+<div class="top"><a href="index.html">← Articles</a><span><strong>EN</strong> · <a href="../pt/artigos/sair-operacao-reativa.html">PT-BR</a></span></div>
+<h1>Getting out of reactive operations</h1>
+<p><em>Incidents stop repeating when each one becomes a system, not a story.</em></p>
+<p><strong>Thiago Alessandro · <time datetime="2026-04-28">Apr 28, 2026</time> · 4 min read</strong></p>
+<p><img src="../img/sair-operacao-reativa.svg" alt="Cover"></p>
+
+<blockquote><strong>TL;DR — Pyramid Principle</strong><br><strong>Conclusion:</strong> you leave reactive mode when every incident gets an owner, a runbook and a prevention item — not a hero.<br><strong>Why:</strong> 1) heroics fix tonight and guarantee next month; 2) a blameless postmortem turns pain into a queue of fixes; 3) in practice, incidents fell ~-95% and resolution time ~-95%, with throughput +80%+.</blockquote>
+<hr>
+<p>2 a.m. The phone rings again.</p>
+<p>Same failure. Same person. Same improvised fix.</p>
+<p>In the morning, everyone is tired.<br>And nothing has changed.</p>
+<p>Reactive operation is not bad luck.<br>It is a system that produces incidents.</p>
+<hr>
+<h2>The common mistake</h2>
+<p>Teams celebrate the fast fix.</p>
+<blockquote>&quot;We fixed it in minutes. Great job.&quot;</blockquote>
+<p>Fast is good. Fast and repeated is a subscription.</p>
+<p>If the same incident returns, the fix was containment.<br>Not resolution.</p>
+<p><img src="../diagramas-visuais/sair-operacao-reativa-01.svg" alt="Incident becomes a system"></p>
+<p>The incident is not the interruption.<br>The incident is the product telling the truth.</p>
+<hr>
+<h2>How it works in practice</h2>
+<p>Every incident enters a small, boring system. Boring is the point.</p>
+<table><thead><tr><th>Stage</th><th>Who</th><th>Rule</th></tr></thead><tbody>
+<tr><td>Detect</td><td>On-call</td><td>Alert with a named owner</td></tr>
+<tr><td>Contain</td><td>Owner</td><td>Runbook first, improvisation second</td></tr>
+<tr><td>Postmortem</td><td>Team</td><td>Blameless, facts and timeline</td></tr>
+<tr><td>Prevent</td><td>Owner</td><td>One fix, with a deadline</td></tr>
+<tr><td>Review</td><td>Leadership</td><td>Weekly; a repeat becomes priority</td></tr></tbody></table>
+<p><img src="../diagramas-visuais/sair-operacao-reativa-02.svg" alt="Heroics versus system"></p>
+<p>Three rules made the difference:</p>
+<ul><li><strong>Owner, not hero:</strong> one name answers for the incident until prevention ships.</li><li><strong>Runbook before memory:</strong> if only one person knows, the system is that person.</li><li><strong>Postmortem without blame:</strong> people hide what gets punished; hidden causes repeat.</li></ul>
+<hr>
+<h2>Practical situations</h2>
+<p><strong>Situation 1 — the Friday alert.</strong> The same alert fired every week and was silenced every week. Giving it an owner and a prevention item ended the ritual. The alert was not noise; it was a queue nobody owned.</p>
+<p><strong>Situation 2 — the hero on vacation.</strong> The one person who knew the fix went on leave, and the incident waited. Writing the runbook from their last three fixes removed the single point of failure: a person.</p>
+<p><strong>Situation 3 — the postmortem that blamed.</strong> A review named a person instead of a cause. The next incident, nobody spoke early. We restarted blameless: timeline, facts, system gaps. Reporting got faster than hiding.</p>
+<hr>
+<h2>What it delivered</h2>
+<p><img src="../diagramas-visuais/sair-operacao-reativa-03.svg" alt="Results in %"></p>
+<p><strong>~-95%</strong> incidents · <strong>~-95%</strong> resolution time · <strong>+80%+</strong> throughput</p>
+<p>Fewer nights interrupted.<br>More weeks spent building instead of repairing.</p>
+<p>The team did not get faster at firefighting.<br>It stopped scheduling fires.</p>
+<hr>
+<h2>Trade-offs, honestly</h2>
+<table><thead><tr><th>More heroics</th><th>More system</th></tr></thead><tbody>
+<tr><td>fast tonight</td><td>slower first, faster after</td></tr>
+<tr><td>knowledge in one head</td><td>knowledge in runbooks</td></tr>
+<tr><td>repeat incidents</td><td>prevention queue</td></tr>
+<tr><td>burnout risk</td><td>calm on-call</td></tr></tbody></table>
+<p>My split: contain fast, always. But no incident closes without a prevention item or an explicit decision to accept the risk.</p>
+<hr>
+<h2>Before the next incident</h2>
+<ul><li>☐ Does every alert have a named owner?</li><li>☐ Is there a runbook a new person can follow?</li><li>☐ Did the last postmortem produce a prevention item with a deadline?</li><li>☐ Do repeats become priority automatically?</li><li>☐ Do you measure incidents and resolution time in %?</li></ul>
+<hr>
+<h2>The rule I keep</h2>
+<blockquote>An incident without a prevention item<br>is a subscription you keep paying.</blockquote>
+<hr>
+<h2>Runbook: apply this in your team</h2>
+<p><strong>Prerequisites</strong></p>
+<ul><li>Alerts routed to a named on-call owner</li><li>A place for runbooks the whole team can edit</li><li>Leadership time, weekly, to review repeats</li></ul>
+<p><strong>Steps</strong></p>
+<ol><li><strong>Name the owner:</strong> one person owns the incident until prevention ships.</li><li><strong>Contain by runbook:</strong> follow it; note every step that was missing.</li><li><strong>Postmortem blameless:</strong> timeline and system gaps, never a culprit.</li><li><strong>Ship one prevention:</strong> the smallest fix that stops the class, with a deadline.</li><li><strong>Review repeats weekly:</strong> a second occurrence jumps the queue.</li></ol>
+<p><strong>Verify it works</strong></p>
+<ul><li>Incident count and resolution time trend down, in %</li><li>Runbooks get used by people who did not write them</li><li>Repeats become rare — and visible when they happen</li></ul>
+<p><strong>If it goes wrong — rollback</strong></p>
+<ul><li>If prevention work stalls delivery, timebox it; do not drop it.</li><li>Revert a prevention change that creates new alerts; keep the postmortem.</li><li>If blame returns, pause and restart the review blameless.</li></ul>
+<hr>
+<h2>References</h2>
+<ul><li><a href="https://sre.google/sre-book/table-of-contents/">Site Reliability Engineering — postmortems and toil</a></li><li><a href="https://dora.dev/">DORA — reliability and delivery performance</a></li><li><a href="https://refactoring.fm/">Refactoring — operations and team flow</a></li><li><a href="https://mauricioaniche.com/conteudo">Maurício Aniche — engineering practice</a></li></ul>
+<p><em>Topic references — the experience and conclusions are mine.</em></p>
+
+<footer>Thiago Alessandro · thiago.alessandro@gmail.com · <a href="https://calendar.app.google/2dbU6kWQRWoRL78C8" target="_blank" rel="noopener">Schedule a chat</a></footer>
+</main></body></html>

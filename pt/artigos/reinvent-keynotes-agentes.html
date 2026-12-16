@@ -1,0 +1,78 @@
+<!DOCTYPE html><html lang="pt-BR"><head><meta charset="utf-8"><meta http-equiv="Cache-Control" content="no-cache, no-store, must-revalidate"><meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Do re:Invent 2023 ao 2025: assistentes viraram agentes — Thiago Alessandro</title>
+<meta name="description" content="Dois keynotes de CEO, dois anos de distância: a unidade de trabalho saiu de responder para agir — e o gargalo foi junto.">
+<meta property="og:type" content="article"><meta property="article:published_time" content="2026-09-04"><meta property="og:title" content="Do re:Invent 2023 ao 2025: assistentes viraram agentes"><meta property="og:description" content="Dois keynotes de CEO, dois anos de distância: a unidade de trabalho saiu de responder para agir — e o gargalo foi junto."><meta property="og:image" content="https://talessandro.github.io/img/reinvent-keynotes-agentes.svg">
+<style>body{margin:0;background:#fff;color:#222;font-family:Georgia,serif;line-height:1.75;font-size:19px}
+main{max-width:680px;margin:0 auto;padding:48px 22px 72px}
+.top{display:flex;justify-content:space-between;font-family:-apple-system,sans-serif;font-size:14px;color:#666;border-bottom:1px solid #e6e6e6;padding-bottom:14px;margin-bottom:36px}
+.top a{color:#222;text-decoration:none}
+h1{font-family:-apple-system,sans-serif;font-weight:650;font-size:40px;line-height:1.15;letter-spacing:-.02em}
+h2{font-family:-apple-system,sans-serif;font-weight:650;font-size:24px;margin:40px 0 12px}
+p{margin:0 0 20px;text-align:justify;text-justify:inter-word}li{text-align:justify}img{width:100%;border-radius:6px;margin:8px 0 28px}
+table{width:100%;border-collapse:collapse;font-family:-apple-system,sans-serif;font-size:15px;margin:20px 0}
+th,td{border-bottom:1px solid #e6e6e6;padding:10px;text-align:left}th{font-weight:650}
+blockquote{border-left:3px solid #222;margin:28px 0;padding:2px 0 2px 18px}
+hr{border:0;border-top:1px solid #e6e6e6;margin:36px 0}
+code{background:#f5f5f5;padding:2px 6px;border-radius:4px;font-size:16px}
+footer{border-top:1px solid #e6e6e6;margin-top:48px;padding-top:20px;font-family:-apple-system,sans-serif;font-size:14px;color:#666}</style></head><body><main>
+<div class="top"><a href="index.html">← Artigos</a><span><a href="../../artigos/reinvent-keynotes-agentes.html">EN</a> · <strong>PT-BR</strong></span></div>
+<p><strong>AWS re:Invent</strong></p>
+<h1>Do re:Invent 2023 ao 2025: assistentes viraram agentes</h1>
+<p><em>Dois keynotes de CEO, dois anos de distância: a unidade de trabalho saiu de responder para agir — e o gargalo foi junto.</em></p>
+<p><strong>Thiago Alessandro · <time datetime="2026-09-04">4 set 2026</time> · 4 min de leitura</strong></p>
+<p><img src="../../img/reinvent-keynotes-agentes.svg" alt="Capa"></p>
+
+<blockquote><strong>TL;DR — Pyramid Principle</strong><br><strong>Conclusão:</strong> entre os keynotes de 2023 e 2025 a promessa mudou de assistentes que respondem para agentes que agem — então o problema de engenharia mudou de prompt para delimitar, revisar e confiar em trabalho delegado.<br><strong>Por quê:</strong> 1) 2023 centrou em assistentes e agentes iniciais dentro de uma história de escolha de modelos; 2) 2025 centrou em agentes autônomos com política, avaliação e segurança ao redor; 3) na prática, uma squad de agentes com merge humano entregou throughput +80%+ e lead time ~-50%.</blockquote>
+<hr>
+<h2>Assista à sessão</h2>
+<p><strong>AWS re:Invent 2025 - Keynote with CEO Matt Garman</strong><br>AWS re:Invent 2025 · CEO Keynote<br><a href="https://www.youtube.com/watch?v=q3Sb9PemsSo" target="_blank" rel="noopener">https://www.youtube.com/watch?v=q3Sb9PemsSo</a></p><p><strong>AWS re:Invent 2023 - CEO Keynote with Adam Selipsky</strong><br>AWS re:Invent 2023 · CEO Keynote (contrast)<br><a href="https://www.youtube.com/watch?v=PMfn9_nTDbM" target="_blank" rel="noopener">https://www.youtube.com/watch?v=PMfn9_nTDbM</a></p><p>O que o vídeo mostra:</p>
+<ul><li>2025: lançamentos em torno de agentes que executam.</li><li>2023, para contraste: assistentes como Amazon Q e os primeiros Agents.</li><li>a mudança de vocabulário: de perguntar a um modelo para delegar.</li></ul>
+<hr>
+<h2>O erro comum</h2>
+<p>Times ouvem o keynote, compram o assistente e param aí: uma caixa de chat ao lado do trabalho, respondendo perguntas que não travavam ninguém. O trabalho em si — spec, código, teste, deploy — continua na velocidade de digitação humana, e a licença vira prateleira com boas demos.</p><p>O erro oposto é igualmente comum: deixar agentes agirem sem fronteira porque a demo pareceu confiante. Agir sem review, política e rollback não é autonomia.</p><p><img src="../../diagramas-visuais/reinvent-keynotes-agentes-01-pt.svg" alt="Responder vs agir"></p>
+<hr>
+<h2>Como aplicar</h2>
+<p>Escolha uma tarefa recorrente com spec escrita e resultado verificável — uma fatia pequena de funcionalidade, uma suíte de testes, um passo de migração. Dê ao agente a tarefa, as restrições e saída só em draft. Um humano revisa e faz merge. Esse loop, repetido semanalmente.</p><p>Escale ampliando o catálogo de tarefas delimitadas, não removendo a fronteira.</p><table><thead><tr><th>Etapa</th><th>Assistente 2023</th><th>Agente 2025, delimitado</th></tr></thead><tbody>
+<tr><td>Entrada</td><td>uma pergunta</td><td>uma spec com critérios de aceite</td></tr><tr><td>Saída</td><td>uma resposta para copiar</td><td>uma mudança draft para revisar</td></tr><tr><td>Ferramentas</td><td>nenhuma, ou sugeridas</td><td>ferramentas reais, permissões escopadas</td></tr><tr><td>Juiz</td><td>o humano, informalmente</td><td>testes, evals, depois review humano</td></tr><tr><td>Falha</td><td>uma resposta errada</td><td>uma ação errada — precisa de rollback</td></tr></tbody></table>
+<p><img src="../../diagramas-visuais/reinvent-keynotes-agentes-02-pt.svg" alt="Delegação com fronteira"></p>
+<hr>
+<h2>Situações práticas</h2>
+<p><strong>Situação 1 — o assistente que ninguém abre.</strong> A ferramenta de chat responde perguntas, mas a velocidade de entrega não se move.</p><p><strong>Situação 2 — a ação errada e confiante.</strong> Um agente completa a tarefa com fluência e muda uma regra que ninguém pediu. Testes passam; a intenção falha.</p><p><strong>Situação 3 — a política chega tarde.</strong> Agentes recebem permissões amplas por conveniência, e a revisão de segurança vira bloqueio no fim. O enquadramento de 2025 é a correção: política.</p><hr>
+<h2>O que entregou</h2>
+<p><img src="../../diagramas-visuais/reinvent-keynotes-agentes-03-pt.svg" alt="O que entregou"></p><p><strong>+80%+ de throughput · ~-50% de lead time</strong></p>
+<p>Operar a entrega como delegação delimitada entregou <strong>+80%+</strong> de throughput e <strong>~-50%</strong> de lead time, com entregas semanais e review humano em todo merge. O ganho veio de rascunho paralelo mais decisão rápida — não de remover o humano.</p><p>Esse é o arco do keynote traduzido para um time: assistentes ajudam uma pessoa a trabalhar.</p><hr>
+<h2>Trade-offs, honestamente</h2>
+<table><thead><tr><th>Mais autonomia</th><th>Mais fronteira</th></tr></thead><tbody>
+<tr><td>tarefas completam ponta a ponta</td><td>drafts esperam review humano</td></tr><tr><td>menos handoffs, ciclos mais rápidos</td><td>mais specs e evals para manter</td></tr><tr><td>risco: ação errada em velocidade</td><td>risco: fila de review vira o gargalo</td></tr><tr><td>exige desenho de política e identidade</td><td>exige capacidade de review, diária</td></tr></tbody></table>
+<p>Minha divisão: agentes rascunham e agem dentro de permissões escopadas; humanos são donos de spec.</p>
+<hr>
+<h2>Antes de delegar para agentes</h2>
+<ul><li>☐ A spec da tarefa está escrita, com critérios de aceite?</li><li>☐ As permissões do agente estão escopadas exatamente para esta tarefa?</li><li>☐ Testes ou evals julgam o resultado antes de um humano?</li><li>☐ Um humano revisa e faz merge de toda mudança?</li><li>☐ O rollback de uma ação errada está ensaiado?</li></ul>
+<hr>
+<h2>A regra que eu mantenho</h2>
+<blockquote>Assistentes respondem. Agentes agem.<br>Agir exige fronteira, juiz e rollback.</blockquote>
+<hr>
+<h2>Runbook: aplique no seu time</h2>
+<p><strong>Pré-requisitos</strong></p>
+<ul><li>Um tipo de tarefa recorrente com spec escrita</li><li>Testes ou evals que julgam a saída</li><li>Credenciais escopadas e saída só em draft para agentes</li></ul>
+<p><strong>Passos</strong></p>
+<ol><li><strong>Escolha uma tarefa:</strong> pequena, recorrente, verificável.</li><li><strong>Escreva a spec:</strong> problema, aceite, restrições, exemplos.</li><li><strong>Delimite o agente:</strong> ferramentas escopadas, saída draft, sem merge.</li><li><strong>Revise diariamente:</strong> humano decide no dia; registre cada modo de falha.</li><li><strong>Conquiste expansão:</strong> amplie tipos de tarefa só onde a evidência sustenta.</li></ol>
+<p><strong>Verifique se funciona</strong></p>
+<ul><li>Entregas mergeadas sobem, não só drafts abertos</li><li>Espera de review continua no dia conforme o volume cresce</li><li>Modos de falha viram testes, evals ou specs mais apertadas</li></ul>
+<p><strong>Se der errado — rollback</strong></p>
+<ul><li>Revogue as permissões do agente para o tipo de tarefa que falhou.</li><li>Reverta merges errados; guarde logs para o postmortem.</li><li>Volte ao modo assistente até a fronteira ser redesenhada.</li></ul>
+<hr>
+<h2>Conceitos</h2>
+<p><strong>Amazon Bedrock AgentCore.</strong> A história de runtime da AWS na era 2025 para agentes: identidade.</p><p><strong>Agents for Amazon Bedrock.</strong> O ponto de partida de 2023: agentes que planejam passos e chamam ações.</p><p><strong>Accelerate / DORA.</strong> Pesquisa ligando performance de entrega a capacidades medidas.</p><p><strong>Team Topologies.</strong> Carga cognitiva e fronteiras de time.</p><hr>
+<h2>Lições aprendidas</h2>
+<p><strong>Boas práticas</strong></p>
+<ul><li>Delegar fatias delimitadas com specs escritas, não objetivos abertos.</li><li>Desenhar política, identidade e evals junto com o agente, não depois.</li><li>Medir entregas mergeadas e lead time, em %.</li></ul>
+<p><strong>Erros comuns</strong></p>
+<ul><li>Comprar um assistente e esperar a velocidade de entrega se mover.</li><li>Permissões amplas de agente concedidas por conveniência de demo.</li><li>Remover o merge humano antes de existir evidência de review.</li></ul>
+<hr>
+<h2>Referências</h2>
+<ul><li><a href="https://www.youtube.com/watch?v=q3Sb9PemsSo">Vídeo: AWS re:Invent 2025 - Keynote with CEO Matt Garman — AWS re:Invent 2025 · CEO Keynote</a></li><li><a href="https://www.youtube.com/watch?v=PMfn9_nTDbM">Vídeo: AWS re:Invent 2023 - CEO Keynote with Adam Selipsky — AWS re:Invent 2023 · CEO Keynote (contrast)</a></li><li><a href="https://docs.aws.amazon.com/bedrock-agentcore/latest/devguide/what-is-bedrock-agentcore.html">Documentação AWS — Amazon Bedrock AgentCore</a></li><li><a href="https://docs.aws.amazon.com/bedrock/latest/userguide/agents.html">Documentação AWS — Agents for Amazon Bedrock</a></li><li><a href="https://dora.dev/">DORA — pesquisa e métricas</a></li><li><a href="https://itrevolution.com/product/accelerate/">Accelerate — Forsgren, Humble, Kim</a></li></ul>
+<p><em>Referências do tema — a experiência e as conclusões são minhas.</em></p>
+
+<footer>Thiago Alessandro · thiago.alessandro@gmail.com · <a href="https://calendar.app.google/2dbU6kWQRWoRL78C8" target="_blank" rel="noopener">Agendar papo</a></footer>
+</main></body></html>

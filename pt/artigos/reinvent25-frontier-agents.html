@@ -1,0 +1,79 @@
+<!DOCTYPE html><html lang="pt-BR"><head><meta charset="utf-8"><meta http-equiv="Cache-Control" content="no-cache, no-store, must-revalidate"><meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Notas re:Invent 2025: frontier agents que trabalham enquanto você dorme — Thiago Alessandro</title>
+<meta name="description" content="Frontier agents (Kiro, Security, DevOps) como colegas limitados: autonomia dentro de guardrails, merge humano, incidentes ~-95% e ~85% das vulnerabilidades críticas mitigadas.">
+<meta property="og:type" content="article"><meta property="article:published_time" content="2026-04-03"><meta property="og:title" content="Notas re:Invent 2025: frontier agents que trabalham enquanto você dorme"><meta property="og:description" content="Frontier agents (Kiro, Security, DevOps) como colegas limitados: autonomia dentro de guardrails, merge humano, incidentes ~-95% e ~85% das vulnerabilidades críticas mitigadas."><meta property="og:image" content="https://talessandro.github.io/img/reinvent25-frontier-agents.svg">
+<style>body{margin:0;background:#fff;color:#222;font-family:Georgia,serif;line-height:1.75;font-size:19px}
+main{max-width:680px;margin:0 auto;padding:48px 22px 72px}
+.top{display:flex;justify-content:space-between;font-family:-apple-system,sans-serif;font-size:14px;color:#666;border-bottom:1px solid #e6e6e6;padding-bottom:14px;margin-bottom:36px}
+.top a{color:#222;text-decoration:none}
+h1{font-family:-apple-system,sans-serif;font-weight:650;font-size:40px;line-height:1.15;letter-spacing:-.02em}
+h2{font-family:-apple-system,sans-serif;font-weight:650;font-size:24px;margin:40px 0 12px}
+h3{font-family:-apple-system,sans-serif;font-weight:650;font-size:19px;margin:28px 0 8px}
+p{margin:0 0 20px;text-align:justify;text-justify:inter-word}li{text-align:justify}img{width:100%;border-radius:6px;margin:8px 0 28px}
+table{width:100%;border-collapse:collapse;font-family:-apple-system,sans-serif;font-size:15px;margin:20px 0}
+th,td{border-bottom:1px solid #e6e6e6;padding:10px;text-align:left}th{font-weight:650}
+blockquote{border-left:3px solid #222;margin:28px 0;padding:2px 0 2px 18px}
+hr{border:0;border-top:1px solid #e6e6e6;margin:36px 0}
+code{background:#f5f5f5;padding:2px 6px;border-radius:4px;font-size:16px}
+footer{border-top:1px solid #e6e6e6;margin-top:48px;padding-top:20px;font-family:-apple-system,sans-serif;font-size:14px;color:#666}</style></head><body><main>
+<div class="top"><a href="index.html">← Artigos</a><span><a href="../../artigos/reinvent25-frontier-agents.html">EN</a> · <strong>PT-BR</strong></span></div>
+<h1>Notas re:Invent 2025: frontier agents que trabalham enquanto você dorme</h1>
+<p><em>AWS re:Invent · Autonomia só é útil dentro de guardrails, com humano no merge.</em></p>
+<p><strong>Thiago Alessandro · <time datetime="2026-04-03">3 abr 2026</time> · 4 min de leitura</strong></p>
+<p><img src="../../img/reinvent25-frontier-agents.svg" alt="Capa"></p>
+<blockquote><strong>TL;DR — Pyramid Principle</strong><br><strong>Conclusão:</strong> frontier agents valem como colegas limitados — Kiro rascunhando, Security revisando, DevOps investigando — nunca como donos sem supervisão da produção.<br><strong>Por quê:</strong> 1) trabalham por horas sem prompt constante, e a fila encolhe durante a noite; 2) o risco migra para escopo e permissões, não para velocidade de digitação; 3) na minha prática, squads de agentes com guardrails e merge humano vieram com incidentes ~-95% e ~85% das vulnerabilidades críticas mitigadas.</blockquote>
+<hr>
+<h2>Assista à sessão</h2>
+<p><a href="https://www.youtube.com/watch?v=1vZo2AuPNWU">Scaling Teams with AWS Frontier Agents across Security and Operations</a></p>
+<p>Sessão oficial da AWS sobre frontier agents do re:Invent 2025.</p>
+<ul><li>Três especialistas, uma ideia: Kiro como desenvolvedor autônomo, AWS Security Agent revisando design e código, e AWS DevOps Agent investigando incidentes — cada um trabalhando de forma independente por longos períodos, não respondendo a um prompt por vez.</li><li>Segurança e operações deixam de ser inspeção no fim da linha: revisão de design, revisão de código e teste de penetração vêm mais cedo, enquanto a investigação de incidentes começa de telemetria correlacionada, não de um dashboard em branco.</li><li>O papel humano não desaparece; ele se concentra em intenção, escopo, aprovação e decisão final — exatamente onde o julgamento é mais difícil de automatizar.</li></ul>
+<hr>
+<h2>O erro comum</h2>
+<p>Times ouvem “autônomo” e imaginam tirar pessoas do loop.</p><p>Autonomia sem cerca significa permissões amplas, objetivos vagos e merges que ninguém julgou de verdade. A promessa da sessão é o oposto: trabalho persistente, dentro de limites explícitos, com evidência que um humano pode inspecionar.</p>
+<hr>
+<h2>Como aplicar</h2>
+<p>Comece onde a fila é visível e o raio de impacto é pequeno: um repositório bem testado, uma classe recorrente de vulnerabilidade ou a triagem de incidentes que hoje começa do zero toda vez.</p><p>Depois torne o review barato: diffs pequenos, testes que rejeitam o óbvio e um dono nomeado que decide no mesmo dia.</p>
+<table><thead><tr><th>Etapa</th><th>Agente</th><th>Regra humana</th></tr></thead><tbody><tr><td>Draft</td><td>Kiro</td><td>Uma fatia, só PR em draft</td></tr><tr><td>Segurança</td><td>Security Agent</td><td>Achados triados por uma pessoa</td></tr><tr><td>Incidente</td><td>DevOps Agent</td><td>Hipótese primeiro, correção aprovada</td></tr><tr><td>Merge</td><td>—</td><td>Só humano, reversível</td></tr></tbody></table>
+<p><img src="../../diagramas-visuais/reinvent25-frontier-agents-02-pt.svg" alt="Como aplicar"></p>
+<hr>
+<h2>Situações práticas</h2>
+<p><strong>Situação 1 — a fila da noite.</strong> Bugs e pequenas features se acumulam enquanto o time dorme. Um agente de código limitado rascunha tudo em PRs pequenos; a manhã começa com decisões, não com um editor em branco.</p><p><strong>Situação 2 — a vulnerabilidade sem dono.</strong> Um achado crítico fica parado num relatório porque corrigir cruza repositórios. Um agente de segurança que entende a aplicação propõe a correção em contexto; um humano ainda julga explorabilidade, prioridade e merge.</p><p><strong>Situação 3 — o incidente das 3h.</strong> O recurso mais escasso de quem está de plantão é a primeira hipótese. Um agente de operações correlacionando logs, métricas e mudanças recentes encurta essa busca — mas a mitigação que toca produção continua aprovada por uma pessoa.</p>
+<hr>
+<h2>O que entregou</h2>
+<p><img src="../../diagramas-visuais/reinvent25-frontier-agents-03-pt.svg" alt="O que entregou"></p>
+<p><strong>~-95%</strong> de incidentes · <strong>~85%</strong> das vulnerabilidades críticas mitigadas</p>
+<p>Isso veio de squads de agentes entregando semanalmente com testes, guardrails e review humano em todo merge — o mesmo modelo operacional que esses frontier agents agora transformam em produto. Os agentes fizeram o trabalho persistente; as pessoas ficaram com as decisões que carregam risco.</p>
+<hr>
+<h2>Trade-offs, com honestidade</h2>
+<table><thead><tr><th>Mais autonomia</th><th>Mais controle</th></tr></thead><tbody><tr><td>a fila encolhe durante a noite</td><td>decisões continuam inspecionáveis</td></tr><tr><td>risco: escopo cresce pelo agente</td><td>risco: review vira a fila</td></tr><tr><td>exige testes fortes</td><td>exige capacidade de review</td></tr></tbody></table>
+<p>Minha divisão: agentes podem investigar, rascunhar e propor a qualquer hora. Não podem fazer merge, ampliar as próprias permissões nem tocar produção sem aprovação.</p>
+<hr>
+<h2>Antes de deixar trabalhar enquanto você dorme</h2>
+<ul><li>☐ O escopo do agente está escrito, pequeno e negado por padrão?</li><li>☐ Os testes rejeitam o óbvio antes de um humano olhar?</li><li>☐ Toda saída é um draft que uma pessoa pode inspecionar?</li><li>☐ Um dono nomeado decide os merges no mesmo dia?</li><li>☐ Você consegue revogar acesso e reverter em minutos?</li></ul>
+<hr>
+<h2>A regra que eu mantenho</h2>
+<blockquote>Autonomia com guardrails, merge humano.<br>Esse é todo o modelo operacional.</blockquote>
+<hr>
+<h2>Runbook: aplique no seu time</h2>
+<p><strong>Pré-requisitos</strong></p>
+<ul><li>Proteção de branch com review humano obrigatório</li><li>Testes e checks de segurança rodando em todo PR, sozinhos</li><li>Identidades de menor privilégio para cada agente, revogáveis</li></ul>
+<p><strong>Passos</strong></p>
+<ol><li><strong>Escolha uma fila:</strong> bugs, vulnerabilidades ou triagem de incidentes — não as três de uma vez.</li><li><strong>Escreva a cerca:</strong> repositórios, ações permitidas, ações negadas, caminho de escalação.</li><li><strong>Só draft:</strong> agentes abrem PRs e hipóteses; humanos aprovam todo o resto.</li><li><strong>Meça resultados:</strong> incidentes e vulnerabilidades críticas mitigadas, em %, semanalmente.</li><li><strong>Amplie devagar:</strong> expanda o escopo só depois que o review continuar no mesmo dia.</li></ol>
+<p><strong>Verifique se funciona</strong></p>
+<ul><li>Drafts chegam pequenos, testados e fáceis de julgar</li><li>Nenhuma ação de agente chega à produção sem aprovação</li></ul>
+<p><strong>Se der errado — rollback</strong></p>
+<ul><li>Revogue a identidade do agente; guarde os logs para o postmortem.</li><li>Reverta qualquer merge que pulou review de verdade.</li></ul>
+<hr>
+<h2>Conceitos</h2>
+<ul><li><a href="https://aws.amazon.com/blogs/machine-learning/aws-launches-frontier-agents-for-security-testing-and-cloud-operations">Frontier agents</a></li><li><strong>Kiro autonomous agent</strong></li><li><strong>AWS Security Agent</strong></li><li><strong>AWS DevOps Agent</strong></li><li><strong>Guardrails e merge humano</strong></li></ul>
+<hr>
+<h2>Lições: boas práticas e erros</h2>
+<h3>Boas práticas</h3>
+<ul><li>Limite o escopo antes de celebrar autonomia; cercas pequenas tornam velocidade grande segura.</li><li>Trate a saída do agente como draft com evidência, nunca como decisão.</li></ul>
+<h3>Erros</h3>
+<ul><li>Dar permissões amplas porque a demo pareceu confiante.</li><li>Medir PRs abertos em vez de incidentes evitados e riscos mitigados.</li></ul>
+<hr>
+<h2>Referências</h2>
+<ul><li><a href="https://www.youtube.com/watch?v=1vZo2AuPNWU">Assista à sessão — Scaling Teams with AWS Frontier Agents across Security and Operations</a></li><li><a href="https://aws.amazon.com/blogs/machine-learning/aws-launches-frontier-agents-for-security-testing-and-cloud-operations">AWS — frontier agents para testes de segurança e operações em nuvem</a></li></ul>
+<footer>Thiago Alessandro · thiago.alessandro@gmail.com · <a href="https://calendar.app.google/2dbU6kWQRWoRL78C8" target="_blank" rel="noopener">Agendar papo</a></footer>
+</main></body></html>

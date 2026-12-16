@@ -1,0 +1,78 @@
+<!DOCTYPE html><html lang="en"><head><meta charset="utf-8"><meta http-equiv="Cache-Control" content="no-cache, no-store, must-revalidate"><meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Performance efficiency: measure before you scale — Thiago Alessandro</title>
+<meta name="description" content="Measure the bottleneck first: right-sizing, cache where it pays and load tests took peak capacity to 4x with lead time ~-50%.">
+<meta property="og:type" content="article"><meta property="article:published_time" content="2026-05-26"><meta property="og:title" content="Performance efficiency: measure before you scale"><meta property="og:image" content="https://talessandro.github.io/img/wa-eficiencia-performance.svg">
+<style>body{margin:0;background:#fff;color:#222;font-family:Georgia,serif;line-height:1.75;font-size:19px}
+main{max-width:680px;margin:0 auto;padding:48px 22px 72px}
+.top{display:flex;justify-content:space-between;font-family:-apple-system,sans-serif;font-size:14px;color:#666;border-bottom:1px solid #e6e6e6;padding-bottom:14px;margin-bottom:36px}
+.top a{color:#222;text-decoration:none}
+h1{font-family:-apple-system,sans-serif;font-weight:650;font-size:40px;line-height:1.15;letter-spacing:-.02em}
+h2{font-family:-apple-system,sans-serif;font-weight:650;font-size:24px;margin:40px 0 12px}
+p{margin:0 0 20px;text-align:justify;text-justify:inter-word}li{text-align:justify}img{width:100%;border-radius:6px;margin:8px 0 28px}
+table{width:100%;border-collapse:collapse;font-family:-apple-system,sans-serif;font-size:15px;margin:20px 0}
+th,td{border-bottom:1px solid #e6e6e6;padding:10px;text-align:left}th{font-weight:650}
+blockquote{border-left:3px solid #222;margin:28px 0;padding:2px 0 2px 18px}
+hr{border:0;border-top:1px solid #e6e6e6;margin:36px 0}
+code{background:#f5f5f5;padding:2px 6px;border-radius:4px;font-size:16px}
+footer{border-top:1px solid #e6e6e6;margin-top:48px;padding-top:20px;font-family:-apple-system,sans-serif;font-size:14px;color:#666}</style></head><body><main>
+<div class="top"><a href="index.html">← Articles</a><span><strong>EN</strong> · <a href="../pt/artigos/wa-eficiencia-performance.html">PT-BR</a></span></div>
+<h1>Performance efficiency: measure before you scale</h1>
+<p><em>Right-sizing, cache where it pays, and load tests before the peak — not after it.</em></p>
+<p><strong>Thiago Alessandro · <time datetime="2026-05-26">May 26, 2026</time> · 4 min read</strong></p>
+<p><img src="../img/wa-eficiencia-performance.svg" alt="Cover"></p>
+
+<blockquote><strong>TL;DR — Pyramid Principle</strong><br><strong>Conclusion:</strong> performance comes from measuring the real bottleneck, not from adding capacity everywhere. <strong>Why:</strong> 1) right-sizing frees budget where nothing is constrained; 2) cache only pays on hot, repeatable reads; 3) load tests turn the peak into a rehearsed event. In practice: capacity <strong>4x</strong> at peak and lead time <strong>~-50%</strong>.</blockquote>
+<hr>
+<h2>The common mistake</h2>
+<p>The peak arrives, latency rises, and the reflex is to scale everything. Bigger instances, more replicas, cache in front of every read. The bill grows, the bottleneck stays exactly where it was, and nobody can say which change helped.</p>
+<p>Scaling without measurement is guessing with a budget. The slow part is rarely the part people point at: it is usually one saturated dependency, one unindexed query pattern, or one synchronous call that should never have blocked the request. Adding capacity around it only makes the queue form faster.</p>
+<p><img src="../diagramas-visuais/wa-eficiencia-performance-01.svg" alt="Scaling everything hides the bottleneck"></p>
+<hr>
+<h2>How it works in practice</h2>
+<p>Start from the user-visible symptom and walk backwards: where does time actually go? Instrument the path, rank the contributors, and fix the largest one first. Then right-size what measurement shows to be oversized, because idle capacity is budget that could fund the real fix.</p>
+<p>Cache enters only where it pays: hot reads, tolerant of slight staleness, with a clear invalidation story. Everything else stays simple. Finally, a load test rehearses the peak before users do — including the dependencies, because a test that mocks away the bottleneck proves nothing.</p>
+<table><thead><tr><th>Step</th><th>Question</th><th>Rule</th></tr></thead><tbody><tr><td>Measure</td><td>Where does time go?</td><td>Rank before fixing</td></tr><tr><td>Right-size</td><td>What is oversized?</td><td>Shrink what is idle</td></tr><tr><td>Cache</td><td>What repeats hot?</td><td>Only where it pays</td></tr><tr><td>Load test</td><td>Does the peak hold?</td><td>Rehearse, do not hope</td></tr></tbody></table>
+<p><img src="../diagramas-visuais/wa-eficiencia-performance-02.svg" alt="Measure, fix the largest, prove it"></p>
+<hr>
+<h2>Practical situations</h2>
+<p><strong>Situation 1 — the expensive non-bottleneck.</strong> Compute was generously sized while one dependency saturated at peak. Measurement showed the queue forming downstream, so we shrank the idle tier and spent the effort where requests actually waited. Same peak, far less waste.</p>
+<p><strong>Situation 2 — cache that earned its place.</strong> A small set of reads dominated traffic and tolerated brief staleness. Caching only those removed pressure from the origin without creating an invalidation puzzle across the whole system. Cache everywhere would have hidden bugs; cache here paid.</p>
+<p><strong>Situation 3 — the rehearsed peak.</strong> A load test reproduced the peak shape before the real event and exposed the first component to saturate. Fixing it in rehearsal is calm work; discovering it live, with users watching, is an incident.</p>
+<hr>
+<h2>What it delivered</h2>
+<p><img src="../diagramas-visuais/wa-eficiencia-performance-03.svg" alt="Results, simplified"></p>
+<p><strong>4x</strong> capacity at peak · <strong>~-50%</strong> lead time</p>
+<p>More headroom where it mattered, less capacity where it did not. Performance work also shortened delivery, because load tests and clear bottlenecks removed the guesswork from every release that touched the hot path.</p>
+<hr>
+<h2>Trade-offs, honestly</h2>
+<table><thead><tr><th>More capacity</th><th>More measurement</th></tr></thead><tbody><tr><td>fast to buy, slow to learn</td><td>slower start, precise fix</td></tr><tr><td>bill grows silently</td><td>budget follows evidence</td></tr><tr><td>bottleneck stays hidden</td><td>bottleneck gets named</td></tr></tbody></table>
+<p>My split: buy capacity only as a bridge with an expiry date, while measurement finds the real constraint. A bridge without a date becomes the architecture.</p>
+<hr>
+<h2>Before you scale</h2>
+<ul><li>☐ Do you know where request time actually goes?</li><li>☐ Is idle capacity right-sized before new capacity is bought?</li><li>☐ Does every cache have a hot read and an invalidation story?</li><li>☐ Has the peak been rehearsed with real dependencies?</li><li>☐ Can you name the first component that saturates?</li></ul>
+<hr>
+<h2>The rule I keep</h2>
+<blockquote>Measure first.<br>Scale the bottleneck, not the diagram.</blockquote>
+<hr>
+<h2>Runbook: apply this in your team</h2>
+<p><strong>Prerequisites</strong></p>
+<ul><li>Latency and saturation metrics on the hot path</li><li>A load test environment close enough to production</li><li>Permission to shrink oversized resources</li></ul>
+<p><strong>Steps</strong></p>
+<ol><li><strong>Instrument:</strong> trace the hot path and rank where time goes.</li><li><strong>Right-size:</strong> shrink what measurement shows idle; keep the savings visible.</li><li><strong>Cache selectively:</strong> only hot, staleness-tolerant reads, with invalidation written down.</li><li><strong>Load test:</strong> rehearse the peak shape, dependencies included.</li><li><strong>Repeat:</strong> fix the next bottleneck only after the previous one is proven gone.</li></ol>
+<p><strong>Verify it works</strong></p>
+<ul><li>Peak holds in rehearsal before it holds in production</li><li>Capacity grows at the bottleneck, not everywhere</li><li>Lead time falls because releases stop guessing</li></ul>
+<p><strong>If it goes wrong — rollback</strong></p>
+<ul><li>Restore previous sizing on the affected tier.</li><li>Disable the new cache and serve from origin.</li><li>Keep the traces; they are the postmortem evidence.</li></ul>
+<hr>
+<h2>Concepts</h2>
+<p>The performance efficiency pillar of the AWS Well-Architected Framework asks teams to use computing resources efficiently as demand and technology change. Its design principles include democratizing advanced technologies, going global in minutes, using serverless architectures, experimenting more often, and considering mechanical sympathy — understanding how the underlying system actually behaves. In my reading, the pillar is less about raw speed and more about fit: the right resource, in the right size, proven under the load you really expect.</p>
+<h2>Lessons learned</h2>
+<p><strong>Good practice:</strong> rank bottlenecks with data and fix one at a time; right-size before scaling; cache narrowly; rehearse peaks.</p>
+<p><strong>Common errors:</strong> scaling everything at once, caching to hide a slow origin, load testing with the hard dependency mocked away, and treating a bigger bill as proof of performance. Each error feels decisive and teaches nothing.</p>
+<hr>
+<h2>References</h2>
+<ul><li><a href="https://docs.aws.amazon.com/well-architected/latest/framework/welcome.html">AWS Well-Architected Framework — welcome</a></li><li><a href="https://docs.aws.amazon.com/well-architected/latest/performance-efficiency-pillar/welcome.html">AWS Well-Architected — Performance Efficiency Pillar</a></li><li><a href="https://www.brendangregg.com/systems-performance-2nd-edition-book.html">Brendan Gregg — Systems Performance</a></li></ul>
+<p><em>Topic references — the experience and conclusions are mine. Using the framework as a reference is not a certification claim.</em></p>
+
+<footer>Thiago Alessandro · thiago.alessandro@gmail.com · <a href="https://calendar.app.google/2dbU6kWQRWoRL78C8" target="_blank" rel="noopener">Schedule a chat</a></footer>
+</main></body></html>

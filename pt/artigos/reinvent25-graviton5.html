@@ -1,0 +1,78 @@
+<!DOCTYPE html><html lang="pt-BR"><head><meta charset="utf-8"><meta http-equiv="Cache-Control" content="no-cache, no-store, must-revalidate"><meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Notas re:Invent 2025: Graviton5 e custo-performance como arquitetura — Thiago Alessandro</title>
+<meta name="description" content="Graviton5 como arquitetura: benchmark do seu workload em Arm, migre a maioria portável com rollback — custo de nuvem -20%, latência mantida.">
+<meta property="og:type" content="article"><meta property="article:published_time" content="2026-04-24"><meta property="og:title" content="Notas re:Invent 2025: Graviton5 e custo-performance como arquitetura"><meta property="og:description" content="Graviton5 como arquitetura: benchmark do seu workload em Arm, migre a maioria portável com rollback — custo de nuvem -20%, latência mantida."><meta property="og:image" content="https://talessandro.github.io/img/reinvent25-graviton5.svg">
+<style>body{margin:0;background:#fff;color:#222;font-family:Georgia,serif;line-height:1.75;font-size:19px}
+main{max-width:680px;margin:0 auto;padding:48px 22px 72px}
+.top{display:flex;justify-content:space-between;font-family:-apple-system,sans-serif;font-size:14px;color:#666;border-bottom:1px solid #e6e6e6;padding-bottom:14px;margin-bottom:36px}
+.top a{color:#222;text-decoration:none}
+h1{font-family:-apple-system,sans-serif;font-weight:650;font-size:40px;line-height:1.15;letter-spacing:-.02em}
+h2{font-family:-apple-system,sans-serif;font-weight:650;font-size:24px;margin:40px 0 12px}
+h3{font-family:-apple-system,sans-serif;font-weight:650;font-size:19px;margin:28px 0 8px}
+p{margin:0 0 20px;text-align:justify;text-justify:inter-word}li{text-align:justify}img{width:100%;border-radius:6px;margin:8px 0 28px}
+table{width:100%;border-collapse:collapse;font-family:-apple-system,sans-serif;font-size:15px;margin:20px 0}
+th,td{border-bottom:1px solid #e6e6e6;padding:10px;text-align:left}th{font-weight:650}
+blockquote{border-left:3px solid #222;margin:28px 0;padding:2px 0 2px 18px}
+hr{border:0;border-top:1px solid #e6e6e6;margin:36px 0}
+code{background:#f5f5f5;padding:2px 6px;border-radius:4px;font-size:16px}
+footer{border-top:1px solid #e6e6e6;margin-top:48px;padding-top:20px;font-family:-apple-system,sans-serif;font-size:14px;color:#666}</style></head><body><main>
+<div class="top"><a href="index.html">← Artigos</a><span><a href="../../artigos/reinvent25-graviton5.html">EN</a> · <strong>PT-BR</strong></span></div>
+<h1>Notas re:Invent 2025: Graviton5 e custo-performance como arquitetura</h1>
+<p><em>AWS re:Invent · A performance mais barata é a instância que você mediu, não a que presumiu.</em></p>
+<p><strong>Thiago Alessandro · <time datetime="2026-04-24">24 abr 2026</time> · 4 min de leitura</strong></p>
+<p><img src="../../img/reinvent25-graviton5.svg" alt="Capa"></p>
+<blockquote><strong>TL;DR — Pyramid Principle</strong><br><strong>Conclusão:</strong> trate o Graviton5 como decisão de arquitetura, não truque de compra: faça benchmark do seu workload em Arm, migre o que é portável e colha custo-performance que você consegue provar.<br><strong>Por quê:</strong> 1) custo por requisição é métrica de design, como latência; 2) a maioria dos workloads modernos é portável, o resto é uma lista conhecida; 3) na minha prática, otimização de nuvem guiada por arquitetura veio com custo de nuvem -20%.</blockquote>
+<hr>
+<h2>Assista à sessão</h2>
+<p><a href="https://www.youtube.com/watch?v=3Gt-30Fm38U">AWS re:Invent 2025 - AWS Graviton: The best price performance for your AWS workloads (CMP307)</a></p>
+<ul><li>O Graviton5 é apresentado como a CPU mais poderosa e eficiente da AWS, movendo novas instâncias EC2 para workloads amplos — aplicações web, bancos de dados, analytics e os ambientes concorrentes que sistemas agênticos criam.</li><li>O argumento da sessão é custo-performance, não velocidade bruta: mais trabalho por dólar e por watt, com o sistema Nitro provendo isolamento entre máquinas virtuais.</li><li>As histórias de migração de clientes carregam o padrão de prova: meça o workload real, compare gerações com honestidade e deixe os números — não o datasheet — decidirem.</li></ul>
+<hr>
+<h2>O erro comum</h2>
+<p>Times tratam escolha de instância como compra: pegam um tamanho x86 familiar, superdimensionam por segurança e só revisitam quando finanças reclama.</p><p>O erro espelho é migrar por benchmark de fornecedor. Números sintéticos não rodam seu código, suas queries nem seu formato de tráfego. Custo-performance só existe no seu workload, medido do seu jeito.</p>
+<hr>
+<h2>Como aplicar</h2>
+<p>Comece com inventário: o que roda onde, quanto custa por requisição ou por job e o que bloqueia Arm — dependências nativas, runtimes velhos, imagens de arquitetura única.</p><p>Construa imagens multi-arquitetura, faça benchmark com carga realista e faça rollout gradual com rollback pronto.</p>
+<table><thead><tr><th>Passo</th><th>Pergunta</th><th>Evidência</th></tr></thead><tbody><tr><td>Inventário</td><td>O que roda, o que bloqueia Arm?</td><td>Lista com donos</td></tr><tr><td>Benchmark</td><td>Mais rápido ou barato na nossa carga?</td><td>Custo por requisição, latência</td></tr><tr><td>Build</td><td>Imagens para as duas arquiteturas?</td><td>CI produz multi-arch</td></tr><tr><td>Rollout</td><td>Seguro mover tráfego?</td><td>Mudança gradual, rollback pronto</td></tr></tbody></table>
+<p><img src="../../diagramas-visuais/reinvent25-graviton5-02-pt.svg" alt="Como aplicar"></p>
+<hr>
+<h2>Situações práticas</h2>
+<p><strong>Situação 1 — a API sempre ligada.</strong> Um serviço stateless em instâncias superdimensionadas queima dinheiro no idle e no pico. Dimensionar certo mais Graviton é sem glamour — e exatamente por isso funciona: mesmo produto, menor custo por requisição.</p><p><strong>Situação 2 — o banco que domina a conta.</strong> Quando um workload é o orçamento, um salto de geração medido com suas queries importa mais que desconto de frota negociado no escuro. Benchmark primeiro, compromisso depois.</p><p><strong>Situação 3 — frotas de agentes.</strong> Agentes criam muitos ambientes concorrentes e em rajada. Núcleos eficientes e comunicação rápida entre núcleos deixam de ser detalhe de datasheet e viram a diferença entre escalar a frota e escalar a fatura.</p>
+<hr>
+<h2>O que entregou</h2>
+<p><img src="../../diagramas-visuais/reinvent25-graviton5-03-pt.svg" alt="O que entregou"></p>
+<p><strong>-20%</strong> de custo de nuvem</p>
+<p>Isso veio de tratar custo como arquitetura: medir custo por workload, dimensionar certo e mover serviços portáveis para melhor custo-performance — a mesma disciplina que uma migração Graviton exige. A economia não foi desconto; foi propriedade de design, verificada sob carga.</p>
+<hr>
+<h2>Trade-offs, com honestidade</h2>
+<table><thead><tr><th>Ficar no x86 familiar</th><th>Mover para Graviton</th></tr></thead><tbody><tr><td>esforço zero de migração</td><td>melhor custo-performance</td></tr><tr><td>risco: pagar pelo hábito</td><td>risco: surpresas de dependência nativa</td></tr><tr><td>serve a binários exóticos</td><td>serve a stacks modernas portáveis</td></tr></tbody></table>
+<p>Minha divisão: workloads novos e portáveis nascem em Graviton por padrão, e x86 vira a exceção que precisa de motivo. Mantenha builds multi-arquitetura para a decisão continuar reversível — portabilidade é o que transforma escolha de chip em opção, não armadilha.</p>
+<hr>
+<h2>Antes de migrar por custo-performance</h2>
+<ul><li>☐ Você sabe o custo por requisição ou por job hoje?</li><li>☐ Você fez benchmark do seu workload, não de um datasheet?</li><li>☐ As imagens buildam para as duas arquiteturas no CI?</li><li>☐ O rollout é gradual, com rollback pronto?</li><li>☐ As exceções não portáveis estão listadas com donos?</li></ul>
+<hr>
+<h2>A regra que eu mantenho</h2>
+<blockquote>Custo por requisição é arquitetura.<br>Meça como latência.</blockquote>
+<hr>
+<h2>Runbook: aplique no seu time</h2>
+<p><strong>Pré-requisitos</strong></p>
+<ul><li>Inventário de workloads, custos e bloqueios para Arm</li><li>Builds de imagem multi-arquitetura no CI</li><li>Um teste de carga parecido com o tráfego de produção</li></ul>
+<p><strong>Passos</strong></p>
+<ol><li><strong>Meça:</strong> linha de base de custo por requisição e latência por workload.</li><li><strong>Benchmark:</strong> rode a mesma carga em instâncias Graviton5; compare com honestidade.</li><li><strong>Migre o portável:</strong> workloads stateless e gerenciados primeiro.</li><li><strong>Rollout gradual:</strong> mova o tráfego em etapas, observe latência e erros.</li><li><strong>Colha e repita:</strong> registre a economia em %, depois pegue o próximo workload.</li></ol>
+<p><strong>Verifique se funciona</strong></p>
+<ul><li>O custo por requisição cai enquanto a latência se mantém</li><li>As taxas de erro ficam estáveis durante a mudança de tráfego</li></ul>
+<p><strong>Se der errado — rollback</strong></p>
+<ul><li>Mova o tráfego de volta à família de instâncias anterior.</li><li>Mantenha imagens multi-arch; nunca queime a ponte.</li></ul>
+<hr>
+<h2>Conceitos</h2>
+<ul><li><a href="https://www.aboutamazon.com/news/aws/aws-graviton-5-cpu-amazon-ec2">AWS Graviton5</a></li><li><a href="https://docs.aws.amazon.com/prescriptive-guidance/latest/optimize-costs-microsoft-workloads/net-graviton.html?tag=sekin0c-20">Custo-performance</a></li><li><strong>Portabilidade Arm</strong></li><li><strong>AWS Nitro System</strong></li><li><strong>Custo por requisição</strong></li></ul>
+<hr>
+<h2>Lições: boas práticas e erros</h2>
+<h3>Boas práticas</h3>
+<ul><li>Faça benchmark do seu workload; números de fornecedor são só pista inicial.</li><li>Workloads portáveis nascem em melhor custo-performance por padrão.</li></ul>
+<h3>Erros</h3>
+<ul><li>Superdimensionar instâncias familiares e chamar isso de segurança.</li><li>Migrar por benchmarks sintéticos sem carga realista.</li></ul>
+<hr>
+<h2>Referências</h2>
+<ul><li><a href="https://www.youtube.com/watch?v=3Gt-30Fm38U">Assista à sessão — AWS re:Invent 2025 - AWS Graviton: The best price performance for your AWS workloads (CMP307)</a></li><li><a href="https://www.aboutamazon.com/news/aws/aws-graviton-5-cpu-amazon-ec2">About Amazon — AWS Graviton5</a></li><li><a href="https://docs.aws.amazon.com/prescriptive-guidance/latest/optimize-costs-microsoft-workloads/net-graviton.html?tag=sekin0c-20">AWS Prescriptive Guidance — instâncias Graviton e containers</a></li></ul>
+<footer>Thiago Alessandro · thiago.alessandro@gmail.com · <a href="https://calendar.app.google/2dbU6kWQRWoRL78C8" target="_blank" rel="noopener">Agendar papo</a></footer>
+</main></body></html>

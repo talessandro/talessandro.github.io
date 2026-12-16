@@ -1,0 +1,91 @@
+<!DOCTYPE html><html lang="en"><head><meta charset="utf-8"><meta http-equiv="Cache-Control" content="no-cache, no-store, must-revalidate"><meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Well-Architected is not a checklist — Thiago Alessandro</title>
+<meta name="description" content="A review is a trade-off conversation with risks named and prioritized, not a score to chase.">
+<meta property="og:type" content="article"><meta property="article:published_time" content="2026-01-06"><meta property="og:title" content="Well-Architected is not a checklist"><meta property="og:image" content="https://talessandro.github.io/img/wa-nao-e-checklist.svg">
+<style>body{margin:0;background:#fff;color:#222;font-family:Georgia,serif;line-height:1.75;font-size:19px}
+main{max-width:680px;margin:0 auto;padding:48px 22px 72px}
+.top{display:flex;justify-content:space-between;font-family:-apple-system,sans-serif;font-size:14px;color:#666;border-bottom:1px solid #e6e6e6;padding-bottom:14px;margin-bottom:36px}
+.top a{color:#222;text-decoration:none}
+h1{font-family:-apple-system,sans-serif;font-weight:650;font-size:40px;line-height:1.15;letter-spacing:-.02em}
+h2{font-family:-apple-system,sans-serif;font-weight:650;font-size:24px;margin:40px 0 12px}
+p{margin:0 0 20px;text-align:justify;text-justify:inter-word}li{text-align:justify}img{width:100%;border-radius:6px;margin:8px 0 28px}
+table{width:100%;border-collapse:collapse;font-family:-apple-system,sans-serif;font-size:15px;margin:20px 0}
+th,td{border-bottom:1px solid #e6e6e6;padding:10px;text-align:left}th{font-weight:650}
+blockquote{border-left:3px solid #222;margin:28px 0;padding:2px 0 2px 18px}
+hr{border:0;border-top:1px solid #e6e6e6;margin:36px 0}
+code{background:#f5f5f5;padding:2px 6px;border-radius:4px;font-size:16px}
+footer{border-top:1px solid #e6e6e6;margin-top:48px;padding-top:20px;font-family:-apple-system,sans-serif;font-size:14px;color:#666}</style></head><body><main>
+<div class="top"><a href="index.html">← Articles</a><span><strong>EN</strong> · <a href="../pt/artigos/wa-nao-e-checklist.html">PT-BR</a></span></div>
+<h1>Well-Architected is not a checklist</h1>
+<p><em>A review is a trade-off conversation with risks named and prioritized, not a score to chase.</em></p>
+<p><strong>Thiago Alessandro · <time datetime="2026-01-06">Jan 6, 2026</time> · 4 min read</strong></p>
+<p><img src="../img/wa-nao-e-checklist.svg" alt="Cover"></p>
+
+<blockquote><strong>TL;DR — Pyramid Principle</strong><br><strong>Conclusion:</strong> use the AWS Well-Architected Framework as a conversation about trade-offs and prioritized risk, not as an exam to pass.<br><strong>Why:</strong> 1) the pillars pull against each other by design, so every answer costs something; 2) a risk named, owned and ordered beats an item ticked; 3) in practice, new services reached ~90% adherence when the review started at design time.</blockquote>
+<hr>
+<p>Architecture review, late afternoon.</p>
+<p>The spreadsheet is green. Almost every question answered yes. And still nobody in the room can say which risk would hurt first, or who owns it.</p>
+<p>That gap is the whole point of this series.</p>
+<hr>
+<h2>The common mistake</h2>
+<p>Teams treat the review as an audit. The goal becomes the score, so answers get polished instead of risks getting named.</p>
+<p>A green sheet can hide a fragile system. A red item with an owner, a deadline and a reason can be a healthy decision.</p>
+<blockquote>&quot;We answered everything. Why did it still break?&quot;</blockquote>
+<p><img src="../diagramas-visuais/wa-nao-e-checklist-01.svg" alt="Score versus prioritized risk"></p>
+<p>The checklist asks whether something exists.</p>
+<p>The review asks what it costs, what it protects, and what happens when it fails.</p>
+<hr>
+<h2>How it works in practice</h2>
+<p>I run the review as a short, recurring conversation about one workload at a time. Each pillar becomes a lens, not a grade: operational excellence, security, reliability, performance efficiency, cost optimization and sustainability.</p>
+<table><thead><tr><th>Moment</th><th>Question</th><th>Output</th></tr></thead><tbody><tr><td>Context</td><td>What does this workload protect?</td><td>Critical flows, written</td></tr><tr><td>Trade-off</td><td>What do we gain, what do we pay?</td><td>Decision with a price</td></tr><tr><td>Risk</td><td>What breaks first, and how badly?</td><td>Risks in priority order</td></tr><tr><td>Owner</td><td>Who acts, by when?</td><td>Name and date</td></tr><tr><td>Revisit</td><td>What changed since last time?</td><td>Review that evolves</td></tr></tbody></table>
+<p><img src="../diagramas-visuais/wa-nao-e-checklist-02.svg" alt="Review as a recurring conversation"></p>
+<p>Three rules made the difference:</p>
+<ul><li><strong>Start at design time:</strong> reviewing a finished system only documents regret.</li><li><strong>Prioritize risk, not items:</strong> order by impact on the user, not by ease of answering.</li><li><strong>Write the trade-off:</strong> a decision without its cost written down will be re-argued later.</li></ul>
+<hr>
+<h2>Practical situations</h2>
+<p><strong>Situation 1 — the new service.</strong> Before the first deploy, the review surfaced the uncomfortable questions early: who operates it, what data it holds, how it recovers. Fixing a drawing is cheap; fixing production is not.</p>
+<p><strong>Situation 2 — the legacy everyone fears.</strong> Instead of scoring everything red, we picked the risks that could stop the business and sequenced them. The list got shorter and, for the first time, actionable.</p>
+<p><strong>Situation 3 — the deliberate no.</strong> A recommendation was right in general and wrong for that workload's stage. We recorded the no, the reason and the trigger to revisit. That is also architecture.</p>
+<hr>
+<h2>What it delivered</h2>
+<p><img src="../diagramas-visuais/wa-nao-e-checklist-03.svg" alt="Results in %"></p>
+<p><strong>~90%</strong> adherence in new services</p>
+<p>Adherence here means the practices that mattered for each workload, adopted with evidence — not every question answered yes.</p>
+<p>The review stopped being a ceremony. It became the place where risk gets a name, an owner and an order.</p>
+<hr>
+<h2>Trade-offs, honestly</h2>
+<table><thead><tr><th>More coverage</th><th>More depth</th></tr></thead><tbody><tr><td>every pillar, shallow</td><td>few risks, understood</td></tr><tr><td>score looks complete</td><td>score may look worse</td></tr><tr><td>risk stays hidden</td><td>risk gets prioritized</td></tr></tbody></table>
+<p>My split: cover all pillars briefly to spot blind spots, then go deep only where the risk is real for that workload.</p>
+<hr>
+<h2>Before you call it reviewed</h2>
+<ul><li>☐ Can the team name the top risk without opening the spreadsheet?</li><li>☐ Does every accepted risk have an owner and a revisit trigger?</li><li>☐ Was the trade-off written with its cost?</li><li>☐ Did the review start before the system was finished?</li><li>☐ Is the next review date already set?</li></ul>
+<hr>
+<h2>The rule I keep</h2>
+<blockquote>A checklist asks if you did it.<br>A review asks what it costs and what it protects.</blockquote>
+<hr>
+<h2>Runbook: apply this in your team</h2>
+<p><strong>Prerequisites</strong></p>
+<ul><li>One workload, one owner, one diagram of the critical flows</li><li>The pillar questions open, as prompts — not as a form</li><li>A place to record decisions and accepted risks</li></ul>
+<p><strong>Steps</strong></p>
+<ol><li><strong>Name the context:</strong> what the workload protects and who feels its failure.</li><li><strong>Walk the pillars:</strong> for each one, ask what could hurt and what it would cost to prevent.</li><li><strong>Prioritize:</strong> order risks by user impact, not by effort.</li><li><strong>Decide in writing:</strong> fix now, schedule, or accept with a revisit trigger.</li><li><strong>Revisit:</strong> repeat after major change or incident, and compare.</li></ol>
+<p><strong>Verify it works</strong></p>
+<ul><li>The team can state the top risks from memory</li><li>Accepted risks have owners and dates</li><li>Decisions show their trade-off, not just the choice</li></ul>
+<p><strong>If it goes wrong — rollback</strong></p>
+<ul><li>If the review becomes a scoring ritual, stop and return to the top risks.</li><li>If everything is priority, nothing is: cut the list with the owner in the room.</li><li>If answers have no evidence, mark them as unknown, not as yes.</li></ul>
+<hr>
+<h2>Concepts</h2>
+<p>The framework organizes good practice into six pillars and a few general design principles worth keeping in view:</p>
+<ul><li><strong>Six pillars:</strong> operational excellence, security, reliability, performance efficiency, cost optimization and sustainability — lenses on the same workload.</li><li><strong>Trade-off by design:</strong> improving one pillar usually costs another; the review makes that price explicit.</li><li><strong>Stop guessing capacity:</strong> measure demand and scale with it, instead of provisioning for a guess.</li><li><strong>Test at production scale:</strong> rehearse failure and load before users do it for you.</li><li><strong>Drive architecture with data:</strong> decisions follow evidence from the workload, not opinion.</li><li><strong>Improve through game days:</strong> simulated incidents turn unknown risks into known ones.</li></ul>
+<hr>
+<h2>Lessons learned</h2>
+<p><strong>Good practices</strong></p>
+<ul><li>Review early, while changing the drawing is still cheap.</li><li>Record the deliberate no with its reason and revisit trigger.</li><li>Bring whoever operates the system into the room.</li></ul>
+<p><strong>Common errors</strong></p>
+<ul><li>Chasing the score and polishing answers instead of naming risk.</li><li>Reviewing once, at the end, and filing the result.</li><li>Treating every recommendation as mandatory for every workload.</li></ul>
+<hr>
+<h2>References</h2>
+<ul><li><a href="https://docs.aws.amazon.com/wellarchitected/latest/framework/welcome.html">AWS Well-Architected Framework — welcome</a></li><li><a href="https://docs.aws.amazon.com/wellarchitected/latest/framework/the-pillars-of-the-framework.html">AWS Well-Architected Framework — the pillars</a></li><li><a href="https://www.oreilly.com/library/view/building-evolutionary-architectures/9781492097532/">Building Evolutionary Architectures — Ford, Parsons and Kua</a></li></ul>
+<p><em>Topic references — the experience and conclusions are mine.</em></p>
+
+<footer>Thiago Alessandro · thiago.alessandro@gmail.com · <a href="https://calendar.app.google/2dbU6kWQRWoRL78C8" target="_blank" rel="noopener">Schedule a chat</a></footer>
+</main></body></html>

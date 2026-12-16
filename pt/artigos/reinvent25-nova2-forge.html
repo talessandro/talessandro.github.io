@@ -1,0 +1,78 @@
+<!DOCTYPE html><html lang="pt-BR"><head><meta charset="utf-8"><meta http-equiv="Cache-Control" content="no-cache, no-store, must-revalidate"><meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Notas re:Invent 2025: Nova 2, Nova Forge e sua própria fronteira — Thiago Alessandro</title>
+<meta name="description" content="Nova 2 e Nova Forge: misture dados proprietários ao longo dos checkpoints quando o domínio é o diferencial — custo -35%, completude ~90%, evals antes e depois.">
+<meta property="og:type" content="article"><meta property="article:published_time" content="2026-04-17"><meta property="og:title" content="Notas re:Invent 2025: Nova 2, Nova Forge e sua própria fronteira"><meta property="og:description" content="Nova 2 e Nova Forge: misture dados proprietários ao longo dos checkpoints quando o domínio é o diferencial — custo -35%, completude ~90%, evals antes e depois."><meta property="og:image" content="https://talessandro.github.io/img/reinvent25-nova2-forge.svg">
+<style>body{margin:0;background:#fff;color:#222;font-family:Georgia,serif;line-height:1.75;font-size:19px}
+main{max-width:680px;margin:0 auto;padding:48px 22px 72px}
+.top{display:flex;justify-content:space-between;font-family:-apple-system,sans-serif;font-size:14px;color:#666;border-bottom:1px solid #e6e6e6;padding-bottom:14px;margin-bottom:36px}
+.top a{color:#222;text-decoration:none}
+h1{font-family:-apple-system,sans-serif;font-weight:650;font-size:40px;line-height:1.15;letter-spacing:-.02em}
+h2{font-family:-apple-system,sans-serif;font-weight:650;font-size:24px;margin:40px 0 12px}
+h3{font-family:-apple-system,sans-serif;font-weight:650;font-size:19px;margin:28px 0 8px}
+p{margin:0 0 20px;text-align:justify;text-justify:inter-word}li{text-align:justify}img{width:100%;border-radius:6px;margin:8px 0 28px}
+table{width:100%;border-collapse:collapse;font-family:-apple-system,sans-serif;font-size:15px;margin:20px 0}
+th,td{border-bottom:1px solid #e6e6e6;padding:10px;text-align:left}th{font-weight:650}
+blockquote{border-left:3px solid #222;margin:28px 0;padding:2px 0 2px 18px}
+hr{border:0;border-top:1px solid #e6e6e6;margin:36px 0}
+code{background:#f5f5f5;padding:2px 6px;border-radius:4px;font-size:16px}
+footer{border-top:1px solid #e6e6e6;margin-top:48px;padding-top:20px;font-family:-apple-system,sans-serif;font-size:14px;color:#666}</style></head><body><main>
+<div class="top"><a href="index.html">← Artigos</a><span><a href="../../artigos/reinvent25-nova2-forge.html">EN</a> · <strong>PT-BR</strong></span></div>
+<h1>Notas re:Invent 2025: Nova 2, Nova Forge e sua própria fronteira</h1>
+<p><em>AWS re:Invent · Quando seus dados são o produto, ajustar no fim pode não bastar.</em></p>
+<p><strong>Thiago Alessandro · <time datetime="2026-04-17">17 abr 2026</time> · 4 min de leitura</strong></p>
+<p><img src="../../img/reinvent25-nova2-forge.svg" alt="Capa"></p>
+<blockquote><strong>TL;DR — Pyramid Principle</strong><br><strong>Conclusão:</strong> o Nova Forge importa quando o conhecimento de domínio precisa viver dentro do modelo — parta de checkpoints Nova e misture dados proprietários ao longo do treino, em vez de colar contexto em runtime.<br><strong>Por quê:</strong> 1) prompt e recuperação alugam conhecimento por requisição; treinar é ser dono dele; 2) misturar dados curados protege a capacidade geral enquanto seus dados ensinam o domínio; 3) na minha prática, escolher o modelo certo por tarefa com evals veio com custo -35% e completude das respostas ~90%.</blockquote>
+<hr>
+<h2>Assista à sessão</h2>
+<p><a href="https://www.youtube.com/watch?v=osY67gy-BT4">AWS re:Invent 2025 - Amazon Nova Forge: Build your own frontier models using Amazon Nova (AIM3325)</a></p>
+<ul><li>Nova 2 é a nova família — Lite para raciocínio rápido do dia a dia, Pro para trabalho complexo, Sonic para voz, Omni para multimodal — e o Forge é o caminho para tornar um deles seu.</li><li>Em vez de só ajustar no fim, o Forge abre checkpoints em pré-treino, mid-treino e pós-treino, para dados proprietários serem misturados com dados curados Nova na etapa em que mais ensinam.</li><li>O treino roda com receitas gerenciadas, aprendizado por reforço nos seus próprios ambientes e controles de segurança, e o modelo customizado resultante é hospedado de forma privada no Bedrock.</li></ul>
+<hr>
+<h2>O erro comum</h2>
+<p>Times pulam para “nosso próprio modelo” porque soa estratégico, antes de provar que prompt, recuperação ou um modelo menor não dão conta.</p><p>O erro oposto é igualmente comum: enfiar cada vez mais contexto em toda requisição para compensar conhecimento que o modelo nunca aprendeu, pagando por esses tokens para sempre enquanto a completude degrada em silêncio.</p>
+<hr>
+<h2>Como aplicar</h2>
+<p>Suba a escada em ordem: prompt, recuperação, fine-tune, depois Forge — e só suba quando um eval mostrar o degrau atual falhando nos seus casos reais.</p><p>Se chegar ao Forge, trate dados como produto: cure exemplos proprietários, misture com dados curados para evitar esquecimento catastrófico e avalie antes e depois em completude, custo por tarefa e segurança.</p>
+<table><thead><tr><th>Degrau</th><th>O conhecimento vive</th><th>Use quando</th></tr></thead><tbody><tr><td>Prompt</td><td>Na requisição</td><td>Exploração, baixo volume</td></tr><tr><td>RAG</td><td>Em documentos recuperados</td><td>O conhecimento muda sempre</td></tr><tr><td>Fine-tune</td><td>Em ajustes finais</td><td>Estilo e formato dominam</td></tr><tr><td>Nova Forge</td><td>Ao longo do treino</td><td>Expertise de domínio é o diferencial</td></tr></tbody></table>
+<p><img src="../../diagramas-visuais/reinvent25-nova2-forge-02-pt.svg" alt="Como aplicar"></p>
+<hr>
+<h2>Situações práticas</h2>
+<p><strong>Situação 1 — o domínio que o modelo nunca viu.</strong> Códigos internos, regras de produto e jargão aparecem em toda requisição como contexto colado. Treinar esse conhecimento dentro remove a cola, encurta prompts e torna respostas consistentes em vez de improvisadas.</p><p><strong>Situação 2 — extração que precisa ser completa.</strong> Ler documentos e devolver todos os campos não perdoa: faltar um valor é resposta errada. Um modelo moldado nos seus tipos de documento, julgado por evals de completude, vence um modelo geral maior chutando.</p><p><strong>Situação 3 — custo em escala.</strong> Modelo de fronteira em toda tarefa trivial é vazamento de orçamento. Rotear por tarefa — modelo pequeno ou customizado para a rotina, fronteira para o difícil — é onde o custo cai sem a completude cair junto.</p>
+<hr>
+<h2>O que entregou</h2>
+<p><img src="../../diagramas-visuais/reinvent25-nova2-forge-03-pt.svg" alt="O que entregou"></p>
+<p><strong>-35%</strong> de custo · <strong>~90%</strong> de completude das respostas</p>
+<p>Isso veio de um eval comparando modelos em custo, latência e acurácia por tarefa, roteando cada trabalho para o modelo mais barato que continuava completo.</p>
+<hr>
+<h2>Trade-offs, com honestidade</h2>
+<table><thead><tr><th>Alugar conhecimento (RAG)</th><th>Ser dono (Forge)</th></tr></thead><tbody><tr><td>atualiza em minutos</td><td>atualizar exige treino</td></tr><tr><td>paga por requisição, para sempre</td><td>paga para treinar, economiza por requisição</td></tr><tr><td>risco: contexto inchado</td><td>risco: lock-in e pesos velhos</td></tr></tbody></table>
+<p>Minha divisão: recuperação para conhecimento que muda, treino para conhecimento que define o produto. E nunca nenhum dos dois sem eval — completude e custo por tarefa, medidos em casos parecidos com produção, antes e depois de cada mudança.</p>
+<hr>
+<h2>Antes de forjar sua própria fronteira</h2>
+<ul><li>☐ Degraus baratos falharam num eval real?</li><li>☐ O domínio é estável e valioso?</li><li>☐ Os dados proprietários estão curados, consentidos e limpos?</li><li>☐ A mistura vai proteger a capacidade geral do esquecimento?</li><li>☐ Completude e custo medidos, antes e depois?</li></ul>
+<hr>
+<h2>A regra que eu mantenho</h2>
+<blockquote>Alugue o que muda. Seja dono do que define você.<br>Prove com eval nos dois casos.</blockquote>
+<hr>
+<h2>Runbook: aplique no seu time</h2>
+<p><strong>Pré-requisitos</strong></p>
+<ul><li>Um conjunto de evals com casos reais e critérios de completude</li><li>Dados proprietários curados, com direitos de uso claros</li><li>Uma linha de base: modelo atual, custo por tarefa, completude</li></ul>
+<p><strong>Passos</strong></p>
+<ol><li><strong>Linha de base primeiro:</strong> meça a abordagem atual no conjunto de evals.</li><li><strong>Suba um degrau:</strong> tente a customização mais barata que pode funcionar.</li><li><strong>Misture, não despeje:</strong> combine dados proprietários com dados curados no checkpoint certo.</li><li><strong>Avalie de novo:</strong> completude, custo por tarefa e segurança, nos mesmos casos.</li><li><strong>Entregue privado:</strong> hospede o modelo customizado com controle de acesso e monitoramento.</li></ol>
+<p><strong>Verifique se funciona</strong></p>
+<ul><li>A completude se mantém ou melhora no mesmo conjunto de evals</li><li>O custo por tarefa cai sem a qualidade cair</li></ul>
+<p><strong>Se der errado — rollback</strong></p>
+<ul><li>Roteie o tráfego de volta à versão anterior do modelo.</li><li>Guarde o conjunto de evals; ele é seu contrato de regressão.</li></ul>
+<hr>
+<h2>Conceitos</h2>
+<ul><li><a href="https://aws.amazon.com/nova/forge">Amazon Nova Forge</a></li><li><strong>Amazon Nova 2</strong></li><li><strong>Treino aberto / checkpoints</strong></li><li><strong>Esquecimento catastrófico</strong></li></ul>
+<hr>
+<h2>Lições: boas práticas e erros</h2>
+<h3>Boas práticas</h3>
+<ul><li>Suba degraus de customização só quando um eval exigir.</li><li>Trate curadoria de dados proprietários como trabalho de produto, não preparação.</li></ul>
+<h3>Erros</h3>
+<ul><li>Construir modelo customizado por status antes de provar a necessidade.</li><li>Colar o domínio em todo prompt e pagar para sempre.</li></ul>
+<hr>
+<h2>Referências</h2>
+<ul><li><a href="https://www.youtube.com/watch?v=osY67gy-BT4">Assista à sessão — AWS re:Invent 2025 - Amazon Nova Forge: Build your own frontier models using Amazon Nova (AIM3325)</a></li><li><a href="https://aws.amazon.com/nova/forge">AWS — Amazon Nova Forge</a></li></ul>
+<footer>Thiago Alessandro · thiago.alessandro@gmail.com · <a href="https://calendar.app.google/2dbU6kWQRWoRL78C8" target="_blank" rel="noopener">Agendar papo</a></footer>
+</main></body></html>

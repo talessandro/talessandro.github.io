@@ -1,0 +1,85 @@
+<!DOCTYPE html><html lang="pt-BR"><head><meta charset="utf-8"><meta http-equiv="Cache-Control" content="no-cache, no-store, must-revalidate"><meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Notas re:Invent 2024: colaboração multiagente sem caos — Thiago Alessandro</title>
+<meta name="description" content="Agentes especializados trabalhando juntos só ajudam quando um supervisor é dono do objetivo e cada handoff é um contrato.">
+<meta property="og:type" content="article"><meta property="article:published_time" content="2026-02-13"><meta property="og:title" content="Notas re:Invent 2024: colaboração multiagente sem caos"><meta property="og:description" content="Agentes especializados trabalhando juntos só ajudam quando um supervisor é dono do objetivo e cada handoff é um contrato."><meta property="og:image" content="https://talessandro.github.io/img/reinvent24-multi-agent.svg">
+<style>body{margin:0;background:#fff;color:#222;font-family:Georgia,serif;line-height:1.75;font-size:19px}
+main{max-width:680px;margin:0 auto;padding:48px 22px 72px}
+.top{display:flex;justify-content:space-between;font-family:-apple-system,sans-serif;font-size:14px;color:#666;border-bottom:1px solid #e6e6e6;padding-bottom:14px;margin-bottom:36px}
+.top a{color:#222;text-decoration:none}
+h1{font-family:-apple-system,sans-serif;font-weight:650;font-size:40px;line-height:1.15;letter-spacing:-.02em}
+h2{font-family:-apple-system,sans-serif;font-weight:650;font-size:24px;margin:40px 0 12px}
+p{margin:0 0 20px;text-align:justify;text-justify:inter-word}li{text-align:justify}img{width:100%;border-radius:6px;margin:8px 0 28px}
+table{width:100%;border-collapse:collapse;font-family:-apple-system,sans-serif;font-size:15px;margin:20px 0}
+th,td{border-bottom:1px solid #e6e6e6;padding:10px;text-align:left}th{font-weight:650}
+blockquote{border-left:3px solid #222;margin:28px 0;padding:2px 0 2px 18px}
+hr{border:0;border-top:1px solid #e6e6e6;margin:36px 0}
+code{background:#f5f5f5;padding:2px 6px;border-radius:4px;font-size:16px}
+footer{border-top:1px solid #e6e6e6;margin-top:48px;padding-top:20px;font-family:-apple-system,sans-serif;font-size:14px;color:#666}</style></head><body><main>
+<div class="top"><a href="index.html">← Artigos</a><span><a href="../../artigos/reinvent24-multi-agent.html">EN</a> · <strong>PT-BR</strong></span></div>
+<p><strong>AWS re:Invent</strong></p>
+<h1>Notas re:Invent 2024: colaboração multiagente sem caos</h1>
+<p><em>Agentes especializados trabalhando juntos só ajudam quando um supervisor é dono do objetivo e cada handoff é um contrato.</em></p>
+<p><strong>Thiago Alessandro · <time datetime="2026-02-13">13 fev 2026</time> · 4 min de leitura</strong></p>
+<p><img src="../../img/reinvent24-multi-agent.svg" alt="Capa"></p>
+
+<blockquote><strong>TL;DR — Pyramid Principle</strong><br><strong>Conclusão:</strong> multiagente funciona quando espelha um bom time: um supervisor com o objetivo, especialistas com tarefas delimitadas e handoffs inspecionáveis.<br><strong>Por quê:</strong> 1) especialização vence um prompt gigante fazendo todos os trabalhos; 2) sem dono, agentes entram em loop, duplicam e cobram um do outro; 3) na prática, uma squad de agentes com papéis claros entregou throughput +80%+ e lead time -50%.</blockquote>
+<hr>
+<h2>Assista à sessão</h2>
+<p><strong>Multi-Agent Collaboration with Amazon Bedrock</strong><br>AWS re:Invent 2024<br><a href="https://www.youtube.com/watch?v=tMqTy1HR974" target="_blank" rel="noopener">https://www.youtube.com/watch?v=tMqTy1HR974</a></p><p>O que o vídeo mostra:</p>
+<ul><li>um agente supervisor coordenando agentes colaboradores especializados em workflows de várias etapas no Amazon Bedrock</li><li>cada colaborador com escopo numa tarefa específica, com o supervisor roteando o trabalho ou consolidando a resposta final</li><li>gerenciar o time como um sistema só, não pilha de prompts</li></ul>
+<hr>
+<h2>O erro comum</h2>
+<p>O erro comum é adicionar agentes a um objetivo vago. Cinco agentes com o mesmo contexto e nenhum dono não colaboram; eles se revezam chutando, repetem o trabalho um do outro e tornam a falha impossível de atribuir.</p><p>O caos também mora no handoff em texto livre que derruba restrições: o próximo agente re-decide o que estava fechado. Mais agentes, menos progresso.</p><p><img src="../../diagramas-visuais/reinvent24-multi-agent-01-pt.svg" alt="Muitos agentes, nenhum dono"></p>
+<hr>
+<h2>Como aplicar</h2>
+<p>Dê ao supervisor o objetivo, o plano e a resposta final; dê a cada colaborador um trabalho delimitado, com suas ferramentas e contexto. Desenvolvimento, code review e deploy são trabalhos diferentes — trate como agentes diferentes, com permissões diferentes, não um agente de vários chapéus.</p><p>Torne o handoff estruturado: tarefa, restrições, evidência, perguntas abertas. Limite iterações, registre cada delegação e mantenha gate humano onde o custo de errar é real — merge, deploy, envio.</p><table><thead><tr><th>Papel</th><th>É dono de</th><th>Nunca faz</th></tr></thead><tbody>
+<tr><td>Supervisor</td><td>objetivo, plano, resposta final</td><td>o trabalho dos especialistas</td></tr>
+<tr><td>Agente builder</td><td>uma fatia, mudança em draft</td><td>merge ou deploy</td></tr>
+<tr><td>Agente reviewer</td><td>testes, contratos, crítica</td><td>aprovar o próprio trabalho</td></tr>
+<tr><td>Agente de deploy</td><td>passos de release, checagens</td><td>pular o gate humano</td></tr>
+<tr><td>Humano</td><td>intenção, risco, merge</td><td>carimbar a fila</td></tr></tbody></table>
+<p><img src="../../diagramas-visuais/reinvent24-multi-agent-02-pt.svg" alt="Supervisor e especialistas"></p>
+<hr>
+<h2>Situações práticas</h2>
+<p><strong>Situação 1 — a squad de agentes.</strong> rodar uma squad feita só de agentes de IA — desenvolvimento, plugins, code review, deploy — entregou features semanalmente. Funcionou porque os papéis eram separados: quem escreve não aprova, e um humano faz o merge.</p><p><strong>Situação 2 — a investigação duplicada.</strong> dois agentes perseguiram o mesmo bug com o mesmo contexto e produziram duas correções confiantes e diferentes. A correção foi organizacional, não técnica: um supervisor fatiando, especialistas reportando evidência.</p><p><strong>Situação 3 — o loop que cobrava.</strong> um agente refez a mesma pergunta a um colaborador com outras palavras. Limite de iteração e log visível de delegação transformaram custo invisível em custo chato e delimitado.</p><hr>
+<h2>O que entregou</h2>
+<p><img src="../../diagramas-visuais/reinvent24-multi-agent-03-pt.svg" alt="O que entregou"></p><p><strong>throughput +80%+ · lead time -50%</strong></p>
+<p>Com papéis, handoffs e gate humano, a squad de agentes entregou throughput <strong>+80%+</strong> e lead time <strong>-50%</strong>, com entregas semanais. O ganho veio de especialistas em paralelo — e de decisão continuar com um dono.</p><p>Multiagente é problema de desenho organizacional vestindo fantasia de modelo. Desenhe o time primeiro; a plataforma então tem algo são para rodar.</p><hr>
+<h2>Trade-offs, honestamente</h2>
+<table><thead><tr><th>Um agente grande</th><th>Supervisor + especialistas</th></tr></thead><tbody>
+<tr><td>um prompt, um contexto</td><td>contextos delimitados por trabalho</td></tr>
+<tr><td>simples de começar</td><td>contratos de handoff para manter</td></tr>
+<tr><td>falha como um bloco opaco</td><td>falha atribuível por papel</td></tr>
+<tr><td>serial por natureza</td><td>paralelo onde a tarefa permite</td></tr></tbody></table>
+<p>Minha divisão: especialistas rascunham em paralelo, o supervisor integra, e um humano é dono de merge e deploy. Autonomia dentro da fronteira; responsabilidade fora dela.</p>
+<hr>
+<h2>Antes de colocar em produção</h2>
+<ul><li>☐ Um supervisor é dono do objetivo e da resposta final?</li><li>☐ Cada colaborador tem escopo num trabalho delimitado?</li><li>☐ Handoffs são estruturados, com restrições e evidência?</li><li>☐ Iterações têm limite e delegações têm log?</li><li>☐ Gate humano em merge, deploy e envio?</li></ul>
+<hr>
+<h2>A regra que eu mantenho</h2>
+<blockquote>Agente colabora como time colabora.<br>Dono claro, trabalhos delimitados, handoffs inspecionáveis.</blockquote>
+<hr>
+<h2>Runbook: aplique no seu time</h2>
+<p><strong>Pré-requisitos</strong></p>
+<ul><li>Workflow que realmente se divide em trabalhos delimitados</li><li>Ferramentas e permissões com escopo por agente</li><li>Log de cada delegação e handoff</li></ul>
+<p><strong>Passos</strong></p>
+<ol><li><strong>Nomeie o supervisor:</strong> objetivo, plano e resposta final moram nele.</li><li><strong>Delimite especialistas:</strong> um trabalho, ferramentas e contexto próprios.</li><li><strong>Contrate os handoffs:</strong> tarefa, restrições, evidência, perguntas abertas.</li><li><strong>Limite e registre:</strong> teto de iteração, trace de delegação, custo por execução.</li><li><strong>Gate no irreversível:</strong> humano aprova merge, deploy e envio.</li></ol>
+<p><strong>Verifique se funciona</strong></p>
+<ul><li>Throughput sobe sem review virar carimbo</li><li>Falha nomeia o papel e o handoff que a causaram</li><li>Custo por resultado entregue é visível por execução</li></ul>
+<p><strong>Se der errado — rollback</strong></p>
+<ul><li>Colapse para um agente no workflow que falha.</li><li>Congele a delegação; supervisor roda em série.</li><li>Guarde os logs — eles mostram qual fronteira vazou.</li></ul>
+<hr>
+<h2>Conceitos</h2>
+<p><strong>Colaboração multiagente no Bedrock.</strong> Um agente supervisor coordenando agentes colaboradores, roteando trabalho ou consolidando respostas entre especialistas.</p><p><strong>Padrão supervisor–colaborador.</strong> Um dono para objetivo e resposta final; especialistas executam tarefas delimitadas e reportam evidência.</p><p><strong>Contexto delimitado.</strong> Cada agente vê a fatia de que precisa — a ideia de DDD aplicada a prompt, ferramenta e permissão.</p><p><strong>Team Topologies.</strong> Skelton e Pais sobre fronteiras de time e modos de interação: o desenho organizacional que sistema multiagente copia em silêncio.</p><hr>
+<h2>Lições aprendidas</h2>
+<p><strong>Boas práticas</strong></p>
+<ul><li>Um supervisor; especialistas com trabalhos delimitados.</li><li>Handoffs estruturados com restrições e evidência.</li><li>Gate humano em merge, deploy e envio.</li></ul>
+<p><strong>Erros comuns</strong></p>
+<ul><li>Muitos agentes, mesmo contexto, nenhum dono.</li><li>Handoff em texto livre que derruba decisão.</li><li>Loop sem teto descoberto na fatura.</li></ul>
+<hr>
+<h2>Referências</h2>
+<ul><li><a href="https://www.youtube.com/watch?v=tMqTy1HR974">Vídeo: Multi-Agent Collaboration with Amazon Bedrock</a></li><li><a href="https://docs.aws.amazon.com/bedrock/latest/userguide/create-multi-agent-collaboration.html">Documentação AWS — Create multi-agent collaboration</a></li><li><a href="https://www.oreilly.com/library/view/team-topologies/9781942788812/">Team Topologies — Skelton e Pais</a></li></ul>
+<p><em>Referências do tema — a experiência e as conclusões são minhas.</em></p>
+
+<footer>Thiago Alessandro · thiago.alessandro@gmail.com · <a href="https://calendar.app.google/2dbU6kWQRWoRL78C8" target="_blank" rel="noopener">Agendar papo</a></footer>
+</main></body></html>

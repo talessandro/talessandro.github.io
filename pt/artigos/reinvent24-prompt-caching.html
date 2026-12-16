@@ -1,0 +1,85 @@
+<!DOCTYPE html><html lang="pt-BR"><head><meta charset="utf-8"><meta http-equiv="Cache-Control" content="no-cache, no-store, must-revalidate"><meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Notas re:Invent 2024: prompt caching e o custo do contexto — Thiago Alessandro</title>
+<meta name="description" content="A maioria dos prompts se repete. Cachear o prefixo estável para de pagar preço cheio por contexto que o modelo já leu.">
+<meta property="og:type" content="article"><meta property="article:published_time" content="2026-02-27"><meta property="og:title" content="Notas re:Invent 2024: prompt caching e o custo do contexto"><meta property="og:description" content="A maioria dos prompts se repete. Cachear o prefixo estável para de pagar preço cheio por contexto que o modelo já leu."><meta property="og:image" content="https://talessandro.github.io/img/reinvent24-prompt-caching.svg">
+<style>body{margin:0;background:#fff;color:#222;font-family:Georgia,serif;line-height:1.75;font-size:19px}
+main{max-width:680px;margin:0 auto;padding:48px 22px 72px}
+.top{display:flex;justify-content:space-between;font-family:-apple-system,sans-serif;font-size:14px;color:#666;border-bottom:1px solid #e6e6e6;padding-bottom:14px;margin-bottom:36px}
+.top a{color:#222;text-decoration:none}
+h1{font-family:-apple-system,sans-serif;font-weight:650;font-size:40px;line-height:1.15;letter-spacing:-.02em}
+h2{font-family:-apple-system,sans-serif;font-weight:650;font-size:24px;margin:40px 0 12px}
+p{margin:0 0 20px;text-align:justify;text-justify:inter-word}li{text-align:justify}img{width:100%;border-radius:6px;margin:8px 0 28px}
+table{width:100%;border-collapse:collapse;font-family:-apple-system,sans-serif;font-size:15px;margin:20px 0}
+th,td{border-bottom:1px solid #e6e6e6;padding:10px;text-align:left}th{font-weight:650}
+blockquote{border-left:3px solid #222;margin:28px 0;padding:2px 0 2px 18px}
+hr{border:0;border-top:1px solid #e6e6e6;margin:36px 0}
+code{background:#f5f5f5;padding:2px 6px;border-radius:4px;font-size:16px}
+footer{border-top:1px solid #e6e6e6;margin-top:48px;padding-top:20px;font-family:-apple-system,sans-serif;font-size:14px;color:#666}</style></head><body><main>
+<div class="top"><a href="index.html">← Artigos</a><span><a href="../../artigos/reinvent24-prompt-caching.html">EN</a> · <strong>PT-BR</strong></span></div>
+<p><strong>AWS re:Invent</strong></p>
+<h1>Notas re:Invent 2024: prompt caching e o custo do contexto</h1>
+<p><em>A maioria dos prompts se repete. Cachear o prefixo estável para de pagar preço cheio por contexto que o modelo já leu.</em></p>
+<p><strong>Thiago Alessandro · <time datetime="2026-02-27">27 fev 2026</time> · 4 min de leitura</strong></p>
+<p><img src="../../img/reinvent24-prompt-caching.svg" alt="Capa"></p>
+
+<blockquote><strong>TL;DR — Pyramid Principle</strong><br><strong>Conclusão:</strong> estruture o prompt para a parte estável vir primeiro e ser cacheada; a parte dinâmica fica pequena, por último e barata de processar.<br><strong>Por quê:</strong> 1) system prompt, definição de ferramenta e documento de referência se repetem em quase toda chamada; 2) reprocessar contexto idêntico é desperdício puro de custo e latência; 3) na prática, cachear o prefixo estável cortou o custo em -35%.</blockquote>
+<hr>
+<h2>Assista à sessão</h2>
+<p><strong>Keynote AWS re:Invent 2024 — CEO Matt Garman</strong><br>AWS re:Invent 2024<br><a href="https://www.youtube.com/watch?v=LY7m5LQliAo" target="_blank" rel="noopener">https://www.youtube.com/watch?v=LY7m5LQliAo</a></p><p><strong>Nota:</strong> não localizei um vídeo oficial de sessão específica sobre prompt caching, então o link é o keynote oficial correspondente do re:Invent 2024, do CEO Matt Garman — é o keynote, não uma sessão dedicada a prompt caching.</p><p>O que o vídeo mostra:</p>
+<ul><li>o keynote enquadrando os anúncios de Bedrock, prompt caching entre as alavancas de custo</li><li>reaproveitar prefixos repetidos entre chamadas, em vez de reprocessá-los</li><li>economia de inferência — custo e latência por chamada — como preocupação de primeira classe</li></ul>
+<hr>
+<h2>O erro comum</h2>
+<p>Time coloca dinâmico primeiro — timestamp, usuário, sessão no topo. Um token que muda no início invalida o prefixo inteiro e o cache nunca acerta.</p><p>O erro oposto é cachear tudo, incluindo o que muda por usuário. Cache é decisão de correção e privacidade, não botão de desconto.</p><p><img src="../../diagramas-visuais/reinvent24-prompt-caching-01-pt.svg" alt="Dinâmico primeiro, cache nunca acerta"></p>
+<hr>
+<h2>Como aplicar</h2>
+<p>Ordene de propósito: instruções, ferramentas e referências primeiro — o prefixo estável — depois o checkpoint, então a entrada dinâmica. Nada por usuário ou tempo antes do checkpoint.</p><p>Meça taxa de acerto e custo por chamada. Cache só paga se o prefixo se repete na vida útil; prompt único deve pular o cache.</p><table><thead><tr><th>Parte do prompt</th><th>Estabilidade</th><th>Posição</th></tr></thead><tbody>
+<tr><td>Instruções de sistema</td><td>estável</td><td>prefixo, cacheado</td></tr>
+<tr><td>Definições de ferramenta</td><td>estável</td><td>prefixo, cacheado</td></tr>
+<tr><td>Documentos de referência</td><td>quase estáveis</td><td>prefixo, cacheado</td></tr>
+<tr><td>Histórico da conversa</td><td>cresce</td><td>checkpoint conforme cresce</td></tr>
+<tr><td>Entrada do usuário, timestamps</td><td>dinâmica</td><td>por último, nunca cacheada</td></tr></tbody></table>
+<p><img src="../../diagramas-visuais/reinvent24-prompt-caching-02-pt.svg" alt="Prefixo estável, cacheado"></p>
+<hr>
+<h2>Situações práticas</h2>
+<p><strong>Situação 1 — o agente que relia o manual.</strong> um agente enviava as mesmas instruções e ferramentas em toda chamada. Prefixo cacheado não mudou o comportamento — e removeu um imposto repetido.</p><p><strong>Situação 2 — o timestamp que matou o cache.</strong> um prompt começando com a hora atual parecia inofensivo e impedia silenciosamente todo acerto. Mover campos dinâmicos para depois do checkpoint transformou um cache eternamente frio em um que funciona.</p><p><strong>Situação 3 — o documento que todos perguntam.</strong> perguntas repetidas reprocessavam o mesmo documento toda vez. Cachear o prefixo barateou as seguintes sem tocar na qualidade.</p><hr>
+<h2>O que entregou</h2>
+<p><img src="../../diagramas-visuais/reinvent24-prompt-caching-03-pt.svg" alt="O que entregou"></p><p><strong>custo -35%</strong></p>
+<p>Cachear o prefixo entregou custo <strong>-35%</strong>, mesmos prompts e respostas. Sem troca de modelo — só recusar pagar de novo por contexto já lido.</p><p>Estrutura de prompt virou decisão econômica. Onde um token fica no prompt agora importa tanto quanto o que ele diz.</p><hr>
+<h2>Trade-offs, honestamente</h2>
+<table><thead><tr><th>Cachear agressivamente</th><th>Cachear seletivamente</th></tr></thead><tbody>
+<tr><td>reaproveitamento máximo de prefixo</td><td>só contexto comprovadamente repetido</td></tr>
+<tr><td>risco: conteúdo velho ou compartilhado</td><td>correção e privacidade revisadas</td></tr>
+<tr><td>custo de escrita em prompt único</td><td>pula prompt que nunca se repete</td></tr>
+<tr><td>precisa monitorar taxa de acerto</td><td>economia menor, mas certa</td></tr></tbody></table>
+<p>Minha divisão: cachear o prefixo estável e compartilhado — instruções, ferramentas, documentos de referência — e manter qualquer coisa pessoal ou volátil depois do checkpoint, sem cache.</p>
+<hr>
+<h2>Antes de colocar em produção</h2>
+<ul><li>☐ Conteúdo estável primeiro e dinâmico por último?</li><li>☐ Existe checkpoint depois do prefixo repetido?</li><li>☐ Timestamps e dados do usuário fora do prefixo?</li><li>☐ Taxa de acerto é medida, não presumida?</li><li>☐ Conteúdo cacheado foi revisado quanto a privacidade e validade?</li></ul>
+<hr>
+<h2>A regra que eu mantenho</h2>
+<blockquote>Contexto que você repete é contexto que você cacheia.<br>Estático primeiro, dinâmico por último — meça os acertos.</blockquote>
+<hr>
+<h2>Runbook: aplique no seu time</h2>
+<p><strong>Pré-requisitos</strong></p>
+<ul><li>Modelo e caminho de API com suporte a prompt caching</li><li>Prompts com prefixo estável realmente repetido</li><li>Métricas de custo e cache visíveis por chamada</li></ul>
+<p><strong>Passos</strong></p>
+<ol><li><strong>Audite o prompt:</strong> marque partes estáveis versus dinâmicas.</li><li><strong>Reordene:</strong> instruções, ferramentas e referências primeiro; dinâmico por último.</li><li><strong>Posicione checkpoints:</strong> depois de cada bloco estável grande.</li><li><strong>Meça:</strong> taxa de acerto, tokens cacheados, custo por chamada.</li><li><strong>Pode:</strong> pare de cachear prefixo que raramente se repete.</li></ol>
+<p><strong>Verifique se funciona</strong></p>
+<ul><li>Taxa de acerto alta em workload de contexto repetido</li><li>Custo por chamada cai com respostas inalteradas</li><li>Nenhum dado pessoal ou volátil mora no prefixo</li></ul>
+<p><strong>Se der errado — rollback</strong></p>
+<ul><li>Remova os checkpoints; prompts rodam sem cache como antes.</li><li>Mova o conteúdo suspeito para depois do checkpoint.</li><li>Guarde as métricas — elas mostram qual prefixo se comportou mal.</li></ul>
+<hr>
+<h2>Conceitos</h2>
+<p><strong>Prompt caching.</strong> Reaproveitar o estado de um prefixo repetido entre chamadas, cortando custo e latência.</p><p><strong>Checkpoint de cache.</strong> Onde termina o prefixo cacheável; antes dele, tudo idêntico para acertar.</p><p><strong>KV cache.</strong> O estado de atenção armazenado que deixa o modelo pular o reprocessamento de tokens que já leu.</p><p><strong>Generative AI Lens.</strong> Orientação Well-Architected sobre custo de inferência e prompt caching.</p><hr>
+<h2>Lições aprendidas</h2>
+<p><strong>Boas práticas</strong></p>
+<ul><li>Estático primeiro, dinâmico por último, checkpoint no meio.</li><li>Meça taxa de acerto e custo por chamada.</li><li>Revise conteúdo cacheado quanto a privacidade e validade.</li></ul>
+<p><strong>Erros comuns</strong></p>
+<ul><li>Timestamp ou dado do usuário no topo do prompt.</li><li>Cachear prompt único que nunca se repete.</li><li>Presumir economia sem checar taxa de acerto.</li></ul>
+<hr>
+<h2>Referências</h2>
+<ul><li><a href="https://www.youtube.com/watch?v=LY7m5LQliAo">Vídeo: keynote AWS re:Invent 2024 — CEO Matt Garman (keynote correspondente, não sessão dedicada a prompt caching)</a></li><li><a href="https://docs.aws.amazon.com/wellarchitected/latest/generative-ai-lens/gencost03-bp03.html">AWS Well-Architected — Implement prompt caching to reduce token costs</a></li><li><a href="https://www.oreilly.com/library/view/ai-engineering/9781098166304/">AI Engineering — Chip Huyen</a></li></ul>
+<p><em>Referências do tema — a experiência e as conclusões são minhas.</em></p>
+
+<footer>Thiago Alessandro · thiago.alessandro@gmail.com · <a href="https://calendar.app.google/2dbU6kWQRWoRL78C8" target="_blank" rel="noopener">Agendar papo</a></footer>
+</main></body></html>

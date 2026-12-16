@@ -1,0 +1,92 @@
+<!DOCTYPE html><html lang="pt-BR"><head><meta charset="utf-8"><meta http-equiv="Cache-Control" content="no-cache, no-store, must-revalidate"><meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Notas do re:Invent: serverless, baixa latência e eventos (SVS308) — Thiago Alessandro</title>
+<meta name="description" content="Notas sobre a SVS308 do AWS re:Invent 2023: desenho serverless orientado a eventos que elevou o faturamento automático de ~45% para ~85%.">
+<meta property="og:type" content="article"><meta property="article:published_time" content="2026-07-17"><meta property="og:title" content="Notas do re:Invent: serverless, baixa latência e eventos (SVS308)"><meta property="og:description" content="Notas sobre a SVS308 do AWS re:Invent 2023: desenho serverless orientado a eventos que elevou o faturamento automático de ~45% para ~85%."><meta property="og:image" content="https://talessandro.github.io/img/reinvent-serverless-svs308.svg">
+<style>body{margin:0;background:#fff;color:#222;font-family:Georgia,serif;line-height:1.75;font-size:19px}
+main{max-width:680px;margin:0 auto;padding:48px 22px 72px}
+.top{display:flex;justify-content:space-between;font-family:-apple-system,sans-serif;font-size:14px;color:#666;border-bottom:1px solid #e6e6e6;padding-bottom:14px;margin-bottom:36px}
+.top a{color:#222;text-decoration:none}
+h1{font-family:-apple-system,sans-serif;font-weight:650;font-size:40px;line-height:1.15;letter-spacing:-.02em}
+h2{font-family:-apple-system,sans-serif;font-weight:650;font-size:24px;margin:40px 0 12px}
+p{margin:0 0 20px;text-align:justify;text-justify:inter-word}li{text-align:justify}img{width:100%;border-radius:6px;margin:8px 0 28px}
+table{width:100%;border-collapse:collapse;font-family:-apple-system,sans-serif;font-size:15px;margin:20px 0}
+th,td{border-bottom:1px solid #e6e6e6;padding:10px;text-align:left}th{font-weight:650}
+blockquote{border-left:3px solid #222;margin:28px 0;padding:2px 0 2px 18px}
+hr{border:0;border-top:1px solid #e6e6e6;margin:36px 0}
+code{background:#f5f5f5;padding:2px 6px;border-radius:4px;font-size:16px}
+footer{border-top:1px solid #e6e6e6;margin-top:48px;padding-top:20px;font-family:-apple-system,sans-serif;font-size:14px;color:#666}</style></head><body><main>
+<div class="top"><a href="index.html">← Artigos</a><span><a href="../../artigos/reinvent-serverless-svs308.html">EN</a> · <strong>PT-BR</strong></span></div>
+<h1>Notas do re:Invent: serverless, baixa latência e eventos (SVS308)</h1>
+<p><em>Latência é decisão de desenho: reaja a fatos, encurte o caminho, torne retry inofensivo.</em></p>
+<p><strong>Thiago Alessandro · <time datetime="2026-07-17">17 jul 2026</time> · 4 min de leitura</strong></p>
+<p><img src="../../img/reinvent-serverless-svs308.svg" alt="Capa"></p>
+
+<blockquote><strong>TL;DR — Pyramid Principle</strong><br><strong>Conclusão:</strong> desenhe para o evento, não para a requisição — caminhos reativos curtos, consumidores idempotentes e filas onde esperar é aceitável.<br><strong>Por quê:</strong> 1) a maior parte da latência é espera, não computação; 2) eventos desacoplam produtores de consumidores lentos; 3) na prática, o faturamento automático subiu de ~45% para ~85%.</blockquote>
+<hr>
+<p>O faturamento esperava lotes, arquivos e pessoas. O trabalho era rápido; a espera entre etapas era a experiência. É a esse problema que a sessão responde.</p>
+<hr>
+<h2>Assista à sessão</h2>
+<p><strong>Building low-latency, event-driven applications</strong> — AWS re:Invent 2023 · SVS308.<br><a href="https://www.youtube.com/watch?v=vVXS7L2ez2s" target="_blank" rel="noopener">Assista no YouTube (canal oficial da AWS)</a></p>
+<p>O que o vídeo mostra, em resumo:</p>
+<ul><li>Aplicações de baixa latência orientadas a eventos com blocos serverless, sem servidores sempre ligados.</li><li>Onde a chamada síncrona merece sua latência — e onde um evento ou fila deve absorver a espera.</li><li>Alavancas práticas: função no tamanho certo, payload pequeno, concorrência e observabilidade entre saltos.</li></ul>
+<hr>
+<h2>O erro comum</h2>
+<p>O erro comum é serverless como hospedagem: a mesma cadeia síncrona de chamadas, agora em funções. Cada salto adiciona latência e um modo de falha, e o usuário espera o elo mais lento.</p>
+<p>O outro erro é evento em tudo, inclusive onde o usuário precisa de resposta imediata. Assíncrono é ferramenta para espera que pode ser escondida, não religião.</p>
+<p><img src="../../diagramas-visuais/reinvent-serverless-svs308-01-pt.svg" alt="Evento, reação, fila, resultado"></p>
+<p>A pergunta de desenho não é “síncrono ou assíncrono?” É “quem pode esperar, e pelo quê?”</p>
+<hr>
+<h2>Como funciona na prática</h2>
+<p>Tratamos cada etapa do faturamento como reação a um fato: documento recebido, dado validado, cobrança emitida. Consumidores idempotentes: retry nunca cobrava duas vezes.</p>
+<table><thead><tr><th>Elemento</th><th>Regra</th><th>Por quê</th></tr></thead><tbody><tr><td>Evento</td><td>fato no passado, payload pequeno</td><td>consumidor reage sem callback</td></tr><tr><td>Consumidor</td><td>idempotente, registra ids processados</td><td>retry vira inofensivo</td></tr><tr><td>Fila</td><td>absorve picos e etapas lentas</td><td>latência para de cascatear</td></tr><tr><td>Chamada síncrona</td><td>só onde o usuário espera</td><td>resposta imediata, caminho curto</td></tr></tbody></table>
+<p>A observabilidade fechou o ciclo: rastrear o evento entre saltos, alertar em dead letters e medir o tempo de ponta a ponta — não só o tempo da função.</p>
+<p><img src="../../diagramas-visuais/reinvent-serverless-svs308-02-pt.svg" alt="Faturamento reagindo a fatos"></p>
+<hr>
+<h2>Situações práticas</h2>
+<p><strong>Situação 1 — o lote que virou reação.</strong> Etapas de faturamento que esperavam um lote agendado passaram a reagir a cada documento ao chegar. A fila absorvia picos; ninguém mais olhava para o relógio.</p>
+<p><strong>Situação 2 — o duplicado que não cobrou ninguém.</strong> Um retry entregou o mesmo evento duas vezes. O consumidor reconheceu o id processado e pulou. A idempotência transformou incidente em linha de log.</p>
+<p><strong>Situação 3 — a etapa lenta que isolamos.</strong> Uma validação dependia de resposta externa. Movê-la para trás de uma fila manteve o resto do fluxo rápido e tornou a espera visível, em vez de contagiosa.</p>
+<hr>
+<h2>O que entregou</h2>
+<p><img src="../../diagramas-visuais/reinvent-serverless-svs308-03-pt.svg" alt="Resultado de faturamento automático em percentual"></p>
+<p><strong>~45% → ~85% de faturamento automático</strong></p>
+<p>O faturamento automático subiu porque a espera foi para as filas e o retry ficou seguro. As exceções restantes eram genuínas — e visíveis.</p>
+<hr>
+<h2>Trade-offs, honestamente</h2>
+<table><thead><tr><th>Cadeia síncrona</th><th>Caminho orientado a eventos</th></tr></thead><tbody><tr><td>usuário espera o salto mais lento</td><td>espera absorvida pelas filas</td></tr><tr><td>retry arrisca efeito duplicado</td><td>consumidor idempotente absorve retry</td></tr><tr><td>simples de rastrear, frágil para crescer</td><td>mais difícil de rastrear, fácil de escalar</td></tr></tbody></table>
+<p>Evento custa simplicidade de depuração. Pago esse custo onde volume e espera dominam, e mantenho chamada síncrona onde um humano encara um spinner.</p>
+<hr>
+<h2>Antes de copiar isso</h2>
+<ul><li>☐ O evento é fato no passado, com payload pequeno?</li><li>☐ Todo consumidor pode rodar duas vezes com segurança?</li><li>☐ Uma fila absorve a etapa lenta?</li><li>☐ O síncrono ficou só onde o usuário espera?</li><li>☐ Dá para rastrear um evento em todos os saltos?</li></ul>
+<hr>
+<h2>A regra que eu mantenho</h2>
+<blockquote>A maior parte da latência é espera.<br>Desenhe quem espera, e onde.</blockquote>
+<hr>
+<h2>Runbook: torne um fluxo orientado a eventos</h2>
+<p><strong>Pré-requisitos</strong></p>
+<ul><li>Um fluxo com espera visível entre etapas</li><li>Uma fila ou barramento que o time opera</li><li>Um lugar para registrar ids de eventos processados</li></ul>
+<p><strong>Passos</strong></p>
+<ol><li><strong>Nomeie os fatos:</strong> passado, linguagem do domínio, payload pequeno.</li><li><strong>Consumidores idempotentes:</strong> guarde ids processados junto do efeito.</li><li><strong>Enfileire a etapa lenta:</strong> isole esperas externas atrás de uma fila.</li><li><strong>Rastreie de ponta a ponta:</strong> atraso, duplicados pulados, dead letters.</li><li><strong>Meça a automação:</strong> automático vs manual, em %, mensal.</li></ol>
+<p><strong>Verifique se funciona</strong></p>
+<ul><li>Reprocessar um evento não muda nada na segunda vez</li><li>Um pico enche a fila, não o log de erros</li><li>O tempo de ponta a ponta cai, não só o da função</li></ul>
+<p><strong>Se der errado — rollback</strong></p>
+<ul><li>Pause consumidores; eventos esperam seguros na fila</li><li>Reprocesse de um ponto conhecido após corrigir um consumidor</li><li>Volte ao lote enquanto uma etapa é reparada</li></ul>
+<hr>
+<h2>Conceitos</h2>
+<p><strong>Arquitetura orientada a eventos.</strong> Componentes reagem a fatos em vez de se chamarem, então produtores e consumidores evoluem de forma independente. <a href="https://docs.aws.amazon.com/eventbridge/latest/userguide/eb-what-is.html">Documentação AWS — Amazon EventBridge</a>.</p>
+<p><strong>AWS Lambda.</strong> Funções rodam em resposta a eventos sem gerenciar servidores; o trabalho de latência é desenho de caminho, não provisionamento. <a href="https://docs.aws.amazon.com/lambda/latest/dg/welcome.html">Documentação AWS — Lambda</a>.</p>
+<p><strong>Idempotência.</strong> Processar a mesma mensagem duas vezes deve equivaler a processar uma — a garantia que torna retry seguro. <a href="https://docs.aws.amazon.com/AWSSimpleQueueService/latest/SQSDeveloperGuide/welcome.html">Documentação AWS — Amazon SQS</a>.</p>
+<p><strong>Designing Event-Driven Systems.</strong> O livro de Ben Stopford sobre eventos, streams e os trade-offs do desenho assíncrono. <a href="https://www.confluent.io/designing-event-driven-systems/">Ben Stopford — Designing Event-Driven Systems</a>.</p>
+<hr>
+<h2>Lições aprendidas</h2>
+<p><strong>Boas práticas</strong></p>
+<ul><li>Nomear eventos como fatos no passado</li><li>Registrar ids processados atomicamente com o efeito</li><li>Enfileirar etapas externas lentas, síncrono curto</li><li>Rastrear um evento em todos os saltos</li></ul>
+<p><strong>Erros comuns ao aplicar</strong></p>
+<ul><li>Reconstruir a cadeia síncrona em funções</li><li>Evento onde o usuário precisa de resposta imediata</li><li>Retry sem consumidor idempotente</li><li>Medir tempo da função em vez de ponta a ponta</li></ul>
+<hr>
+<h2>Referências</h2>
+<ul><li><a href="https://www.youtube.com/watch?v=vVXS7L2ez2s">SVS308 — Building low-latency, event-driven applications, AWS re:Invent 2023 (canal oficial da AWS)</a></li><li><a href="https://docs.aws.amazon.com/lambda/latest/dg/welcome.html">Documentação AWS — Lambda</a></li><li><a href="https://docs.aws.amazon.com/eventbridge/latest/userguide/eb-what-is.html">Documentação AWS — EventBridge</a></li><li><a href="https://www.confluent.io/designing-event-driven-systems/">Designing Event-Driven Systems — Ben Stopford</a></li></ul>
+<p><em>Referências do tema — a experiência e as conclusões são minhas.</em></p>
+
+<footer>Thiago Alessandro · thiago.alessandro@gmail.com · <a href="https://calendar.app.google/2dbU6kWQRWoRL78C8" target="_blank" rel="noopener">Agendar papo</a></footer>
+</main></body></html>

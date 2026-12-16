@@ -1,0 +1,78 @@
+<!DOCTYPE html><html lang="en"><head><meta charset="utf-8"><meta http-equiv="Cache-Control" content="no-cache, no-store, must-revalidate"><meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Capacity planning before the peak, not during it — Thiago Alessandro</title>
+<meta name="description" content="Load tests, error budgets and graceful degradation — decided while there is still time.">
+<meta property="og:type" content="article"><meta property="article:published_time" content="2026-06-23"><meta property="og:title" content="Capacity planning before the peak, not during it"><meta property="og:image" content="https://talessandro.github.io/img/capacity-planning.svg">
+<style>body{margin:0;background:#fff;color:#222;font-family:Georgia,serif;line-height:1.75;font-size:19px}
+main{max-width:680px;margin:0 auto;padding:48px 22px 72px}
+.top{display:flex;justify-content:space-between;font-family:-apple-system,sans-serif;font-size:14px;color:#666;border-bottom:1px solid #e6e6e6;padding-bottom:14px;margin-bottom:36px}
+.top a{color:#222;text-decoration:none}
+h1{font-family:-apple-system,sans-serif;font-weight:650;font-size:40px;line-height:1.15;letter-spacing:-.02em}
+h2{font-family:-apple-system,sans-serif;font-weight:650;font-size:24px;margin:40px 0 12px}
+p{margin:0 0 20px;text-align:justify;text-justify:inter-word}li{text-align:justify}img{width:100%;border-radius:6px;margin:8px 0 28px}
+table{width:100%;border-collapse:collapse;font-family:-apple-system,sans-serif;font-size:15px;margin:20px 0}
+th,td{border-bottom:1px solid #e6e6e6;padding:10px;text-align:left}th{font-weight:650}
+blockquote{border-left:3px solid #222;margin:28px 0;padding:2px 0 2px 18px}
+hr{border:0;border-top:1px solid #e6e6e6;margin:36px 0}
+code{background:#f5f5f5;padding:2px 6px;border-radius:4px;font-size:16px}
+footer{border-top:1px solid #e6e6e6;margin-top:48px;padding-top:20px;font-family:-apple-system,sans-serif;font-size:14px;color:#666}</style></head><body><main>
+<div class="top"><a href="index.html">← Articles</a><span><strong>EN</strong> · <a href="../pt/artigos/capacity-planning.html">PT-BR</a></span></div>
+<h1>Capacity planning before the peak, not during it</h1>
+<p><em>Load tests, error budgets and graceful degradation — decided while there is still time.</em></p>
+<p><strong>Thiago Alessandro · <time datetime="2026-06-23">Jun 23, 2026</time> · 4 min read</strong></p>
+<p><img src="../img/capacity-planning.svg" alt="Cover"></p>
+<blockquote><strong>TL;DR — Pyramid Principle</strong><br><strong>Conclusion:</strong> capacity is a decision you make before the peak, with load tests and a degradation plan, not a discovery you make during it.<br><strong>Why:</strong> 1) peaks are usually on the calendar long before they are in the graphs; 2) the bottleneck is rarely where intuition points; 3) in practice, availability held at 99%+ with capacity for 4x peak load.</blockquote>
+<hr>
+<p>The peak was not a surprise. It was on the calendar, in the marketing plan and in last year's graphs.</p><p>What was missing was not warning. Without that number, capacity planning was hope with autoscaling.</p><p>We treated capacity as an engineering deliverable with a date: forecast the peak, load-test to multiples of it, fix what broke, and decide in advance what would degrade gracefully instead of falling over.</p>
+<hr>
+<h2>The common mistake</h2>
+<p>The common mistake is scaling the thing you can see. You pay more and fall over at the same place.</p><p>The second mistake is testing at the expected peak.</p>
+<p><img src="../diagramas-visuais/capacity-planning-01.svg" alt="Hope is not capacity"></p>
+<p>Autoscaling without a known limit just moves the failure to the next component.</p>
+<hr>
+<h2>How it works in practice</h2>
+<p>We started from the business calendar: campaign dates, billing cycles, seasonal peaks, and last year's shape multiplied by growth. That gave a forecast with a range, not a point. Then load tests ran at multiples of the forecast — up to 4x — in an environment that respected production limits, especially database and partner quotas.</p><p>Every test produced a bottleneck list ranked by the load at which it broke.</p>
+<p><img src="../diagramas-visuais/capacity-planning-02.svg" alt="Forecast, test, degrade"></p>
+<table><thead><tr><th>Piece</th><th>Owner</th><th>Rule</th></tr></thead><tbody><tr><td>Forecast</td><td>Product + engineering</td><td>Range from calendar, not a guess</td></tr><tr><td>Load test</td><td>Engineering</td><td>Test to multiples, up to 4x</td></tr><tr><td>Bottlenecks</td><td>Engineering</td><td>Fix in order of breaking load</td></tr><tr><td>Degradation</td><td>Product + engineering</td><td>Decided before the peak</td></tr><tr><td>Error budget</td><td>Team</td><td>Risk agreed while calm</td></tr></tbody></table>
+<ul><li><strong>Test past the forecast:</strong> passing at 1x proves nothing; know where it breaks.</li><li><strong>Graph the queues:</strong> the limit you do not measure is the one that pages you.</li><li><strong>Degrade by design:</strong> choose what gets slower before the peak chooses for you.</li></ul>
+<hr>
+<h2>Practical situations</h2>
+<p><strong>Situation 1 — the pool, not the CPU.</strong> Load testing showed instances idle while requests queued on a connection pool sized for last year. A configuration change, found in a test, replaced a production incident that autoscaling would never have fixed.</p><p><strong>Situation 2 — the partner limit.</strong> Our capacity was fine; a partner quota was not. Testing to 4x exposed it weeks early, while there was still time to negotiate the limit and add a queue with backpressure for the excess.</p><p><strong>Situation 3 — degradation that customers forgave.</strong> During the peak, recommendations and other non-critical features shed load automatically. Checkout stayed fast, availability held at 99%+, and nobody filed a ticket about a missing suggestion box.</p>
+<hr>
+<h2>What it delivered</h2>
+<p><img src="../diagramas-visuais/capacity-planning-03.svg" alt="Results"></p>
+<p><strong>99%+</strong> availability · capacity for <strong>4x</strong> peak load</p>
+<p>Availability at 99%+ through the peak was the visible result. The invisible one was calm: the team watched dashboards instead of improvising, because the decisions had been made weeks earlier.</p><p>Capacity for 4x was not waste.</p>
+<hr>
+<h2>Trade-offs, honestly</h2>
+<table><thead><tr><th>Plan capacity early</th><th>React during the peak</th></tr></thead><tbody><tr><td>bottlenecks found in tests</td><td>bottlenecks found by customers</td></tr><tr><td>degradation chosen calmly</td><td>degradation chosen by failure</td></tr><tr><td>headroom proven to 4x</td><td>headroom assumed</td></tr><tr><td>risk: over-provisioning cost</td><td>risk: outage at maximum revenue</td></tr></tbody></table>
+<p>My split: plan to a multiple of forecast for revenue-critical paths, and let internal tools be merely adequate.</p>
+<hr>
+<h2>Before you start</h2>
+<ul><li>☐ Is the peak forecast a range tied to the business calendar?</li><li>☐ Have you load-tested to a multiple of the forecast, not just to it?</li><li>☐ Do you know which component breaks first, and at what load?</li><li>☐ Is graceful degradation designed and tested, feature by feature?</li><li>☐ Is there an error budget agreed before the peak?</li></ul>
+<hr>
+<h2>The rule I keep</h2>
+<blockquote>The peak is on the calendar.<br>Capacity should be too.</blockquote>
+<hr>
+<h2>Runbook: apply this in your team</h2>
+<p><strong>Prerequisites</strong></p>
+<ul><li>Business calendar with campaign and billing peaks</li><li>Load test environment respecting production quotas</li><li>Dashboards for queues, pools and partner limits</li></ul>
+<p><strong>Steps</strong></p>
+<ol><li><strong>Forecast as a range:</strong> last year's shape, growth, calendar events.</li><li><strong>Load-test to multiples:</strong> up to 4x, watching pools and queues, not just CPU.</li><li><strong>Rank bottlenecks:</strong> fix in order of the load at which each breaks.</li><li><strong>Design degradation:</strong> shed non-critical features first; test the shedding.</li><li><strong>Agree the error budget:</strong> decide acceptable risk while everyone is calm.</li></ol>
+<p><strong>Verify it works</strong></p>
+<ul><li>System holds at 4x forecast with degradation behaving as designed</li><li>First breaking component is known, named and owned</li><li>Peak dashboards show queues and pools, not only CPU and memory</li></ul>
+<p><strong>If it goes wrong — rollback</strong></p>
+<ul><li>Shed non-critical features manually if automation misbehaves.</li><li>Scale the known bottleneck first; do not scale blindly.</li><li>Freeze releases during the peak window; protect the error budget.</li></ul>
+<hr>
+<h2>Concepts</h2>
+<p><strong>The USE method.</strong> For every resource, check utilization, saturation and errors. Brendan Gregg's method exists because averages hide queues: a resource can look half busy while work waits behind it, which is exactly how capacity surprises happen.</p><p><strong>Error budgets.</strong> Google's SRE books define an error budget as the allowed unreliability derived from your availability target. It turns “how much risk?” into arithmetic agreed in advance, instead of an argument during an incident.</p><p><strong>Backpressure and graceful degradation.</strong> When load exceeds capacity, something must give: queue, shed or slow down. Martin Kleppmann, in <em>Designing Data-Intensive Applications</em>, treats overload handling as a design decision — the only choice is whether you make it or the failure makes it for you.</p><p><strong>Little's Law, in practice.</strong> Concurrency equals throughput times latency. If latency doubles under load, you need twice the concurrency for the same throughput — which is why pools and queues, not CPU, so often set the real limit.</p>
+<h2>Lessons learned</h2>
+<p><strong>Good practices that held up:</strong></p>
+<ul><li>Load tests to multiples of forecast, in quota-respecting environments.</li><li>Bottlenecks ranked by breaking load and fixed in that order.</li><li>Degradation designed with product, tested before the peak.</li></ul>
+<p><strong>Common mistakes when applying this pattern:</strong></p>
+<ul><li>Scaling what is visible while the pool or quota is the real limit.</li><li>Testing exactly at forecast and calling it proof.</li><li>Letting failure choose what degrades, in front of customers.</li></ul>
+<hr>
+<h2>References</h2>
+<ul><li><a href="https://www.brendangregg.com/">Brendan Gregg — systems performance and USE method</a></li><li><a href="https://sre.google/books/">Google SRE — Site Reliability Engineering books</a></li><li><a href="https://dataintensive.net/">Martin Kleppmann — Designing Data-Intensive Applications</a></li><li><a href="https://dora.dev/">DORA — research and metrics</a></li></ul>
+<p><em>Topic references — the experience and conclusions are mine.</em></p>
+<footer>Thiago Alessandro · thiago.alessandro@gmail.com · <a href="https://calendar.app.google/2dbU6kWQRWoRL78C8" target="_blank" rel="noopener">Schedule a chat</a></footer>
+</main></body></html>

@@ -1,0 +1,79 @@
+<!DOCTYPE html><html lang="en"><head><meta charset="utf-8"><meta http-equiv="Cache-Control" content="no-cache, no-store, must-revalidate"><meta name="viewport" content="width=device-width, initial-scale=1">
+<title>re:Invent 2025 notes: Trainium3 and owning your AI cost curve — Thiago Alessandro</title>
+<meta name="description" content="Custom silicon only matters when the team owns cost per useful result, not cost per token in isolation.">
+<meta property="og:type" content="article"><meta property="article:published_time" content="2026-05-01"><meta property="og:title" content="re:Invent 2025 notes: Trainium3 and owning your AI cost curve"><meta property="og:description" content="Custom silicon only matters when the team owns cost per useful result, not cost per token in isolation."><meta property="og:image" content="https://talessandro.github.io/img/reinvent25-trainium3.svg">
+<style>body{margin:0;background:#fff;color:#222;font-family:Georgia,serif;line-height:1.75;font-size:19px}
+main{max-width:680px;margin:0 auto;padding:48px 22px 72px}
+.top{display:flex;justify-content:space-between;font-family:-apple-system,sans-serif;font-size:14px;color:#666;border-bottom:1px solid #e6e6e6;padding-bottom:14px;margin-bottom:36px}
+.top a{color:#222;text-decoration:none}
+h1{font-family:-apple-system,sans-serif;font-weight:650;font-size:40px;line-height:1.15;letter-spacing:-.02em}
+h2{font-family:-apple-system,sans-serif;font-weight:650;font-size:24px;margin:40px 0 12px}
+p{margin:0 0 20px;text-align:justify;text-justify:inter-word}li{text-align:justify}img{width:100%;border-radius:6px;margin:8px 0 28px}
+table{width:100%;border-collapse:collapse;font-family:-apple-system,sans-serif;font-size:15px;margin:20px 0}
+th,td{border-bottom:1px solid #e6e6e6;padding:10px;text-align:left}th{font-weight:650}
+blockquote{border-left:3px solid #222;margin:28px 0;padding:2px 0 2px 18px}
+hr{border:0;border-top:1px solid #e6e6e6;margin:36px 0}
+code{background:#f5f5f5;padding:2px 6px;border-radius:4px;font-size:16px}
+footer{border-top:1px solid #e6e6e6;margin-top:48px;padding-top:20px;font-family:-apple-system,sans-serif;font-size:14px;color:#666}</style></head><body><main>
+<div class="top"><a href="index.html">← Articles</a><span><strong>EN</strong> · <a href="../pt/artigos/reinvent25-trainium3.html">PT-BR</a></span></div>
+<p><strong>AWS re:Invent</strong></p>
+<h1>re:Invent 2025 notes: Trainium3 and owning your AI cost curve</h1>
+<p><em>Custom silicon only matters when the team owns cost per useful result, not cost per token in isolation.</em></p>
+<p><strong>Thiago Alessandro · <time datetime="2026-05-01">May 1, 2026</time> · 4 min read</strong></p>
+<p><img src="../img/reinvent25-trainium3.svg" alt="Cover"></p>
+<blockquote><strong>TL;DR — Pyramid Principle</strong><br><strong>Conclusion:</strong> Trainium3 is interesting less as a chip and more as a lever: it lets a team treat AI infrastructure as a cost curve it can bend, instead of a price list it merely accepts.<br><strong>Why:</strong> 1) the session frames Trn3 UltraServers as a silicon-to-server stack for training and inference; 2) the software layer, Neuron, decides whether that hardware is usable by normal teams; 3) in practice, comparing models on cost, latency and accuracy delivered AI cost ~-35%.</blockquote>
+<hr>
+<h2>Watch the session</h2>
+<p><strong>AWS re:Invent 2025 - AWS Trn3 UltraServers: Power next-generation enterprise AI performance (AIM3335)</strong><br>AWS re:Invent 2025 · Breakout session AIM3335<br><a href="https://www.youtube.com/watch?v=c_1FhdXNUSE" target="_blank" rel="noopener">https://www.youtube.com/watch?v=c_1FhdXNUSE</a></p>
+<p>What the video shows:</p>
+<ul><li>Trn3 UltraServers: Trainium3 chips joined by the NeuronSwitch fabric into one scale-up system for large models.</li><li>A look at how a frontier model builder optimizes training on Trainium, beyond raw specifications.</li><li>The full stack story: chip, server, network and the Neuron software that exposes it to frameworks.</li></ul>
+<hr>
+<h2>The common mistake</h2>
+<p>Teams compare AI options by the price of a token or an instance hour, then act surprised when the bill grows with usage.</p><p>The opposite mistake is chasing custom silicon as a trophy.</p>
+<p><img src="../diagramas-visuais/reinvent25-trainium3-01.svg" alt="Price list vs cost curve"></p>
+<hr>
+<h2>How to apply it</h2>
+<p>Start from the workload, not the chip.</p><p>Measure three numbers together, never alone: cost per accepted result, latency at the percentile your users feel, and accuracy against the eval.</p>
+<table><thead><tr><th>Stage</th><th>Question</th><th>Rule</th></tr></thead><tbody><tr><td>Workload</td><td>Where does volume live?</td><td>One flow, real cases</td></tr><tr><td>Eval</td><td>What counts as correct?</td><td>Written before vendors</td></tr><tr><td>Compare</td><td>Which stack wins?</td><td>Cost, latency, accuracy</td></tr><tr><td>Pilot</td><td>Does it hold in production?</td><td>Shadow traffic first</td></tr><tr><td>Decide</td><td>Own or rent?</td><td>Exit plan documented</td></tr></tbody></table>
+<p><img src="../diagramas-visuais/reinvent25-trainium3-02.svg" alt="From workload to decision"></p>
+<hr>
+<h2>Practical situations</h2>
+<p><strong>Situation 1 — the invoice flow.</strong> Extraction volume grows every month and the per-call price quietly becomes a budget line.</p><p><strong>Situation 2 — the benchmark trap.</strong> A vendor chart shows a spectacular speedup on a model you do not run, with a batch size you never use.</p><p><strong>Situation 3 — latency is a cost too.</strong> The cheapest stack answers slowly, users retry, and support tickets rise.</p><hr>
+<h2>What it delivered</h2>
+<p><img src="../diagramas-visuais/reinvent25-trainium3-03.svg" alt="What it delivered"></p>
+<p><strong>~-35% AI cost</strong></p>
+<p>Running model choice as an eval — comparing options on cost, latency and accuracy for the same real cases — delivered AI cost ~-35% without giving up the quality bar.</p>
+<hr>
+<h2>Trade-offs, honestly</h2>
+<table><thead><tr><th>Rent the default</th><th>Own more of the stack</th></tr></thead><tbody><tr><td>fastest start, zero hardware thinking</td><td>more control over the cost curve</td></tr><tr><td>price changes arrive as surprises</td><td>capacity and pricing need planning</td></tr><tr><td>portable across providers</td><td>software layer becomes a dependency</td></tr><tr><td>best while volume is small</td><td>best when volume is proven</td></tr></tbody></table>
+<p>My split: rent while volume is a hypothesis; evaluate owning the curve — custom silicon included — when volume is a fact and the eval can prove the gain.</p>
+<hr>
+<h2>Before you start</h2>
+<ul><li>☐ Is there a written eval with real cases and a quality bar?</li><li>☐ Do you measure cost per accepted result, not per token?</li><li>☐ Are latency and accuracy reported beside every cost number?</li><li>☐ Has the alternative stack run shadow traffic before deciding?</li><li>☐ Is the exit plan documented if the curve stops bending?</li></ul>
+<hr>
+<h2>The rule I keep</h2>
+<blockquote>Do not buy tokens. Buy accepted results.<br>Own the curve only where the eval proves it.</blockquote>
+<hr>
+<h2>Runbook: apply this in your team</h2>
+<p><strong>Prerequisites</strong></p>
+<ul><li>One high-volume AI flow with representative cases</li><li>An eval set with expected outputs and a quality bar</li><li>Cost, latency and accuracy instrumentation per call</li></ul>
+<p><strong>Steps</strong></p>
+<ol><li><strong>Pick the flow:</strong> the workload where volume already hurts the budget.</li><li><strong>Write the eval:</strong> real cases, expected output, quality and latency bars.</li><li><strong>Compare stacks:</strong> current option against alternatives, Trainium-based included, on the same eval.</li><li><strong>Shadow first:</strong> run the challenger on mirrored traffic, compare accepted results.</li><li><strong>Decide and document:</strong> own or rent, with the exit plan written down.</li></ol>
+<p><strong>Verify it works</strong></p>
+<ul><li>Cost per accepted result drops while accuracy holds the bar</li><li>Latency stays inside the budget users actually feel</li><li>The team can rerun the eval whenever prices or models change</li></ul>
+<p><strong>If it goes wrong — rollback</strong></p>
+<ul><li>Route traffic back to the previous stack; keep the eval results.</li><li>Keep prompts and data portable; no stack-specific formats in the core flow.</li><li>Revisit only when volume, price or quality moves materially.</li></ul>
+<hr>
+<h2>Concepts</h2>
+<p><strong>AWS Trainium3 / Trn3 UltraServers.</strong> AWS custom AI silicon and the scale-up server built around it, presented in session AIM3335.</p><p><strong>AWS Neuron SDK.</strong> The compiler, runtime and tools that make Trainium programmable from familiar frameworks.</p><p><strong>Amazon SageMaker HyperPod.</strong> Managed infrastructure for large-scale training, including Trainium clusters.</p><p><strong>Unit economics.</strong> Cost per accepted result: the denominator that turns a price list into a decision.</p><hr>
+<h2>Lessons learned</h2>
+<p><strong>Good practices</strong></p>
+<ul><li>Write the eval before talking to any vendor or stack.</li><li>Report cost, latency and accuracy as one inseparable trio.</li><li>Pilot on shadow traffic before moving real users.</li></ul>
+<p><strong>Common errors</strong></p>
+<ul><li>Comparing price per token while ignoring retries and repair.</li><li>Adopting custom silicon without an exit plan.</li><li>Letting a benchmark on someone else&#x27;s workload decide.</li></ul>
+<hr>
+<h2>References</h2>
+<ul><li><a href="https://www.youtube.com/watch?v=c_1FhdXNUSE">Video: AWS re:Invent 2025 - AWS Trn3 UltraServers: Power next-generation enterprise AI performance (AIM3335)</a></li><li><a href="https://aws.amazon.com/ai/machine-learning/trainium">AWS — Trainium</a></li><li><a href="https://awsdocs-neuron.readthedocs-hosted.com/en/latest/about-neuron/index.html">AWS Neuron SDK documentation</a></li><li><a href="https://docs.aws.amazon.com/sagemaker/latest/dg/sagemaker-hyperpod-trainium-kubernetes-cluster-pretrain-tutorial.html">AWS documentation — SageMaker HyperPod on Trainium</a></li></ul>
+<p><em>Topic references — the experience and conclusions are mine.</em></p>
+<footer>Thiago Alessandro · thiago.alessandro@gmail.com · <a href="https://calendar.app.google/2dbU6kWQRWoRL78C8" target="_blank" rel="noopener">Schedule a chat</a></footer>
+</main></body></html>

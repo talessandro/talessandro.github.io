@@ -1,0 +1,92 @@
+<!DOCTYPE html><html lang="pt-BR"><head><meta charset="utf-8"><meta http-equiv="Cache-Control" content="no-cache, no-store, must-revalidate"><meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Notas do re:Invent: Backstage e o portal do desenvolvedor (OPN404) — Thiago Alessandro</title>
+<meta name="description" content="Notas sobre a OPN404 do AWS re:Invent 2023, com a engenharia do Spotify: catálogo, templates e carga cognitiva no Backstage, com aderência a padrões de ~90%.">
+<meta property="og:type" content="article"><meta property="article:published_time" content="2026-07-24"><meta property="og:title" content="Notas do re:Invent: Backstage e o portal do desenvolvedor (OPN404)"><meta property="og:description" content="Notas sobre a OPN404 do AWS re:Invent 2023, com a engenharia do Spotify: catálogo, templates e carga cognitiva no Backstage, com aderência a padrões de ~90%."><meta property="og:image" content="https://talessandro.github.io/img/reinvent-backstage-spotify.svg">
+<style>body{margin:0;background:#fff;color:#222;font-family:Georgia,serif;line-height:1.75;font-size:19px}
+main{max-width:680px;margin:0 auto;padding:48px 22px 72px}
+.top{display:flex;justify-content:space-between;font-family:-apple-system,sans-serif;font-size:14px;color:#666;border-bottom:1px solid #e6e6e6;padding-bottom:14px;margin-bottom:36px}
+.top a{color:#222;text-decoration:none}
+h1{font-family:-apple-system,sans-serif;font-weight:650;font-size:40px;line-height:1.15;letter-spacing:-.02em}
+h2{font-family:-apple-system,sans-serif;font-weight:650;font-size:24px;margin:40px 0 12px}
+p{margin:0 0 20px;text-align:justify;text-justify:inter-word}li{text-align:justify}img{width:100%;border-radius:6px;margin:8px 0 28px}
+table{width:100%;border-collapse:collapse;font-family:-apple-system,sans-serif;font-size:15px;margin:20px 0}
+th,td{border-bottom:1px solid #e6e6e6;padding:10px;text-align:left}th{font-weight:650}
+blockquote{border-left:3px solid #222;margin:28px 0;padding:2px 0 2px 18px}
+hr{border:0;border-top:1px solid #e6e6e6;margin:36px 0}
+code{background:#f5f5f5;padding:2px 6px;border-radius:4px;font-size:16px}
+footer{border-top:1px solid #e6e6e6;margin-top:48px;padding-top:20px;font-family:-apple-system,sans-serif;font-size:14px;color:#666}</style></head><body><main>
+<div class="top"><a href="index.html">← Artigos</a><span><a href="../../artigos/reinvent-backstage-spotify.html">EN</a> · <strong>PT-BR</strong></span></div>
+<h1>Notas do re:Invent: Backstage e o portal do desenvolvedor (OPN404)</h1>
+<p><em>Portal não é wiki com plugins. É onde o caminho dourado vira o caminho mais fácil.</em></p>
+<p><strong>Thiago Alessandro · <time datetime="2026-07-24">24 jul 2026</time> · 4 min de leitura</strong></p>
+<p><img src="../../img/reinvent-backstage-spotify.svg" alt="Capa"></p>
+
+<blockquote><strong>TL;DR — Pyramid Principle</strong><br><strong>Conclusão:</strong> trate o portal do desenvolvedor como produto: catálogo confiável, templates que codificam padrões e ownership visível de relance.<br><strong>Por quê:</strong> 1) carga cognitiva é o limite real de escala de uma plataforma; 2) template vence documento porque executa o padrão; 3) na prática, a aderência a padrões chegou a ~90%.</blockquote>
+<hr>
+<p>Cada time tinha seu jeito de criar um serviço, nomear, fazer deploy e observar. Nenhum jeito estava errado. Juntos, faziam todo engenheiro novo aprender a empresa por arqueologia.</p>
+<hr>
+<h2>Assista à sessão</h2>
+<p><strong>Transforming deployment: Deep dive into Backstage on AWS</strong> — AWS re:Invent 2023 · OPN404.<br><a href="https://www.youtube.com/watch?v=fH6-iDtPrz8" target="_blank" rel="noopener">Assista no YouTube (canal oficial da AWS)</a></p>
+<p>O que o vídeo mostra, em resumo:</p>
+<ul><li>Um mergulho no Backstage na AWS, com a engenharia do Spotify — o time por trás do portal do desenvolvedor open source.</li><li>Como o catálogo de software torna ownership, dependências e saúde descobríveis num só lugar.</li><li>Como templates e plugins transformam padrões de deploy em estrada pavimentada, em vez de documento que ninguém lê.</li></ul>
+<hr>
+<h2>O erro comum</h2>
+<p>O erro comum é instalar um portal e chamar de plataforma. Catálogo vazio, com donos desatualizados, ensina o engenheiro a desconfiar — e desconfiança é permanente.</p>
+<p>O outro erro é padronizar por decreto: templates obrigatórios desenhados sem os times que vão viver neles. A conformidade sobe no papel; os caminhos paralelos se multiplicam na prática.</p>
+<p><img src="../../diagramas-visuais/reinvent-backstage-spotify-01-pt.svg" alt="Catálogo, template, caminho dourado, resultado"></p>
+<p>Portal ganha confiança como produto: precisa ser o jeito mais rápido de fazer a coisa certa.</p>
+<hr>
+<h2>Como funciona na prática</h2>
+<p>Começamos pelo catálogo — todo serviço, dono e dependência num só lugar — e codificamos o caminho dourado em templates: repositório, pipeline, observabilidade e alertas nascendo juntos.</p>
+<table><thead><tr><th>Peça</th><th>Regra</th><th>Por quê</th></tr></thead><tbody><tr><td>Catálogo</td><td>dono e saúde sempre visíveis</td><td>sem arqueologia para achar quem chamar</td></tr><tr><td>Template</td><td>padrão executado, não descrito</td><td>serviço novo nasce conforme</td></tr><tr><td>Plugin</td><td>só o que o time realmente abre</td><td>portal rápido e confiável</td></tr><tr><td>Caminho dourado</td><td>caminho mais fácil, com saída permitida</td><td>adoção sem decreto</td></tr></tbody></table>
+<p>A saída de emergência importa. Time com motivo real podia desviar, visivelmente. Desvio visível é informação; desvio escondido é dívida.</p>
+<p><img src="../../diagramas-visuais/reinvent-backstage-spotify-02-pt.svg" alt="Peças do portal e como se conectam"></p>
+<hr>
+<h2>Situações práticas</h2>
+<p><strong>Situação 1 — o serviço que nasceu conforme.</strong> Um serviço novo criado pelo template chegou com pipeline, dashboards e alertas já ligados. O review parou de checar boilerplate e passou a checar o produto.</p>
+<p><strong>Situação 2 — o dono que ninguém achava.</strong> Um incidente apontou para um serviço cujo dono tinha saído do time. O catálogo tornou a lacuna visível antes do próximo incidente, e ownership virou campo revisado, não memória tribal.</p>
+<p><strong>Situação 3 — o template com o qual o time discutiu.</strong> Um padrão que atrapalhava um caso real foi mudado no template, uma vez, para todos. A discussão melhorou a plataforma em vez de gerar outra exceção.</p>
+<hr>
+<h2>O que entregou</h2>
+<p><img src="../../diagramas-visuais/reinvent-backstage-spotify-03-pt.svg" alt="Resultado de aderência a padrões em percentual"></p>
+<p><strong>~90% de aderência a padrões</strong></p>
+<p>A aderência subiu porque o padrão virou o default, não porque alguém fiscalizou mais. O desvio restante era majoritariamente deliberado — e visível no catálogo.</p>
+<hr>
+<h2>Trade-offs, honestamente</h2>
+<table><thead><tr><th>Padrão por documento</th><th>Padrão por template</th></tr></thead><tbody><tr><td>lido uma vez, aplicado de memória</td><td>executado na criação</td></tr><tr><td>desvio descoberto em incidente</td><td>desvio visível no catálogo</td></tr><tr><td>exceções escondidas em repositórios</td><td>desvio explícito e revisável</td></tr></tbody></table>
+<p>Portal é produto, com usuários, roadmap e suporte. Orce isso, ou não comece: portal abandonado é pior do que nenhum.</p>
+<hr>
+<h2>Antes de copiar isso</h2>
+<ul><li>☐ Todo serviço está no catálogo, com dono atual?</li><li>☐ O template cria pipeline e observabilidade juntos?</li><li>☐ O caminho dourado é o mais fácil?</li><li>☐ O time pode desviar visivelmente, com motivo?</li><li>☐ Você mede aderência em %?</li></ul>
+<hr>
+<h2>A regra que eu mantenho</h2>
+<blockquote>Faça o caminho certo<br>ser o caminho mais fácil.</blockquote>
+<hr>
+<h2>Runbook: comece um portal que o time confia</h2>
+<p><strong>Pré-requisitos</strong></p>
+<ul><li>Inventário de serviços e donos, mesmo imperfeito</li><li>Um caminho dourado que vale codificar em template</li><li>Um dono nomeado para o portal como produto</li></ul>
+<p><strong>Passos</strong></p>
+<ol><li><strong>Publique o catálogo:</strong> serviços, donos, dependências, saúde.</li><li><strong>Codifique um template:</strong> repo, pipeline, observabilidade, alertas.</li><li><strong>Pilote com um time:</strong> corrija o atrito antes de obrigar qualquer coisa.</li><li><strong>Permita desvio visível:</strong> motivo registrado no catálogo.</li><li><strong>Meça a aderência:</strong> conformes vs total, em %, mensal.</li></ol>
+<p><strong>Verifique se funciona</strong></p>
+<ul><li>Engenheiro novo acha qualquer dono em minutos</li><li>Serviço de template entrega sem review de boilerplate</li><li>Entrada desatualizada no catálogo é sinalizada, não ignorada</li></ul>
+<p><strong>Se der errado — rollback</strong></p>
+<ul><li>Congele templates novos; catálogo só leitura</li><li>Deixe o time voltar ao caminho anterior</li><li>Corrija a confiança antes de adicionar plugins</li></ul>
+<hr>
+<h2>Conceitos</h2>
+<p><strong>Backstage.</strong> Framework open source do Spotify para portais do desenvolvedor: catálogo de software, templates e TechDocs numa só superfície. <a href="https://backstage.io/docs/overview/what-is-backstage">Documentação Backstage — What is Backstage?</a></p>
+<p><strong>Catálogo de software.</strong> Registro de serviços, donos e dependências — o mapa que tira a arqueologia do trabalho diário. <a href="https://backstage.io/docs/features/software-catalog/">Documentação Backstage — Software Catalog</a>.</p>
+<p><strong>Carga cognitiva.</strong> Team Topologies defende que plataforma existe para reduzir a carga dos times de fluxo, não para adicionar um sistema novo para aprender. <a href="https://teamtopologies.com/">Matthew Skelton &amp; Manuel Pais — Team Topologies</a>.</p>
+<p><strong>Plataforma como produto.</strong> Plataforma interna precisa de usuários, feedback e roadmap, como qualquer produto. <a href="https://engineering.atspotify.com/">Spotify Engineering — blog de engenharia</a>.</p>
+<hr>
+<h2>Lições aprendidas</h2>
+<p><strong>Boas práticas</strong></p>
+<ul><li>Começar com catálogo confiável e donos atuais</li><li>Codificar padrões em templates que executam</li><li>Caminho dourado mais fácil, desvio visível</li><li>Operar o portal como produto, com suporte</li></ul>
+<p><strong>Erros comuns ao aplicar</strong></p>
+<ul><li>Instalar um portal e chamar de plataforma</li><li>Template obrigatório desenhado sem os times</li><li>Plugin que ninguém abre, catálogo em que ninguém confia</li><li>Fiscalizar aderência em vez de torná-la default</li></ul>
+<hr>
+<h2>Referências</h2>
+<ul><li><a href="https://www.youtube.com/watch?v=fH6-iDtPrz8">OPN404 — Transforming deployment: Deep dive into Backstage on AWS, AWS re:Invent 2023 (canal oficial da AWS)</a></li><li><a href="https://backstage.io/docs/overview/what-is-backstage">Documentação Backstage</a></li><li><a href="https://teamtopologies.com/">Team Topologies — Skelton &amp; Pais</a></li><li><a href="https://engineering.atspotify.com/">Blog de engenharia do Spotify</a></li></ul>
+<p><em>Referências do tema — a experiência e as conclusões são minhas.</em></p>
+
+<footer>Thiago Alessandro · thiago.alessandro@gmail.com · <a href="https://calendar.app.google/2dbU6kWQRWoRL78C8" target="_blank" rel="noopener">Agendar papo</a></footer>
+</main></body></html>

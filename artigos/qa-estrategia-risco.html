@@ -1,0 +1,78 @@
+<!DOCTYPE html><html lang="en"><head><meta charset="utf-8"><meta http-equiv="Cache-Control" content="no-cache, no-store, must-revalidate"><meta name="viewport" content="width=device-width, initial-scale=1">
+<title>QA is not a phase. It is a risk strategy. — Thiago Alessandro</title>
+<meta name="description" content="Cover where it hurts, not where it is easy.">
+<meta property="og:type" content="article"><meta property="article:published_time" content="2026-01-13"><meta property="og:title" content="QA is not a phase. It is a risk strategy."><meta property="og:image" content="https://talessandro.github.io/img/qa-estrategia-risco.svg">
+<style>body{margin:0;background:#fff;color:#222;font-family:Georgia,serif;line-height:1.75;font-size:19px}
+main{max-width:680px;margin:0 auto;padding:48px 22px 72px}
+.top{display:flex;justify-content:space-between;font-family:-apple-system,sans-serif;font-size:14px;color:#666;border-bottom:1px solid #e6e6e6;padding-bottom:14px;margin-bottom:36px}
+.top a{color:#222;text-decoration:none}
+h1{font-family:-apple-system,sans-serif;font-weight:650;font-size:40px;line-height:1.15;letter-spacing:-.02em}
+h2{font-family:-apple-system,sans-serif;font-weight:650;font-size:24px;margin:40px 0 12px}
+p{margin:0 0 20px;text-align:justify;text-justify:inter-word}li{text-align:justify}img{width:100%;border-radius:6px;margin:8px 0 28px}
+table{width:100%;border-collapse:collapse;font-family:-apple-system,sans-serif;font-size:15px;margin:20px 0}
+th,td{border-bottom:1px solid #e6e6e6;padding:10px;text-align:left}th{font-weight:650}
+blockquote{border-left:3px solid #222;margin:28px 0;padding:2px 0 2px 18px}
+hr{border:0;border-top:1px solid #e6e6e6;margin:36px 0}
+code{background:#f5f5f5;padding:2px 6px;border-radius:4px;font-size:16px}
+footer{border-top:1px solid #e6e6e6;margin-top:48px;padding-top:20px;font-family:-apple-system,sans-serif;font-size:14px;color:#666}</style></head><body><main>
+<div class="top"><a href="index.html">← Articles</a><span><strong>EN</strong> · <a href="../pt/artigos/qa-estrategia-risco.html">PT-BR</a></span></div>
+<h1>QA is not a phase. It is a risk strategy.</h1>
+<p><em>Cover where it hurts, not where it is easy.</em></p>
+<p><strong>Thiago Alessandro · <time datetime="2026-01-13">Jan 13, 2026</time> · 4 min read</strong></p>
+<p><img src="../img/qa-estrategia-risco.svg" alt="Cover"></p>
+<blockquote><strong>TL;DR — Pyramid Principle</strong><br><strong>Conclusion:</strong> QA is not a phase at the end; it is a risk strategy that decides, before code, where depth pays and where it does not.<br><strong>Why:</strong> 1) risk is uneven, so uniform coverage wastes effort; 2) a risk matrix turns opinion into a visible decision; 3) in practice, automation in ~90% of repositories with a minimum 80% coverage floor came with bugs ~-50%.</blockquote>
+<hr>
+<p>Release day. The dashboard is green.</p>
+<p>Coverage looks high. The team feels safe.<br>Then a payment edge case breaks in production.</p>
+<p>The tested code was easy to test.<br>The risky code was not tested at all.</p>
+<p>That gap is the whole lesson.</p>
+<hr>
+<h2>The common mistake</h2>
+<p>Teams chase a coverage number.</p>
+<blockquote>&quot;We hit the target, so we are covered.&quot;</blockquote>
+<p>A number says how much ran.<br>It does not say what could hurt the user.</p>
+<p>Easy getters inflate the metric.<br>Critical flows stay exposed, quietly.</p>
+<p><img src="../diagramas-visuais/qa-estrategia-risco-01.svg" alt="Cover where it hurts"></p>
+<hr>
+<h2>How it works in practice</h2>
+<p>Start with the risk, not the test type. For each flow, ask two questions: how bad is a failure, and how likely is it? The answer sets the depth. High risk gets layered tests. Low risk gets a light check, on purpose.</p>
+<p>The floor still matters. A minimum 80% coverage kept the base honest, while the matrix decided where to go far beyond the floor — and where to stop without guilt.</p>
+<table><thead><tr><th>Risk level</th><th>Example flow</th><th>Depth</th></tr></thead><tbody><tr><td>High</td><td>Money, access, data loss</td><td>Unit, contract, end to end, exploratory</td></tr><tr><td>Medium</td><td>Core journey, integrations</td><td>Unit, contract, key end to end</td></tr><tr><td>Low</td><td>Static content, rare admin</td><td>Unit or smoke, light review</td></tr></tbody></table>
+<p><img src="../diagramas-visuais/qa-estrategia-risco-02.svg" alt="Depth by risk, not by habit"></p>
+<hr>
+<h2>Practical situations</h2>
+<p><strong>Situation 1 — the green dashboard that lied.</strong> Coverage was high, yet a critical billing path had almost no protection. We mapped risk first and moved effort there. The number barely changed; the exposure dropped a lot.</p>
+<p><strong>Situation 2 — the flow nobody wanted to test.</strong> A legacy integration was hard to automate, so it kept being skipped. Risk said the opposite: hard and critical means test first, even if the first test is ugly.</p>
+<p><strong>Situation 3 — the low-risk page eating the week.</strong> A static page had exhaustive tests because they were easy to write. We cut them to a smoke check and gave the week back to checkout and access flows.</p>
+<hr>
+<h2>What it delivered</h2>
+<p><img src="../diagramas-visuais/qa-estrategia-risco-03.svg" alt="Results checklist"></p>
+<p><strong>~90%</strong> of repositories with automation · <strong>80%</strong> minimum coverage · <strong>~-50%</strong> bugs</p>
+<p>Automation spread because the strategy was clear: every repository had a floor, and critical flows had depth.</p>
+<p>Fewer bugs reached production.<br>Not because we tested everything.<br>Because we tested what mattered, first.</p>
+<hr>
+<h2>Trade-offs, honestly</h2>
+<table><thead><tr><th>Uniform coverage</th><th>Risk-based depth</th></tr></thead><tbody><tr><td>simple to explain</td><td>needs judgment per flow</td></tr><tr><td>metric looks clean</td><td>metric looks uneven</td></tr><tr><td>risk: critical gaps hide</td><td>risk: low areas feel neglected</td></tr></tbody></table>
+<p>My split: keep a clear floor for everyone, then spend the extra effort only where failure hurts. Uniform depth feels fair; it is usually just expensive and still exposed.</p>
+<hr>
+<h2>Before the next release</h2>
+<ul><li>☐ Is the riskiest flow named, in writing?</li><li>☐ Does depth follow criticality and probability?</li><li>☐ Is there a coverage floor, with exceptions explained?</li><li>☐ Are hard, critical areas tested first, not last?</li><li>☐ Do you know the residual risk you are accepting?</li></ul>
+<hr>
+<h2>The rule I keep</h2>
+<blockquote>Coverage is a floor.<br>Risk decides the depth.</blockquote>
+<hr>
+<h2>Runbook: apply this in your team</h2>
+<p><strong>Prerequisites</strong></p>
+<ul><li>A list of critical user flows, agreed with product</li><li>Coverage measured per repository, visible to the team</li><li>Automation running in the pipeline, not only locally</li></ul>
+<p><strong>Steps</strong></p>
+<ol><li><strong>Map risk:</strong> score each flow by criticality and probability of failure.</li><li><strong>Set the floor:</strong> define a minimum coverage, for example 80%, for every repository.</li><li><strong>Assign depth:</strong> high risk gets layered tests; low risk gets a light check.</li><li><strong>Test the hard part first:</strong> critical integrations before easy screens.</li><li><strong>Review residual risk:</strong> before release, name what remains uncovered and why.</li></ol>
+<p><strong>Verify it works</strong></p>
+<ul><li>Critical flows have deeper tests than static pages</li><li>Bugs in production trend down, tracked in %</li><li>Coverage debates start from risk, not from the number alone</li></ul>
+<p><strong>If it goes wrong — rollback</strong></p>
+<ul><li>Raise depth on the flow that failed; do not raise everything.</li><li>Add a regression test for the escaped bug before the fix ships.</li><li>Revisit the matrix: the risk score was wrong, so correct it openly.</li></ul>
+<hr>
+<h2>References</h2>
+<ul><li><a href="https://martinfowler.com/articles/practical-test-pyramid.html">Martin Fowler — The Practical Test Pyramid</a></li><li><a href="https://newsletter.pragmaticengineer.com/">The Pragmatic Engineer — quality and testing in practice</a></li><li><a href="https://mauricioaniche.com/conteudo">Maurício Aniche — testing and software quality</a></li><li><a href="https://refactoring.fm/">Refactoring — quality, flow and team habits</a></li></ul>
+<p><em>Topic references — the experience and conclusions are mine.</em></p>
+<footer>Thiago Alessandro · thiago.alessandro@gmail.com · <a href="https://calendar.app.google/2dbU6kWQRWoRL78C8" target="_blank" rel="noopener">Schedule a chat</a></footer>
+</main></body></html>

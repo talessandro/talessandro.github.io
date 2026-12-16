@@ -1,0 +1,91 @@
+<!DOCTYPE html><html lang="pt-BR"><head><meta charset="utf-8"><meta http-equiv="Cache-Control" content="no-cache, no-store, must-revalidate"><meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Well-Architected não é checklist — Thiago Alessandro</title>
+<meta name="description" content="Revisão é conversa de trade-off com risco nomeado e priorizado, não nota para perseguir.">
+<meta property="og:type" content="article"><meta property="article:published_time" content="2026-01-06"><meta property="og:title" content="Well-Architected não é checklist"><meta property="og:image" content="https://talessandro.github.io/img/wa-nao-e-checklist.svg">
+<style>body{margin:0;background:#fff;color:#222;font-family:Georgia,serif;line-height:1.75;font-size:19px}
+main{max-width:680px;margin:0 auto;padding:48px 22px 72px}
+.top{display:flex;justify-content:space-between;font-family:-apple-system,sans-serif;font-size:14px;color:#666;border-bottom:1px solid #e6e6e6;padding-bottom:14px;margin-bottom:36px}
+.top a{color:#222;text-decoration:none}
+h1{font-family:-apple-system,sans-serif;font-weight:650;font-size:40px;line-height:1.15;letter-spacing:-.02em}
+h2{font-family:-apple-system,sans-serif;font-weight:650;font-size:24px;margin:40px 0 12px}
+p{margin:0 0 20px;text-align:justify;text-justify:inter-word}li{text-align:justify}img{width:100%;border-radius:6px;margin:8px 0 28px}
+table{width:100%;border-collapse:collapse;font-family:-apple-system,sans-serif;font-size:15px;margin:20px 0}
+th,td{border-bottom:1px solid #e6e6e6;padding:10px;text-align:left}th{font-weight:650}
+blockquote{border-left:3px solid #222;margin:28px 0;padding:2px 0 2px 18px}
+hr{border:0;border-top:1px solid #e6e6e6;margin:36px 0}
+code{background:#f5f5f5;padding:2px 6px;border-radius:4px;font-size:16px}
+footer{border-top:1px solid #e6e6e6;margin-top:48px;padding-top:20px;font-family:-apple-system,sans-serif;font-size:14px;color:#666}</style></head><body><main>
+<div class="top"><a href="index.html">← Artigos</a><span><a href="../../artigos/wa-nao-e-checklist.html">EN</a> · <strong>PT-BR</strong></span></div>
+<h1>Well-Architected não é checklist</h1>
+<p><em>Revisão é conversa de trade-off com risco nomeado e priorizado, não nota para perseguir.</em></p>
+<p><strong>Thiago Alessandro · <time datetime="2026-01-06">6 jan 2026</time> · 4 min de leitura</strong></p>
+<p><img src="../../img/wa-nao-e-checklist.svg" alt="Capa"></p>
+
+<blockquote><strong>TL;DR — Pyramid Principle</strong><br><strong>Conclusão:</strong> use o AWS Well-Architected Framework como conversa sobre trade-offs e risco priorizado, não como prova para passar.<br><strong>Por quê:</strong> 1) os pilares puxam um contra o outro por desenho, então toda resposta custa alguma coisa; 2) risco nomeado, com dono e ordenado, vale mais que item marcado; 3) na prática, serviços novos chegaram a ~90% de aderência quando a revisão começou no desenho.</blockquote>
+<hr>
+<p>Revisão de arquitetura, fim de tarde.</p>
+<p>A planilha está verde. Quase toda pergunta respondida com sim. E ainda assim ninguém na sala sabe dizer qual risco machucaria primeiro, nem quem é o dono dele.</p>
+<p>Essa lacuna é o ponto desta série.</p>
+<hr>
+<h2>O erro comum</h2>
+<p>Times tratam a revisão como auditoria. O objetivo vira a nota, então as respostas são polidas em vez de os riscos serem nomeados.</p>
+<p>Planilha verde pode esconder sistema frágil. Item vermelho com dono, prazo e motivo pode ser decisão saudável.</p>
+<blockquote>&quot;Respondemos tudo. Por que quebrou mesmo assim?&quot;</blockquote>
+<p><img src="../../diagramas-visuais/wa-nao-e-checklist-01-pt.svg" alt="Nota versus risco priorizado"></p>
+<p>O checklist pergunta se algo existe.</p>
+<p>A revisão pergunta quanto custa, o que protege e o que acontece quando falha.</p>
+<hr>
+<h2>Como funciona na prática</h2>
+<p>Conduzo a revisão como conversa curta e recorrente sobre um workload por vez. Cada pilar vira uma lente, não uma nota: excelência operacional, segurança, confiabilidade, eficiência de performance, otimização de custo e sustentabilidade.</p>
+<table><thead><tr><th>Momento</th><th>Pergunta</th><th>Saída</th></tr></thead><tbody><tr><td>Contexto</td><td>O que este workload protege?</td><td>Fluxos críticos, escritos</td></tr><tr><td>Trade-off</td><td>O que ganhamos, o que pagamos?</td><td>Decisão com preço</td></tr><tr><td>Risco</td><td>O que quebra primeiro, e com que gravidade?</td><td>Riscos em ordem de prioridade</td></tr><tr><td>Dono</td><td>Quem age, até quando?</td><td>Nome e data</td></tr><tr><td>Revisita</td><td>O que mudou desde a última vez?</td><td>Revisão que evolui</td></tr></tbody></table>
+<p><img src="../../diagramas-visuais/wa-nao-e-checklist-02-pt.svg" alt="Revisão como conversa recorrente"></p>
+<p>Três regras fizeram a diferença:</p>
+<ul><li><strong>Comece no desenho:</strong> revisar sistema pronto só documenta arrependimento.</li><li><strong>Priorize risco, não item:</strong> ordene pelo impacto no usuário, não pela facilidade de responder.</li><li><strong>Escreva o trade-off:</strong> decisão sem custo escrito será rediscutida depois.</li></ul>
+<hr>
+<h2>Situações práticas</h2>
+<p><strong>Situação 1 — o serviço novo.</strong> Antes do primeiro deploy, a revisão trouxe cedo as perguntas desconfortáveis: quem opera, quais dados guarda, como se recupera. Corrigir desenho é barato; corrigir produção, não.</p>
+<p><strong>Situação 2 — o legado que todos temem.</strong> Em vez de pintar tudo de vermelho, escolhemos os riscos que poderiam parar o negócio e os sequenciamos. A lista encurtou e, pela primeira vez, virou ação.</p>
+<p><strong>Situação 3 — o não deliberado.</strong> Uma recomendação era certa em geral e errada para o estágio daquele workload. Registramos o não, o motivo e o gatilho para revisitar. Isso também é arquitetura.</p>
+<hr>
+<h2>O que entregou</h2>
+<p><img src="../../diagramas-visuais/wa-nao-e-checklist-03-pt.svg" alt="Resultados em %"></p>
+<p><strong>~90%</strong> de aderência em serviços novos</p>
+<p>Aderência aqui significa as práticas que importavam para cada workload, adotadas com evidência — não toda pergunta respondida com sim.</p>
+<p>A revisão deixou de ser cerimônia. Virou o lugar onde o risco ganha nome, dono e ordem.</p>
+<hr>
+<h2>Trade-offs, honestamente</h2>
+<table><thead><tr><th>Mais cobertura</th><th>Mais profundidade</th></tr></thead><tbody><tr><td>todos os pilares, raso</td><td>poucos riscos, entendidos</td></tr><tr><td>a nota parece completa</td><td>a nota pode parecer pior</td></tr><tr><td>o risco fica escondido</td><td>o risco é priorizado</td></tr></tbody></table>
+<p>Minha divisão: cobrir todos os pilares de forma breve para achar pontos cegos e aprofundar só onde o risco é real para aquele workload.</p>
+<hr>
+<h2>Antes de chamar de revisado</h2>
+<ul><li>☐ O time nomeia o maior risco sem abrir a planilha?</li><li>☐ Todo risco aceito tem dono e gatilho de revisita?</li><li>☐ O trade-off foi escrito com o seu custo?</li><li>☐ A revisão começou antes de o sistema ficar pronto?</li><li>☐ A data da próxima revisão já está marcada?</li></ul>
+<hr>
+<h2>A regra que eu mantenho</h2>
+<blockquote>Checklist pergunta se você fez.<br>Revisão pergunta quanto custa e o que protege.</blockquote>
+<hr>
+<h2>Runbook: aplique no seu time</h2>
+<p><strong>Pré-requisitos</strong></p>
+<ul><li>Um workload, um dono, um diagrama dos fluxos críticos</li><li>As perguntas dos pilares abertas, como provocação — não como formulário</li><li>Um lugar para registrar decisões e riscos aceitos</li></ul>
+<p><strong>Passos</strong></p>
+<ol><li><strong>Nomeie o contexto:</strong> o que o workload protege e quem sente a falha dele.</li><li><strong>Percorra os pilares:</strong> em cada um, pergunte o que pode machucar e quanto custaria prevenir.</li><li><strong>Priorize:</strong> ordene os riscos por impacto no usuário, não por esforço.</li><li><strong>Decida por escrito:</strong> corrigir agora, agendar ou aceitar com gatilho de revisita.</li><li><strong>Revisite:</strong> repita após mudança grande ou incidente, e compare.</li></ol>
+<p><strong>Verifique se funciona</strong></p>
+<ul><li>O time diz os maiores riscos de memória</li><li>Riscos aceitos têm dono e data</li><li>Decisões mostram o trade-off, não só a escolha</li></ul>
+<p><strong>Se der errado — rollback</strong></p>
+<ul><li>Se a revisão virar ritual de nota, pare e volte aos maiores riscos.</li><li>Se tudo é prioridade, nada é: corte a lista com o dono na sala.</li><li>Se a resposta não tem evidência, marque como desconhecida, não como sim.</li></ul>
+<hr>
+<h2>Conceitos</h2>
+<p>O framework organiza boas práticas em seis pilares e alguns princípios gerais de desenho que vale manter à vista:</p>
+<ul><li><strong>Seis pilares:</strong> excelência operacional, segurança, confiabilidade, eficiência de performance, otimização de custo e sustentabilidade — lentes sobre o mesmo workload.</li><li><strong>Trade-off por desenho:</strong> melhorar um pilar costuma custar outro; a revisão deixa esse preço explícito.</li><li><strong>Pare de chutar capacidade:</strong> meça a demanda e escale com ela, em vez de provisionar para um chute.</li><li><strong>Teste em escala de produção:</strong> ensaie falha e carga antes que o usuário faça isso por você.</li><li><strong>Arquitetura guiada por dados:</strong> decisão segue evidência do workload, não opinião.</li><li><strong>Melhore com game days:</strong> incidente simulado transforma risco desconhecido em conhecido.</li></ul>
+<hr>
+<h2>Lições aprendidas</h2>
+<p><strong>Boas práticas</strong></p>
+<ul><li>Revisar cedo, enquanto mudar o desenho ainda é barato.</li><li>Registrar o não deliberado com motivo e gatilho de revisita.</li><li>Trazer para a sala quem opera o sistema.</li></ul>
+<p><strong>Erros comuns</strong></p>
+<ul><li>Perseguir a nota e polir respostas em vez de nomear risco.</li><li>Revisar uma vez, no fim, e arquivar o resultado.</li><li>Tratar toda recomendação como obrigatória para todo workload.</li></ul>
+<hr>
+<h2>Referências</h2>
+<ul><li><a href="https://docs.aws.amazon.com/wellarchitected/latest/framework/welcome.html">AWS Well-Architected Framework — boas-vindas</a></li><li><a href="https://docs.aws.amazon.com/wellarchitected/latest/framework/the-pillars-of-the-framework.html">AWS Well-Architected Framework — os pilares</a></li><li><a href="https://www.oreilly.com/library/view/building-evolutionary-architectures/9781492097532/">Building Evolutionary Architectures — Ford, Parsons e Kua</a></li></ul>
+<p><em>Referências do tema — a experiência e as conclusões são minhas.</em></p>
+
+<footer>Thiago Alessandro · thiago.alessandro@gmail.com · <a href="https://calendar.app.google/2dbU6kWQRWoRL78C8" target="_blank" rel="noopener">Agendar papo</a></footer>
+</main></body></html>

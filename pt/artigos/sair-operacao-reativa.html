@@ -1,0 +1,91 @@
+<!DOCTYPE html><html lang="pt-BR"><head><meta charset="utf-8"><meta http-equiv="Cache-Control" content="no-cache, no-store, must-revalidate"><meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Sair da operação reativa — Thiago Alessandro</title>
+<meta name="description" content="Incidente para de repetir quando cada um vira sistema, não história.">
+<meta property="og:type" content="article"><meta property="article:published_time" content="2026-04-28"><meta property="og:title" content="Sair da operação reativa"><meta property="og:image" content="https://talessandro.github.io/img/sair-operacao-reativa.svg">
+<style>body{margin:0;background:#fff;color:#222;font-family:Georgia,serif;line-height:1.75;font-size:19px}
+main{max-width:680px;margin:0 auto;padding:48px 22px 72px}
+.top{display:flex;justify-content:space-between;font-family:-apple-system,sans-serif;font-size:14px;color:#666;border-bottom:1px solid #e6e6e6;padding-bottom:14px;margin-bottom:36px}
+.top a{color:#222;text-decoration:none}
+h1{font-family:-apple-system,sans-serif;font-weight:650;font-size:40px;line-height:1.15;letter-spacing:-.02em}
+h2{font-family:-apple-system,sans-serif;font-weight:650;font-size:24px;margin:40px 0 12px}
+p{margin:0 0 20px;text-align:justify;text-justify:inter-word}li{text-align:justify}img{width:100%;border-radius:6px;margin:8px 0 28px}
+table{width:100%;border-collapse:collapse;font-family:-apple-system,sans-serif;font-size:15px;margin:20px 0}
+th,td{border-bottom:1px solid #e6e6e6;padding:10px;text-align:left}th{font-weight:650}
+blockquote{border-left:3px solid #222;margin:28px 0;padding:2px 0 2px 18px}
+hr{border:0;border-top:1px solid #e6e6e6;margin:36px 0}
+code{background:#f5f5f5;padding:2px 6px;border-radius:4px;font-size:16px}
+footer{border-top:1px solid #e6e6e6;margin-top:48px;padding-top:20px;font-family:-apple-system,sans-serif;font-size:14px;color:#666}</style></head><body><main>
+<div class="top"><a href="index.html">← Artigos</a><span><a href="../../artigos/sair-operacao-reativa.html">EN</a> · <strong>PT-BR</strong></span></div>
+<h1>Sair da operação reativa</h1>
+<p><em>Incidente para de repetir quando cada um vira sistema, não história.</em></p>
+<p><strong>Thiago Alessandro · <time datetime="2026-04-28">28 abr 2026</time> · 4 min de leitura</strong></p>
+<p><img src="../../img/sair-operacao-reativa.svg" alt="Capa"></p>
+
+<blockquote><strong>TL;DR — Pyramid Principle</strong><br><strong>Conclusão:</strong> você sai do modo reativo quando todo incidente ganha dono, runbook e item de prevenção — não um herói.<br><strong>Por quê:</strong> 1) heroísmo resolve a noite e garante o mês que vem; 2) postmortem sem culpa transforma dor em fila de correções; 3) na prática, incidentes caíram ~-95% e o tempo de resolução ~-95%, com throughput +80%+.</blockquote>
+<hr>
+<p>2h da manhã. O telefone toca de novo.</p>
+<p>Mesma falha. Mesma pessoa. Mesmo conserto improvisado.</p>
+<p>De manhã, todo mundo cansado.<br>E nada mudou.</p>
+<p>Operação reativa não é azar.<br>É um sistema que produz incidentes.</p>
+<hr>
+<h2>O erro comum</h2>
+<p>Times celebram o conserto rápido.</p>
+<blockquote>&quot;Resolvemos em minutos. Parabéns.&quot;</blockquote>
+<p>Rápido é bom. Rápido e repetido é assinatura.</p>
+<p>Se o mesmo incidente volta, o conserto foi contenção.<br>Não resolução.</p>
+<p><img src="../../diagramas-visuais/sair-operacao-reativa-01-pt.svg" alt="Incidente vira sistema"></p>
+<p>O incidente não é a interrupção.<br>O incidente é o produto falando a verdade.</p>
+<hr>
+<h2>Como funciona na prática</h2>
+<p>Todo incidente entra num sistema pequeno e chato. Chato é o ponto.</p>
+<table><thead><tr><th>Etapa</th><th>Quem</th><th>Regra</th></tr></thead><tbody>
+<tr><td>Detectar</td><td>Plantão</td><td>Alerta com dono nomeado</td></tr>
+<tr><td>Conter</td><td>Dono</td><td>Runbook primeiro, improviso depois</td></tr>
+<tr><td>Postmortem</td><td>Time</td><td>Sem culpa, fatos e linha do tempo</td></tr>
+<tr><td>Prevenir</td><td>Dono</td><td>Uma correção, com prazo</td></tr>
+<tr><td>Revisar</td><td>Liderança</td><td>Semanal; repetição vira prioridade</td></tr></tbody></table>
+<p><img src="../../diagramas-visuais/sair-operacao-reativa-02-pt.svg" alt="Heroísmo versus sistema"></p>
+<p>Três regras fizeram a diferença:</p>
+<ul><li><strong>Dono, não herói:</strong> um nome responde pelo incidente até a prevenção entrar.</li><li><strong>Runbook antes da memória:</strong> se só uma pessoa sabe, o sistema é essa pessoa.</li><li><strong>Postmortem sem culpa:</strong> gente esconde o que é punido; causa escondida repete.</li></ul>
+<hr>
+<h2>Situações práticas</h2>
+<p><strong>Situação 1 — o alerta de sexta.</strong> O mesmo alerta disparava toda semana e era silenciado toda semana. Dar dono e item de prevenção acabou com o ritual. O alerta não era ruído; era uma fila sem dono.</p>
+<p><strong>Situação 2 — o herói de férias.</strong> A única pessoa que sabia o conserto saiu de férias, e o incidente esperou. Escrever o runbook a partir dos últimos consertos removeu o ponto único de falha: uma pessoa.</p>
+<p><strong>Situação 3 — o postmortem que culpou.</strong> Uma revisão nomeou uma pessoa em vez de uma causa. No incidente seguinte, ninguém falou cedo. Recomeçamos sem culpa: linha do tempo, fatos, lacunas do sistema. Avisar ficou mais rápido que esconder.</p>
+<hr>
+<h2>O que entregou</h2>
+<p><img src="../../diagramas-visuais/sair-operacao-reativa-03-pt.svg" alt="Resultados em %"></p>
+<p><strong>~-95%</strong> incidentes · <strong>~-95%</strong> tempo de resolução · <strong>+80%+</strong> throughput</p>
+<p>Menos noites interrompidas.<br>Mais semanas construindo em vez de consertando.</p>
+<p>O time não ficou mais rápido apagando incêndio.<br>Ele parou de agendar incêndios.</p>
+<hr>
+<h2>Trade-offs, honestamente</h2>
+<table><thead><tr><th>Mais heroísmo</th><th>Mais sistema</th></tr></thead><tbody>
+<tr><td>rápido esta noite</td><td>lento no começo, rápido depois</td></tr>
+<tr><td>conhecimento numa cabeça</td><td>conhecimento em runbooks</td></tr>
+<tr><td>incidentes repetidos</td><td>fila de prevenção</td></tr>
+<tr><td>risco de burnout</td><td>plantão calmo</td></tr></tbody></table>
+<p>Minha divisão: conter rápido, sempre. Mas nenhum incidente fecha sem item de prevenção ou decisão explícita de aceitar o risco.</p>
+<hr>
+<h2>Antes do próximo incidente</h2>
+<ul><li>☐ Todo alerta tem dono nomeado?</li><li>☐ Existe runbook que uma pessoa nova consegue seguir?</li><li>☐ O último postmortem gerou item de prevenção com prazo?</li><li>☐ Repetição vira prioridade automaticamente?</li><li>☐ Você mede incidentes e tempo de resolução em %?</li></ul>
+<hr>
+<h2>A regra que eu mantenho</h2>
+<blockquote>Incidente sem item de prevenção<br>é assinatura que você continua pagando.</blockquote>
+<hr>
+<h2>Runbook: aplique no seu time</h2>
+<p><strong>Pré-requisitos</strong></p>
+<ul><li>Alertas roteados para dono de plantão nomeado</li><li>Um lugar para runbooks que o time inteiro edita</li><li>Tempo de liderança, semanal, para revisar repetições</li></ul>
+<p><strong>Passos</strong></p>
+<ol><li><strong>Nomeie o dono:</strong> uma pessoa é dona do incidente até a prevenção entrar.</li><li><strong>Contenha pelo runbook:</strong> siga ele; anote todo passo que faltou.</li><li><strong>Postmortem sem culpa:</strong> linha do tempo e lacunas do sistema, nunca um culpado.</li><li><strong>Entregue uma prevenção:</strong> a menor correção que para a classe, com prazo.</li><li><strong>Revise repetições semanalmente:</strong> a segunda ocorrência fura a fila.</li></ol>
+<p><strong>Verifique se funciona</strong></p>
+<ul><li>Contagem de incidentes e tempo de resolução caem, em %</li><li>Runbooks são usados por quem não os escreveu</li><li>Repetições ficam raras — e visíveis quando acontecem</li></ul>
+<p><strong>Se der errado — rollback</strong></p>
+<ul><li>Se a prevenção travar a entrega, limite o tempo; não abandone.</li><li>Reverta prevenção que criar novos alertas; mantenha o postmortem.</li><li>Se a culpa voltar, pause e recomece a revisão sem culpa.</li></ul>
+<hr>
+<h2>Referências</h2>
+<ul><li><a href="https://sre.google/sre-book/table-of-contents/">Site Reliability Engineering — postmortems e trabalho repetitivo</a></li><li><a href="https://dora.dev/">DORA — confiabilidade e performance de entrega</a></li><li><a href="https://refactoring.fm/">Refactoring — operação e fluxo do time</a></li><li><a href="https://mauricioaniche.com/conteudo">Maurício Aniche — prática de engenharia</a></li></ul>
+<p><em>Referências do tema — a experiência e as conclusões são minhas.</em></p>
+
+<footer>Thiago Alessandro · thiago.alessandro@gmail.com · <a href="https://calendar.app.google/2dbU6kWQRWoRL78C8" target="_blank" rel="noopener">Agendar papo</a></footer>
+</main></body></html>

@@ -1,0 +1,78 @@
+<!DOCTYPE html><html lang="en"><head><meta charset="utf-8"><meta http-equiv="Cache-Control" content="no-cache, no-store, must-revalidate"><meta name="viewport" content="width=device-width, initial-scale=1">
+<title>re:Invent 2024 notes: Aurora DSQL and distributed SQL — Thiago Alessandro</title>
+<meta name="description" content="Relational discipline without babysitting the database.">
+<meta property="og:type" content="article"><meta property="article:published_time" content="2026-03-13"><meta property="og:title" content="re:Invent 2024 notes: Aurora DSQL and distributed SQL"><meta property="og:description" content="Relational discipline without babysitting the database."><meta property="og:image" content="https://talessandro.github.io/img/reinvent24-aurora-dsql.svg">
+<style>body{margin:0;background:#fff;color:#222;font-family:Georgia,serif;line-height:1.75;font-size:19px}
+main{max-width:680px;margin:0 auto;padding:48px 22px 72px}
+.top{display:flex;justify-content:space-between;font-family:-apple-system,sans-serif;font-size:14px;color:#666;border-bottom:1px solid #e6e6e6;padding-bottom:14px;margin-bottom:36px}
+.top a{color:#222;text-decoration:none}
+h1{font-family:-apple-system,sans-serif;font-weight:650;font-size:40px;line-height:1.15;letter-spacing:-.02em}
+h2{font-family:-apple-system,sans-serif;font-weight:650;font-size:24px;margin:40px 0 12px}
+p{margin:0 0 20px;text-align:justify;text-justify:inter-word}li{text-align:justify}img{width:100%;border-radius:6px;margin:8px 0 28px}
+table{width:100%;border-collapse:collapse;font-family:-apple-system,sans-serif;font-size:15px;margin:20px 0}
+th,td{border-bottom:1px solid #e6e6e6;padding:10px;text-align:left}th{font-weight:650}
+blockquote{border-left:3px solid #222;margin:28px 0;padding:2px 0 2px 18px}
+hr{border:0;border-top:1px solid #e6e6e6;margin:36px 0}
+code{background:#f5f5f5;padding:2px 6px;border-radius:4px;font-size:16px}
+footer{border-top:1px solid #e6e6e6;margin-top:48px;padding-top:20px;font-family:-apple-system,sans-serif;font-size:14px;color:#666}</style></head><body><main>
+<div class="top"><a href="index.html">← Articles</a><span><strong>EN</strong> · <a href="../pt/artigos/reinvent24-aurora-dsql.html">PT-BR</a></span></div>
+<p><strong>AWS re:Invent</strong></p>
+<h1>re:Invent 2024 notes: Aurora DSQL and distributed SQL</h1>
+<p><em>Relational discipline without babysitting the database.</em></p>
+<p><strong>Thiago Alessandro · <time datetime="2026-03-13">Mar 13, 2026</time> · 4 min read</strong></p>
+<p><img src="../img/reinvent24-aurora-dsql.svg" alt="Cover"></p>
+
+<blockquote><strong>TL;DR — Pyramid Principle</strong><br><strong>Conclusion:</strong> distributed SQL matters when availability is a product feature, not an infrastructure hope.<br><strong>Why:</strong> 1) strong consistency with multi-Region active-active removes a whole class of failover theatre; 2) serverless scaling, including down to zero, changes the cost conversation for spiky workloads; 3) in practice, designing for availability kept services at 99%+ availability.</blockquote>
+<hr>
+<h2>Watch the session</h2>
+<p><strong>DAT427-NEW Deep dive into Amazon Aurora DSQL</strong><br>AWS re:Invent 2024 · DAT427-NEW<br><a href="https://www.youtube.com/watch?v=huGmR_mi5dQ" target="_blank" rel="noopener">https://www.youtube.com/watch?v=huGmR_mi5dQ</a></p><p>What the video shows:</p>
+<ul><li>a PostgreSQL-compatible surface, so adoption starts from familiar SQL and drivers</li><li>transaction processing decoupled from storage, letting each layer scale on its own</li><li>active-active writes across Regions with strong consistency, instead of a passive replica</li></ul>
+<hr>
+<h2>The common mistake</h2>
+<p>Teams buy distributed complexity for a workload that fits comfortably in one well-run database, because distribution sounds like maturity. It is not a badge; it is a bill, paid in conflict design, latency reasoning and harder debugging at the worst possible hour.</p><p>Distribution pays when downtime, regional failure or write scale are real risks with a price tag attached. Otherwise you traded simple operations for distributed problems and called the trade architecture.</p><p><img src="../diagramas-visuais/reinvent24-aurora-dsql-01.svg" alt="One database, more than one home"></p>
+<hr>
+<h2>How to apply it</h2>
+<p>Start from the failure you actually fear and price it in money or trust. If losing a Region must not stop writes, design for that explicitly: idempotent operations, a data model that tolerates distributed writes, and drills that kill a Region on purpose while someone watches user impact.</p><p>If that sentence sounds exaggerated for your product, keep the simpler database.</p><table><thead><tr><th>Decision</th><th>Question</th><th>Signal</th></tr></thead><tbody>
+<tr><td>Adopt DSQL</td><td>Must writes survive a Region?</td><td>yes, with revenue attached</td></tr><tr><td>Stay single-Region</td><td>Is restore time acceptable?</td><td>yes, and tested recently</td></tr><tr><td>Model data</td><td>Where do conflicts hurt?</td><td>keys designed for distribution</td></tr><tr><td>Operate</td><td>Who owns failure drills?</td><td>named owner, calendar invite</td></tr></tbody></table>
+<p><img src="../diagramas-visuais/reinvent24-aurora-dsql-02.svg" alt="Decide from the failure you fear"></p>
+<hr>
+<h2>Practical situations</h2>
+<p><strong>Situation 1 — checkout during regional trouble.</strong> Orders keep writing in another Region instead of queuing apologies on a status page. The win is not elegance; it is revenue that does not wait for an incident bridge.</p><p><strong>Situation 2 — the spiky campaign.</strong> A launch multiplies writes for one weekend, then silence returns. Scaling with demand, including downward, beats provisioning for the peak and paying for idle capacity all year.</p><p><strong>Situation 3 — the small internal tool.</strong> Twenty users, business hours only, tolerant of a restore window. Distributed SQL there would be resume architecture; a managed single-Region database with tested restore is the honest engineering choice.</p><hr>
+<h2>What it delivered</h2>
+<p><img src="../diagramas-visuais/reinvent24-aurora-dsql-03.svg" alt="What it delivered"></p><p><strong>99%+ availability</strong></p>
+<p>Availability held at <strong>99%+</strong> where failure was designed for before it designed somebody's weekend. Users never learn the name of the database, but they feel its absence instantly, which is exactly why availability belongs in product conversations, not only in infrastructure reviews.</p><p>The number is a consequence, not a purchase.</p><hr>
+<h2>Trade-offs, honestly</h2>
+<table><thead><tr><th>Distributed SQL</th><th>Single-Region database</th></tr></thead><tbody>
+<tr><td>survives regional failure</td><td>simpler mental model</td></tr><tr><td>conflict and latency design</td><td>cheaper to reason about</td></tr><tr><td>less infrastructure to babysit</td><td>restore drills still mandatory</td></tr><tr><td>cost follows the design</td><td>cost follows the instance</td></tr></tbody></table>
+<p>My split: pay distribution costs only where downtime has a measurable price. Everywhere else, simplicity is also an availability strategy.</p>
+<hr>
+<h2>Before you adopt it</h2>
+<ul><li>☐ Is downtime priced, in money or trust?</li><li>☐ Does the data model tolerate distributed writes?</li><li>☐ Are critical operations idempotent under retries?</li><li>☐ Have you drilled regional failure, not just read about it?</li><li>☐ Is restore tested for the boring databases too?</li></ul>
+<hr>
+<h2>The rule I keep</h2>
+<blockquote>Distribute for a named failure,<br>never for fashion.</blockquote>
+<hr>
+<h2>Runbook: apply this in your team</h2>
+<p><strong>Prerequisites</strong></p>
+<ul><li>A priced downtime scenario, written down</li><li>Idempotency keys on critical writes</li><li>A staging environment where failure is allowed</li></ul>
+<p><strong>Steps</strong></p>
+<ol><li><strong>Name the failure:</strong> Region loss, traffic spike, or neither.</li><li><strong>Model first:</strong> keys and conflicts before migration scripts.</li><li><strong>Pilot:</strong> one bounded service with shadowed real traffic.</li><li><strong>Drill:</strong> simulate regional loss and measure user impact.</li><li><strong>Decide:</strong> expand only if the drill beats the simpler option.</li></ol>
+<p><strong>Verify it works</strong></p>
+<ul><li>Writes continue during the regional drill</li><li>Retries do not duplicate money or orders</li><li>On-call can explain the system at 3 a.m.</li></ul>
+<p><strong>If it goes wrong — rollback</strong></p>
+<ul><li>Route traffic back to the previous database</li><li>Freeze writes briefly if consistency is in doubt</li><li>Keep pilot data; postmortem before retrying</li></ul>
+<hr>
+<h2>Concepts</h2>
+<p><strong>Aurora DSQL.</strong> A serverless, distributed, PostgreSQL-compatible database designed for active-active availability across Regions with strong consistency.</p><p><strong>Distributed SQL.</strong> Relational semantics without a single node as the ceiling: transactions and consistency maintained across machines and Regions.</p><p><strong>Strong consistency.</strong> Reads see the latest committed write, so the application does not need to reconcile stale copies by hand.</p><p><strong>Idempotency.</strong> Repeating an operation safely under retries, the unglamorous property that makes distributed writes survivable.</p><hr>
+<h2>Lessons learned</h2>
+<p><strong>Good practices</strong></p>
+<ul><li>Price downtime before choosing the database.</li><li>Drill the failure you claim to survive.</li><li>Design idempotency before writing migration scripts.</li></ul>
+<p><strong>Common errors</strong></p>
+<ul><li>Assuming compatibility means zero application change.</li><li>Skipping restore drills because the new database sounds invincible.</li><li>Distributing a workload nobody priced.</li></ul>
+<hr>
+<h2>References</h2>
+<ul><li><a href="https://www.youtube.com/watch?v=huGmR_mi5dQ">Video: DAT427-NEW Deep dive into Amazon Aurora DSQL — AWS re:Invent 2024 · DAT427-NEW</a></li><li><a href="https://www.infoq.com/news/2024/12/highlights-reinvent-2024/">InfoQ — From Aurora DSQL to Amazon Nova: Highlights of re:Invent 2024</a></li><li><a href="https://thenewstack.io/aws-debuts-a-distributed-sql-database-s3-tables-for-iceberg/?p=22770073">The New Stack — AWS Debuts a Distributed SQL Database, Amazon S3 Tables for Iceberg</a></li><li><a href="https://www.crn.com/news/cloud/2024/aws-ceo-reinvent-keynote-7-bold-google-windows-vmware-and-game-changing-innovation-remarks">CRN — AWS CEO re:Invent Keynote highlights</a></li></ul>
+<p><em>Topic references — the experience and conclusions are mine.</em></p>
+
+<footer>Thiago Alessandro · thiago.alessandro@gmail.com · <a href="https://calendar.app.google/2dbU6kWQRWoRL78C8" target="_blank" rel="noopener">Schedule a chat</a></footer>
+</main></body></html>

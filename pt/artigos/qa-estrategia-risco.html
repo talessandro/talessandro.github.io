@@ -1,0 +1,78 @@
+<!DOCTYPE html><html lang="pt-BR"><head><meta charset="utf-8"><meta http-equiv="Cache-Control" content="no-cache, no-store, must-revalidate"><meta name="viewport" content="width=device-width, initial-scale=1">
+<title>QA não é uma fase. É estratégia por risco. — Thiago Alessandro</title>
+<meta name="description" content="Cubra onde dói, não onde é fácil.">
+<meta property="og:type" content="article"><meta property="article:published_time" content="2026-01-13"><meta property="og:title" content="QA não é uma fase. É estratégia por risco."><meta property="og:image" content="https://talessandro.github.io/img/qa-estrategia-risco.svg">
+<style>body{margin:0;background:#fff;color:#222;font-family:Georgia,serif;line-height:1.75;font-size:19px}
+main{max-width:680px;margin:0 auto;padding:48px 22px 72px}
+.top{display:flex;justify-content:space-between;font-family:-apple-system,sans-serif;font-size:14px;color:#666;border-bottom:1px solid #e6e6e6;padding-bottom:14px;margin-bottom:36px}
+.top a{color:#222;text-decoration:none}
+h1{font-family:-apple-system,sans-serif;font-weight:650;font-size:40px;line-height:1.15;letter-spacing:-.02em}
+h2{font-family:-apple-system,sans-serif;font-weight:650;font-size:24px;margin:40px 0 12px}
+p{margin:0 0 20px;text-align:justify;text-justify:inter-word}li{text-align:justify}img{width:100%;border-radius:6px;margin:8px 0 28px}
+table{width:100%;border-collapse:collapse;font-family:-apple-system,sans-serif;font-size:15px;margin:20px 0}
+th,td{border-bottom:1px solid #e6e6e6;padding:10px;text-align:left}th{font-weight:650}
+blockquote{border-left:3px solid #222;margin:28px 0;padding:2px 0 2px 18px}
+hr{border:0;border-top:1px solid #e6e6e6;margin:36px 0}
+code{background:#f5f5f5;padding:2px 6px;border-radius:4px;font-size:16px}
+footer{border-top:1px solid #e6e6e6;margin-top:48px;padding-top:20px;font-family:-apple-system,sans-serif;font-size:14px;color:#666}</style></head><body><main>
+<div class="top"><a href="index.html">← Artigos</a><span><a href="../../artigos/qa-estrategia-risco.html">EN</a> · <strong>PT-BR</strong></span></div>
+<h1>QA não é uma fase. É estratégia por risco.</h1>
+<p><em>Cubra onde dói, não onde é fácil.</em></p>
+<p><strong>Thiago Alessandro · <time datetime="2026-01-13">13 jan 2026</time> · 4 min de leitura</strong></p>
+<p><img src="../../img/qa-estrategia-risco.svg" alt="Capa"></p>
+<blockquote><strong>TL;DR — Pyramid Principle</strong><br><strong>Conclusão:</strong> QA não é uma fase no fim; é uma estratégia por risco que decide, antes do código, onde profundidade paga e onde não paga.<br><strong>Por quê:</strong> 1) o risco é desigual, então cobertura uniforme desperdiça esforço; 2) a matriz de risco transforma opinião em decisão visível; 3) na prática, automação em ~90% dos repositórios com piso mínimo de 80% de cobertura veio com bugs ~-50%.</blockquote>
+<hr>
+<p>Dia de release. O painel está verde.</p>
+<p>A cobertura parece alta. O time se sente seguro.<br>Então um caso de borda de pagamento quebra em produção.</p>
+<p>O código testado era fácil de testar.<br>O código arriscado não era testado.</p>
+<p>Essa lacuna é a lição inteira.</p>
+<hr>
+<h2>O erro comum</h2>
+<p>Times perseguem um número de cobertura.</p>
+<blockquote>&quot;Batemos a meta, então estamos cobertos.&quot;</blockquote>
+<p>O número diz quanto rodou.<br>Não diz o que pode machucar o usuário.</p>
+<p>Métodos simples inflam a métrica.<br>Fluxos críticos ficam expostos, em silêncio.</p>
+<p><img src="../../diagramas-visuais/qa-estrategia-risco-01-pt.svg" alt="Cubra onde dói"></p>
+<hr>
+<h2>Como funciona na prática</h2>
+<p>Comece pelo risco, não pelo tipo de teste. Para cada fluxo, faça duas perguntas: quão grave é uma falha, e quão provável ela é? A resposta define a profundidade. Risco alto ganha testes em camadas. Risco baixo ganha checagem leve, de propósito.</p>
+<p>O piso continua importante. Cobertura mínima de 80% manteve a base honesta, enquanto a matriz decidia onde ir muito além do piso — e onde parar sem culpa.</p>
+<table><thead><tr><th>Nível de risco</th><th>Fluxo de exemplo</th><th>Profundidade</th></tr></thead><tbody><tr><td>Alto</td><td>Dinheiro, acesso, perda de dados</td><td>Unidade, contrato, ponta a ponta, exploratório</td></tr><tr><td>Médio</td><td>Jornada central, integrações</td><td>Unidade, contrato, ponta a ponta principal</td></tr><tr><td>Baixo</td><td>Conteúdo estático, admin raro</td><td>Unidade ou fumaça, revisão leve</td></tr></tbody></table>
+<p><img src="../../diagramas-visuais/qa-estrategia-risco-02-pt.svg" alt="Profundidade por risco, não por hábito"></p>
+<hr>
+<h2>Situações práticas</h2>
+<p><strong>Situação 1 — o painel verde que mentia.</strong> A cobertura era alta, mas um caminho crítico de cobrança quase não tinha proteção. Mapeamos o risco primeiro e movemos o esforço para lá. O número quase não mudou; a exposição caiu muito.</p>
+<p><strong>Situação 2 — o fluxo que ninguém queria testar.</strong> Uma integração legada era difícil de automatizar, então vivia sendo pulada. O risco dizia o contrário: difícil e crítico significa testar primeiro, mesmo que o primeiro teste seja feio.</p>
+<p><strong>Situação 3 — a página de baixo risco comendo a semana.</strong> Uma página estática tinha testes exaustivos porque eram fáceis de escrever. Cortamos para uma checagem de fumaça e devolvemos a semana para checkout e acesso.</p>
+<hr>
+<h2>O que entregou</h2>
+<p><img src="../../diagramas-visuais/qa-estrategia-risco-03-pt.svg" alt="Checklist de resultados"></p>
+<p><strong>~90%</strong> dos repositórios com automação · <strong>80%</strong> de cobertura mínima · <strong>~-50%</strong> bugs</p>
+<p>A automação se espalhou porque a estratégia era clara: todo repositório tinha um piso, e fluxos críticos tinham profundidade.</p>
+<p>Menos bugs chegaram a produção.<br>Não porque testamos tudo.<br>Porque testamos o que importava, primeiro.</p>
+<hr>
+<h2>Trade-offs, honestamente</h2>
+<table><thead><tr><th>Cobertura uniforme</th><th>Profundidade por risco</th></tr></thead><tbody><tr><td>simples de explicar</td><td>exige julgamento por fluxo</td></tr><tr><td>métrica parece limpa</td><td>métrica parece desigual</td></tr><tr><td>risco: lacunas críticas se escondem</td><td>risco: áreas leves parecem esquecidas</td></tr></tbody></table>
+<p>Minha divisão: piso claro para todo mundo, depois esforço extra só onde a falha machuca. Profundidade uniforme parece justa; geralmente é só cara e ainda exposta.</p>
+<hr>
+<h2>Antes do próximo release</h2>
+<ul><li>☐ O fluxo mais arriscado está nomeado, por escrito?</li><li>☐ A profundidade segue criticidade e probabilidade?</li><li>☐ Existe piso de cobertura, com exceções explicadas?</li><li>☐ Áreas difíceis e críticas são testadas primeiro, não por último?</li><li>☐ Você sabe o risco residual que está aceitando?</li></ul>
+<hr>
+<h2>A regra que eu mantenho</h2>
+<blockquote>Cobertura é piso.<br>Risco decide a profundidade.</blockquote>
+<hr>
+<h2>Runbook: aplique no seu time</h2>
+<p><strong>Pré-requisitos</strong></p>
+<ul><li>Lista de fluxos críticos do usuário, combinada com produto</li><li>Cobertura medida por repositório, visível para o time</li><li>Automação rodando no pipeline, não só local</li></ul>
+<p><strong>Passos</strong></p>
+<ol><li><strong>Mapeie o risco:</strong> pontue cada fluxo por criticidade e probabilidade de falha.</li><li><strong>Defina o piso:</strong> cobertura mínima, por exemplo 80%, para todo repositório.</li><li><strong>Atribua profundidade:</strong> risco alto ganha testes em camadas; risco baixo, checagem leve.</li><li><strong>Teste a parte difícil primeiro:</strong> integrações críticas antes de telas fáceis.</li><li><strong>Revise o risco residual:</strong> antes do release, nomeie o que fica descoberto e por quê.</li></ol>
+<p><strong>Verifique se funciona</strong></p>
+<ul><li>Fluxos críticos têm testes mais profundos que páginas estáticas</li><li>Bugs em produção caem, acompanhados em %</li><li>Debates de cobertura começam pelo risco, não só pelo número</li></ul>
+<p><strong>Se der errado — rollback</strong></p>
+<ul><li>Aumente a profundidade no fluxo que falhou; não aumente tudo.</li><li>Adicione teste de regressão do bug escapado antes da correção subir.</li><li>Revise a matriz: a nota de risco estava errada, então corrija abertamente.</li></ul>
+<hr>
+<h2>Referências</h2>
+<ul><li><a href="https://martinfowler.com/articles/practical-test-pyramid.html">Martin Fowler — A pirâmide prática de testes</a></li><li><a href="https://newsletter.pragmaticengineer.com/">The Pragmatic Engineer — qualidade e testes na prática</a></li><li><a href="https://mauricioaniche.com/conteudo">Maurício Aniche — testes e qualidade de software</a></li><li><a href="https://refactoring.fm/">Refactoring — qualidade, fluxo e hábitos de time</a></li></ul>
+<p><em>Referências do tema — a experiência e as conclusões são minhas.</em></p>
+<footer>Thiago Alessandro · thiago.alessandro@gmail.com · <a href="https://calendar.app.google/2dbU6kWQRWoRL78C8" target="_blank" rel="noopener">Agendar papo</a></footer>
+</main></body></html>

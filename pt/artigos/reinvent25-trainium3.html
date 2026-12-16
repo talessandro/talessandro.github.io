@@ -1,0 +1,79 @@
+<!DOCTYPE html><html lang="pt-BR"><head><meta charset="utf-8"><meta http-equiv="Cache-Control" content="no-cache, no-store, must-revalidate"><meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Notas re:Invent 2025: Trainium3 e dono da sua curva de custo de IA — Thiago Alessandro</title>
+<meta name="description" content="Silício próprio só importa quando o time é dono do custo por resultado útil, não do custo por token isolado.">
+<meta property="og:type" content="article"><meta property="article:published_time" content="2026-05-01"><meta property="og:title" content="Notas re:Invent 2025: Trainium3 e dono da sua curva de custo de IA"><meta property="og:description" content="Silício próprio só importa quando o time é dono do custo por resultado útil, não do custo por token isolado."><meta property="og:image" content="https://talessandro.github.io/img/reinvent25-trainium3.svg">
+<style>body{margin:0;background:#fff;color:#222;font-family:Georgia,serif;line-height:1.75;font-size:19px}
+main{max-width:680px;margin:0 auto;padding:48px 22px 72px}
+.top{display:flex;justify-content:space-between;font-family:-apple-system,sans-serif;font-size:14px;color:#666;border-bottom:1px solid #e6e6e6;padding-bottom:14px;margin-bottom:36px}
+.top a{color:#222;text-decoration:none}
+h1{font-family:-apple-system,sans-serif;font-weight:650;font-size:40px;line-height:1.15;letter-spacing:-.02em}
+h2{font-family:-apple-system,sans-serif;font-weight:650;font-size:24px;margin:40px 0 12px}
+p{margin:0 0 20px;text-align:justify;text-justify:inter-word}li{text-align:justify}img{width:100%;border-radius:6px;margin:8px 0 28px}
+table{width:100%;border-collapse:collapse;font-family:-apple-system,sans-serif;font-size:15px;margin:20px 0}
+th,td{border-bottom:1px solid #e6e6e6;padding:10px;text-align:left}th{font-weight:650}
+blockquote{border-left:3px solid #222;margin:28px 0;padding:2px 0 2px 18px}
+hr{border:0;border-top:1px solid #e6e6e6;margin:36px 0}
+code{background:#f5f5f5;padding:2px 6px;border-radius:4px;font-size:16px}
+footer{border-top:1px solid #e6e6e6;margin-top:48px;padding-top:20px;font-family:-apple-system,sans-serif;font-size:14px;color:#666}</style></head><body><main>
+<div class="top"><a href="index.html">← Artigos</a><span><a href="../../artigos/reinvent25-trainium3.html">EN</a> · <strong>PT-BR</strong></span></div>
+<p><strong>AWS re:Invent</strong></p>
+<h1>Notas re:Invent 2025: Trainium3 e dono da sua curva de custo de IA</h1>
+<p><em>Silício próprio só importa quando o time é dono do custo por resultado útil, não do custo por token isolado.</em></p>
+<p><strong>Thiago Alessandro · <time datetime="2026-05-01">1 mai 2026</time> · 4 min de leitura</strong></p>
+<p><img src="../../img/reinvent25-trainium3.svg" alt="Cover"></p>
+<blockquote><strong>TL;DR — Pyramid Principle</strong><br><strong>Conclusão:</strong> O Trainium3 interessa menos como chip e mais como alavanca: ele permite tratar a infraestrutura de IA como uma curva de custo que o time pode dobrar, em vez de uma tabela de preços que ele apenas aceita.<br><strong>Por quê:</strong> 1) a sessão apresenta os Trn3 UltraServers como pilha do silício ao servidor; 2) o Neuron decide se o hardware é usável; 3) na prática, comparar modelos por custo, latência e precisão entregou custo de IA ~-35%.</blockquote>
+<hr>
+<h2>Assista à sessão</h2>
+<p><strong>AWS re:Invent 2025 - AWS Trn3 UltraServers: Power next-generation enterprise AI performance (AIM3335)</strong><br>AWS re:Invent 2025 · Sessão AIM3335<br><a href="https://www.youtube.com/watch?v=c_1FhdXNUSE" target="_blank" rel="noopener">https://www.youtube.com/watch?v=c_1FhdXNUSE</a></p>
+<p>O que o vídeo mostra:</p>
+<ul><li>Trn3 UltraServers: chips Trainium3 ligados pela malha NeuronSwitch para modelos grandes.</li><li>Como um construtor de modelo de fronteira otimiza o treino no Trainium.</li><li>A pilha completa: chip, servidor, rede e o software Neuron.</li></ul>
+<hr>
+<h2>O erro comum</h2>
+<p>Times comparam opções de IA pelo preço do token ou da hora de instância e depois se surpreendem quando a conta cresce com o uso.</p><p>O erro oposto é perseguir silício próprio como troféu.</p>
+<p><img src="../../diagramas-visuais/reinvent25-trainium3-01-pt.svg" alt="Tabela de preço vs curva de custo"></p>
+<hr>
+<h2>Como aplicar</h2>
+<p>Comece pela carga, não pelo chip.</p><p>Meça três números juntos, nunca sozinhos: custo por resultado aceito, latência no percentil que o usuário sente e precisão contra o eval.</p>
+<table><thead><tr><th>Etapa</th><th>Pergunta</th><th>Regra</th></tr></thead><tbody><tr><td>Carga</td><td>Onde vive o volume?</td><td>Um fluxo, casos reais</td></tr><tr><td>Eval</td><td>O que conta como certo?</td><td>Escrito antes dos vendors</td></tr><tr><td>Comparar</td><td>Qual pilha vence?</td><td>Custo, latência, precisão</td></tr><tr><td>Piloto</td><td>Segura em produção?</td><td>Tráfego sombra primeiro</td></tr><tr><td>Decidir</td><td>Ser dono ou alugar?</td><td>Plano de saída documentado</td></tr></tbody></table>
+<p><img src="../../diagramas-visuais/reinvent25-trainium3-02-pt.svg" alt="Da carga à decisão"></p>
+<hr>
+<h2>Situações práticas</h2>
+<p><strong>Situação 1 — o fluxo de faturas.</strong> O volume de extração cresce todo mês e o preço por chamada vira, em silêncio, uma linha do orçamento.</p><p><strong>Situação 2 — a armadilha do benchmark.</strong> Um gráfico de vendor mostra um ganho espetacular num modelo que você não roda, com um batch que você nunca usa.</p><p><strong>Situação 3 — latência também é custo.</strong> A pilha mais barata responde devagar, o usuário tenta de novo e os tickets sobem.</p><hr>
+<h2>O que entregou</h2>
+<p><img src="../../diagramas-visuais/reinvent25-trainium3-03-pt.svg" alt="O que entregou"></p>
+<p><strong>~-35% custo de IA</strong></p>
+<p>Tratar a escolha de modelo como eval — comparando opções por custo, latência e precisão nos mesmos casos reais — entregou custo de IA ~-35% sem abrir mão da barra de qualidade.</p>
+<hr>
+<h2>Trade-offs, sem romantizar</h2>
+<table><thead><tr><th>Alugar o padrão</th><th>Ser dono de mais da pilha</th></tr></thead><tbody><tr><td>começo rápido, zero pensar em hardware</td><td>mais controle sobre a curva de custo</td></tr><tr><td>mudanças de preço chegam como surpresa</td><td>capacidade e preço pedem planejamento</td></tr><tr><td>portátil entre provedores</td><td>a camada de software vira dependência</td></tr><tr><td>melhor enquanto o volume é pequeno</td><td>melhor quando o volume é fato</td></tr></tbody></table>
+<p>Minha divisão: alugue enquanto o volume é hipótese; avalie ser dono da curva — silício próprio incluído — quando o volume é fato e o eval prova o ganho.</p>
+<hr>
+<h2>Antes de começar</h2>
+<ul><li>☐ Existe eval escrito com casos reais e barra de qualidade?</li><li>☐ Você mede custo por resultado aceito, não por token?</li><li>☐ Latência e precisão aparecem ao lado do custo?</li><li>☐ A alternativa rodou tráfego sombra antes da decisão?</li><li>☐ O plano de saída está documentado?</li></ul>
+<hr>
+<h2>A regra que eu mantenho</h2>
+<blockquote>Não compre tokens. Compre resultados aceitos.<br>Seja dono da curva só onde o eval prova.</blockquote>
+<hr>
+<h2>Runbook: aplique no seu time</h2>
+<p><strong>Pré-requisitos</strong></p>
+<ul><li>Um fluxo de IA de alto volume com casos representativos</li><li>Um conjunto de eval com saídas esperadas e barra de qualidade</li><li>Instrumentação de custo, latência e precisão por chamada</li></ul>
+<p><strong>Passos</strong></p>
+<ol><li><strong>Escolha o fluxo:</strong> a carga onde o volume já machuca o orçamento.</li><li><strong>Escreva o eval:</strong> casos reais, saída esperada, barras de qualidade e latência.</li><li><strong>Compare pilhas:</strong> opção atual contra alternativas, incluindo base Trainium, no mesmo eval.</li><li><strong>Sombra primeiro:</strong> rode o desafiante em tráfego espelhado e compare resultados aceitos.</li><li><strong>Decida e documente:</strong> dono ou aluguel, com o plano de saída escrito.</li></ol>
+<p><strong>Verifique se funciona</strong></p>
+<ul><li>O custo por resultado aceito cai com a precisão segurando a barra</li><li>A latência fica dentro do orçamento que o usuário realmente sente</li><li>O time consegue rerodar o eval quando preços ou modelos mudam</li></ul>
+<p><strong>Se der errado — rollback</strong></p>
+<ul><li>Volte o tráfego para a pilha anterior; guarde os resultados do eval.</li><li>Mantenha prompts e dados portáteis; nada de formato específico no núcleo.</li><li>Revisite só quando volume, preço ou qualidade mudarem de verdade.</li></ul>
+<hr>
+<h2>Conceitos</h2>
+<p><strong>AWS Trainium3 / Trn3 UltraServers.</strong> Silício próprio de IA da AWS e o servidor scale-up construído ao redor dele, apresentados na sessão AIM3335.</p><p><strong>AWS Neuron SDK.</strong> O compilador, o runtime e as ferramentas que tornam o Trainium programável a partir de frameworks familiares.</p><p><strong>Amazon SageMaker HyperPod.</strong> Infraestrutura gerenciada para treino em larga escala, incluindo clusters Trainium.</p><p><strong>Economia unitária.</strong> Custo por resultado aceito: o denominador que transforma tabela de preço em decisão.</p><hr>
+<h2>Lições aprendidas</h2>
+<p><strong>Boas práticas</strong></p>
+<ul><li>Escreva o eval antes de falar com qualquer vendor ou pilha.</li><li>Reporte custo, latência e precisão como um trio inseparável.</li><li>Pilote em tráfego sombra antes de mover usuários reais.</li></ul>
+<p><strong>Erros comuns</strong></p>
+<ul><li>Comparar preço por token ignorando retries e reparo.</li><li>Adotar silício próprio sem plano de saída.</li><li>Deixar um benchmark na carga dos outros decidir.</li></ul>
+<hr>
+<h2>Referências</h2>
+<ul><li><a href="https://www.youtube.com/watch?v=c_1FhdXNUSE">Vídeo: AWS re:Invent 2025 - AWS Trn3 UltraServers: Power next-generation enterprise AI performance (AIM3335)</a></li><li><a href="https://aws.amazon.com/ai/machine-learning/trainium">AWS — Trainium</a></li><li><a href="https://awsdocs-neuron.readthedocs-hosted.com/en/latest/about-neuron/index.html">Documentação do AWS Neuron SDK</a></li><li><a href="https://docs.aws.amazon.com/sagemaker/latest/dg/sagemaker-hyperpod-trainium-kubernetes-cluster-pretrain-tutorial.html">Documentação AWS — SageMaker HyperPod no Trainium</a></li></ul>
+<p><em>Referências do tema — a experiência e as conclusões são minhas.</em></p>
+<footer>Thiago Alessandro · thiago.alessandro@gmail.com · <a href="https://calendar.app.google/2dbU6kWQRWoRL78C8" target="_blank" rel="noopener">Agendar papo</a></footer>
+</main></body></html>

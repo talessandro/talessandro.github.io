@@ -1,0 +1,78 @@
+<!DOCTYPE html><html lang="pt-BR"><head><meta charset="utf-8"><meta http-equiv="Cache-Control" content="no-cache, no-store, must-revalidate"><meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Eficiência de performance: meça antes de escalar — Thiago Alessandro</title>
+<meta name="description" content="Meça o gargalo primeiro: right-sizing, cache onde paga e teste de carga levaram a capacidade em pico a 4x, com lead time ~-50%.">
+<meta property="og:type" content="article"><meta property="article:published_time" content="2026-05-26"><meta property="og:title" content="Eficiência de performance: meça antes de escalar"><meta property="og:image" content="https://talessandro.github.io/img/wa-eficiencia-performance.svg">
+<style>body{margin:0;background:#fff;color:#222;font-family:Georgia,serif;line-height:1.75;font-size:19px}
+main{max-width:680px;margin:0 auto;padding:48px 22px 72px}
+.top{display:flex;justify-content:space-between;font-family:-apple-system,sans-serif;font-size:14px;color:#666;border-bottom:1px solid #e6e6e6;padding-bottom:14px;margin-bottom:36px}
+.top a{color:#222;text-decoration:none}
+h1{font-family:-apple-system,sans-serif;font-weight:650;font-size:40px;line-height:1.15;letter-spacing:-.02em}
+h2{font-family:-apple-system,sans-serif;font-weight:650;font-size:24px;margin:40px 0 12px}
+p{margin:0 0 20px;text-align:justify;text-justify:inter-word}li{text-align:justify}img{width:100%;border-radius:6px;margin:8px 0 28px}
+table{width:100%;border-collapse:collapse;font-family:-apple-system,sans-serif;font-size:15px;margin:20px 0}
+th,td{border-bottom:1px solid #e6e6e6;padding:10px;text-align:left}th{font-weight:650}
+blockquote{border-left:3px solid #222;margin:28px 0;padding:2px 0 2px 18px}
+hr{border:0;border-top:1px solid #e6e6e6;margin:36px 0}
+code{background:#f5f5f5;padding:2px 6px;border-radius:4px;font-size:16px}
+footer{border-top:1px solid #e6e6e6;margin-top:48px;padding-top:20px;font-family:-apple-system,sans-serif;font-size:14px;color:#666}</style></head><body><main>
+<div class="top"><a href="index.html">← Artigos</a><span><a href="../../artigos/wa-eficiencia-performance.html">EN</a> · <strong>PT-BR</strong></span></div>
+<h1>Eficiência de performance: meça antes de escalar</h1>
+<p><em>Right-sizing, cache onde paga e teste de carga antes do pico — não depois dele.</em></p>
+<p><strong>Thiago Alessandro · <time datetime="2026-05-26">26 mai 2026</time> · 4 min de leitura</strong></p>
+<p><img src="../../img/wa-eficiencia-performance.svg" alt="Capa"></p>
+
+<blockquote><strong>TL;DR — Pyramid Principle</strong><br><strong>Conclusão:</strong> performance vem de medir o gargalo real, não de adicionar capacidade em tudo. <strong>Por quê:</strong> 1) right-sizing libera orçamento onde nada está restrito; 2) cache só paga em leitura quente e repetida; 3) teste de carga transforma o pico em evento ensaiado. Na prática: capacidade <strong>4x</strong> em pico e lead time <strong>~-50%</strong>.</blockquote>
+<hr>
+<h2>O erro comum</h2>
+<p>O pico chega, a latência sobe e o reflexo é escalar tudo. Instância maior, mais réplica, cache na frente de toda leitura. A conta cresce, o gargalo continua exatamente onde estava e ninguém sabe dizer qual mudança ajudou.</p>
+<p>Escalar sem medir é chutar com orçamento. A parte lenta raramente é a apontada: costuma ser uma dependência saturada, um padrão de consulta sem índice ou uma chamada síncrona que nunca deveria bloquear a requisição. Adicionar capacidade ao redor só faz a fila se formar mais rápido.</p>
+<p><img src="../../diagramas-visuais/wa-eficiencia-performance-01-pt.svg" alt="Escalar tudo esconde o gargalo"></p>
+<hr>
+<h2>Como funciona na prática</h2>
+<p>Comece pelo sintoma visível ao usuário e caminhe para trás: onde o tempo realmente vai? Instrumente o caminho, ordene os contribuidores e corrija o maior primeiro. Depois faça right-sizing do que a medição mostra superdimensionado, porque capacidade ociosa é orçamento que poderia financiar a correção real.</p>
+<p>Cache entra só onde paga: leitura quente, tolerante a leve desatualização, com história clara de invalidação. O resto fica simples. Por fim, o teste de carga ensaia o pico antes dos usuários — incluindo as dependências, porque teste que mocka o gargalo não prova nada.</p>
+<table><thead><tr><th>Passo</th><th>Pergunta</th><th>Regra</th></tr></thead><tbody><tr><td>Medir</td><td>Onde vai o tempo?</td><td>Ordenar antes de corrigir</td></tr><tr><td>Right-sizing</td><td>O que está grande?</td><td>Encolher o ocioso</td></tr><tr><td>Cache</td><td>O que repete quente?</td><td>Só onde paga</td></tr><tr><td>Teste de carga</td><td>O pico aguenta?</td><td>Ensaiar, não torcer</td></tr></tbody></table>
+<p><img src="../../diagramas-visuais/wa-eficiencia-performance-02-pt.svg" alt="Meça, corrija o maior, prove"></p>
+<hr>
+<h2>Situações práticas</h2>
+<p><strong>Situação 1 — o não-gargalo caro.</strong> O compute era generoso enquanto uma dependência saturava no pico. A medição mostrou a fila se formando rio abaixo, então encolhemos a camada ociosa e gastamos o esforço onde a requisição realmente esperava. Mesmo pico, muito menos desperdício.</p>
+<p><strong>Situação 2 — cache que mereceu o lugar.</strong> Um conjunto pequeno de leituras dominava o tráfego e tolerava breve desatualização. Cachear só essas tirou pressão da origem sem criar um quebra-cabeça de invalidação no sistema inteiro. Cache em tudo esconderia bugs; cache aqui pagou.</p>
+<p><strong>Situação 3 — o pico ensaiado.</strong> Um teste de carga reproduziu o formato do pico antes do evento real e expôs o primeiro componente a saturar. Corrigir no ensaio é trabalho calmo; descobrir ao vivo, com usuário assistindo, é incidente.</p>
+<hr>
+<h2>O que entregou</h2>
+<p><img src="../../diagramas-visuais/wa-eficiencia-performance-03-pt.svg" alt="Resultados, simplificado"></p>
+<p><strong>4x</strong> capacidade em pico · <strong>~-50%</strong> lead time</p>
+<p>Mais folga onde importava, menos capacidade onde não importava. O trabalho de performance também encurtou a entrega, porque teste de carga e gargalo claro tiraram o chute de toda release que tocava o caminho quente.</p>
+<hr>
+<h2>Trade-offs, honestamente</h2>
+<table><thead><tr><th>Mais capacidade</th><th>Mais medição</th></tr></thead><tbody><tr><td>rápido de comprar, lento de aprender</td><td>começo lento, correção precisa</td></tr><tr><td>conta cresce em silêncio</td><td>orçamento segue a evidência</td></tr><tr><td>gargalo fica escondido</td><td>gargalo ganha nome</td></tr></tbody></table>
+<p>Minha divisão: comprar capacidade só como ponte com data de validade, enquanto a medição encontra a restrição real. Ponte sem data vira arquitetura.</p>
+<hr>
+<h2>Antes de escalar</h2>
+<ul><li>☐ Você sabe onde o tempo da requisição realmente vai?</li><li>☐ Capacidade ociosa passou por right-sizing antes da compra nova?</li><li>☐ Todo cache tem leitura quente e história de invalidação?</li><li>☐ O pico foi ensaiado com dependências reais?</li><li>☐ Você sabe nomear o primeiro componente que satura?</li></ul>
+<hr>
+<h2>A regra que eu mantenho</h2>
+<blockquote>Meça primeiro.<br>Escale o gargalo, não o diagrama.</blockquote>
+<hr>
+<h2>Runbook: aplique no seu time</h2>
+<p><strong>Pré-requisitos</strong></p>
+<ul><li>Métricas de latência e saturação no caminho quente</li><li>Ambiente de teste de carga próximo o bastante de produção</li><li>Permissão para encolher recurso superdimensionado</li></ul>
+<p><strong>Passos</strong></p>
+<ol><li><strong>Instrumente:</strong> trace o caminho quente e ordene onde vai o tempo.</li><li><strong>Right-sizing:</strong> encolha o que a medição mostra ocioso; deixe a economia visível.</li><li><strong>Cache seletivo:</strong> só leitura quente e tolerante, com invalidação escrita.</li><li><strong>Teste de carga:</strong> ensaie o formato do pico, dependências incluídas.</li><li><strong>Repita:</strong> corrija o próximo gargalo só depois de provar que o anterior sumiu.</li></ol>
+<p><strong>Verifique se funciona</strong></p>
+<ul><li>Pico aguenta no ensaio antes de aguentar em produção</li><li>Capacidade cresce no gargalo, não em tudo</li><li>Lead time cai porque release para de chutar</li></ul>
+<p><strong>Se der errado — rollback</strong></p>
+<ul><li>Restaurar o dimensionamento anterior da camada afetada.</li><li>Desligar o cache novo e servir da origem.</li><li>Manter os traces; são a evidência do postmortem.</li></ul>
+<hr>
+<h2>Conceitos</h2>
+<p>O pilar de eficiência de performance do AWS Well-Architected Framework pede usar recursos de computação com eficiência conforme demanda e tecnologia mudam. Seus princípios de desenho incluem democratizar tecnologias avançadas, ir global em minutos, usar arquiteturas serverless, experimentar com mais frequência e considerar a simpatia mecânica — entender como o sistema por baixo realmente se comporta. Na minha leitura, o pilar é menos sobre velocidade bruta e mais sobre encaixe: recurso certo, tamanho certo, provado sob a carga que você realmente espera.</p>
+<h2>Lições aprendidas</h2>
+<p><strong>Boas práticas:</strong> ordenar gargalos com dado e corrigir um por vez; right-sizing antes de escalar; cache estreito; ensaiar pico.</p>
+<p><strong>Erros comuns:</strong> escalar tudo de uma vez, cachear para esconder origem lenta, testar carga com a dependência difícil mockada e tratar conta maior como prova de performance. Cada erro parece decisivo e não ensina nada.</p>
+<hr>
+<h2>Referências</h2>
+<ul><li><a href="https://docs.aws.amazon.com/well-architected/latest/framework/welcome.html">AWS Well-Architected Framework — welcome</a></li><li><a href="https://docs.aws.amazon.com/well-architected/latest/performance-efficiency-pillar/welcome.html">AWS Well-Architected — Pilar de Eficiência de Performance</a></li><li><a href="https://www.brendangregg.com/systems-performance-2nd-edition-book.html">Brendan Gregg — Systems Performance</a></li></ul>
+<p><em>Referências do tema — a experiência e as conclusões são minhas. Usar o framework como referência não é afirmação de certificação.</em></p>
+
+<footer>Thiago Alessandro · thiago.alessandro@gmail.com · <a href="https://calendar.app.google/2dbU6kWQRWoRL78C8" target="_blank" rel="noopener">Agendar papo</a></footer>
+</main></body></html>

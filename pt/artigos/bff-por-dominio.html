@@ -1,0 +1,105 @@
+<!DOCTYPE html><html lang="pt-BR"><head><meta charset="utf-8"><meta http-equiv="Cache-Control" content="no-cache, no-store, must-revalidate"><meta name="viewport" content="width=device-width, initial-scale=1">
+<title>BFF por domínio, não por canal — Thiago Alessandro</title>
+<meta name="description" content="Um BFF moldado por domínio e jornada reduziu bugs ~-90% e elevou ativações e conversão.">
+<meta property="og:type" content="article"><meta property="article:published_time" content="2026-01-20"><meta property="og:title" content="BFF por domínio, não por canal"><meta property="og:image" content="https://talessandro.github.io/img/bff-por-dominio.svg">
+<style>body{margin:0;background:#fff;color:#222;font-family:Georgia,serif;line-height:1.75;font-size:19px}
+main{max-width:680px;margin:0 auto;padding:48px 22px 72px}
+.top{display:flex;justify-content:space-between;font-family:-apple-system,sans-serif;font-size:14px;color:#666;border-bottom:1px solid #e6e6e6;padding-bottom:14px;margin-bottom:36px}
+.top a{color:#222;text-decoration:none}
+h1{font-family:-apple-system,sans-serif;font-weight:650;font-size:40px;line-height:1.15;letter-spacing:-.02em}
+h2{font-family:-apple-system,sans-serif;font-weight:650;font-size:24px;margin:40px 0 12px}
+p{margin:0 0 20px;text-align:justify;text-justify:inter-word}li{text-align:justify}img{width:100%;border-radius:6px;margin:8px 0 28px}
+table{width:100%;border-collapse:collapse;font-family:-apple-system,sans-serif;font-size:15px;margin:20px 0}
+th,td{border-bottom:1px solid #e6e6e6;padding:10px;text-align:left}th{font-weight:650}
+blockquote{border-left:3px solid #222;margin:28px 0;padding:2px 0 2px 18px}
+hr{border:0;border-top:1px solid #e6e6e6;margin:36px 0}
+code{background:#f5f5f5;padding:2px 6px;border-radius:4px;font-size:16px}
+footer{border-top:1px solid #e6e6e6;margin-top:48px;padding-top:20px;font-family:-apple-system,sans-serif;font-size:14px;color:#666}</style></head><body><main>
+<div class="top"><a href="index.html">← Artigos</a><span><a href="../../artigos/bff-por-dominio.html">EN</a> · <strong>PT-BR</strong></span></div>
+<h1>BFF por domínio, não por canal</h1>
+<p><em>Um contrato por jornada, desenhado pelo time dono da tela.</em></p>
+<p><strong>Thiago Alessandro · <time datetime="2026-01-20">20 de jan de 2026</time> · 4 min de leitura</strong></p>
+<p><img src="../../img/bff-por-dominio.svg" alt="Capa"></p>
+
+<blockquote><strong>TL;DR — Princípio da Pirâmide</strong><br><strong>Conclusão:</strong> organize o BFF por domínio e jornada, não por canal — o contrato pertence ao time dono da tela<br><strong>Por quê:</strong> 1) uma API genérica empurra a montagem para o front, onde ela quebra em silêncio; 2) um contrato de jornada elimina classes inteiras de bugs de integração; 3) o time que desenha front e BFF juntos entrega a jornada de ponta a ponta.</blockquote>
+<hr>
+<p>A tela precisava de dados de cinco serviços.</p>
+<p>O front chamava os cinco, costurava as respostas e adivinhava o que mostrar quando um deles falhava. Cada tela nova repetia a mesma costura — com diferenças pequenas e caras.</p>
+
+<hr>
+<h2>O erro comum</h2>
+<p>O movimento comum é um BFF por canal: um para web, um para mobile, um para parceiros. Parece organizado. Na prática, duplica a mesma lógica de jornada em cada canal, e os canais divergem.</p>
+<p>O outro movimento comum é nenhum BFF: uma API genérica, desenhada em torno de tabelas e serviços, deixando o front montar o significado. O front vira uma camada de integração sem dono.</p>
+
+<p><img src="../../diagramas-visuais/bff-por-dominio-01-pt.svg" alt="Jornada, BFF, domínio, serviços"></p>
+<p>Viramos o eixo: um BFF por domínio, com endpoints moldados pela jornada. A tela pede o que a pessoa está tentando fazer; o BFF devolve exatamente isso, já composto, com estados explícitos para falha parcial.</p>
+
+<hr>
+<h2>Como funciona na prática</h2>
+<p>Front e BFF foram desenhados pelo mesmo time, na mesma conversa. O contrato nasce da jornada — os passos, as decisões, os estados vazios — e só depois mapeia para os serviços. As regras de negócio ficam no domínio; o BFF compõe, traduz e protege o front das mudanças dos serviços.</p>
+
+<table><thead><tr><th>Camada</th><th>É dona de</th><th>Regra</th></tr></thead><tbody><tr><td>Jornada</td><td>o objetivo da pessoa</td><td>uma chamada por passo</td></tr><tr><td>BFF (por domínio)</td><td>o contrato</td><td>compõe, nunca decide regra de negócio</td></tr><tr><td>Serviços de domínio</td><td>as regras</td><td>APIs estáveis, sem conhecer a tela</td></tr><tr><td>Front</td><td>a apresentação</td><td>renderiza estados, não monta dados</td></tr></tbody></table>
+
+<p>Duas regras mantiveram a honestidade: se o front precisa de uma segunda chamada para renderizar um passo, o contrato está errado; se uma regra de negócio aparece no BFF, ela desce para o domínio.</p>
+
+<p><img src="../../diagramas-visuais/bff-por-dominio-02-pt.svg" alt="Antes e depois do contrato de jornada"></p>
+<hr>
+<h2>Situações práticas</h2>
+<p><strong>Situação 1 — a tela que chamava tudo.</strong> Uma tela central de ativação fazia uma cadeia de chamadas e falhava de um jeito diferente a cada semana. Com um endpoint de jornada, a falha parcial virou um estado explícito na resposta — a tela degradava com elegância em vez de quebrar, e os chamados sobre esse fluxo desabaram.</p>
+<p><strong>Situação 2 — a mesma jornada, dois canais.</strong> Web e mobile precisavam da mesma jornada com layouts diferentes. Como o BFF era organizado por domínio, os dois canais consumiam o mesmo contrato e só renderizavam diferente. Sem lógica duplicada, sem divergência.</p>
+<p><strong>Situação 3 — o serviço que mudou de forma.</strong> Um serviço downstream mudou o payload. Só o mapeamento do BFF mudou; o contrato do front não se moveu. O release que era um evento coordenado virou um deploy entediante.</p>
+<hr>
+<h2>O que entregou</h2>
+<p><img src="../../diagramas-visuais/bff-por-dominio-03-pt.svg" alt="Checklist e resultados"></p>
+<p><strong>~-90%</strong> bugs/incidentes · <strong>+~25%</strong> ativações · <strong>+~10%</strong> conversão</p>
+<p>Os ganhos não vieram de um framework novo. Vieram de tirar o trabalho de montagem do front e dar à jornada um contrato com dono. Menos bugs de integração significou o time gastando tempo na própria jornada — que é onde ativações e conversão se moveram.</p>
+
+<hr>
+<h2>Trade-offs, com honestidade</h2>
+<table><thead><tr><th>BFF por canal</th><th>BFF por domínio</th></tr></thead><tbody><tr><td>lógica duplicada por canal</td><td>um contrato, várias renderizações</td></tr><tr><td>canais divergem</td><td>jornada consistente</td></tr><tr><td>time dividido por plataforma</td><td>time dono da jornada de ponta a ponta</td></tr></tbody></table>
+
+<p>O custo é real: mais uma camada para deployar, observar e versionar. Ela se paga quando as jornadas são ricas e os serviços são muitos. Para uma tela CRUD simples, é cerimônia — chame o serviço direto.</p>
+
+<hr>
+<h2>Antes de copiar isso</h2>
+<ul><li>☐ Existe uma chamada por passo da jornada?</li><li>☐ O mesmo time desenha front e BFF?</li><li>☐ As regras de negócio estão fora do BFF?</li><li>☐ Os estados de falha parcial são explícitos no contrato?</li><li>☐ Um serviço pode mudar de forma sem tocar o front?</li></ul>
+
+<hr>
+<h2>A regra que eu mantenho</h2>
+<blockquote>Desenhe o contrato a partir da jornada.<br>O canal só renderiza.</blockquote>
+<hr>
+<h2>Runbook: aplique no seu time</h2>
+<p><strong>Pré-requisitos</strong></p>
+<ul><li>Uma jornada com time dono nomeado</li><li>Serviços de domínio com APIs estáveis</li><li>Testes de contrato entre front e BFF</li></ul>
+
+<p><strong>Passos</strong></p>
+<ol><li><strong>Mapeie a jornada:</strong> passos, decisões, estados vazios e de erro, antes de qualquer endpoint.</li><li><strong>Desenhe o contrato:</strong> uma resposta por passo, composta pelo BFF.</li><li><strong>Mantenha as regras embaixo:</strong> decisões de negócio ficam nos serviços de domínio.</li><li><strong>Teste o contrato:</strong> front e BFF concordam no CI, não em produção.</li><li><strong>Meça a jornada:</strong> bugs, ativação e conversão em %, por release.</li></ol>
+
+<p><strong>Verifique se funciona</strong></p>
+<ul><li>Uma chamada renderiza um passo da jornada</li><li>Uma mudança de payload downstream toca só o BFF</li><li>Falha parcial mostra um estado desenhado, não uma tela quebrada</li></ul>
+
+<p><strong>Se der errado — rollback</strong></p>
+<ul><li>Mantenha os endpoints genéricos antigos vivos durante a migração</li><li>Volte jornadas por tela se o contrato se comportar mal</li><li>Remova o BFF só depois que o front estiver estável no fallback</li></ul>
+
+<hr>
+<h2>Conceitos</h2>
+<p><strong>Backend for Frontends (BFF).</strong> Uma camada de backend dedicada, moldada para uma experiência de frontend específica, em vez de uma API genérica para todos. Mantive a ideia e mudei o eixo: domínio e jornada primeiro, canal depois. <a href="https://martinfowler.com/bliki/BackendForFrontEnd.html">Sam Newman — Building Microservices; padrão também em martinfowler.com</a>.</p>
+<p><strong>Composição de API.</strong> Responder uma requisição compondo dados de vários serviços, escondendo esse fan-out do cliente. O BFF é onde a composição mora, com estados explícitos de falha parcial. <a href="https://microservices.io/patterns/data/api-composition.html">Chris Richardson — microservices.io, API Composition</a>.</p>
+<p><strong>Contexto delimitado (bounded context).</strong> Uma fronteira dentro da qual um modelo e sua linguagem se mantêm consistentes. O BFF por domínio funciona porque a fronteira do domínio já existia na linguagem do negócio. <a href="https://www.domainlanguage.com/ddd/">Eric Evans — Domain-Driven Design</a>.</p>
+<p><strong>Contratos guiados pelo consumidor.</strong> O consumidor define o que precisa e o provedor prova isso em testes. Aqui a jornada é a consumidora, e os testes de contrato mantêm front e BFF honestos. <a href="https://martinfowler.com/articles/consumerDrivenContracts.html">Martin Fowler — Consumer-Driven Contracts</a>.</p>
+<hr>
+<h2>Lições aprendidas</h2>
+<p><strong>Boas práticas</strong></p>
+<ul><li>Comece pelo mapa da jornada, não pela lista de serviços</li><li>O mesmo time é dono de front, BFF e testes de contrato</li><li>Faça da falha parcial um estado desenhado na resposta</li><li>Versione o contrato; nunca quebre uma tela em silêncio</li></ul>
+
+<p><strong>Erros comuns ao aplicar</strong></p>
+<ul><li>Um BFF por canal duplicando a mesma lógica de jornada</li><li>Regras de negócio vazando para o BFF porque é conveniente</li><li>Um BFF pass-through genérico que só repassa chamadas</li><li>Deixar o front continuar montando dados “só dessa vez”</li></ul>
+
+<hr>
+<h2>Referências</h2>
+<ul><li><a href="https://samnewman.io/books/building_microservices_2nd_edition/">Sam Newman — Building Microservices (BFF)</a></li><li><a href="https://martinfowler.com/bliki/BackendForFrontEnd.html">Martin Fowler — Backend for Frontends</a></li><li><a href="https://microservices.io/">Chris Richardson — microservices.io</a></li><li><a href="https://www.domainlanguage.com/ddd/">Eric Evans — Domain-Driven Design</a></li></ul>
+
+<p><em>Referências do tema — a experiência e as conclusões são minhas.</em></p>
+
+<footer>Thiago Alessandro · thiago.alessandro@gmail.com · <a href="https://calendar.app.google/2dbU6kWQRWoRL78C8" target="_blank" rel="noopener">Agendar papo</a></footer>
+</main></body></html>

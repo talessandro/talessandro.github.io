@@ -1,0 +1,79 @@
+<!DOCTYPE html><html lang="en"><head><meta charset="utf-8"><meta http-equiv="Cache-Control" content="no-cache, no-store, must-revalidate"><meta name="viewport" content="width=device-width, initial-scale=1">
+<title>re:Invent 2025 notes: Lambda Managed Instances, EC2 power serverless manners — Thiago Alessandro</title>
+<meta name="description" content="The interesting move is not more compute; it is removing the fork between serverless simplicity and EC2 control.">
+<meta property="og:type" content="article"><meta property="article:published_time" content="2026-05-15"><meta property="og:title" content="re:Invent 2025 notes: Lambda Managed Instances, EC2 power serverless manners"><meta property="og:description" content="The interesting move is not more compute; it is removing the fork between serverless simplicity and EC2 control."><meta property="og:image" content="https://talessandro.github.io/img/reinvent25-lambda-managed.svg">
+<style>body{margin:0;background:#fff;color:#222;font-family:Georgia,serif;line-height:1.75;font-size:19px}
+main{max-width:680px;margin:0 auto;padding:48px 22px 72px}
+.top{display:flex;justify-content:space-between;font-family:-apple-system,sans-serif;font-size:14px;color:#666;border-bottom:1px solid #e6e6e6;padding-bottom:14px;margin-bottom:36px}
+.top a{color:#222;text-decoration:none}
+h1{font-family:-apple-system,sans-serif;font-weight:650;font-size:40px;line-height:1.15;letter-spacing:-.02em}
+h2{font-family:-apple-system,sans-serif;font-weight:650;font-size:24px;margin:40px 0 12px}
+p{margin:0 0 20px;text-align:justify;text-justify:inter-word}li{text-align:justify}img{width:100%;border-radius:6px;margin:8px 0 28px}
+table{width:100%;border-collapse:collapse;font-family:-apple-system,sans-serif;font-size:15px;margin:20px 0}
+th,td{border-bottom:1px solid #e6e6e6;padding:10px;text-align:left}th{font-weight:650}
+blockquote{border-left:3px solid #222;margin:28px 0;padding:2px 0 2px 18px}
+hr{border:0;border-top:1px solid #e6e6e6;margin:36px 0}
+code{background:#f5f5f5;padding:2px 6px;border-radius:4px;font-size:16px}
+footer{border-top:1px solid #e6e6e6;margin-top:48px;padding-top:20px;font-family:-apple-system,sans-serif;font-size:14px;color:#666}</style></head><body><main>
+<div class="top"><a href="index.html">← Articles</a><span><strong>EN</strong> · <a href="../pt/artigos/reinvent25-lambda-managed.html">PT-BR</a></span></div>
+<p><strong>AWS re:Invent</strong></p>
+<h1>re:Invent 2025 notes: Lambda Managed Instances, EC2 power serverless manners</h1>
+<p><em>The interesting move is not more compute; it is removing the fork between serverless simplicity and EC2 control.</em></p>
+<p><strong>Thiago Alessandro · <time datetime="2026-05-15">May 15, 2026</time> · 4 min read</strong></p>
+<p><img src="../img/reinvent25-lambda-managed.svg" alt="Cover"></p>
+<blockquote><strong>TL;DR — Pyramid Principle</strong><br><strong>Conclusion:</strong> Lambda Managed Instances removes a false choice: keep the Lambda programming model while running on EC2 instances in your account, with AWS still operating provisioning, patching, balancing and scaling.<br><strong>Why:</strong> 1) the session introduces capacity providers as the new concept: VPC, instance requirements and scaling in one place; 2) multi-concurrency and pre-initialized environments change the cold-start and utilization story; 3) in practice, removing platform forks delivered lead time ~-50%.</blockquote>
+<hr>
+<h2>Watch the session</h2>
+<p><strong>AWS re:Invent 2025 - Lambda Managed Instances: EC2 Power with Serverless Simplicity (CNS382)</strong><br>AWS re:Invent 2025 · Breakout session CNS382<br><a href="https://www.youtube.com/watch?v=7mWa2HpCZfg" target="_blank" rel="noopener">https://www.youtube.com/watch?v=7mWa2HpCZfg</a></p>
+<p>What the video shows:</p>
+<ul><li>Functions run on EC2 instances in your account and VPC, chosen through a capacity provider.</li><li>One execution environment can handle multiple concurrent invocations, unlike classic Lambda.</li><li>AWS keeps operating the fleet: lifecycle, OS patching, load balancing and auto scaling.</li></ul>
+<hr>
+<h2>The common mistake</h2>
+<p>Teams treat serverless and EC2 as religions.</p><p>The subtler mistake is choosing compute by habit instead of workload shape.</p>
+<p><img src="../diagramas-visuais/reinvent25-lambda-managed-01.svg" alt="The false fork"></p>
+<hr>
+<h2>How to apply it</h2>
+<p>Sort workloads by shape before touching configuration.</p><p>Treat the capacity provider as a security and cost boundary: VPC placement, allowed instance families and a scaling ceiling, reviewed like infrastructure.</p>
+<table><thead><tr><th>Workload shape</th><th>Fit</th><th>Why</th></tr></thead><tbody><tr><td>Spiky, event-driven</td><td>Classic Lambda</td><td>scale to zero, no fleet</td></tr><tr><td>Steady, high volume</td><td>Managed Instances</td><td>concurrency and utilization</td></tr><tr><td>Specific hardware need</td><td>Managed Instances</td><td>instance families you choose</td></tr><tr><td>Predictable pricing need</td><td>Managed Instances</td><td>EC2 pricing models apply</td></tr><tr><td>Untrusted functions together</td><td>Separate providers</td><td>provider is the boundary</td></tr></tbody></table>
+<p><img src="../diagramas-visuais/reinvent25-lambda-managed-02.svg" alt="Shape decides the compute"></p>
+<hr>
+<h2>Practical situations</h2>
+<p><strong>Situation 1 — the steady API.</strong> Traffic is high all day, every day.</p><p><strong>Situation 2 — the hardware requirement.</strong> A workload needs a specific instance family — memory-optimized, or a newer Graviton generation.</p><p><strong>Situation 3 — the trust boundary.</strong> Two teams want to share capacity, but their functions should not share a security boundary.</p><hr>
+<h2>What it delivered</h2>
+<p><img src="../diagramas-visuais/reinvent25-lambda-managed-03.svg" alt="What it delivered"></p>
+<p><strong>~-50% lead time</strong></p>
+<p>Removing platform forks — one programming model, with compute choices as configuration instead of architecture debates — delivered lead time ~-50%.</p>
+<hr>
+<h2>Trade-offs, honestly</h2>
+<table><thead><tr><th>Classic Lambda everywhere</th><th>Managed Instances where steady</th></tr></thead><tbody><tr><td>simplest mental model</td><td>instance choice and EC2 pricing</td></tr><tr><td>scale to zero for spiky work</td><td>fleet exists even at low traffic</td></tr><tr><td>per-invocation duration billing</td><td>instance-based cost to plan</td></tr><tr><td>limits become workarounds</td><td>capacity provider to govern</td></tr></tbody></table>
+<p>My split: classic Lambda by default; Managed Instances when the workload is steady, voluminous or hardware-specific.</p>
+<hr>
+<h2>Before you start</h2>
+<ul><li>☐ Is each workload classified by shape: spiky or steady?</li><li>☐ Does the capacity provider define VPC, instances and a scaling ceiling?</li><li>☐ Are untrusted functions separated into different providers?</li><li>☐ Is cost modeled as instance fleet, not per invocation?</li><li>☐ Can a function move back to classic Lambda if shape changes?</li></ul>
+<hr>
+<h2>The rule I keep</h2>
+<blockquote>Keep one programming model.<br>Let workload shape choose the power underneath.</blockquote>
+<hr>
+<h2>Runbook: apply this in your team</h2>
+<p><strong>Prerequisites</strong></p>
+<ul><li>A VPC with subnets and security groups for the provider</li><li>An IAM operator role for Lambda to manage instances</li><li>One steady workload identified as the first candidate</li></ul>
+<p><strong>Steps</strong></p>
+<ol><li><strong>Classify:</strong> sort functions by traffic shape and hardware needs.</li><li><strong>Create the provider:</strong> VPC, instance requirements, scaling ceiling.</li><li><strong>Attach one function:</strong> same code, capacity provider configuration added.</li><li><strong>Publish and observe:</strong> concurrency, utilization, latency, cost per day.</li><li><strong>Expand by shape:</strong> move only workloads whose shape justifies it.</li></ol>
+<p><strong>Verify it works</strong></p>
+<ul><li>Latency holds or improves under steady load</li><li>Utilization rises without manual fleet work</li><li>Cost per day is predictable and reviewed weekly</li></ul>
+<p><strong>If it goes wrong — rollback</strong></p>
+<ul><li>Point the function back to classic Lambda configuration.</li><li>Delete the capacity provider to terminate managed instances.</li><li>Keep code unchanged; only configuration moves.</li></ul>
+<hr>
+<h2>Concepts</h2>
+<p><strong>Lambda Managed Instances.</strong> Lambda functions running on EC2 instances in your account, operated by AWS.</p><p><strong>Capacity provider.</strong> The configuration and security boundary: VPC, instance requirements, scaling.</p><p><strong>Multi-concurrency.</strong> One execution environment handling several invocations at the same time.</p><p><strong>Cold start.</strong> Initialization latency before first response; pre-initialized environments reduce it.</p><hr>
+<h2>Lessons learned</h2>
+<p><strong>Good practices</strong></p>
+<ul><li>Classify by workload shape before choosing compute.</li><li>Govern the capacity provider as a boundary, with a ceiling.</li><li>Keep one programming model across both options.</li></ul>
+<p><strong>Common errors</strong></p>
+<ul><li>Moving spiky workloads onto a standing fleet.</li><li>Sharing a provider across trust boundaries.</li><li>Choosing EC2 by habit and rebuilding operations by hand.</li></ul>
+<hr>
+<h2>References</h2>
+<ul><li><a href="https://www.youtube.com/watch?v=7mWa2HpCZfg">Video: AWS re:Invent 2025 - Lambda Managed Instances: EC2 Power with Serverless Simplicity (CNS382)</a></li><li><a href="https://docs.aws.amazon.com/lambda/latest/dg/lambda-managed-instances.html">AWS documentation — Lambda Managed Instances</a></li><li><a href="https://aws.amazon.com/blogs/compute/build-high-performance-apps-with-aws-lambda-managed-instances">AWS Compute Blog — Build high-performance apps with Lambda Managed Instances</a></li><li><a href="https://repost.aws/articles/AR6dW5ie4oSFmpkrIoKcI3cg">AWS re:Post — Lambda Managed Instances session notes</a></li></ul>
+<p><em>Topic references — the experience and conclusions are mine.</em></p>
+<footer>Thiago Alessandro · thiago.alessandro@gmail.com · <a href="https://calendar.app.google/2dbU6kWQRWoRL78C8" target="_blank" rel="noopener">Schedule a chat</a></footer>
+</main></body></html>

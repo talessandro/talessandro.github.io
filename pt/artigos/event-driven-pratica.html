@@ -1,0 +1,105 @@
+<!DOCTYPE html><html lang="pt-BR"><head><meta charset="utf-8"><meta http-equiv="Cache-Control" content="no-cache, no-store, must-revalidate"><meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Event-driven na prática, sem cerimônia — Thiago Alessandro</title>
+<meta name="description" content="Tratar eventos como fatos, com consumidores idempotentes, elevou a conexão automática com parceiros de ~75% para ~85%.">
+<meta property="og:type" content="article"><meta property="article:published_time" content="2026-02-10"><meta property="og:title" content="Event-driven na prática, sem cerimônia"><meta property="og:image" content="https://talessandro.github.io/img/event-driven-pratica.svg">
+<style>body{margin:0;background:#fff;color:#222;font-family:Georgia,serif;line-height:1.75;font-size:19px}
+main{max-width:680px;margin:0 auto;padding:48px 22px 72px}
+.top{display:flex;justify-content:space-between;font-family:-apple-system,sans-serif;font-size:14px;color:#666;border-bottom:1px solid #e6e6e6;padding-bottom:14px;margin-bottom:36px}
+.top a{color:#222;text-decoration:none}
+h1{font-family:-apple-system,sans-serif;font-weight:650;font-size:40px;line-height:1.15;letter-spacing:-.02em}
+h2{font-family:-apple-system,sans-serif;font-weight:650;font-size:24px;margin:40px 0 12px}
+p{margin:0 0 20px;text-align:justify;text-justify:inter-word}li{text-align:justify}img{width:100%;border-radius:6px;margin:8px 0 28px}
+table{width:100%;border-collapse:collapse;font-family:-apple-system,sans-serif;font-size:15px;margin:20px 0}
+th,td{border-bottom:1px solid #e6e6e6;padding:10px;text-align:left}th{font-weight:650}
+blockquote{border-left:3px solid #222;margin:28px 0;padding:2px 0 2px 18px}
+hr{border:0;border-top:1px solid #e6e6e6;margin:36px 0}
+code{background:#f5f5f5;padding:2px 6px;border-radius:4px;font-size:16px}
+footer{border-top:1px solid #e6e6e6;margin-top:48px;padding-top:20px;font-family:-apple-system,sans-serif;font-size:14px;color:#666}</style></head><body><main>
+<div class="top"><a href="index.html">← Artigos</a><span><a href="../../artigos/event-driven-pratica.html">EN</a> · <strong>PT-BR</strong></span></div>
+<h1>Event-driven na prática, sem cerimônia</h1>
+<p><em>Eventos como fatos, consumidores idempotentes, schemas que evoluem.</em></p>
+<p><strong>Thiago Alessandro · <time datetime="2026-02-10">10 de fev de 2026</time> · 4 min de leitura</strong></p>
+<p><img src="../../img/event-driven-pratica.svg" alt="Capa"></p>
+
+<blockquote><strong>TL;DR — Princípio da Pirâmide</strong><br><strong>Conclusão:</strong> publique eventos como fatos e torne todo consumidor idempotente — pule a cerimônia, mantenha as garantias<br><strong>Por quê:</strong> 1) um fato no passado desacopla produtor e consumidores de verdade; 2) idempotência transforma retries e duplicados em não-eventos; 3) evolução aditiva de schema deixa o sistema mudar sem dia da bandeira.</blockquote>
+<hr>
+<p>Parceiros se conectavam por polling, planilhas e esperança.</p>
+<p>Quando algo mudava do nosso lado, ninguém sabia até alguém verificar. A conexão era trabalho manual vestido de integração.</p>
+
+<hr>
+<h2>O erro comum</h2>
+<p>O erro comum é event-driven como sinônimo de “uma fila entre dois serviços que continuam se chamando”. Comandos vestidos de eventos — “ProcesseIsso”, “AtualizeAquilo” — mantêm o acoplamento e somam latência.</p>
+<p>O erro oposto é a cerimônia: event sourcing em tudo, schema registry antes do segundo consumidor, promessas de exactly-once que ninguém cumpre. O padrão desaba sob o próprio peso.</p>
+
+<p><img src="../../diagramas-visuais/event-driven-pratica-01-pt.svg" alt="Fato, evento, consumidores, resultado"></p>
+<p>Publicamos fatos: algo aconteceu, no passado, com os dados de que o consumidor precisa para reagir sem chamar de volta. Os consumidores decidiam o que o fato significava para eles.</p>
+
+<hr>
+<h2>Como funciona na prática</h2>
+<p>Três disciplinas sustentaram o desenho inteiro. Eventos são fatos, imutáveis e nomeados no passado. Consumidores são idempotentes: receber o mesmo evento duas vezes produz o mesmo resultado que uma. Schemas evoluem de forma aditiva: campos opcionais novos, nunca significados renomeados, consumidores antigos seguem funcionando.</p>
+
+<table><thead><tr><th>Elemento</th><th>Regra</th><th>Por quê</th></tr></thead><tbody><tr><td>Evento</td><td>fato no passado, autocontido</td><td>consumidores reagem sem callback</td></tr><tr><td>Consumidor</td><td>idempotente, registra ids processados</td><td>retries viram inofensivos</td></tr><tr><td>Schema</td><td>só mudanças aditivas</td><td>sem dia da bandeira, sem deploy coordenado</td></tr><tr><td>Produtor</td><td>publica uma vez, não rastreia consumidores</td><td>consumidor novo custa zero</td></tr></tbody></table>
+
+<p>A ordenação foi tratada onde importava, por agregado, e ignorada onde não importava. Essa única decisão removeu a maior parte da complexidade que as pessoas costumam comprar com arquiteturas event-driven.</p>
+
+<p><img src="../../diagramas-visuais/event-driven-pratica-02-pt.svg" alt="Polling antes, eventos depois"></p>
+<hr>
+<h2>Situações práticas</h2>
+<p><strong>Situação 1 — o parceiro que se conectou sozinho.</strong> Um parceiro novo integrou consumindo os fatos publicados e reagindo do lado dele. Sem endpoint customizado, sem agenda de polling, sem passo manual. Conectar deixou de ser um projeto e virou uma assinatura.</p>
+<p><strong>Situação 2 — o duplicado que não fez nada.</strong> Um retry entregou o mesmo evento duas vezes durante um incidente. O consumidor reconheceu o id processado e pulou. A revisão do incidente teve uma linha, exatamente como deveria ser.</p>
+<p><strong>Situação 3 — o campo que adicionamos numa sexta.</strong> Adicionamos um campo opcional a um evento numa sexta à tarde. Consumidores antigos ignoraram, os novos usaram, ninguém deployou em sincronia. Evolução aditiva é entediante, e entediante é o objetivo.</p>
+<hr>
+<h2>O que entregou</h2>
+<p><img src="../../diagramas-visuais/event-driven-pratica-03-pt.svg" alt="Checklist e resultados"></p>
+<p><strong>~75% → ~85%</strong> conexão automática com parceiros</p>
+<p>A conexão automática subiu porque a superfície de integração virou fatos que qualquer um podia consumir, em vez de fluxos sob medida que alguém precisava operar. Os casos manuais restantes eram genuinamente excepcionais — e agora visíveis como exceções, não como norma.</p>
+
+<hr>
+<h2>Trade-offs, com honestidade</h2>
+<table><thead><tr><th>Comandos sobre filas</th><th>Eventos como fatos</th></tr></thead><tbody><tr><td>produtor conhece cada consumidor</td><td>produtor publica, consumidores escolhem</td></tr><tr><td>retry arrisca efeito duplo</td><td>consumidor idempotente absorve retries</td></tr><tr><td>mudança de schema é negociação</td><td>mudança aditiva é um deploy</td></tr></tbody></table>
+
+<p>Eventos transformam a depuração numa história contada entre logs, e consistência eventual é uma conversa de produto, não só técnica. Onde a pessoa precisa de resposta imediata, a chamada síncrona continua sendo a ferramenta certa.</p>
+
+<hr>
+<h2>Antes de copiar isso</h2>
+<ul><li>☐ O evento é nomeado como fato no passado?</li><li>☐ Todo consumidor pode rodar duas vezes com segurança?</li><li>☐ As mudanças de schema são só aditivas?</li><li>☐ Um consumidor novo entra sem mudança no produtor?</li><li>☐ A ordenação é tratada só onde importa?</li></ul>
+
+<hr>
+<h2>A regra que eu mantenho</h2>
+<blockquote>Publique fatos.<br>Torne os consumidores seguros para repetir.</blockquote>
+<hr>
+<h2>Runbook: aplique no seu time</h2>
+<p><strong>Pré-requisitos</strong></p>
+<ul><li>Um broker ou fila que o time já opera</li><li>Um lugar para registrar ids de eventos processados</li><li>Acordo sobre evolução aditiva de schema</li></ul>
+
+<p><strong>Passos</strong></p>
+<ol><li><strong>Nomeie o fato:</strong> passado, linguagem do domínio, payload autocontido.</li><li><strong>Torne consumidores idempotentes:</strong> grave os ids processados junto do efeito, atomicamente.</li><li><strong>Evolua de forma aditiva:</strong> só campos opcionais; nunca mude o significado de um campo.</li><li><strong>Observe o fluxo:</strong> lag, duplicados pulados e dead letters por consumidor.</li><li><strong>Meça a conexão:</strong> automática vs manual em %, revisado mensalmente.</li></ol>
+
+<p><strong>Verifique se funciona</strong></p>
+<ul><li>Reprocessar um evento não muda nada na segunda vez</li><li>Um consumidor novo integra sem deploys no produtor</li><li>Um campo adicionado não quebra nenhum consumidor existente</li></ul>
+
+<p><strong>Se der errado — rollback</strong></p>
+<ul><li>Pause os consumidores; os eventos esperam com segurança no broker</li><li>Reprocesse a partir de um offset conhecido após corrigir um consumidor</li><li>Volte ao polling para um parceiro enquanto o consumidor dele é reparado</li></ul>
+
+<hr>
+<h2>Conceitos</h2>
+<p><strong>Eventos de domínio.</strong> Algo que aconteceu no domínio, registrado como fato ao qual outras partes do sistema podem reagir. Nomear no passado não é estilo; é o que mantém os produtores desacoplados. <a href="https://www.domainlanguage.com/ddd/">Eric Evans — Domain-Driven Design; Vaughn Vernon — Implementing Domain-Driven Design</a>.</p>
+<p><strong>Consumidor idempotente.</strong> Um consumidor desenhado para que processar a mesma mensagem mais de uma vez tenha o mesmo efeito que uma, geralmente registrando os ids processados. É isso que torna a entrega at-least-once segura na prática. <a href="https://microservices.io/patterns/communication-style/idempotent-consumer.html">Chris Richardson — microservices.io, Idempotent Consumer</a>.</p>
+<p><strong>Notificação de evento vs estado carregado no evento.</strong> Fowler separa notificações leves de eventos que carregam os dados de que os consumidores precisam. Carregamos estado, então os consumidores nunca chamavam de volta e o acoplamento ficou baixo. <a href="https://martinfowler.com/articles/201701-event-driven.html">Martin Fowler — What do you mean by “Event-Driven”?</a>.</p>
+<p><strong>Padrões de mensageria.</strong> Filas, canais publish-subscribe e tratamento de dead letter são padrões antigos e bem descritos. Usar o vocabulário manteve nossas discussões de desenho curtas e precisas. <a href="https://www.enterpriseintegrationpatterns.com/">Gregor Hohpe & Bobby Woolf — Enterprise Integration Patterns</a>.</p>
+<hr>
+<h2>Lições aprendidas</h2>
+<p><strong>Boas práticas</strong></p>
+<ul><li>Nomeie eventos como fatos no passado, na linguagem do domínio</li><li>Registre ids processados atomicamente com o efeito do consumidor</li><li>Evolua schemas de forma aditiva; teste consumidores antigos contra eventos novos</li><li>Monitore lag e dead letters por consumidor desde o primeiro dia</li></ul>
+
+<p><strong>Erros comuns ao aplicar</strong></p>
+<ul><li>Comandos disfarçados de eventos, mantendo todo o acoplamento</li><li>Prometer exactly-once em vez de desenhar consumidores idempotentes</li><li>Renomear ou reaproveitar campos num schema publicado</li><li>Event sourcing em tudo antes de existir o segundo consumidor</li></ul>
+
+<hr>
+<h2>Referências</h2>
+<ul><li><a href="https://martinfowler.com/articles/201701-event-driven.html">Martin Fowler — What do you mean by “Event-Driven”?</a></li><li><a href="https://microservices.io/">Chris Richardson — microservices.io</a></li><li><a href="https://www.enterpriseintegrationpatterns.com/">Gregor Hohpe — Enterprise Integration Patterns</a></li><li><a href="https://vaughnvernon.com/">Vaughn Vernon — Implementing Domain-Driven Design</a></li></ul>
+
+<p><em>Referências do tema — a experiência e as conclusões são minhas.</em></p>
+
+<footer>Thiago Alessandro · thiago.alessandro@gmail.com · <a href="https://calendar.app.google/2dbU6kWQRWoRL78C8" target="_blank" rel="noopener">Agendar papo</a></footer>
+</main></body></html>

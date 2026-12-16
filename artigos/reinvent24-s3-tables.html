@@ -1,0 +1,78 @@
+<!DOCTYPE html><html lang="en"><head><meta charset="utf-8"><meta http-equiv="Cache-Control" content="no-cache, no-store, must-revalidate"><meta name="viewport" content="width=device-width, initial-scale=1">
+<title>re:Invent 2024 notes: S3 Tables and data that behaves — Thiago Alessandro</title>
+<meta name="description" content="Object storage grew up into a table.">
+<meta property="og:type" content="article"><meta property="article:published_time" content="2026-03-20"><meta property="og:title" content="re:Invent 2024 notes: S3 Tables and data that behaves"><meta property="og:description" content="Object storage grew up into a table."><meta property="og:image" content="https://talessandro.github.io/img/reinvent24-s3-tables.svg">
+<style>body{margin:0;background:#fff;color:#222;font-family:Georgia,serif;line-height:1.75;font-size:19px}
+main{max-width:680px;margin:0 auto;padding:48px 22px 72px}
+.top{display:flex;justify-content:space-between;font-family:-apple-system,sans-serif;font-size:14px;color:#666;border-bottom:1px solid #e6e6e6;padding-bottom:14px;margin-bottom:36px}
+.top a{color:#222;text-decoration:none}
+h1{font-family:-apple-system,sans-serif;font-weight:650;font-size:40px;line-height:1.15;letter-spacing:-.02em}
+h2{font-family:-apple-system,sans-serif;font-weight:650;font-size:24px;margin:40px 0 12px}
+p{margin:0 0 20px;text-align:justify;text-justify:inter-word}li{text-align:justify}img{width:100%;border-radius:6px;margin:8px 0 28px}
+table{width:100%;border-collapse:collapse;font-family:-apple-system,sans-serif;font-size:15px;margin:20px 0}
+th,td{border-bottom:1px solid #e6e6e6;padding:10px;text-align:left}th{font-weight:650}
+blockquote{border-left:3px solid #222;margin:28px 0;padding:2px 0 2px 18px}
+hr{border:0;border-top:1px solid #e6e6e6;margin:36px 0}
+code{background:#f5f5f5;padding:2px 6px;border-radius:4px;font-size:16px}
+footer{border-top:1px solid #e6e6e6;margin-top:48px;padding-top:20px;font-family:-apple-system,sans-serif;font-size:14px;color:#666}</style></head><body><main>
+<div class="top"><a href="index.html">← Articles</a><span><strong>EN</strong> · <a href="../pt/artigos/reinvent24-s3-tables.html">PT-BR</a></span></div>
+<p><strong>AWS re:Invent</strong></p>
+<h1>re:Invent 2024 notes: S3 Tables and data that behaves</h1>
+<p><em>Object storage grew up into a table.</em></p>
+<p><strong>Thiago Alessandro · <time datetime="2026-03-20">Mar 20, 2026</time> · 4 min read</strong></p>
+<p><img src="../img/reinvent24-s3-tables.svg" alt="Cover"></p>
+
+<blockquote><strong>TL;DR — Pyramid Principle</strong><br><strong>Conclusion:</strong> when analytics data lives in object storage, give it table manners: schema, snapshots and maintenance handled.<br><strong>Why:</strong> 1) Apache Iceberg tables bring transactions, schema evolution and time travel to data lake storage; 2) managed compaction and snapshot care remove undifferentiated chores nobody wants to own; 3) in practice, tidier cloud data architecture came with cloud cost ~-20%.</blockquote>
+<hr>
+<h2>Watch the session</h2>
+<p><strong>STG367-NEW Store tabular data at scale with Amazon S3 Tables</strong><br>AWS re:Invent 2024 · STG367-NEW<br><a href="https://www.youtube.com/watch?v=1U7yX4HTLCI" target="_blank" rel="noopener">https://www.youtube.com/watch?v=1U7yX4HTLCI</a></p><p>What the video shows:</p>
+<ul><li>table buckets: a bucket type built for Iceberg tables.</li><li>maintenance as a service: compaction, snapshot management and unreferenced-file cleanup handled for you</li><li>catalog integration so analytics engines query the same tables instead of copying data around</li></ul>
+<hr>
+<h2>The common mistake</h2>
+<p>Teams dump files into a bucket, point a query engine at the pile and call the result a data lake. Without schema discipline, sane partitioning and table maintenance, every query pays for yesterday's shortcuts — in scan cost, in wrong numbers, and in analysts who quietly stop trusting the data.</p><p>The pile always works in the demo. It fails in the audit, in the finance review and in the dashboard argument where three pipelines produce three numbers for the same metric.</p><p><img src="../diagramas-visuais/reinvent24-s3-tables-01.svg" alt="Files dump. Tables behave."></p>
+<hr>
+<h2>How to apply it</h2>
+<p>Pick one painful dataset: the one with small-file sprawl, mystery partitions or copy-paste pipelines feeding private extracts. Land it as an Iceberg table with a named owner, a schema contract with versioned changes, and a snapshot retention rule agreed with consumers before the first migration job runs.</p><p>Measure query cost and data freshness before and after.</p><table><thead><tr><th>Step</th><th>Owner</th><th>Rule</th></tr></thead><tbody>
+<tr><td>Dataset</td><td>Data owner</td><td>one painful table first</td></tr><tr><td>Schema</td><td>Producer</td><td>contract, versioned changes</td></tr><tr><td>Table</td><td>Platform</td><td>compaction and snapshots managed</td></tr><tr><td>Query</td><td>Consumers</td><td>same table, no private copies</td></tr><tr><td>Retention</td><td>Owner + consumers</td><td>snapshot rules written down</td></tr></tbody></table>
+<p><img src="../diagramas-visuais/reinvent24-s3-tables-02.svg" alt="One painful dataset first"></p>
+<hr>
+<h2>Practical situations</h2>
+<p><strong>Situation 1 — the dashboard nobody trusts.</strong> Three pipelines produce three numbers for the same metric and meetings become archaeology. One governed table with snapshots lets the team answer &#x27;what changed.</p><p><strong>Situation 2 — small files, big bills.</strong> Streaming writes thousands of tiny files and every query crawls through metadata. Managed compaction fixes the physics of the table without a homegrown janitor job that nobody wants to own.</p><p><strong>Situation 3 — audit asks about last quarter.</strong> Time travel to a snapshot turns a week of forensic reconstruction into a query. Retention rules decide how far back that promise reaches.</p><hr>
+<h2>What it delivered</h2>
+<p><img src="../diagramas-visuais/reinvent24-s3-tables-03.svg" alt="What it delivered"></p><p><strong>~-20% cloud cost</strong></p>
+<p>Cloud cost fell <strong>~-20%</strong> where data architecture got tidier: less scan waste, fewer private copies, fewer janitor jobs running at night. Data that behaves is cheaper data, because nobody pays to re-clean, re-copy and re-argue it every morning.</p><p>The saving is not a storage discount.</p><hr>
+<h2>Trade-offs, honestly</h2>
+<table><thead><tr><th>Managed tables</th><th>Raw files in buckets</th></tr></thead><tbody>
+<tr><td>maintenance as a service</td><td>total control, total chores</td></tr><tr><td>schema discipline required</td><td>dump now, regret later</td></tr><tr><td>open table format</td><td>engine lock-in by accident</td></tr><tr><td>snapshots and time travel</td><td>archaeology on demand</td></tr></tbody></table>
+<p>My split: governed tables for shared analytics, raw landing zones for ingestion. Freedom at the edge where data arrives messy, manners in the middle where people make decisions from it.</p>
+<hr>
+<h2>Before you migrate</h2>
+<ul><li>☐ Does the dataset have a named owner?</li><li>☐ Is the schema a contract, with versioned changes?</li><li>☐ Are snapshot retention rules written down?</li><li>☐ Can consumers query one table, without private copies?</li><li>☐ Did you measure query cost before moving anything?</li></ul>
+<hr>
+<h2>The rule I keep</h2>
+<blockquote>A data lake without table manners<br>is a swamp with good marketing.</blockquote>
+<hr>
+<h2>Runbook: apply this in your team</h2>
+<p><strong>Prerequisites</strong></p>
+<ul><li>One painful dataset with a named owner</li><li>Baseline query cost and freshness, measured</li><li>Snapshot retention rule agreed with consumers</li></ul>
+<p><strong>Steps</strong></p>
+<ol><li><strong>Choose:</strong> the dataset with sprawl, copies or distrust.</li><li><strong>Contract:</strong> schema and partitioning, versioned.</li><li><strong>Land:</strong> write it as an Iceberg table; keep raw landing separate.</li><li><strong>Switch:</strong> point one consumer at the table; compare numbers.</li><li><strong>Expand:</strong> migrate the next dataset only with measured gain.</li></ol>
+<p><strong>Verify it works</strong></p>
+<ul><li>Query cost and freshness improve on the pilot</li><li>Snapshot time travel answers an audit question</li><li>Consumers delete at least one private copy</li></ul>
+<p><strong>If it goes wrong — rollback</strong></p>
+<ul><li>Point consumers back to the previous pipeline</li><li>Keep the table; fix schema or partitioning offline</li><li>Do not delete raw landing data during rollback</li></ul>
+<hr>
+<h2>Concepts</h2>
+<p><strong>Amazon S3 Tables.</strong> A table-bucket storage type with fully managed Apache Iceberg support, handling compaction, snapshots and cleanup as a service.</p><p><strong>Apache Iceberg.</strong> An open table format bringing transactions, schema evolution, partition evolution and time travel to data lake storage.</p><p><strong>Data lakehouse.</strong> Warehouse manners — governance, transactions, discoverability — on lake storage economics and openness.</p><p><strong>Compaction.</strong> Rewriting many small files into fewer large ones so queries scan data instead of metadata.</p><hr>
+<h2>Lessons learned</h2>
+<p><strong>Good practices</strong></p>
+<ul><li>One owner per table, schema contracts, measured pilots.</li><li>Write snapshot retention down before auditors ask.</li><li>Delete private copies when the governed table lands.</li></ul>
+<p><strong>Common errors</strong></p>
+<ul><li>Migrating everything at once; format does not fix ownership.</li><li>Keeping private copies &#x27;just in case&#x27; forever.</li><li>Dumping files and calling the pile a lake.</li></ul>
+<hr>
+<h2>References</h2>
+<ul><li><a href="https://www.youtube.com/watch?v=1U7yX4HTLCI">Video: STG367-NEW Store tabular data at scale with Amazon S3 Tables — AWS re:Invent 2024 · STG367-NEW</a></li><li><a href="https://thenewstack.io/aws-debuts-a-distributed-sql-database-s3-tables-for-iceberg/?p=22770073">The New Stack — AWS Debuts a Distributed SQL Database, Amazon S3 Tables for Iceberg</a></li><li><a href="https://www.infoq.com/news/2024/12/highlights-reinvent-2024/">InfoQ — From Aurora DSQL to Amazon Nova: Highlights of re:Invent 2024</a></li><li><a href="https://www.crn.com/news/cloud/2024/aws-ceo-reinvent-keynote-7-bold-google-windows-vmware-and-game-changing-innovation-remarks">CRN — AWS CEO re:Invent Keynote highlights</a></li></ul>
+<p><em>Topic references — the experience and conclusions are mine.</em></p>
+
+<footer>Thiago Alessandro · thiago.alessandro@gmail.com · <a href="https://calendar.app.google/2dbU6kWQRWoRL78C8" target="_blank" rel="noopener">Schedule a chat</a></footer>
+</main></body></html>

@@ -1,0 +1,93 @@
+<!DOCTYPE html><html lang="en"><head><meta charset="utf-8"><meta http-equiv="Cache-Control" content="no-cache, no-store, must-revalidate"><meta name="viewport" content="width=device-width, initial-scale=1">
+<title>I was at re:Invent 2023. Here is what stayed with me — Thiago Alessandro</title>
+<meta name="description" content="I attended AWS re:Invent 2023 in person. This series turns sessions from 2023 to 2025 into decisions, experiments and results.">
+<meta property="og:type" content="article"><meta property="article:published_time" content="2026-01-27"><meta property="og:title" content="I was at re:Invent 2023. Here is what stayed with me"><meta property="og:description" content="I attended AWS re:Invent 2023 in person. This series turns sessions from 2023 to 2025 into decisions, experiments and results."><meta property="og:image" content="https://talessandro.github.io/img/reinvent-2023-memoria.svg">
+<style>body{margin:0;background:#fff;color:#222;font-family:Georgia,serif;line-height:1.75;font-size:19px}
+main{max-width:680px;margin:0 auto;padding:48px 22px 72px}
+.top{display:flex;justify-content:space-between;font-family:-apple-system,sans-serif;font-size:14px;color:#666;border-bottom:1px solid #e6e6e6;padding-bottom:14px;margin-bottom:36px}
+.top a{color:#222;text-decoration:none}
+h1{font-family:-apple-system,sans-serif;font-weight:650;font-size:40px;line-height:1.15;letter-spacing:-.02em}
+h2{font-family:-apple-system,sans-serif;font-weight:650;font-size:24px;margin:40px 0 12px}
+p{margin:0 0 20px;text-align:justify;text-justify:inter-word}li{text-align:justify}img{width:100%;border-radius:6px;margin:8px 0 28px}
+table{width:100%;border-collapse:collapse;font-family:-apple-system,sans-serif;font-size:15px;margin:20px 0}
+th,td{border-bottom:1px solid #e6e6e6;padding:10px;text-align:left}th{font-weight:650}
+blockquote{border-left:3px solid #222;margin:28px 0;padding:2px 0 2px 18px}
+hr{border:0;border-top:1px solid #e6e6e6;margin:36px 0}
+code{background:#f5f5f5;padding:2px 6px;border-radius:4px;font-size:16px}
+footer{border-top:1px solid #e6e6e6;margin-top:48px;padding-top:20px;font-family:-apple-system,sans-serif;font-size:14px;color:#666}</style></head><body><main>
+<div class="top"><a href="index.html">← Articles</a><span><strong>EN</strong> · <a href="../pt/artigos/reinvent-2023-memoria.html">PT-BR</a></span></div>
+<h1>I was at re:Invent 2023. Here is what stayed with me</h1>
+<p><em>A keynote is not a shopping list. It is a signal about where to place your next bets.</em></p>
+<p><strong>Thiago Alessandro · <time datetime="2026-01-27">Jan 27, 2026</time> · 4 min read</strong></p>
+<p><img src="../img/reinvent-2023-memoria.svg" alt="Cover"></p>
+
+<blockquote><strong>TL;DR — Pyramid Principle</strong><br><strong>Conclusion:</strong> watch a session to decide, not to collect announcements — leave with one experiment, one owner and one thing you will stop doing.<br><strong>Why:</strong> 1) keynotes show direction, not your roadmap; 2) value appears when a session becomes a small, measured test; 3) later, that habit of small bets and weekly delivery came with throughput +80%+.</blockquote>
+<hr>
+<p>I was at AWS re:Invent 2023 in person, and I loved it. A good session compresses a year of direction into an hour you can argue with.</p>
+<p>This opens a series revisiting sessions from 2023 to 2025: what each video shows, what I took from it, and how it behaved in real product work.</p>
+<hr>
+<h2>Watch the session</h2>
+<p><strong>AWS re:Invent 2023 — Keynote with CEO Adam Selipsky</strong> — AWS re:Invent 2023.<br><a href="https://www.youtube.com/watch?v=PMfn9_nTDbM" target="_blank" rel="noopener">Watch on YouTube (official AWS channel)</a></p>
+<p>What the video shows, in short:</p>
+<ul><li>The CEO keynote on where AWS was placing its bets, centered on generative AI and its infrastructure.</li><li>Announcements as building blocks, not finished products you simply switch on.</li><li>Customer stories as evidence — copy the problem solved, not the logo.</li></ul>
+<hr>
+<h2>The common mistake</h2>
+<p>The common mistake is treating a keynote as a shopping list: every announcement a ticket, every service a migration, no outcome changed.</p>
+<p>The opposite mistake is dismissing it as marketing. It is a signal of where the platform will invest: ignore it and build against the current; obey it blindly and drift.</p>
+<p><img src="../diagramas-visuais/reinvent-2023-memoria-01.svg" alt="Watch, decide, test, measure"></p>
+<p>My filter is simple: a session earns attention only when it changes a decision I already have to make.</p>
+<hr>
+<h2>How it works in practice</h2>
+<p>After a session, three lines: the decision it informs, the smallest experiment, what we stop if it works. No experiment, no adoption.</p>
+<table><thead><tr><th>Step</th><th>Question</th><th>Output</th></tr></thead><tbody><tr><td>Watch</td><td>What direction is this signaling?</td><td>One-paragraph note</td></tr><tr><td>Decide</td><td>Which open decision does it change?</td><td>Named owner</td></tr><tr><td>Test</td><td>What is the smallest useful experiment?</td><td>Time-boxed slice</td></tr><tr><td>Measure</td><td>What moves if it works?</td><td>Result in %</td></tr><tr><td>Stop</td><td>What do we retire if it wins?</td><td>Explicit cut</td></tr></tbody></table>
+<p>The last row is the one teams skip. New capability costs attention and on-call. If nothing stops, it is not a bet — it is accumulation.</p>
+<p><img src="../diagramas-visuais/reinvent-2023-memoria-02.svg" alt="From session to experiment to result"></p>
+<hr>
+<h2>Practical situations</h2>
+<p><strong>Situation 1 — the announcement backlog.</strong> The backlog filled with new services. Each item had to name the decision it changed; most could not. The few bets that mattered got owners.</p>
+<p><strong>Situation 2 — the experiment that replaced a debate.</strong> Instead of arguing fit, we ran a small slice with a clear measure. Evidence ended the debate in days.</p>
+<p><strong>Situation 3 — sharing without hype.</strong> Back with the team, I presented what I would <em>not</em> adopt and why. That saved more time than what to try.</p>
+<hr>
+<h2>What it delivered</h2>
+<p><img src="../diagramas-visuais/reinvent-2023-memoria-03.svg" alt="Throughput result in percent"></p>
+<p><strong>+80%+ throughput</strong></p>
+<p>That came later, from weekly deliveries on small, owned bets. The keynote did not deliver it; converting watching into deciding did.</p>
+<hr>
+<h2>Trade-offs, honestly</h2>
+<table><thead><tr><th>Collect announcements</th><th>Convert to decisions</th></tr></thead><tbody><tr><td>backlog grows every event</td><td>few bets, each with an owner</td></tr><tr><td>adoption without outcome</td><td>experiment before adoption</td></tr><tr><td>nothing ever stops</td><td>every win retires something</td></tr></tbody></table>
+<p>The cost is missing some early advantages. Being second with evidence beats being first with a migration nobody needed.</p>
+<hr>
+<h2>Before you copy this</h2>
+<ul><li>☐ Does this session change a decision I already have?</li><li>☐ Can I name the smallest experiment that tests it?</li><li>☐ Is there an owner and a time box?</li><li>☐ Do I know what we stop if it works?</li><li>☐ Will I measure the result in %?</li></ul>
+<hr>
+<h2>The rule I keep</h2>
+<blockquote>A session is worth watching<br>only if it changes a decision.</blockquote>
+<hr>
+<h2>Runbook: turn a session into a decision</h2>
+<p><strong>Prerequisites</strong></p>
+<ul><li>One open decision the session could inform</li><li>A place to write the three-line note</li><li>Agreement that experiments have owners</li></ul>
+<p><strong>Steps</strong></p>
+<ol><li><strong>Watch with a question:</strong> write the decision before pressing play.</li><li><strong>Note the signal:</strong> direction and evidence, not the announcement list.</li><li><strong>Design the slice:</strong> smallest experiment, time-boxed, reversible.</li><li><strong>Measure in %:</strong> compare before and after on one outcome.</li><li><strong>Decide and stop:</strong> adopt and retire something, or drop it explicitly.</li></ol>
+<p><strong>Verify it works</strong></p>
+<ul><li>The note fits in three lines</li><li>The experiment has an owner and an end date</li><li>The result is a number, not an impression</li></ul>
+<p><strong>If it goes wrong — rollback</strong></p>
+<ul><li>Stop the experiment; keep the note for the next cycle</li><li>Revert the slice behind its flag or boundary</li><li>Record why it failed so the debate does not restart</li></ul>
+<hr>
+<h2>Concepts</h2>
+<p><strong>Working Backwards.</strong> Start from the customer problem; write the outcome before the solution. My filter for every announcement. <a href="https://www.workingbackwards.com/">Colin Bryar &amp; Bill Carr — Working Backwards</a>.</p>
+<p><strong>Amazon Builders’ Library.</strong> Practitioner pieces on operating distributed systems — the depth behind keynote claims. <a href="https://aws.amazon.com/builders-library/">AWS — Amazon Builders’ Library</a>.</p>
+<p><strong>Managed building blocks.</strong> Amazon Bedrock exposes foundation models via API, so teams test value before operating infrastructure. <a href="https://docs.aws.amazon.com/bedrock/">AWS documentation — Amazon Bedrock</a>.</p>
+<p><strong>AWS Well-Architected.</strong> Review across operations, security, reliability, performance, cost and sustainability — does a new service improve the whole? <a href="https://aws.amazon.com/architecture/well-architected/">AWS — Well-Architected Framework</a>.</p>
+<hr>
+<h2>Lessons learned</h2>
+<p><strong>Good practices</strong></p>
+<ul><li>Watch with a written decision in hand</li><li>Convert sessions into small, owned experiments</li><li>Present what you will not adopt, and why</li><li>Measure outcomes in %, not announcements adopted</li></ul>
+<p><strong>Common mistakes when applying it</strong></p>
+<ul><li>Turning every announcement into a backlog ticket</li><li>Adopting a service before testing the outcome</li><li>Adding capability without retiring anything</li><li>Sharing hype instead of evidence with the team</li></ul>
+<hr>
+<h2>References</h2>
+<ul><li><a href="https://www.youtube.com/watch?v=PMfn9_nTDbM">AWS re:Invent 2023 — Keynote with CEO Adam Selipsky (official AWS Events channel)</a></li><li><a href="https://aws.amazon.com/builders-library/">Amazon Builders’ Library</a></li><li><a href="https://docs.aws.amazon.com/bedrock/">AWS documentation — Amazon Bedrock</a></li><li><a href="https://www.workingbackwards.com/">Working Backwards — Bryar &amp; Carr</a></li></ul>
+<p><em>Topic references — the experience and conclusions are mine.</em></p>
+
+<footer>Thiago Alessandro · thiago.alessandro@gmail.com · <a href="https://calendar.app.google/2dbU6kWQRWoRL78C8" target="_blank" rel="noopener">Schedule a chat</a></footer>
+</main></body></html>

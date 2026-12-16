@@ -1,0 +1,78 @@
+<!DOCTYPE html><html lang="pt-BR"><head><meta charset="utf-8"><meta http-equiv="Cache-Control" content="no-cache, no-store, must-revalidate"><meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Notas do re:Invent: FinOps começa com custo que dá para explicar (COP218) — Thiago Alessandro</title>
+<meta name="description" content="Ferramentas de relatório e estimativa só importam quando todo custo tem dono e uma unidade pela qual pode ser dividido.">
+<meta property="og:type" content="article"><meta property="article:published_time" content="2026-09-11"><meta property="og:title" content="Notas do re:Invent: FinOps começa com custo que dá para explicar (COP218)"><meta property="og:description" content="Ferramentas de relatório e estimativa só importam quando todo custo tem dono e uma unidade pela qual pode ser dividido."><meta property="og:image" content="https://talessandro.github.io/img/reinvent-finops-cop218.svg">
+<style>body{margin:0;background:#fff;color:#222;font-family:Georgia,serif;line-height:1.75;font-size:19px}
+main{max-width:680px;margin:0 auto;padding:48px 22px 72px}
+.top{display:flex;justify-content:space-between;font-family:-apple-system,sans-serif;font-size:14px;color:#666;border-bottom:1px solid #e6e6e6;padding-bottom:14px;margin-bottom:36px}
+.top a{color:#222;text-decoration:none}
+h1{font-family:-apple-system,sans-serif;font-weight:650;font-size:40px;line-height:1.15;letter-spacing:-.02em}
+h2{font-family:-apple-system,sans-serif;font-weight:650;font-size:24px;margin:40px 0 12px}
+p{margin:0 0 20px;text-align:justify;text-justify:inter-word}li{text-align:justify}img{width:100%;border-radius:6px;margin:8px 0 28px}
+table{width:100%;border-collapse:collapse;font-family:-apple-system,sans-serif;font-size:15px;margin:20px 0}
+th,td{border-bottom:1px solid #e6e6e6;padding:10px;text-align:left}th{font-weight:650}
+blockquote{border-left:3px solid #222;margin:28px 0;padding:2px 0 2px 18px}
+hr{border:0;border-top:1px solid #e6e6e6;margin:36px 0}
+code{background:#f5f5f5;padding:2px 6px;border-radius:4px;font-size:16px}
+footer{border-top:1px solid #e6e6e6;margin-top:48px;padding-top:20px;font-family:-apple-system,sans-serif;font-size:14px;color:#666}</style></head><body><main>
+<div class="top"><a href="index.html">← Artigos</a><span><a href="../../artigos/reinvent-finops-cop218.html">EN</a> · <strong>PT-BR</strong></span></div>
+<p><strong>AWS re:Invent</strong></p>
+<h1>Notas do re:Invent: FinOps começa com custo que dá para explicar (COP218)</h1>
+<p><em>Ferramentas de relatório e estimativa só importam quando todo custo tem dono e uma unidade pela qual pode ser dividido.</em></p>
+<p><strong>Thiago Alessandro · <time datetime="2026-09-11">11 set 2026</time> · 4 min de leitura</strong></p>
+<p><img src="../../img/reinvent-finops-cop218.svg" alt="Capa"></p>
+
+<blockquote><strong>TL;DR — Pyramid Principle</strong><br><strong>Conclusão:</strong> FinOps começa antes da otimização: com relatório de custo preciso o bastante para um time explicar sua fatura, prever a próxima mudança e ser dono de um custo unitário — ferramentas servem a essa responsabilização, não o contrário.<br><strong>Por quê:</strong> 1) o relatório precisa atribuir custo a donos que podem agir sobre ele; 2) a estimativa transforma escolhas de arquitetura em dinheiro antes de irem ao ar; 3) na prática, o gasto de cloud caiu ~-20% e o custo de IA por documento ~-35% com custo unitário com dono.</blockquote>
+<hr>
+<h2>Assista à sessão</h2>
+<p><strong>Best practices and new tools for cost reporting and estimation (COP218)</strong><br>AWS re:Invent 2024 · COP218<br><a href="https://www.youtube.com/watch?v=L6di_mQ2sKE" target="_blank" rel="noopener">https://www.youtube.com/watch?v=L6di_mQ2sKE</a></p><p>O que o vídeo mostra:</p>
+<ul><li>como as ferramentas de Cloud Financial Management da AWS melhoram a precisão.</li><li>como o relatório dá às pessoas certas dados com que decidir.</li><li>como a estimativa conecta uma mudança planejada ao custo esperado.</li></ul>
+<hr>
+<h2>O erro comum</h2>
+<p>A fatura chega, finanças encaminha uma planilha, engenharia dá de ombros: ninguém sabe dizer qual serviço, time ou decisão produziu o número. Aí a empresa negocia desconto sobre desperdício, corta algo visível e repete o ritual no trimestre seguinte. Custo sem atribuição é só clima.</p><p>Dashboard não corrige isso. Um relatório bonito sem dono, sem unidade e sem decisão anexada é decoração.</p><p><img src="../../diagramas-visuais/reinvent-finops-cop218-01-pt.svg" alt="De clima para responsabilização"></p>
+<hr>
+<h2>Como aplicar</h2>
+<p>Atribua primeiro: tags e alocação até todo custo relevante cair num serviço e num time. Depois defina a unidade — custo por requisição, por pedido, por documento — porque totais crescem com o sucesso e escondem desperdício, enquanto custo unitário o expõe. Revise os dois mensalmente.</p><p>Estime antes de construir: toda proposta de arquitetura carrega o custo esperado no volume esperado.</p><table><thead><tr><th>Prática</th><th>Pergunta que responde</th><th>Dono</th></tr></thead><tbody>
+<tr><td>Alocação de custo</td><td>de quem é esta fatura?</td><td>plataforma + times de serviço</td></tr><tr><td>Economia unitária</td><td>quanto custa um resultado?</td><td>dono do serviço</td></tr><tr><td>Previsão</td><td>quanto esta mudança vai custar?</td><td>time que propõe a mudança</td></tr><tr><td>Alertas de anomalia</td><td>o que se moveu, e por quê?</td><td>plantão de custo, nomeado</td></tr><tr><td>Revisão mensal</td><td>que decisão se segue?</td><td>engenharia + finanças juntos</td></tr></tbody></table>
+<p><img src="../../diagramas-visuais/reinvent-finops-cop218-02-pt.svg" alt="O loop FinOps"></p>
+<hr>
+<h2>Situações práticas</h2>
+<p><strong>Situação 1 — o pico sem explicação.</strong> O gasto salta e a primeira reunião produz opiniões. Com alocação e alertas de anomalia, o pico nomeia seu serviço e dono em minutos.</p><p><strong>Situação 2 — custo de IA por documento.</strong> O gasto com modelo parece pequeno no total e enorme por resultado quando dividido pelos documentos processados. Rotear por dificuldade e medir custo por documento com barra.</p><p><strong>Situação 3 — a estimativa que ninguém audita.</strong> Uma proposta prevê barato; produção discorda; ninguém compara. Fechar o loop — previsão versus real, revisado pelo time que propôs — torna a próxima estimativa honesta.</p><hr>
+<h2>O que entregou</h2>
+<p><img src="../../diagramas-visuais/reinvent-finops-cop218-03-pt.svg" alt="O que entregou"></p><p><strong>cloud ~-20% · custo de IA/documento ~-35%</strong></p>
+<p>Com donos e custo unitário no lugar, o gasto de cloud caiu <strong>~-20%</strong> e o custo de IA por documento caiu <strong>~-35%</strong> — sem tratar qualidade como pagadora silenciosa. Os cortes vieram de custo explicado: capacidade ociosa.</p><p>A entrega durável é o loop, não a economia única.</p><hr>
+<h2>Trade-offs, honestamente</h2>
+<table><thead><tr><th>Mais relatório</th><th>Mais ação</th></tr></thead><tbody>
+<tr><td>atribuição mais fina, tags mais limpas</td><td>decisões mensais menos numerosas e maiores</td></tr><tr><td>previsões para toda proposta</td><td>estimativas só onde o dinheiro se move</td></tr><tr><td>risco: relatório vira o trabalho</td><td>risco: agir sobre números grossos</td></tr><tr><td>exige investimento de plataforma</td><td>exige donos que aparecem</td></tr></tbody></table>
+<p>Minha divisão: atribua até um dono poder agir.</p>
+<hr>
+<h2>Antes de chamar de FinOps</h2>
+<ul><li>☐ Todo custo relevante sabe nomear seu serviço e dono?</li><li>☐ Existe custo unitário — por requisição, pedido ou documento?</li><li>☐ Propostas carregam previsão que será auditada depois?</li><li>☐ Alertas de anomalia chegam rápido a um humano nomeado?</li><li>☐ A revisão mensal termina com decisões, não gráficos?</li></ul>
+<hr>
+<h2>A regra que eu mantenho</h2>
+<blockquote>Custo que você não explica, você não otimiza.<br>Dê a ele um dono e uma unidade primeiro.</blockquote>
+<hr>
+<h2>Runbook: aplique no seu time</h2>
+<p><strong>Pré-requisitos</strong></p>
+<ul><li>Relatório de custo com alocação por serviço e time</li><li>Uma unidade de valor definida por serviço principal</li><li>Revisão mensal com engenharia e finanças presentes</li></ul>
+<p><strong>Passos</strong></p>
+<ol><li><strong>Atribua:</strong> feche lacunas de tags e alocação até os donos serem nomeados.</li><li><strong>Defina unidades:</strong> custo por requisição, pedido ou documento, com barra de qualidade.</li><li><strong>Estime:</strong> exija previsão em toda proposta que move custo.</li><li><strong>Alerte:</strong> detecção de anomalia roteada para um dono nomeado.</li><li><strong>Revise:</strong> mensalmente, custo unitário e previsão versus real, decisões registradas.</li></ol>
+<p><strong>Verifique se funciona</strong></p>
+<ul><li>Qualquer pico pode ser atribuído rápido a serviço e dono</li><li>Tendência de custo unitário é revisada junto com qualidade</li><li>Previsões são comparadas com o real depois do lançamento</li></ul>
+<p><strong>Se der errado — rollback</strong></p>
+<ul><li>Se o esforço de relatório superar a economia, corte granularidade, mantenha donos.</li><li>Religue qualquer ambiente cujo desligamento bloqueie um time; corrija o agendamento.</li><li>Mantenha a atribuição mesmo quando uma otimização for revertida.</li></ul>
+<hr>
+<h2>Conceitos</h2>
+<p><strong>Framework da FinOps Foundation.</strong> FinOps como colaboração entre engenharia, finanças e produto, construída sobre visibilidade, otimização e operação.</p><p><strong>AWS Cost Explorer e CUR.</strong> A camada de relatório: Cost Explorer para análise, Cost and Usage Reports para alocação detalhada.</p><p><strong>Cloud FinOps (livro).</strong> Storment e Fuller sobre operar custo de cloud como prática: responsabilização compartilhada.</p><p><strong>Fitness functions.</strong> Da arquitetura evolutiva: proteja uma característica — aqui, custo unitário — com uma checagem automática.</p><hr>
+<h2>Lições aprendidas</h2>
+<p><strong>Boas práticas</strong></p>
+<ul><li>Dono por serviço e custo unitário revisado mensalmente.</li><li>IA roteada por dificuldade, custo por documento medido com qualidade.</li><li>Previsões auditadas contra o real, pelo time que propôs.</li></ul>
+<p><strong>Erros comuns</strong></p>
+<ul><li>Negociar desconto sobre arquitetura desperdiçadora e sem explicação.</li><li>Dashboards de custo sem donos ou decisões anexadas.</li><li>Tratar gasto de IA como magia não mensurável.</li></ul>
+<hr>
+<h2>Referências</h2>
+<ul><li><a href="https://www.youtube.com/watch?v=L6di_mQ2sKE">Vídeo: Best practices and new tools for cost reporting and estimation (COP218) — AWS re:Invent 2024 · COP218</a></li><li><a href="https://www.finops.org/framework/">FinOps Foundation — framework</a></li><li><a href="https://docs.aws.amazon.com/cost-management/latest/userguide/ce-what-is.html">Documentação AWS — Cost Explorer</a></li><li><a href="https://docs.aws.amazon.com/cur/latest/userguide/what-is-cur.html">Documentação AWS — Cost and Usage Reports</a></li><li><a href="https://www.oreilly.com/library/view/cloud-finops/9781492054610/">Cloud FinOps — Storment e Fuller</a></li></ul>
+<p><em>Referências do tema — a experiência e as conclusões são minhas.</em></p>
+
+<footer>Thiago Alessandro · thiago.alessandro@gmail.com · <a href="https://calendar.app.google/2dbU6kWQRWoRL78C8" target="_blank" rel="noopener">Agendar papo</a></footer>
+</main></body></html>

@@ -1,0 +1,91 @@
+<!DOCTYPE html><html lang="en"><head><meta charset="utf-8"><meta http-equiv="Cache-Control" content="no-cache, no-store, must-revalidate"><meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Security pillar: identity first, evidence always — Thiago Alessandro</title>
+<meta name="description" content="Least privilege, consent and deletion by design, and gates that prove it — not promises.">
+<meta property="og:type" content="article"><meta property="article:published_time" content="2026-03-24"><meta property="og:title" content="Security pillar: identity first, evidence always"><meta property="og:image" content="https://talessandro.github.io/img/wa-seguranca.svg">
+<style>body{margin:0;background:#fff;color:#222;font-family:Georgia,serif;line-height:1.75;font-size:19px}
+main{max-width:680px;margin:0 auto;padding:48px 22px 72px}
+.top{display:flex;justify-content:space-between;font-family:-apple-system,sans-serif;font-size:14px;color:#666;border-bottom:1px solid #e6e6e6;padding-bottom:14px;margin-bottom:36px}
+.top a{color:#222;text-decoration:none}
+h1{font-family:-apple-system,sans-serif;font-weight:650;font-size:40px;line-height:1.15;letter-spacing:-.02em}
+h2{font-family:-apple-system,sans-serif;font-weight:650;font-size:24px;margin:40px 0 12px}
+p{margin:0 0 20px;text-align:justify;text-justify:inter-word}li{text-align:justify}img{width:100%;border-radius:6px;margin:8px 0 28px}
+table{width:100%;border-collapse:collapse;font-family:-apple-system,sans-serif;font-size:15px;margin:20px 0}
+th,td{border-bottom:1px solid #e6e6e6;padding:10px;text-align:left}th{font-weight:650}
+blockquote{border-left:3px solid #222;margin:28px 0;padding:2px 0 2px 18px}
+hr{border:0;border-top:1px solid #e6e6e6;margin:36px 0}
+code{background:#f5f5f5;padding:2px 6px;border-radius:4px;font-size:16px}
+footer{border-top:1px solid #e6e6e6;margin-top:48px;padding-top:20px;font-family:-apple-system,sans-serif;font-size:14px;color:#666}</style></head><body><main>
+<div class="top"><a href="index.html">← Articles</a><span><strong>EN</strong> · <a href="../pt/artigos/wa-seguranca.html">PT-BR</a></span></div>
+<h1>Security pillar: identity first, evidence always</h1>
+<p><em>Least privilege, consent and deletion by design, and gates that prove it — not promises.</em></p>
+<p><strong>Thiago Alessandro · <time datetime="2026-03-24">Mar 24, 2026</time> · 4 min read</strong></p>
+<p><img src="../img/wa-seguranca.svg" alt="Cover"></p>
+
+<blockquote><strong>TL;DR — Pyramid Principle</strong><br><strong>Conclusion:</strong> start from identity and least privilege, design consent and deletion in, and let automated gates produce the evidence.<br><strong>Why:</strong> 1) most damage walks in through a permission wider than the job; 2) privacy rights are features: consent, access and deletion must work, not just exist on paper; 3) in practice, ~85% of critical vulnerabilities were mitigated with gates in the pipeline.</blockquote>
+<hr>
+<p>The permission was temporary.</p>
+<p>It was granted to unblock a delivery, with a promise to narrow it later. Later never got a date.</p>
+<p>Security debt rarely announces itself. It accumulates quietly, one exception at a time.</p>
+<hr>
+<h2>The common mistake</h2>
+<p>Teams add security at the end: a review before launch, a scan before audit, a policy nobody can prove. Meanwhile identities keep broad access and personal data spreads to places nobody mapped.</p>
+<p>Under Brazil's LGPD, consent, purpose and deletion are behavior the system must perform, on request, with evidence.</p>
+<blockquote>&quot;We will tighten permissions after launch.&quot;</blockquote>
+<p><img src="../diagramas-visuais/wa-seguranca-01.svg" alt="Broad permission, quiet risk"></p>
+<p>Identity is the front door.</p>
+<p>If everyone has the master key, the lock is decoration.</p>
+<hr>
+<h2>How it works in practice</h2>
+<p>Each identity — person, service or partner integration — gets only what its job requires. Sensitive data shared with a partner travels tokenized: a reference, not the raw value. Pipeline gates check secrets, dependencies and permissions before merge; logs keep the evidence.</p>
+<table><thead><tr><th>Control</th><th>Question it answers</th><th>Evidence</th></tr></thead><tbody><tr><td>Least privilege</td><td>Who can do exactly what?</td><td>Permission review, logged</td></tr><tr><td>Consent and purpose</td><td>Why do we hold this data?</td><td>Consent record, per purpose</td></tr><tr><td>Deletion</td><td>Can we erase it, everywhere?</td><td>Deletion trail, verifiable</td></tr><tr><td>Tokenization</td><td>Does the partner need the raw value?</td><td>Reference instead of data</td></tr><tr><td>Pipeline gates</td><td>What entered production?</td><td>Scan and approval records</td></tr></tbody></table>
+<p><img src="../diagramas-visuais/wa-seguranca-02.svg" alt="Identity, data and evidence"></p>
+<p>Three rules made the difference:</p>
+<ul><li><strong>Temporary means dated:</strong> every exception expires or gets renewed on purpose.</li><li><strong>Data has a purpose:</strong> if the purpose ends, the data goes — deletion included in the design.</li><li><strong>Gate, do not plead:</strong> what the pipeline can check, the pipeline must check.</li></ul>
+<hr>
+<h2>Practical situations</h2>
+<p><strong>Situation 1 — the broad permission.</strong> A service could read far more than its flow needed. Logging actual use made the cut obvious, and the blast radius shrank.</p>
+<p><strong>Situation 2 — the deletion request.</strong> A person asked for their data to be erased. With purpose and location mapped, deletion was a procedure with a trail — not an expedition across systems.</p>
+<p><strong>Situation 3 — the partner integration.</strong> The partner needed to match records, not to hold sensitive values. Tokenization gave them a stable reference and kept the raw data on our side, under our controls.</p>
+<hr>
+<h2>What it delivered</h2>
+<p><img src="../diagramas-visuais/wa-seguranca-03.svg" alt="Results in %"></p>
+<p><strong>~85%</strong> of critical vulnerabilities mitigated</p>
+<p>Critical findings stopped being a report to admire and became work with owners, ordered by exposure.</p>
+<p>Security conversations changed: less opinion, more evidence — who accessed what, what was deleted and when.</p>
+<hr>
+<h2>Trade-offs, honestly</h2>
+<table><thead><tr><th>More protection</th><th>More friction</th></tr></thead><tbody><tr><td>narrow access, smaller blast radius</td><td>slower to unblock, at first</td></tr><tr><td>gates catch issues early</td><td>gates also block good work if tuned badly</td></tr><tr><td>evidence ready for audit</td><td>evidence must be stored and protected too</td></tr></tbody></table>
+<p>My split: friction belongs at the gate, automated and fast — not in a queue waiting for a human to approve the obvious.</p>
+<hr>
+<h2>Before you call it secure</h2>
+<ul><li>☐ Does every identity have only the access its job requires?</li><li>☐ Do temporary permissions expire on a date, automatically?</li><li>☐ Can consent, purpose and deletion be shown with evidence?</li><li>☐ Does the partner receive tokens instead of raw sensitive data?</li><li>☐ Do pipeline gates block secrets and critical findings before merge?</li></ul>
+<hr>
+<h2>The rule I keep</h2>
+<blockquote>Trust is not a control.<br>Identity, least privilege and evidence are.</blockquote>
+<hr>
+<h2>Runbook: apply this in your team</h2>
+<p><strong>Prerequisites</strong></p>
+<ul><li>Inventory of identities: people, services and partner integrations</li><li>Map of personal data: purpose, location and retention</li><li>Pipeline where gates can run before merge</li></ul>
+<p><strong>Steps</strong></p>
+<ol><li><strong>Narrow identity:</strong> log actual use, then cut access to the job's real need.</li><li><strong>Date the exceptions:</strong> temporary access expires unless renewed with a reason.</li><li><strong>Design consent and deletion:</strong> purpose recorded, erasure procedure tested end to end.</li><li><strong>Tokenize the boundary:</strong> partner integrations exchange references, not raw sensitive values.</li><li><strong>Gate the pipeline:</strong> secrets, dependencies and critical findings block merge, with records kept.</li></ol>
+<p><strong>Verify it works</strong></p>
+<ul><li>Permission reviews show narrow, current access</li><li>A deletion request completes with a verifiable trail</li><li>Critical findings trend down, in %, with owners assigned</li></ul>
+<p><strong>If it goes wrong — rollback</strong></p>
+<ul><li>If a gate blocks delivery wrongly, tune the rule in the open — never bypass it silently.</li><li>If narrowing breaks a flow, restore the minimum access, dated, and fix the cause.</li><li>If data location is unknown, stop sharing it until the map exists.</li></ul>
+<hr>
+<h2>Concepts</h2>
+<p>The security pillar's design principles read like a checklist for exactly these habits:</p>
+<ul><li><strong>Strong identity foundation:</strong> least privilege and separation of duties.</li><li><strong>Maintain traceability:</strong> log who did what, before anyone asks.</li><li><strong>Security at all layers:</strong> network, application and data each carry their own controls.</li><li><strong>Automate security best practices:</strong> gates run every time, not when someone remembers.</li><li><strong>Protect data in transit and at rest:</strong> encryption and tokenization limit what a leak exposes.</li><li><strong>Keep people away from data:</strong> humans see references and aggregates.</li><li><strong>Prepare for security events:</strong> response rehearsed, roles named beforehand.</li></ul>
+<hr>
+<h2>Lessons learned</h2>
+<p><strong>Good practices</strong></p>
+<ul><li>Log actual access use before narrowing permissions.</li><li>Test deletion like a feature, with a trail.</li><li>Tokenize at the boundary instead of trusting the other side.</li></ul>
+<p><strong>Common errors</strong></p>
+<ul><li>Temporary broad access with no expiry date.</li><li>Consent collected without purpose, retention or deletion path.</li><li>Security review only at launch, when change is most expensive.</li></ul>
+<hr>
+<h2>References</h2>
+<ul><li><a href="https://docs.aws.amazon.com/wellarchitected/latest/security-pillar/welcome.html">AWS Well-Architected — Security pillar</a></li><li><a href="https://docs.aws.amazon.com/wellarchitected/latest/framework/welcome.html">AWS Well-Architected Framework — welcome</a></li><li><a href="https://owasp.org/www-project-application-security-verification-standard/">OWASP Application Security Verification Standard</a></li><li><a href="https://www.planalto.gov.br/ccivil_03/_ato2015-2018/2018/lei/l13709.htm">LGPD — Lei nº 13.709/2018</a></li></ul>
+<p><em>Topic references — the experience and conclusions are mine.</em></p>
+
+<footer>Thiago Alessandro · thiago.alessandro@gmail.com · <a href="https://calendar.app.google/2dbU6kWQRWoRL78C8" target="_blank" rel="noopener">Schedule a chat</a></footer>
+</main></body></html>
