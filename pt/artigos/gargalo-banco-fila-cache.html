@@ -1,0 +1,95 @@
+<!DOCTYPE html><html lang="pt-BR"><head><meta charset="utf-8"><meta http-equiv="Cache-Control" content="no-cache, no-store, must-revalidate"><meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Gargalo: banco, fila, cache ou código? — Thiago Alessandro</title>
+<meta name="description" content="Lento não é diagnóstico. É sintoma com quatro suspeitos.">
+<meta property="og:type" content="article"><meta property="article:published_time" content="2026-08-21"><meta property="og:title" content="Gargalo: banco, fila, cache ou código?"><meta property="og:image" content="https://talessandro.github.io/img/gargalo-banco-fila-cache.svg">
+<style>body{margin:0;background:#fff;color:#222;font-family:Georgia,serif;line-height:1.75;font-size:19px}
+main{max-width:680px;margin:0 auto;padding:48px 22px 72px}
+.top{display:flex;justify-content:space-between;font-family:-apple-system,sans-serif;font-size:14px;color:#666;border-bottom:1px solid #e6e6e6;padding-bottom:14px;margin-bottom:36px}
+.top a{color:#222;text-decoration:none}
+h1{font-family:-apple-system,sans-serif;font-weight:650;font-size:40px;line-height:1.15;letter-spacing:-.02em}
+h2{font-family:-apple-system,sans-serif;font-weight:650;font-size:24px;margin:40px 0 12px}
+p{margin:0 0 20px;text-align:justify;text-justify:inter-word}li{text-align:justify}img{width:100%;border-radius:6px;margin:8px 0 28px}
+table{width:100%;border-collapse:collapse;font-family:-apple-system,sans-serif;font-size:15px;margin:20px 0}
+th,td{border-bottom:1px solid #e6e6e6;padding:10px;text-align:left}th{font-weight:650}
+blockquote{border-left:3px solid #222;margin:28px 0;padding:2px 0 2px 18px}
+hr{border:0;border-top:1px solid #e6e6e6;margin:36px 0}
+code{background:#f5f5f5;padding:2px 6px;border-radius:4px;font-size:16px}
+pre{background:#f7f7f7;border:1px solid #e6e6e6;border-radius:6px;padding:16px;overflow-x:auto;font-size:14px;line-height:1.55}
+footer{border-top:1px solid #e6e6e6;margin-top:48px;padding-top:20px;font-family:-apple-system,sans-serif;font-size:14px;color:#666}</style></head><body><main>
+<div class="top"><a href="index.html">← Artigos</a><span><a href="../../artigos/gargalo-banco-fila-cache.html">EN</a> · <strong>PT-BR</strong></span></div>
+<h1>Gargalo: banco, fila, cache ou código?</h1>
+<p><em>Lento não é diagnóstico. É sintoma com quatro suspeitos.</em></p>
+<p><strong>Performance · Parte 4/6</strong></p>
+<p><img src="../../img/thiago.svg" alt="Thiago Alessandro" style="width:36px;height:36px;border-radius:50%;object-fit:cover;vertical-align:middle;margin:0 8px 0 0"><strong>Thiago Alessandro · <time datetime="2026-08-21">21 ago 2026</time> · 5 min de leitura</strong></p>
+<p><img src="../../img/gargalo-banco-fila-cache.svg" alt="Capa"></p>
+<blockquote><strong>TL;DR — Pyramid Principle</strong><br><strong>Conclusão:</strong> Gargalo se acha medindo utilização, saturação e erros de cada recurso sob carga — e corrigindo um por vez, com nova medição.<br><strong>Por quê:</strong> 1) p95 subindo diz que dói, não onde: banco, fila, cache e código imitam um ao outro; 2) saturação (fila) aparece antes do colapso e aponta o recurso limitante; 3) corrigir sem remediar troca um gargalo por outro e chama de progresso.</blockquote>
+<hr>
+<h2>O erro comum</h2>
+<p>O erro comum é tratar sintoma como causa: CPU alta vira “precisa de máquina maior”, mesmo quando a CPU está ocupada esperando lock, serializando JSON ou fazendo retry. Comprar recurso sem diagnóstico é a forma mais cara de continuar lento.</p>
+<blockquote>“A CPU está alta, então o problema é CPU.”</blockquote>
+<p>O segundo erro é olhar só média de utilização. Recurso a 60% na média pode estar saturado nos picos de segundos que formam o p95.</p>
+<p><img src="../../diagramas-visuais/gargalo-banco-fila-cache-01-pt.svg" alt="Chutar o culpado"></p>
+<hr>
+<h2>Conceitos</h2>
+<p>Cada suspeito deixa uma assinatura. Aprenda a ler as quatro antes de gastar.</p>
+<table><thead><tr><th>Conceito</th><th>O que é</th><th>Decisão que orienta</th></tr></thead><tbody><tr><td><strong>Banco</strong></td><td>queries lentas, locks, pool esgotado</td><td>plano de execução, espera de lock</td></tr><tr><td><strong>Fila</strong></td><td>consumo atrás da produção, idade da mensagem subindo</td><td>profundidade e idade da fila</td></tr><tr><td><strong>Cache</strong></td><td>hit rate caindo, tempestade de miss no pico</td><td>hit rate e latência do miss</td></tr><tr><td><strong>Código</strong></td><td>CPU em trabalho inútil: N+1, serialização, retry</td><td>profiling e contagem de chamadas</td></tr></tbody></table>
+<h2>Glossário</h2>
+<ul><li><strong>Saturação:</strong> trabalho enfileirado além da capacidade do recurso.</li><li><strong>Utilização:</strong> fração do tempo em que o recurso está ocupado.</li><li><strong>p95:</strong> tempo abaixo do qual ficam 95% das requisições.</li><li><strong>Throughput:</strong> requisições concluídas por segundo com sucesso.</li><li><strong>Pool de conexões:</strong> limite de conexões simultâneas com o banco.</li><li><strong>Hit rate:</strong> fração de leituras servidas pelo cache.</li><li><strong>Backpressure:</strong> frear a entrada quando o consumo não acompanha.</li><li><strong>Lock:</strong> espera por acesso exclusivo a um dado.</li></ul>
+<hr>
+<h2>Como funciona na prática</h2>
+<p>Use o método USE: para cada recurso — CPU, memória, disco, rede, pool, fila — cheque utilização, saturação e erros durante a carga que reproduz o sintoma. O gargalo é o recurso saturado enquanto os outros esperam.</p>
+<p>Depois isole: uma mudança por vez, mesma carga, mesma medição. Se o p95 não moveu, não era ele — e você aprendeu algo barato. Se moveu, o próximo gargalo aparece; isso é normal, não fracasso.</p>
+<p><img src="../../diagramas-visuais/gargalo-banco-fila-cache-02-pt.svg" alt="Utilização, saturação, erros"></p>
+<hr>
+<h2>Situações práticas</h2>
+<p><strong>Situação 1 — Pool pequeno, banco folgado.</strong> o banco estava ocioso e a aplicação lenta: o pool de conexões enfileirava tudo. Aumentar máquina não tocaria nisso; ajustar pool e query, sim.</p><p><strong>Situação 2 — Cache que virou avalancha.</strong> ao expirar, milhares de requisições foram ao banco ao mesmo tempo. O gargalo era a expiração sincronizada, não o banco.</p><p><strong>Situação 3 — Fila crescendo em silêncio.</strong> a API respondia rápido enfileirando, mas a idade da mensagem subia há horas. Latência da jornada inclui a fila, não só a resposta HTTP.</p>
+<hr>
+<h2>Exemplo claro e prático</h2>
+<p>Imagine um checkout com p95 degradando só no pico, CPU moderada e erro baixo.</p>
+<ol><li>Reproduza com rampa até o p95 degradar; congele a carga aí.</li><li>Cheque USE em banco, pool, fila, cache e CPU nesse platô.</li><li>Ache o recurso saturado: por exemplo, espera de lock numa tabela quente.</li><li>Corrija só ele, repita a mesma carga e compare a curva.</li></ol>
+<p><strong>O que muda:</strong> a correção mira o recurso limitante e a prova é a curva, não a opinião.</p>
+<hr>
+<h2>Passo a passo</h2>
+<p>Carga ilustrativa constante em k6 genérico para observar o platô do sintoma:</p>
+<pre>export const options = {
+  scenarios: { plato: { executor: 'constant-arrival-rate',
+    rate: 300, timeUnit: '1s', duration: '10m', // ilustrativo
+    preAllocatedVUs: 200 } },
+  thresholds: { http_req_duration: ['p(95)&lt;800'],
+                http_req_failed: ['rate&lt;0.01'] },
+};
+// durante o platô: utilização, saturação e erros por recurso</pre>
+<ol><li>Reproduza o sintoma com carga controlada e estável.</li><li>Meça utilização, saturação e erros de cada recurso.</li><li>Nomeie o recurso saturado e a evidência.</li><li>Corrija um fator, repita a mesma carga, compare p95 e throughput.</li><li>Documente o próximo gargalo que apareceu.</li></ol>
+<hr>
+<h2>Como medir impacto (hipotético)</h2>
+<p>Exemplo hipotético: se o platô mostra espera de lock como saturação dominante e, após a correção, o mesmo teste sustenta o pico com p95 dentro do SLO e folga maior, o impacto é a diferença de curva — não uma promessa.</p>
+<p>Meça sempre três coisas antes e depois: carga máxima dentro do SLO, p95 nessa carga e custo por requisição. Se só um dos três melhora à custa dos outros, você moveu o problema de lugar.</p>
+<hr>
+<h2>Trade-offs, honestamente</h2>
+<table><thead><tr><th>Opção</th><th>Vantagem</th><th>Custo / risco</th></tr></thead><tbody><tr><td><strong>Escalar tudo</strong></td><td>rápido de executar</td><td>caro e pode não tocar o gargalo</td></tr><tr><td><strong>Otimizar o gargalo</strong></td><td>ganho permanente de custo unitário</td><td>exige diagnóstico e tempo</td></tr><tr><td><strong>Cache na frente</strong></td><td>alivia leitura repetida</td><td>adiciona invalidação e dado velho</td></tr></tbody></table>
+<p>Minha ordem: diagnosticar com USE, corrigir o recurso saturado, e escalar só o que a medição apontar.</p>
+<hr>
+<h2>Checklist</h2>
+<ul><li>☐ Sintoma reproduzido sob carga controlada?</li><li>☐ Utilização, saturação e erros checados por recurso?</li><li>☐ Culpado nomeado com evidência, não com chute?</li><li>☐ Uma mudança por vez, mesma carga, nova medição?</li><li>☐ Próximo gargalo registrado?</li></ul>
+<hr>
+<h2>A regra que eu mantenho</h2>
+<blockquote>Lento é sintoma.<br>Saturação aponta o culpado.</blockquote>
+<hr>
+<h2>Runbook: aplique no seu time</h2>
+<p><strong>Pré-requisitos</strong></p>
+<ul><li>Carga que reproduz o sintoma</li><li>Dashboards por recurso: banco, fila, cache, CPU</li><li>SLO para julgar melhora</li></ul>
+<p><strong>Passos</strong></p>
+<ol><li>Congele a carga no platô do sintoma.</li><li>Aplique USE em cada recurso.</li><li>Corrija o recurso saturado, um fator por vez.</li><li>Repita a carga e compare a curva.</li><li>Registre o próximo limite.</li></ol>
+<p><strong>Verifique se funciona</strong></p>
+<ul><li>p95 dentro do SLO na carga alvo</li><li>Saturação do culpado caiu de forma visível</li><li>Throughput subiu sem erro subir junto</li></ul>
+<p><strong>Se der errado — rollback</strong></p>
+<ul><li>Se a correção piorar, reverta e volte ao platô.</li><li>Se o gargalo migrar, repita o método; não escale no escuro.</li><li>Se nada saturar, desconfie da medição e do cenário.</li></ul>
+<hr>
+<h2>Lições aprendidas</h2>
+<ul><li>CPU alta pode ser espera disfarçada.</li><li>Fila é latência, mesmo com HTTP rápido.</li><li>Um gargalo por vez, uma prova por correção.</li></ul>
+<hr>
+<h2>Referências</h2>
+<ul><li><a href="https://www.brendangregg.com/usemethod.html">Brendan Gregg — The USE Method</a></li><li><a href="https://sre.google/sre-book/table-of-contents/">Google SRE — Site Reliability Engineering (livro)</a></li><li><a href="https://grafana.com/docs/k6/latest/">k6 — documentação (thresholds, cenários e rampas)</a></li></ul>
+<p><em>Referências do tema — a experiência e as conclusões são minhas.</em></p>
+<footer>Thiago Alessandro · thiago.alessandro@gmail.com · <a href="https://calendar.app.google/2dbU6kWQRWoRL78C8" target="_blank" rel="noopener">Agendar papo</a></footer>
+</main></body></html>

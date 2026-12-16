@@ -1,0 +1,104 @@
+<!DOCTYPE html><html lang="pt-BR"><head><meta charset="utf-8"><meta http-equiv="Cache-Control" content="no-cache, no-store, must-revalidate"><meta name="viewport" content="width=device-width, initial-scale=1">
+<title>BDD/Gherkin que vira especificação, não teatro — Thiago Alessandro</title>
+<meta name="description" content="Given-When-Then só vale quando produto lê, discute e decide — o resto é formatação.">
+<meta property="og:type" content="article"><meta property="article:published_time" content="2026-09-09"><meta property="og:title" content="BDD/Gherkin que vira especificação, não teatro"><meta property="og:image" content="https://talessandro.github.io/img/bdd-gherkin-especificacao.svg">
+<style>body{margin:0;background:#fff;color:#222;font-family:Georgia,serif;line-height:1.75;font-size:19px}
+main{max-width:680px;margin:0 auto;padding:48px 22px 72px}
+.top{display:flex;justify-content:space-between;font-family:-apple-system,sans-serif;font-size:14px;color:#666;border-bottom:1px solid #e6e6e6;padding-bottom:14px;margin-bottom:36px}
+.top a{color:#222;text-decoration:none}
+h1{font-family:-apple-system,sans-serif;font-weight:650;font-size:40px;line-height:1.15;letter-spacing:-.02em}
+h2{font-family:-apple-system,sans-serif;font-weight:650;font-size:24px;margin:40px 0 12px}
+p{margin:0 0 20px;text-align:justify;text-justify:inter-word}li{text-align:justify}img{width:100%;border-radius:6px;margin:8px 0 28px}
+table{width:100%;border-collapse:collapse;font-family:-apple-system,sans-serif;font-size:15px;margin:20px 0}
+th,td{border-bottom:1px solid #e6e6e6;padding:10px;text-align:left}th{font-weight:650}
+blockquote{border-left:3px solid #222;margin:28px 0;padding:2px 0 2px 18px}
+hr{border:0;border-top:1px solid #e6e6e6;margin:36px 0}
+code{background:#f5f5f5;padding:2px 6px;border-radius:4px;font-size:16px}
+footer{border-top:1px solid #e6e6e6;margin-top:48px;padding-top:20px;font-family:-apple-system,sans-serif;font-size:14px;color:#666}</style></head><body><main>
+<div class="top"><a href="index.html">← Artigos</a><span><a href="../../artigos/bdd-gherkin-especificacao.html">EN</a> · <strong>PT-BR</strong></span></div>
+<h1>BDD/Gherkin que vira especificação, não teatro</h1>
+<p><em>Given-When-Then só vale quando produto lê, discute e decide — o resto é formatação.</em></p>
+<p><img src="../../img/thiago.svg" alt="Thiago Alessandro" style="width:36px;height:36px;border-radius:50%;object-fit:cover;vertical-align:middle;margin:0 8px 0 0"><strong>Thiago Alessandro · <time datetime="2026-09-09">9 set 2026</time> · 5 min de leitura</strong></p>
+<p><em>Série Automação passo a passo · Parte 5 de 6</em></p>
+<p><img src="../../img/bdd-gherkin-especificacao.svg" alt="Capa"></p>
+<blockquote><strong>TL;DR — Pyramid Principle</strong><br><strong>Conclusão:</strong> BDD funciona quando o cenário em Gherkin é a especificação viva da regra: escrito com exemplos do mapa de contexto, revisado por produto e ligado à automação; sem isso, é teatro com sintaxe bonita.<br><strong>Por quê:</strong> 1) exemplo concreto expõe regra ambígua antes do código; 2) linguagem do negócio permite produto revisar sem ler código; 3) cenário-especificação vira a entrada direta da automação executável.</blockquote>
+<hr>
+<p>“Dado que estou na página inicial, quando clico no botão, então vejo a tela.” Isso é Gherkin. Não é BDD.</p>
+<p>BDD de verdade começa antes: qual regra estamos provando, com que exemplo, e quem concorda que esse é o comportamento certo?</p>
+<p>A sintaxe é a parte fácil. A conversa é o método.</p>
+<hr>
+<h2>O erro comum</h2>
+<p>O erro comum é traduzir clique em Given-When-Then: cenário cheio de seletor disfarçado, passo reutilizado à força e nenhum exemplo de regra. Produto não lê, dev não confia, QA mantém um teatro caro.</p>
+<p>Outro erro: cenário gigante com dez “e então”, que prova tudo e não especifica nada.</p>
+<blockquote>“Temos BDD.” — têm arquivos .feature que ninguém lê.</blockquote>
+<p><img src="../../diagramas-visuais/bdd-gherkin-especificacao-01-pt.svg" alt="Gherkin sem regra é teatro"></p>
+<hr>
+<h2>Conceitos explicados</h2>
+<p>BDD é descoberta por exemplos: regra, exemplo que prova, exemplo que quebra. Gherkin é só o formato de registrar isso de forma executável.</p>
+<table><thead><tr><th>Conceito</th><th>O que é</th><th>Por que importa</th></tr></thead><tbody><tr><td>Regra</td><td>Comportamento esperado em linguagem do negócio</td><td>Produto consegue concordar ou corrigir</td></tr><tr><td>Exemplo</td><td>Caso concreto com dado e resultado</td><td>Ambiguidade aparece no exemplo, não no adjetivo</td></tr><tr><td>Cenário</td><td>Exemplo estruturado em Dado-Quando-Então</td><td>Vira especificação e entrada da automação</td></tr><tr><td>Passo</td><td>Frase reutilizável ligada a código</td><td>Reuso bom é de regra, não de clique</td></tr></tbody></table>
+<h2>Glossário de conceitos</h2>
+<table><thead><tr><th>Termo</th><th>Em linguagem simples</th><th>Exemplo</th></tr></thead><tbody><tr><td>BDD</td><td>Descobrir comportamento por exemplos antes de codar</td><td>Conversar a regra do cupom com exemplos</td></tr><tr><td>Gherkin</td><td>Linguagem Dado-Quando-Então dos cenários</td><td>Arquivo .feature legível por produto</td></tr><tr><td>Dado (Given)</td><td>Contexto e pré-condição do cenário</td><td>Pedido pago e ainda não enviado</td></tr><tr><td>Quando (When)</td><td>A ação que está sendo especificada</td><td>Cliente cancela o pedido</td></tr><tr><td>Então (Then)</td><td>Resultado esperado e observável</td><td>Estorno registrado e estado cancelado</td></tr><tr><td>Esquema de cenário</td><td>Mesma regra com vários exemplos em tabela</td><td>Teto de desconto por categoria</td></tr><tr><td>Passo de clique</td><td>Passo que descreve interface, não regra</td><td>“Clico no botão azul” — evitar</td></tr></tbody></table>
+<hr>
+<h2>Como funciona na prática</h2>
+<p>No pipeline, o mapa de contexto alimenta os cenários: cada célula relevante vira exemplo com dado concreto, escrito na linguagem do negócio e revisado com produto. Cucumber e Gherkin entram como formato executável — no meu repertório, essa dupla já especificou regra antes de virar automação com Selenium, Capybara ou Playwright por baixo.</p>
+<p>Regra de escrita: cenário fala de comportamento, não de tela. “Cliente cancela pedido pago” especifica; “clico no botão cancelar” apenas descreve. A tela pode mudar; a regra, não sem decisão.</p>
+<p><img src="../../diagramas-visuais/bdd-gherkin-especificacao-02-pt.svg" alt="Da regra ao cenário-especificação"></p>
+<hr>
+<h2>Situações práticas</h2>
+<p><strong>Situação 1 — a regra que ninguém tinha.</strong> Ao escrever o exemplo do cupom, produto percebeu que a regra de acúmulo não existia. O cenário forçou a decisão antes do código.</p><p><strong>Situação 2 — o teatro desmontado.</strong> Cenários de clique foram reescritos como regra. Metade sumiu por duplicação; a outra metade ficou legível para produto.</p><p><strong>Situação 3 — a tabela de bordas.</strong> Teto de desconto por categoria virou esquema de cenário: uma regra, vários exemplos de borda, revisão em minutos.</p>
+<hr>
+<h2>Exemplo claro e prático</h2>
+<p>Imagine especificar o cancelamento de pedido pago, a partir do mapa de estados.</p>
+<ol><li>Escreva a regra em linguagem do negócio: pedido pago e não enviado pode cancelar com estorno.</li><li>Monte exemplos: cancelamento válido, pedido enviado (proibido) e prazo expirado.</li><li>Estruture em Gherkin com dado concreto, sem mencionar botão nem tela.</li><li>Revisem juntos: produto valida regra, QA valida cobertura do mapa.</li></ol>
+<p><strong>O que muda:</strong> O arquivo .feature passa a ser a especificação que produto assinou — e a entrada da automação.</p>
+<hr>
+<h2>Passo a passo</h2>
+<ol><li><strong>Parta da regra e do mapa:</strong> Célula do contexto vira exemplo com dado concreto.</li><li><strong>Escreva comportamento, não clique:</strong> Ação do negócio e resultado observável, sem seletor.</li><li><strong>Um cenário, uma regra:</strong> Vários exemplos da mesma regra vão para esquema com tabela.</li><li><strong>Revise com produto:</strong> Quem decide a regra lê e corrige o exemplo.</li><li><strong>Ligue à automação:</strong> Passo conecta com código na camada certa, sem vazar tela para o texto.</li></ol>
+<pre style="background:#f5f5f5;padding:16px;overflow:auto;font-size:14px;line-height:1.5;border-radius:6px"><code># language: pt
+Funcionalidade: Cancelamento de pedido
+
+  Cenário: Cancelar pedido pago e não enviado
+    Dado um pedido pago e ainda não enviado
+    Quando o cliente cancela o pedido
+    Então o estorno é registrado
+    E o pedido fica com estado "cancelado"
+
+  Cenário: Não cancelar pedido já enviado
+    Dado um pedido já enviado
+    Quando o cliente tenta cancelar o pedido
+    Então o cancelamento é recusado por prazo e estado</code></pre>
+<hr>
+<h2>Como medir o impacto</h2>
+<p>Meça BDD pela conversa que ele provoca e pela especificação que ele sustenta.</p>
+<table><thead><tr><th>Métrica</th><th>Como ler</th></tr></thead><tbody><tr><td>Cenários revisados por produto</td><td>Percentual dos cenários lidos e aprovados por quem decide a regra.</td></tr><tr><td>Regras esclarecidas no exemplo</td><td>Decisões tomadas ao escrever cenário, antes do código existir.</td></tr><tr><td>Cenários de clique removidos</td><td>Passos de interface reescritos como comportamento ou apagados por duplicação.</td></tr></tbody></table>
+<p>Exemplo hipotético: se nenhum cenário foi lido por produto no trimestre, você tem arquivos .feature — não tem BDD, por mais bonita que seja a sintaxe.</p>
+<hr>
+<h2>Trade-offs, honestamente</h2>
+<table><thead><tr><th>Gherkin de clique</th><th>Gherkin de regra</th></tr></thead><tbody><tr><td>fácil de gerar a partir da tela</td><td>exige conversa sobre a regra</td></tr><tr><td>quebra quando a tela muda</td><td>sobrevive à mudança de tela</td></tr><tr><td>produto não lê</td><td>produto revisa e decide</td></tr></tbody></table>
+<p>Minha divisão: Gherkin só onde há regra de negócio para especificar. Fluxo técnico sem regra vai direto para teste na camada certa, sem fantasia de BDD.</p>
+<hr>
+<h2>Checklist</h2>
+<ul><li>☐ Cenário fala de comportamento, sem botão nem seletor?</li><li>☐ Exemplo tem dado concreto e resultado observável?</li><li>☐ Produto leu e validou a regra do cenário?</li><li>☐ Um cenário prova uma regra; bordas em esquema com tabela?</li><li>☐ Cenário cobre célula do mapa de contexto?</li></ul>
+<hr>
+<h2>A regra que eu mantenho</h2>
+<blockquote>Gherkin sem conversa é formatação.
+Com exemplo e decisão, é especificação.</blockquote>
+<hr>
+<h2>Runbook: aplique no seu time</h2>
+<p><strong>Pré-requisitos</strong></p>
+<ul><li>Mapa de contexto do fluxo e regras extraídas da documentação</li><li>Produto disponível para revisar exemplos</li><li>Cucumber ou equivalente configurado no setup</li></ul>
+<p><strong>Passos</strong></p>
+<ol><li><strong>Escolha a regra:</strong> Célula crítica do mapa, com exemplos que provam e que quebram.</li><li><strong>Escreva em Gherkin:</strong> Dado-Quando-Então em linguagem do negócio, dado concreto.</li><li><strong>Revise com produto:</strong> Corrija regra e exemplo antes de automatizar.</li><li><strong>Ligue os passos:</strong> Código na camada certa, sem vazar interface para o texto.</li></ol>
+<p><strong>Verifique se funciona</strong></p>
+<ul><li>Produto explica a regra lendo só o cenário</li><li>Mudar a tela não exige reescrever o .feature</li><li>Cada cenário aponta a célula do mapa que cobre</li></ul>
+<p><strong>Se der errado — rollback</strong></p>
+<ul><li>Se produto não revisa, pare de expandir Gherkin e renegocie o ritual — teatro não escala.</li><li>Se o cenário virar clique, reescreva como comportamento ou aposente o arquivo.</li><li>Regra que mudou: atualize o cenário primeiro; ele é a especificação.</li></ul>
+<hr>
+<h2>Lições aprendidas</h2>
+<ul><li>A sintaxe é barata; a conversa sobre o exemplo é o método.</li><li>Cenário que produto não lê não especifica nada.</li><li>Comportamento sobrevive à tela; clique, não.</li></ul>
+<hr>
+<h2>Referências</h2>
+<ul><li><a href="https://cucumber.io/docs/bdd/">Cucumber — BDD</a></li><li><a href="https://cucumber.io/docs/gherkin/reference/">Gherkin — referência</a></li><li><a href="https://rubydoc.info/gems/capybara">Capybara — documentação da gem</a></li></ul>
+<p><em>Referências do tema — a experiência e as conclusões são minhas.</em></p>
+<footer>Thiago Alessandro · thiago.alessandro@gmail.com · <a href="https://calendar.app.google/2dbU6kWQRWoRL78C8" target="_blank" rel="noopener">Agendar papo</a></footer>
+</main></body></html>

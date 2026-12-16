@@ -1,0 +1,97 @@
+<!DOCTYPE html><html lang="pt-BR"><head><meta charset="utf-8"><meta http-equiv="Cache-Control" content="no-cache, no-store, must-revalidate"><meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Black Friday sem heroísmo: ensaio de pico — Thiago Alessandro</title>
+<meta name="description" content="O dia do pico não é dia de descobrir limite. É dia de repetir o ensaio.">
+<meta property="og:type" content="article"><meta property="article:published_time" content="2026-12-12"><meta property="og:title" content="Black Friday sem heroísmo: ensaio de pico"><meta property="og:image" content="https://talessandro.github.io/img/black-friday-ensaio-pico.svg">
+<style>body{margin:0;background:#fff;color:#222;font-family:Georgia,serif;line-height:1.75;font-size:19px}
+main{max-width:680px;margin:0 auto;padding:48px 22px 72px}
+.top{display:flex;justify-content:space-between;font-family:-apple-system,sans-serif;font-size:14px;color:#666;border-bottom:1px solid #e6e6e6;padding-bottom:14px;margin-bottom:36px}
+.top a{color:#222;text-decoration:none}
+h1{font-family:-apple-system,sans-serif;font-weight:650;font-size:40px;line-height:1.15;letter-spacing:-.02em}
+h2{font-family:-apple-system,sans-serif;font-weight:650;font-size:24px;margin:40px 0 12px}
+p{margin:0 0 20px;text-align:justify;text-justify:inter-word}li{text-align:justify}img{width:100%;border-radius:6px;margin:8px 0 28px}
+table{width:100%;border-collapse:collapse;font-family:-apple-system,sans-serif;font-size:15px;margin:20px 0}
+th,td{border-bottom:1px solid #e6e6e6;padding:10px;text-align:left}th{font-weight:650}
+blockquote{border-left:3px solid #222;margin:28px 0;padding:2px 0 2px 18px}
+hr{border:0;border-top:1px solid #e6e6e6;margin:36px 0}
+code{background:#f5f5f5;padding:2px 6px;border-radius:4px;font-size:16px}
+pre{background:#f7f7f7;border:1px solid #e6e6e6;border-radius:6px;padding:16px;overflow-x:auto;font-size:14px;line-height:1.55}
+footer{border-top:1px solid #e6e6e6;margin-top:48px;padding-top:20px;font-family:-apple-system,sans-serif;font-size:14px;color:#666}</style></head><body><main>
+<div class="top"><a href="index.html">← Artigos</a><span><a href="../../artigos/black-friday-ensaio-pico.html">EN</a> · <strong>PT-BR</strong></span></div>
+<h1>Black Friday sem heroísmo: ensaio de pico</h1>
+<p><em>O dia do pico não é dia de descobrir limite. É dia de repetir o ensaio.</em></p>
+<p><strong>Performance · Parte 6/6</strong></p>
+<p><img src="../../img/thiago.svg" alt="Thiago Alessandro" style="width:36px;height:36px;border-radius:50%;object-fit:cover;vertical-align:middle;margin:0 8px 0 0"><strong>Thiago Alessandro · <time datetime="2026-12-12">12 dez 2026</time> · 5 min de leitura</strong></p>
+<p><img src="../../img/black-friday-ensaio-pico.svg" alt="Capa"></p>
+<blockquote><strong>TL;DR — Pyramid Principle</strong><br><strong>Conclusão:</strong> Black Friday tranquila é ensaio feito semanas antes: previsão com margem, rampa completa, falha simulada e operação com escala e rollback prontos.<br><strong>Por quê:</strong> 1) previsão sem margem erra para baixo justamente no dia mais caro; 2) ensaio completo revela gargalo, fila e dependência que teste curto esconde; 3) congelamento e rollback ensaiado trocam heroísmo por procedimento.</blockquote>
+<hr>
+<h2>O erro comum</h2>
+<p>O erro comum é tratar a data como surpresa conhecida: todo mundo sabe quando é, mas o teste de pico fica para a véspera. Aí qualquer gargalo vira emergência e qualquer correção vira aposta.</p>
+<blockquote>“No dia a gente escala e resolve.”</blockquote>
+<p>O segundo erro é ensaiar só o caminho feliz em carga alta. No dia real, uma dependência degrada, retry multiplica demanda e a fila cresce — exatamente o que não foi ensaiado.</p>
+<p><img src="../../diagramas-visuais/black-friday-ensaio-pico-01-pt.svg" alt="Heroísmo como plano"></p>
+<hr>
+<h2>Conceitos</h2>
+<p>O ensaio tem quatro atos. Pular um deles cobra juros no dia D.</p>
+<table><thead><tr><th>Conceito</th><th>O que é</th><th>Decisão que orienta</th></tr></thead><tbody><tr><td><strong>Previsão</strong></td><td>pico esperado + margem, por jornada</td><td>quanto pode chegar</td></tr><tr><td><strong>Ensaio de carga</strong></td><td>rampa até acima do pico, mix real</td><td>se aguenta e com que folga</td></tr><tr><td><strong>Ensaio de falha</strong></td><td>dependência lenta, instância fora, fila cheia</td><td>como degrada</td></tr><tr><td><strong>Operação</strong></td><td>escala, plantão, comunicação, rollback</td><td>quem faz o quê, sem improviso</td></tr></tbody></table>
+<h2>Glossário</h2>
+<ul><li><strong>Pico:</strong> maior demanda num intervalo curto do dia crítico.</li><li><strong>Rampa:</strong> subida gradual de carga em degraus com pausa.</li><li><strong>Throughput:</strong> requisições concluídas por segundo com sucesso.</li><li><strong>p95:</strong> tempo abaixo do qual ficam 95% das requisições.</li><li><strong>Saturação:</strong> recurso no limite, gerando fila e espera.</li><li><strong>Degradação graciosa:</strong> reduzir qualidade ou função sem cair inteiro.</li><li><strong>Freeze:</strong> congelamento de mudanças arriscadas antes do pico.</li><li><strong>Rollback:</strong> volta ensaiada à versão ou configuração anterior.</li></ul>
+<hr>
+<h2>Como funciona na prática</h2>
+<p>Semanas antes, feche a previsão com negócio: pico por jornada, campanhas, horários de disparo e margem honesta. Rode a rampa completa acima desse pico, com mix e dados realistas, e corrija o primeiro gargalo — repetindo até a folga ficar confortável.</p>
+<p>Depois ensaie a falha: dependência lenta, perda de instância, fila acumulando. Defina degradação graciosa — o que desliga primeiro para proteger compra e pagamento. Congele mudança arriscada, monte escala e deixe rollback testado, não apenas documentado.</p>
+<p><img src="../../diagramas-visuais/black-friday-ensaio-pico-02-pt.svg" alt="Ensaiar antes da data"></p>
+<hr>
+<h2>Situações práticas</h2>
+<p><strong>Situação 1 — Campanha em horário único.</strong> um disparo concentrou a demanda em minutos. O ensaio com rampa suave não previa o tranco; o ensaio de spike, sim. Previsão inclui forma da curva, não só altura.</p><p><strong>Situação 2 — Dependência de terceiro lenta.</strong> o gargalo não era o sistema, era um parceiro degradando. Timeout, circuito e fila com limite evitaram que a lentidão dele virasse queda nossa.</p><p><strong>Situação 3 — Rollback nunca testado.</strong> o procedimento existia no papel e falhou no ensaio. Melhor descobrir no ensaio: rollback é código, e código não testado não funciona sob pressão.</p>
+<hr>
+<h2>Exemplo claro e prático</h2>
+<p>Imagine uma loja a seis semanas da data, com previsão ilustrativa de pico bem acima do dia comum.</p>
+<ol><li>Semana 1–2: previsão com margem e rampa completa; corrija o gargalo.</li><li>Semana 3–4: repita a rampa e ensaie falha de dependência e de instância.</li><li>Semana 5: freeze de risco, escala de plantão e rollback testado.</li><li>Dia D: monitore SLO e folga; execute o procedimento, sem inventar.</li></ol>
+<p><strong>O que muda:</strong> o pico vira repetição de um ensaio conhecido, não estreia sob fogo.</p>
+<hr>
+<h2>Passo a passo</h2>
+<p>Ensaio ilustrativo em k6 genérico: rampa acima do pico com degrau de spike (números de exemplo):</p>
+<pre>export const options = {
+  scenarios: { ensaio: { executor: 'ramping-arrival-rate',
+    startRate: 100, timeUnit: '1s', preAllocatedVUs: 500,
+    stages: [ {duration:'10m',target:600},  // pico ilustrativo
+              {duration:'15m',target:600},  // sustenta o pico
+              {duration:'2m', target:900},  // spike de campanha
+              {duration:'10m',target:600} ] } },
+  thresholds: { http_req_duration: ['p(95)&lt;800'],
+                http_req_failed: ['rate&lt;0.01'] },
+};</pre>
+<ol><li>Feche previsão por jornada com margem e forma da curva.</li><li>Rode rampa completa acima do pico; corrija e repita.</li><li>Ensaiar falha: dependência lenta, instância fora, fila cheia.</li><li>Defina degradação graciosa e o que desliga primeiro.</li><li>Freeze, escala, comunicação e rollback testado antes do dia.</li></ol>
+<hr>
+<h2>Como medir impacto (hipotético)</h2>
+<p>Exemplo hipotético: se o ensaio sustenta pico mais margem dentro do SLO, com degradação graciosa ao simular falha, o impacto esperado é atravessar a data sem incidente de capacidade — e, se algo fugir da previsão, degradar com controle em vez de cair.</p>
+<p>Meça no dia D contra o ensaio: curva de demanda, p95, erro e folga restante. Desvio grande entre ensaio e realidade é a pauta da retrospectiva, não motivo de culpa.</p>
+<hr>
+<h2>Trade-offs, honestamente</h2>
+<table><thead><tr><th>Opção</th><th>Vantagem</th><th>Custo / risco</th></tr></thead><tbody><tr><td><strong>Folga enorme</strong></td><td>dorme tranquilo no pico</td><td>custa caro por semanas</td></tr><tr><td><strong>Freeze longo</strong></td><td>protege a data</td><td>atrasa entrega e acumula mudança</td></tr><tr><td><strong>Degradar função</strong></td><td>protege a jornada crítica</td><td>usuário perde recurso secundário</td></tr></tbody></table>
+<p>Minha divisão: folga dimensionada pelo ensaio, freeze curto e explícito, degradação combinada antes — nunca decidida no grito.</p>
+<hr>
+<h2>Checklist</h2>
+<ul><li>☐ Previsão com margem e forma da curva, fechada com negócio?</li><li>☐ Rampa acima do pico repetida após correções?</li><li>☐ Falha de dependência e de instância ensaiadas?</li><li>☐ Degradação graciosa definida e testada?</li><li>☐ Escala, comunicação e rollback prontos e testados?</li></ul>
+<hr>
+<h2>A regra que eu mantenho</h2>
+<blockquote>Pico não é estreia.<br>É a segunda vez que você vê aquela carga.</blockquote>
+<hr>
+<h2>Runbook: aplique no seu time</h2>
+<p><strong>Pré-requisitos</strong></p>
+<ul><li>Previsão de pico com margem</li><li>Ambiente e dados para rampa completa</li><li>SLO e degradação graciosa definidos</li></ul>
+<p><strong>Passos</strong></p>
+<ol><li>Rode o ensaio de carga acima do pico.</li><li>Corrija o gargalo e repita até ter folga.</li><li>Ensaiar falha e degradação graciosa.</li><li>Congele risco; monte escala e rollback.</li><li>No dia D, execute o procedimento e monitore folga.</li></ol>
+<p><strong>Verifique se funciona</strong></p>
+<ul><li>Pico mais margem dentro do SLO no ensaio</li><li>Falha simulada degrada sem cair</li><li>Rollback executado no ensaio, com tempo medido</li></ul>
+<p><strong>Se der errado — rollback</strong></p>
+<ul><li>Se a demanda passar da previsão, ative degradação combinada.</li><li>Se uma dependência cair, abra circuito e proteja a jornada crítica.</li><li>Se um deploy quebrar, rollback imediato; investigar depois.</li></ul>
+<hr>
+<h2>Lições aprendidas</h2>
+<ul><li>Data conhecida não admite surpresa de capacidade.</li><li>Ensaie a falha, não só a carga.</li><li>Heroísmo é sintoma de ensaio que não aconteceu.</li></ul>
+<hr>
+<h2>Referências</h2>
+<ul><li><a href="https://sre.google/sre-book/table-of-contents/">Google SRE — Site Reliability Engineering (livro)</a></li><li><a href="https://grafana.com/docs/k6/latest/">k6 — documentação (thresholds, cenários e rampas)</a></li><li><a href="https://www.brendangregg.com/usemethod.html">Brendan Gregg — The USE Method</a></li></ul>
+<p><em>Referências do tema — a experiência e as conclusões são minhas.</em></p>
+<footer>Thiago Alessandro · thiago.alessandro@gmail.com · <a href="https://calendar.app.google/2dbU6kWQRWoRL78C8" target="_blank" rel="noopener">Agendar papo</a></footer>
+</main></body></html>

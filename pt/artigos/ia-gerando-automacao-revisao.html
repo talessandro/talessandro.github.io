@@ -1,0 +1,55 @@
+<!DOCTYPE html><html lang="pt-BR"><head><meta charset="utf-8"><meta http-equiv="Cache-Control" content="no-cache, no-store, must-revalidate"><meta name="viewport" content="width=device-width, initial-scale=1">
+<title>IA gerando automação: revisar como código de júnior — Thiago Alessandro</title>
+<meta name="description" content="Código de teste gerado é rascunho rápido. Confiança vem da revisão.">
+<meta property="og:type" content="article"><meta property="article:published_time" content="2026-04-05"><meta property="og:title" content="IA gerando automação: revisar como código de júnior"><meta property="og:image" content="https://talessandro.github.io/img/ia-gerando-automacao-revisao.svg">
+<style>body{margin:0;background:#fff;color:#222;font-family:Georgia,serif;line-height:1.75;font-size:19px}
+main{max-width:680px;margin:0 auto;padding:48px 22px 72px}
+.top{display:flex;justify-content:space-between;font-family:-apple-system,sans-serif;font-size:14px;color:#666;border-bottom:1px solid #e6e6e6;padding-bottom:14px;margin-bottom:36px}
+.top a{color:#222;text-decoration:none}
+h1{font-family:-apple-system,sans-serif;font-weight:650;font-size:40px;line-height:1.15;letter-spacing:-.02em}
+h2{font-family:-apple-system,sans-serif;font-weight:650;font-size:24px;margin:40px 0 12px}
+p{margin:0 0 20px;text-align:justify;text-justify:inter-word}li{text-align:justify}img{width:100%;border-radius:6px;margin:8px 0 28px}
+table{width:100%;border-collapse:collapse;font-family:-apple-system,sans-serif;font-size:15px;margin:20px 0}
+th,td{border-bottom:1px solid #e6e6e6;padding:10px;text-align:left}th{font-weight:650}
+blockquote{border-left:3px solid #222;margin:28px 0;padding:2px 0 2px 18px}
+hr{border:0;border-top:1px solid #e6e6e6;margin:36px 0}
+code{background:#f5f5f5;padding:2px 6px;border-radius:4px;font-size:16px}
+pre{background:#f7f7f7;padding:16px;border-radius:6px;overflow-x:auto;font-size:15px;line-height:1.5}
+footer{border-top:1px solid #e6e6e6;margin-top:48px;padding-top:20px;font-family:-apple-system,sans-serif;font-size:14px;color:#666}</style></head><body><main>
+<div class="top"><a href="index.html">← Artigos</a><span><a href="../../artigos/ia-gerando-automacao-revisao.html">EN</a> · <strong>PT-BR</strong></span></div>
+<h1>IA gerando automação: revisar como código de júnior</h1>
+<p><em>Código de teste gerado é rascunho rápido. Confiança vem da revisão.</em></p>
+<p><em>Qualidade com IA — Parte 2 de 6</em></p>
+<p><img src="../../img/thiago.svg" alt="Thiago Alessandro" style="width:36px;height:36px;border-radius:50%;object-fit:cover;vertical-align:middle;margin:0 8px 0 0"><strong>Thiago Alessandro · <time datetime="2026-04-05">5 abr 2026</time> · 5 min de leitura</strong></p>
+<p><img src="../../img/ia-gerando-automacao-revisao.svg" alt="Capa"></p>
+<blockquote><strong>TL;DR — Pyramid Principle</strong><br><strong>Conclusão:</strong> Trate automação gerada por IA como código de um júnior talentoso e apressado: útil, mas só entra depois de revisão linha a linha.<br><strong>Por quê:</strong> 1) ela acerta o caminho feliz e erra a asserção; 2) seletor frágil e espera fixa viram flakiness amanhã; 3) revisar é mais barato que depurar suíte que ninguém confia.</blockquote>
+<hr>
+<h2>O erro comum</h2><p>O teste gerado passa na primeira execução e todo mundo comemora. Ninguém percebe que a asserção compara a tela com ela mesma, que o seletor depende da posição no DOM e que há um sleep de cinco segundos escondido no meio.</p><p>Teste que sempre passa não é teste: é decoração cara.</p>
+<blockquote>&quot;Passou de primeira. Pode mergear.&quot;</blockquote>
+<p><img src="../../diagramas-visuais/ia-gerando-automacao-revisao-01-pt.svg" alt="Passar não é provar"></p>
+<hr><h2>Conceitos, explicados</h2><table><thead><tr><th>Conceito</th><th>O que significa</th><th>Por que importa</th></tr></thead><tbody><tr><td>Asserção</td><td>A verificação que pode falhar de verdade</td><td>Sem ela, o teste só executa, não prova</td></tr><tr><td>Seletor estável</td><td>Identificador pensado para teste, não posição na tela</td><td>Sobrevive a mudança visual</td></tr><tr><td>Flakiness</td><td>Falha intermitente sem mudança de código</td><td>Destrói a confiança no pipeline</td></tr><tr><td>Revisão de teste</td><td>Ler o teste como código de produção</td><td>É onde a qualidade entra</td></tr></tbody></table>
+<h2>Glossário de conceitos</h2><table><thead><tr><th>Termo</th><th>Em linguagem simples</th><th>Exemplo prático</th></tr></thead><tbody><tr><td>Sleep fixo</td><td>Esperar X segundos torcendo</td><td>sleep(5) antes de clicar</td></tr><tr><td>Espera por condição</td><td>Esperar o estado certo aparecer</td><td>Esperar o botão ficar habilitado</td></tr><tr><td>Mock</td><td>Substituto controlado de uma dependência</td><td>API de pagamento fingida no teste</td></tr><tr><td>Fixture</td><td>Dados e estado preparados para o teste</td><td>Usuário de teste criado antes</td></tr><tr><td>Teste tautológico</td><td>Compara a saída com ela mesma</td><td>assert texto == texto da tela</td></tr><tr><td>Page object</td><td>Encapsular a tela numa classe reutilizável</td><td>LoginPage com método entrar()</td></tr></tbody></table>
+<hr><h2>Como funciona na prática</h2><p>O fluxo saudável: a IA gera o esqueleto a partir do cenário já aprovado (parte 1 desta série), seguindo os padrões da casa — seletores estáveis, esperas por condição, page objects existentes. O humano revisa como revisaria um júnior: a asserção prova a regra? O teste falharia se a regra quebrasse?</p><p>O teste da revisão é simples e brutal: quebre o código de propósito (ou imagine a quebra) e veja se o teste fica vermelho.</p>
+<p><img src="../../diagramas-visuais/ia-gerando-automacao-revisao-02-pt.svg" alt="Revisão que protege"></p>
+<hr><h2>Situações práticas</h2>
+<p><strong>Situação 1 — a asserção vazia.</strong> O teste de checkout gerado verificava que a página de sucesso "existia". Trocamos pela verificação do número do pedido e do valor — aí ele passou a falhar quando devia.</p>
+<p><strong>Situação 2 — o seletor posicional.</strong> Gerado com nth-child, o teste quebrava a cada banner novo. Revisão trocou por identificador de teste e o problema sumiu da suíte.</p>
+<p><strong>Situação 3 — o sleep escondido.</strong> Cinco segundos fixos em cada teste somavam minutos de pipeline. Espera por condição cortou o tempo e a intermitência junto.</p>
+<hr><h2>Exemplo claro e prático</h2><p>Imagine que a IA gerou um teste de login que passa sempre, mesmo com senha errada.</p><ol><li>Leia a asserção: ela verifica a área logada ou só que a página carregou?</li><li>Quebre de propósito: use senha inválida e veja se o teste fica vermelho.</li><li>Troque seletor posicional e sleep por identificador estável e espera por condição.</li><li>Só então aprove — e registre o padrão para a próxima geração.</li></ol><p><strong>O que muda:</strong> O teste deixa de ser decoração verde e vira alarme confiável: vermelho significa problema de verdade.</p>
+<hr><h2>Passo a passo</h2><p>Checklist de revisão ilustrativo, para colar no PR:</p>
+<pre>Revisão de teste gerado:
+[ ] A asserção prova a regra (oráculo claro)?
+[ ] Falharia se a regra quebrasse?
+[ ] Seletores estáveis, sem posição no DOM?
+[ ] Sem sleep fixo; espera por condição?
+[ ] Dados de teste próprios, sem dado real?</pre>
+<ol><li>Gere a partir do cenário aprovado, com os padrões da casa no prompt.</li><li>Revise asserção primeiro, seletor e espera depois.</li><li>Faça o teste falhar de propósito uma vez (quebra controlada).</li><li>Rode algumas vezes seguidas para caçar intermitência.</li><li>Aprove como código de produção: quem assina é o humano.</li></ol>
+<hr><h2>Como medir impacto (hipotético)</h2><p>Num piloto, acompanhe sem prometer número:</p><ul><li>Tempo de escrita + revisão vs escrita manual do mesmo teste</li><li>Taxa de testes gerados rejeitados ou reescritos na revisão</li><li>Flakiness dos testes gerados vs escritos à mão</li></ul>
+<hr><h2>Trade-offs, honestamente</h2><table><thead><tr><th>Aceitar o gerado como está</th><th>Revisar como código de júnior</th></tr></thead><tbody><tr><td>velocidade imediata</td><td>revisão leva tempo de sênior</td></tr><tr><td>suíte cresce rápido</td><td>suíte cresce no ritmo da confiança</td></tr><tr><td>risco: alarme que ninguém ouve</td><td>risco: virar gargalo se tudo passar por uma pessoa</td></tr></tbody></table><p>M</p>
+<hr><h2>Checklist antes de confiar</h2><ul><li>☐ A asserção prova a regra, com oráculo claro?</li><li>☐ O teste já falhou de propósito uma vez?</li><li>☐ Seletores são estáveis e esperas são por condição?</li><li>☐ Rodou repetido sem intermitência?</li></ul>
+<hr><h2>A regra que eu mantenho</h2><blockquote>Teste gerado é rascunho. Quem mergeia assina que ele sabe falhar.</blockquote>
+<hr><h2>Runbook: aplique no seu time</h2><p><strong>Pré-requisitos</strong></p><ul><li>Cenário aprovado com resultado esperado</li><li>Padrões da casa escritos (seletor, espera, estrutura)</li></ul><p><strong>Passos</strong></p><ol><li>Escolha três testes para gerar como piloto.</li><li>Gere com padrões da casa no prompt.</li><li>Revise com o checklist e faça cada um falhar de propósito.</li><li>Rode a suíte repetida e observe intermitência.</li></ol><p><strong>Verifique se funciona</strong></p><ul><li>Cada teste fica vermelho quando a regra quebra</li><li>Nenhum sleep fixo ou seletor posicional entrou</li></ul><p><strong>Se der errado — rollback</strong></p><ul><li>Teste gerado que não prova nada sai da suíte, sem dó.</li><li>Se a revisão virar gargalo, reduza o lote gerado, não o rigor.</li></ul>
+<hr><h2>Lições aprendidas</h2><ul><li>Passar de primeira é sinal de alerta, não de qualidade.</li><li>A pergunta de ouro: "isso falharia se a regra quebrasse?"</li><li>Padrão da casa no prompt vale mais que modelo maior.</li></ul>
+<hr><h2>Referências</h2><ul><li><a href="https://istqb.org/certifications/certified-tester-ai-testing-ct-ai/">ISTQB® — Certified Tester AI Testing (CT-AI), página oficial</a></li><li><a href="https://playwright.dev/docs/best-practices">Playwright — Boas práticas</a></li><li><a href="https://martinfowler.com/articles/practical-test-pyramid.html">Martin Fowler — A pirâmide prática de testes</a></li></ul><p><em>Referências do tema — a experiência e as conclusões são minhas.</em></p>
+<footer>Thiago Alessandro · thiago.alessandro@gmail.com · <a href="https://calendar.app.google/2dbU6kWQRWoRL78C8" target="_blank" rel="noopener">Agendar papo</a></footer>
+</main></body></html>

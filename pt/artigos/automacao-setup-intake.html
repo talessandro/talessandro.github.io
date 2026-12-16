@@ -1,0 +1,100 @@
+<!DOCTYPE html><html lang="pt-BR"><head><meta charset="utf-8"><meta http-equiv="Cache-Control" content="no-cache, no-store, must-revalidate"><meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Setup de automação: intake e configuração por arquitetura — Thiago Alessandro</title>
+<meta name="description" content="Antes do primeiro teste, entenda o terreno: o setup certo nasce da arquitetura, não da ferramenta da moda.">
+<meta property="og:type" content="article"><meta property="article:published_time" content="2026-01-16"><meta property="og:title" content="Setup de automação: intake e configuração por arquitetura"><meta property="og:image" content="https://talessandro.github.io/img/automacao-setup-intake.svg">
+<style>body{margin:0;background:#fff;color:#222;font-family:Georgia,serif;line-height:1.75;font-size:19px}
+main{max-width:680px;margin:0 auto;padding:48px 22px 72px}
+.top{display:flex;justify-content:space-between;font-family:-apple-system,sans-serif;font-size:14px;color:#666;border-bottom:1px solid #e6e6e6;padding-bottom:14px;margin-bottom:36px}
+.top a{color:#222;text-decoration:none}
+h1{font-family:-apple-system,sans-serif;font-weight:650;font-size:40px;line-height:1.15;letter-spacing:-.02em}
+h2{font-family:-apple-system,sans-serif;font-weight:650;font-size:24px;margin:40px 0 12px}
+p{margin:0 0 20px;text-align:justify;text-justify:inter-word}li{text-align:justify}img{width:100%;border-radius:6px;margin:8px 0 28px}
+table{width:100%;border-collapse:collapse;font-family:-apple-system,sans-serif;font-size:15px;margin:20px 0}
+th,td{border-bottom:1px solid #e6e6e6;padding:10px;text-align:left}th{font-weight:650}
+blockquote{border-left:3px solid #222;margin:28px 0;padding:2px 0 2px 18px}
+hr{border:0;border-top:1px solid #e6e6e6;margin:36px 0}
+code{background:#f5f5f5;padding:2px 6px;border-radius:4px;font-size:16px}
+footer{border-top:1px solid #e6e6e6;margin-top:48px;padding-top:20px;font-family:-apple-system,sans-serif;font-size:14px;color:#666}</style></head><body><main>
+<div class="top"><a href="index.html">← Artigos</a><span><a href="../../artigos/automacao-setup-intake.html">EN</a> · <strong>PT-BR</strong></span></div>
+<h1>Setup de automação: intake e configuração por arquitetura</h1>
+<p><em>Antes do primeiro teste, entenda o terreno: o setup certo nasce da arquitetura, não da ferramenta da moda.</em></p>
+<p><img src="../../img/thiago.svg" alt="Thiago Alessandro" style="width:36px;height:36px;border-radius:50%;object-fit:cover;vertical-align:middle;margin:0 8px 0 0"><strong>Thiago Alessandro · <time datetime="2026-01-16">16 jan 2026</time> · 5 min de leitura</strong></p>
+<p><em>Série Automação passo a passo · Parte 1 de 6</em></p>
+<p><img src="../../img/automacao-setup-intake.svg" alt="Capa"></p>
+<blockquote><strong>TL;DR — Pyramid Principle</strong><br><strong>Conclusão:</strong> automação começa com um intake curto da arquitetura e uma configuração por camada; a ferramenta vem depois, escolhida para o terreno que existe.<br><strong>Por quê:</strong> 1) sem intake, o time automatiza a camada errada e paga manutenção cara; 2) configuração por ambiente e camada evita teste que só passa na máquina de quem escreveu; 3) um primeiro smoke verde prova o caminho inteiro antes de escalar cenários.</blockquote>
+<hr>
+<p>Primeiro dia num projeto novo. Alguém pergunta: “usamos Playwright, Selenium ou Capybara?”</p>
+<p>A pergunta parece prática. Mas ela pula a parte que decide tudo: como o sistema é montado, onde ele quebra e o que já existe de teste.</p>
+<p>No meu pipeline de automação, a etapa zero é setup e intake. Ferramenta é consequência.</p>
+<hr>
+<h2>O erro comum</h2>
+<p>O erro comum é começar instalando framework e escrevendo o teste de login. Sem saber se há API estável, fila, autenticação externa ou dados semeáveis, o primeiro teste vira um castelo sobre areia: passa local, quebra no CI, ninguém confia.</p>
+<p>Pior: cada pessoa configura do seu jeito. URL fixa no código, segredo no repositório, espera com sleep. O setup vira folclore oral.</p>
+<blockquote>“Instala aí e depois a gente vê.” — o depois custa meses.</blockquote>
+<p><img src="../../diagramas-visuais/automacao-setup-intake-01-pt.svg" alt="Intake antes da ferramenta"></p>
+<hr>
+<h2>Conceitos explicados</h2>
+<p>Intake é uma entrevista curta com o sistema e com o time. Quatro perguntas organizam a decisão e evitam comprar ferramenta para o problema errado.</p>
+<table><thead><tr><th>Conceito</th><th>O que é</th><th>Por que importa</th></tr></thead><tbody><tr><td>Arquitetura</td><td>Monólito, microsserviços, mobile, API pública</td><td>Define onde testar: UI, API, contrato ou unidade</td></tr><tr><td>Superfície testável</td><td>O que dá para exercitar sem depender de terceiro</td><td>Evita automação refém de ambiente instável</td></tr><tr><td>Dados e estado</td><td>Como criar, semear e limpar dados de teste</td><td>Teste sem dado controlado é teste flaky anunciado</td></tr><tr><td>Execução</td><td>Onde roda: local, CI, dispositivo, navegador</td><td>Configuração precisa ser igual em todo lugar</td></tr></tbody></table>
+<h2>Glossário de conceitos</h2>
+<table><thead><tr><th>Termo</th><th>Em linguagem simples</th><th>Exemplo</th></tr></thead><tbody><tr><td>Intake</td><td>Levantamento inicial antes de decidir</td><td>Mapa de arquitetura, riscos e acessos em uma página</td></tr><tr><td>Smoke test</td><td>Checagem mínima de que o básico vive</td><td>Login e página principal respondem</td></tr><tr><td>Fixture</td><td>Dado preparado antes do teste</td><td>Usuário de teste criado via API</td></tr><tr><td>Seed</td><td>Carga inicial de dados conhecidos</td><td>Catálogo mínimo para o cenário de compra</td></tr><tr><td>Ambiente</td><td>Onde o sistema roda para testar</td><td>Homologação com dados descartáveis</td></tr><tr><td>Configuração por camada</td><td>Ajustes separados para UI, API e mobile</td><td>Timeout de UI diferente do timeout de API</td></tr><tr><td>Flaky</td><td>Teste que passa e falha sem mudança</td><td>Falha por tempo de rede, não por bug</td></tr></tbody></table>
+<hr>
+<h2>Como funciona na prática</h2>
+<p>O intake dura horas, não semanas: desenhe a arquitetura em uma página, liste superfícies (web, API, mobile), autenticação, dados, ambientes e o que já roda no CI. Com isso, escolha a ferramenta por camada — no meu repertório já entraram Selenium e Capybara para web, Playwright para navegador moderno, Appium para mobile e Rest Assured para API, sempre pelo encaixe, não por preferência.</p>
+<p>Depois, configuração como código: URL base, credenciais e timeouts vêm de variável de ambiente; nada de segredo no repositório. Feche com um smoke verde no CI. Só então escale cenários.</p>
+<p><img src="../../diagramas-visuais/automacao-setup-intake-02-pt.svg" alt="Do intake ao primeiro smoke verde"></p>
+<hr>
+<h2>Situações práticas</h2>
+<p><strong>Situação 1 — o monolito com API escondida.</strong> O time queria testar tudo pela tela, mas havia API interna estável. Intake revelou a API; a maioria dos cenários desceu para API e a UI ficou com poucos fluxos críticos.</p><p><strong>Situação 2 — o mobile sem dispositivo.</strong> Sem aparelho nem emulador no CI, automação mobile nasceria morta. O setup reservou execução em dispositivo antes do primeiro cenário com Appium.</p><p><strong>Situação 3 — o login de terceiro.</strong> Autenticação externa quebrava todo teste de UI. A decisão de setup: sessão preparada via API e um único teste real de login.</p>
+<hr>
+<h2>Exemplo claro e prático</h2>
+<p>Imagine um time que vai automatizar um checkout e quer começar pelo navegador, clicando do cadastro ao pagamento.</p>
+<ol><li>Faça o intake: checkout depende de gateway externo, estoque e cupom; há API de pedidos estável.</li><li>Configure por camada: API para montar carrinho e cupom, UI só para confirmar pagamento e tela de sucesso.</li><li>Parametrize ambiente e segredos por variável; crie seed de produto e usuário descartável.</li><li>Rode um smoke no CI: pedido criado via API e confirmação visível na tela.</li></ol>
+<p><strong>O que muda:</strong> O primeiro teste já prova o caminho inteiro, sem depender de clique em dez telas nem de gateway real.</p>
+<hr>
+<h2>Passo a passo</h2>
+<ol><li><strong>Desenhe a arquitetura:</strong> Uma página: componentes, integrações, autenticação e onde o usuário sente a falha.</li><li><strong>Liste superfícies e riscos:</strong> Web, API, mobile e filas, marcando o que é crítico e o que é instável.</li><li><strong>Escolha ferramenta por camada:</strong> Encaixe repertório ao terreno: navegador, API e mobile podem pedir ferramentas distintas.</li><li><strong>Configure como código:</strong> URL, segredos e timeouts por ambiente; mesma configuração local e no CI.</li><li><strong>Prove com smoke:</strong> Um caminho crítico verde no CI antes de escrever a suíte.</li></ol>
+<pre style="background:#f5f5f5;padding:16px;overflow:auto;font-size:14px;line-height:1.5;border-radius:6px"><code># config por ambiente — nada de URL ou segredo no código
+# .env.example (valores reais fora do repositório)
+BASE_URL=https://homologacao.exemplo.local
+API_URL=https://api-homologacao.exemplo.local
+TEST_USER=usuario-teste
+TEST_PASSWORD=&lt;segredo-do-cofre&gt;
+# timeouts por camada
+UI_TIMEOUT_MS=10000
+API_TIMEOUT_MS=5000</code></pre>
+<hr>
+<h2>Como medir o impacto</h2>
+<p>Meça o setup pelo atrito que ele remove, não pelo número de testes escritos na primeira semana.</p>
+<table><thead><tr><th>Métrica</th><th>Como ler</th></tr></thead><tbody><tr><td>Tempo até o primeiro verde</td><td>Do clone do repositório ao smoke passando no CI; setup bom encurta esse caminho.</td></tr><tr><td>Falhas de ambiente</td><td>Percentual de execuções que quebram por configuração, dado ou acesso — não por bug do produto.</td></tr><tr><td>Reprodutibilidade local × CI</td><td>Mesmo resultado nos dois lugares; divergência indica configuração vazando para a máquina.</td></tr></tbody></table>
+<p>Exemplo hipotético: se o primeiro verde leva dois dias e metade das falhas é de ambiente, o problema é setup, não cenário. Corrigir configuração rende mais que escrever dez testes novos.</p>
+<hr>
+<h2>Trade-offs, honestamente</h2>
+<table><thead><tr><th>Começar pela ferramenta</th><th>Começar pelo intake</th></tr></thead><tbody><tr><td>primeiro teste rápido</td><td>primeiro teste um pouco mais tarde</td></tr><tr><td>risco: camada errada e retrabalho</td><td>risco: análise virar burocracia</td></tr><tr><td>configuração nasce improvisada</td><td>configuração nasce como código</td></tr></tbody></table>
+<p>Minha divisão: intake curto e com prazo — uma página, uma decisão por camada, um smoke. Análise além disso vira desculpa para não testar.</p>
+<hr>
+<h2>Checklist</h2>
+<ul><li>☐ Arquitetura desenhada em uma página, com integrações e autenticação?</li><li>☐ Ferramenta escolhida por camada, com motivo escrito?</li><li>☐ URL, segredos e timeouts fora do código, por ambiente?</li><li>☐ Dados de teste criáveis e descartáveis?</li><li>☐ Smoke crítico verde no CI, não só local?</li></ul>
+<hr>
+<h2>A regra que eu mantenho</h2>
+<blockquote>Ferramenta é consequência.
+Arquitetura decide o setup.</blockquote>
+<hr>
+<h2>Runbook: aplique no seu time</h2>
+<p><strong>Pré-requisitos</strong></p>
+<ul><li>Acesso ao repositório, ao ambiente de teste e ao CI</li><li>Uma pessoa que conheça arquitetura e integrações</li><li>Cofre ou mecanismo de segredos do time</li></ul>
+<p><strong>Passos</strong></p>
+<ol><li><strong>Faça o intake:</strong> Arquitetura, superfícies, dados, autenticação e riscos em uma página.</li><li><strong>Decida por camada:</strong> Ferramenta e profundidade para UI, API e mobile, com motivo registrado.</li><li><strong>Configure como código:</strong> Variáveis por ambiente, timeouts por camada, segredo fora do repositório.</li><li><strong>Entregue o smoke:</strong> Um caminho crítico rodando no CI e visível para o time.</li></ol>
+<p><strong>Verifique se funciona</strong></p>
+<ul><li>Clone limpo roda o smoke seguindo só o README</li><li>CI e local dão o mesmo resultado</li><li>Nenhum segredo ou URL fixa no código</li></ul>
+<p><strong>Se der errado — rollback</strong></p>
+<ul><li>Se a camada escolhida se mostrar instável, desça o cenário para API ou contrato antes de insistir na UI.</li><li>Se o ambiente não sustenta dados descartáveis, pause a escala e resolva seed e limpeza primeiro.</li><li>Mantenha o smoke: ele é o alarme de que o setup quebrou.</li></ul>
+<hr>
+<h2>Lições aprendidas</h2>
+<ul><li>Setup não é burocracia: é onde se decide quanto cada teste futuro vai custar.</li><li>A ferramenta certa na camada errada continua sendo a escolha errada.</li><li>Um smoke verde no CI vale mais que vinte testes que só passam local.</li></ul>
+<hr>
+<h2>Referências</h2>
+<ul><li><a href="https://playwright.dev/docs/intro">Playwright — introdução e configuração</a></li><li><a href="https://www.selenium.dev/documentation/">Selenium — documentação</a></li><li><a href="https://appium.io/docs/en/latest/">Appium — documentação</a></li><li><a href="https://rest-assured.io/">Rest Assured</a></li></ul>
+<p><em>Referências do tema — a experiência e as conclusões são minhas.</em></p>
+<footer>Thiago Alessandro · thiago.alessandro@gmail.com · <a href="https://calendar.app.google/2dbU6kWQRWoRL78C8" target="_blank" rel="noopener">Agendar papo</a></footer>
+</main></body></html>

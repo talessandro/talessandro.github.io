@@ -1,0 +1,102 @@
+<!DOCTYPE html><html lang="en"><head><meta charset="utf-8"><meta http-equiv="Cache-Control" content="no-cache, no-store, must-revalidate"><meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Generate executable automation from scenarios — Thiago Alessandro</title>
+<meta name="description" content="The specified scenario becomes code at the right layer — generated or written, always reviewed as code.">
+<meta property="og:type" content="article"><meta property="article:published_time" content="2026-11-06"><meta property="og:title" content="Generate executable automation from scenarios"><meta property="og:image" content="https://talessandro.github.io/img/gerar-automacao-executavel.svg">
+<style>body{margin:0;background:#fff;color:#222;font-family:Georgia,serif;line-height:1.75;font-size:19px}
+main{max-width:680px;margin:0 auto;padding:48px 22px 72px}
+.top{display:flex;justify-content:space-between;font-family:-apple-system,sans-serif;font-size:14px;color:#666;border-bottom:1px solid #e6e6e6;padding-bottom:14px;margin-bottom:36px}
+.top a{color:#222;text-decoration:none}
+h1{font-family:-apple-system,sans-serif;font-weight:650;font-size:40px;line-height:1.15;letter-spacing:-.02em}
+h2{font-family:-apple-system,sans-serif;font-weight:650;font-size:24px;margin:40px 0 12px}
+p{margin:0 0 20px;text-align:justify;text-justify:inter-word}li{text-align:justify}img{width:100%;border-radius:6px;margin:8px 0 28px}
+table{width:100%;border-collapse:collapse;font-family:-apple-system,sans-serif;font-size:15px;margin:20px 0}
+th,td{border-bottom:1px solid #e6e6e6;padding:10px;text-align:left}th{font-weight:650}
+blockquote{border-left:3px solid #222;margin:28px 0;padding:2px 0 2px 18px}
+hr{border:0;border-top:1px solid #e6e6e6;margin:36px 0}
+code{background:#f5f5f5;padding:2px 6px;border-radius:4px;font-size:16px}
+footer{border-top:1px solid #e6e6e6;margin-top:48px;padding-top:20px;font-family:-apple-system,sans-serif;font-size:14px;color:#666}</style></head><body><main>
+<div class="top"><a href="index.html">← Articles</a><span><strong>EN</strong> · <a href="../pt/artigos/gerar-automacao-executavel.html">PT-BR</a></span></div>
+<h1>Generate executable automation from scenarios</h1>
+<p><em>The specified scenario becomes code at the right layer — generated or written, always reviewed as code.</em></p>
+<p><img src="../img/thiago.svg" alt="Thiago Alessandro" style="width:36px;height:36px;border-radius:50%;object-fit:cover;vertical-align:middle;margin:0 8px 0 0"><strong>Thiago Alessandro · <time datetime="2026-11-06">Nov 6, 2026</time> · 5 min read</strong></p>
+<p><em>Automation step by step series · Part 6 of 6</em></p>
+<p><img src="../img/gerar-automacao-executavel.svg" alt="Cover"></p>
+<blockquote><strong>TL;DR — Pyramid Principle</strong><br><strong>Conclusion:</strong> executable automation is born from the scenario-specification wired to code at the right layer, with controlled data and CI execution; generating speeds things up, but review signs the quality.<br><strong>Why:</strong> 1) an already-specified scenario removes guessing about what to automate; 2) the right layer decides cost: fast API, UI only where the user must prove it; 3) generated code without review imports flakiness and fragile selectors at scale.</blockquote>
+<hr>
+<p>We reach the pipeline’s last step: turning scenarios into automation that runs.</p>
+<p>Setup done, documentation read, holes diagnosed, context mapped, rule specified in Gherkin. Now the code has somewhere to be born from.</p>
+<p>Without the earlier steps, generating automation is just producing fast tests — fast and wrong.</p>
+<hr>
+<h2>The common mistake</h2>
+<p>The common mistake is generating the whole suite at once — pasting assistant code or recording clicks — and celebrating quantity. The result: fragile selectors, sleep-based waits, shared data and a suite nobody can maintain or trust.</p>
+<p>Quantity without layer and without review is debt named coverage.</p>
+<blockquote>“We generated 200 tests in an afternoon.” — and 200 problems to maintain.</blockquote>
+<p><img src="../diagramas-visuais/gerar-automacao-executavel-01.svg" alt="Generating everything at once creates debt"></p>
+<hr>
+<h2>Concepts explained</h2>
+<p>Executable means: runs on its own, in CI, with controlled data, fails for the right reason and anyone on the team can maintain it.</p>
+<table><thead><tr><th>Concept</th><th>What it is</th><th>Why it matters</th></tr></thead><tbody><tr><td>Right layer</td><td>API, UI or mobile according to what is proven</td><td>Cost and stability are born from this choice</td></tr><tr><td>Wired step</td><td>Gherkin sentence connected to reusable code</td><td>Rules reuse; clicks do not</td></tr><tr><td>Controlled data</td><td>Fixture created and cleaned by the test itself</td><td>No depending on data another test changed</td></tr><tr><td>Assertion</td><td>Verification of the observable result</td><td>Failure says what broke, not just that it broke</td></tr></tbody></table>
+<h2>Concept glossary</h2>
+<table><thead><tr><th>Term</th><th>In plain language</th><th>Example</th></tr></thead><tbody><tr><td>Step definition</td><td>Code that executes a Gherkin step</td><td>“Customer cancels” calls the cancellation API</td></tr><tr><td>Page object</td><td>Object encapsulating a screen and its actions</td><td>Order screen with a cancel method</td></tr><tr><td>Selector</td><td>How the test finds an element</td><td>By role and text, not HTML position</td></tr><tr><td>Smart wait</td><td>Waiting for the condition, not a fixed time</td><td>Await the “cancelled” state appearing</td></tr><tr><td>Fixture</td><td>Data prepared before the scenario</td><td>Paid order created via API</td></tr><tr><td>Retry</td><td>Re-running on a known transient failure</td><td>Unstable network, never to hide a bug</td></tr><tr><td>Suite</td><td>Set that runs together in CI</td><td>Critical regression on every PR</td></tr></tbody></table>
+<hr>
+<h2>How it works in practice</h2>
+<p>Each approved scenario becomes code at the layer the map indicated: rules and transitions generally move down to API — with Rest Assured, for example; the user journey stays in the UI with Playwright, Selenium or Capybara; mobile, with Appium. The Gherkin step wires to code that speaks business language and hides screen detail.</p>
+<p>Generating with an assistant speeds up the draft, but generated code goes through the same review as human code: stable selector, wait by condition, isolated data, assertion that explains failure. Then CI on every PR, with visible results and flakiness treated as a defect.</p>
+<p><img src="../diagramas-visuais/gerar-automacao-executavel-02.svg" alt="From scenario to trusted CI"></p>
+<hr>
+<h2>Practical situations</h2>
+<p><strong>Situation 1 — the reviewed draft.</strong> Code generated from the scenario came with sleeps and fragile selectors. Review swapped in condition waits and role selectors — the scenario did not change.</p><p><strong>Situation 2 — the rule that moved down.</strong> Cancellation was tested only by clicking. Wired to the API, the same scenario ran fast and the UI kept a single critical path.</p><p><strong>Situation 3 — the retired flaky.</strong> An intermittent test was investigated as a defect: data shared between scenarios. With data isolated, the suite became trustworthy again.</p>
+<hr>
+<h2>A clear, practical example</h2>
+<p>Imagine turning the paid-order cancellation scenario into executable automation.</p>
+<ol><li>Choose the layer: cancellation rule via API; one critical path through the screen.</li><li>Wire the steps: Given creates a paid order via fixture; When cancels; Then checks refund and state.</li><li>Review the generated or written code: stable selector, condition wait, isolated data.</li><li>Put it in PR CI and treat any intermittence as a defect with an owner.</li></ol>
+<p><strong>What changes:</strong> The specified scenario becomes automatic proof at every change — fast, readable and trustworthy.</p>
+<hr>
+<h2>Step by step</h2>
+<ol><li><strong>Choose the layer per scenario:</strong> Rules move down to API; critical journeys stay in UI or mobile.</li><li><strong>Wire steps to business code:</strong> Reusable step definitions, screen detail encapsulated.</li><li><strong>Control the data:</strong> Fixture creates and cleans; no scenario depends on another.</li><li><strong>Review as code:</strong> Selector, wait, assertion and readability — generated or not.</li><li><strong>Run in CI and tend its health:</strong> Visible result on the PR; flaky is a defect, not bad luck.</li></ol>
+<pre style="background:#f5f5f5;padding:16px;overflow:auto;font-size:14px;line-height:1.5;border-radius:6px"><code>// step wired to the scenario — rule via API, no clicking
+Given('a paid order that has not shipped yet', async () =&gt; {
+  order = await api.createPaidOrder(); // isolated fixture
+});
+When('the customer cancels the order', async () =&gt; {
+  response = await api.cancel(order.id);
+});
+Then('the refund is recorded', async () =&gt; {
+  expect(response.status).toBe(200);
+  expect(await api.state(order.id)).toBe('cancelled');
+});</code></pre>
+<hr>
+<h2>How to measure impact</h2>
+<p>Measure executable automation by the trust it sustains in the team’s daily work.</p>
+<table><thead><tr><th>Metric</th><th>How to read it</th></tr></thead><tbody><tr><td>Suite time on the PR</td><td>Duration of the critical regression; a slow suite is a skipped suite.</td></tr><tr><td>Flaky rate</td><td>Intermittent runs with no code change; each one corrodes trust.</td></tr><tr><td>Failure that explains</td><td>Share of failures whose report points to the broken rule without manual investigation.</td></tr></tbody></table>
+<p>Hypothetical example: if the suite takes an hour and fails “sometimes” for no reason, the team stops looking — and automation becomes cost, not protection, however many tests there are.</p>
+<hr>
+<h2>Trade-offs, honestly</h2>
+<table><thead><tr><th>Generate everything at once</th><th>Generate scenario by scenario, reviewing</th></tr></thead><tbody><tr><td>quantity impresses at first</td><td>quantity grows with trust</td></tr><tr><td>flakiness and fragile selectors at scale</td><td>code standard is born reviewed</td></tr><tr><td>maintenance explodes later</td><td>maintenance fits the team flow</td></tr></tbody></table>
+<p>My split: generating speeds the draft, review decides what stays. Critical scenario first, at the right layer, and only then volume.</p>
+<hr>
+<h2>Checklist</h2>
+<ul><li>☐ Scenario approved and specified before code?</li><li>☐ Layer chosen by what is proven, not by habit?</li><li>☐ Data created and cleaned by the scenario itself?</li><li>☐ Stable selector and condition wait, no sleep?</li><li>☐ Suite runs in PR CI, with flaky treated as a defect?</li></ul>
+<hr>
+<h2>The rule I keep</h2>
+<blockquote>Generating is a draft.
+Reviewing and running in CI is automation.</blockquote>
+<hr>
+<h2>Runbook: apply it with your team</h2>
+<p><strong>Prerequisites</strong></p>
+<ul><li>Scenarios specified and reviewed with product</li><li>Setup and configuration by layer ready</li><li>CI where the suite will run on every PR</li></ul>
+<p><strong>Steps</strong></p>
+<ol><li><strong>Choose layer and scenario:</strong> Start with the critical hole from the diagnosis.</li><li><strong>Wire the steps:</strong> Reusable business code, screen encapsulated.</li><li><strong>Review and adjust:</strong> Selector, wait, data and assertion under the same standard.</li><li><strong>Put it in CI:</strong> Result on the PR and suite health tracked.</li></ol>
+<p><strong>Verify it works</strong></p>
+<ul><li>Suite green on a clean clone and in CI, same result</li><li>An induced failure points to the broken rule in the report</li><li>No scenario depends on another scenario’s data</li></ul>
+<p><strong>If it goes wrong — rollback</strong></p>
+<ul><li>If the suite turns flaky, quarantine with owner and deadline — never infinite retry hiding a bug.</li><li>If the UI layer proves too expensive, move the rule down to API and keep one critical path.</li><li>If generated code fails review, rewrite the step; the scenario remains valid.</li></ul>
+<hr>
+<h2>Lessons learned</h2>
+<ul><li>Executable automation is the last step, not the first.</li><li>Generated code deserves the same review as human code.</li><li>Trust is the metric: a suite nobody looks at protects nothing.</li></ul>
+<hr>
+<h2>References</h2>
+<ul><li><a href="https://cucumber.io/docs/cucumber/">Cucumber — documentation</a></li><li><a href="https://playwright.dev/docs/best-practices">Playwright — best practices</a></li><li><a href="https://www.selenium.dev/documentation/">Selenium — documentation</a></li><li><a href="https://appium.io/docs/en/latest/">Appium — documentation</a></li><li><a href="https://rest-assured.io/">Rest Assured</a></li></ul>
+<p><em>Topic references — the experience and conclusions are mine.</em></p>
+<footer>Thiago Alessandro · thiago.alessandro@gmail.com · <a href="https://calendar.app.google/2dbU6kWQRWoRL78C8" target="_blank" rel="noopener">Book a chat</a></footer>
+</main></body></html>

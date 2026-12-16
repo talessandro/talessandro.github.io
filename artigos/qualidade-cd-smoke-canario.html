@@ -1,0 +1,107 @@
+<!DOCTYPE html><html lang="en"><head><meta charset="utf-8"><meta http-equiv="Cache-Control" content="no-cache, no-store, must-revalidate"><meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Quality in CD: smoke, canary and tested rollback — Thiago Alessandro</title>
+<meta name="description" content="Deploy is not the end of testing: it is where smoke, canary and rollback prove delivery is reversible.">
+<meta property="og:type" content="article"><meta property="article:published_time" content="2026-09-20"><meta property="og:title" content="Quality in CD: smoke, canary and tested rollback"><meta property="og:image" content="https://talessandro.github.io/img/qualidade-cd-smoke-canario.svg">
+<style>body{margin:0;background:#fff;color:#222;font-family:Georgia,serif;line-height:1.75;font-size:19px}
+main{max-width:680px;margin:0 auto;padding:48px 22px 72px}
+.top{display:flex;justify-content:space-between;font-family:-apple-system,sans-serif;font-size:14px;color:#666;border-bottom:1px solid #e6e6e6;padding-bottom:14px;margin-bottom:36px}
+.top a{color:#222;text-decoration:none}
+h1{font-family:-apple-system,sans-serif;font-weight:650;font-size:40px;line-height:1.15;letter-spacing:-.02em}
+h2{font-family:-apple-system,sans-serif;font-weight:650;font-size:24px;margin:40px 0 12px}
+p{margin:0 0 20px;text-align:justify;text-justify:inter-word}li{text-align:justify}img{width:100%;border-radius:6px;margin:8px 0 28px}
+table{width:100%;border-collapse:collapse;font-family:-apple-system,sans-serif;font-size:15px;margin:20px 0}
+th,td{border-bottom:1px solid #e6e6e6;padding:10px;text-align:left}th{font-weight:650}
+blockquote{border-left:3px solid #222;margin:28px 0;padding:2px 0 2px 18px}
+hr{border:0;border-top:1px solid #e6e6e6;margin:36px 0}
+code{background:#f5f5f5;padding:2px 6px;border-radius:4px;font-size:16px}
+pre{background:#f5f5f5;padding:16px;overflow:auto;border-radius:6px;font-size:14px;line-height:1.5}pre code{background:none;padding:0;font-size:14px}
+footer{border-top:1px solid #e6e6e6;margin-top:48px;padding-top:20px;font-family:-apple-system,sans-serif;font-size:14px;color:#666}</style></head><body><main>
+<div class="top"><a href="index.html">← Articles</a><span><strong>EN</strong> · <a href="../pt/artigos/qualidade-cd-smoke-canario.html">PT-BR</a></span></div>
+<h1>Quality in CD: smoke, canary and tested rollback</h1>
+<p><em>Deploy is not the end of testing: it is where smoke, canary and rollback prove delivery is reversible.</em></p>
+<p><em>Quality CI/CD series · Part 5/6</em></p>
+<p><img src="../img/thiago.svg" alt="Thiago Alessandro" style="width:36px;height:36px;border-radius:50%;object-fit:cover;vertical-align:middle;margin:0 8px 0 0"><strong>Thiago Alessandro · <time datetime="2026-09-20">Sep 20, 2026</time> · 5 min read</strong></p>
+<p><img src="../img/qualidade-cd-smoke-canario.svg" alt="Cover"></p>
+<blockquote><strong>TL;DR — Pyramid Principle</strong><br><strong>Conclusion:</strong> Quality in CD is delivering in verifiable slices: smoke on critical paths, canary on a small slice with watched metrics and rollback tested before it is needed.<br><strong>Why:</strong> 1) green CI does not guarantee environment, configuration or real data; 2) a small slice turns a big incident into a small signal; 3) never-tested rollback is a hypothesis, not a plan.</blockquote><hr>
+<p>CI passed. The deploy went up. The home screen broke over an environment variable that only exists in production.</p>
+<p>No PR test would catch that, because the error was not in the code — it was in the delivery. Quality CD tests the delivery, not just the code.</p>
+<p>Smoke, canary and rollback are three questions: does it work in the real environment? Does it work for a few real users? Can we go back?</p>
+
+<hr><h2>The common mistake</h2>
+<p>The common mistake is treating deploy as an act of faith: ship to everyone, watch the dashboard later and hope. When it breaks, it breaks for everyone at once.</p>
+<p>The other mistake is having a “documented” rollback nobody has executed. At incident time, you discover the script needs a permission nobody has.</p>
+
+<blockquote>“If something goes wrong, we roll back.” — have you ever?</blockquote>
+<p><img src="../diagramas-visuais/qualidade-cd-smoke-canario-01.svg" alt="Deploy to everyone at once"></p><hr>
+<h2>Concepts</h2>
+<table><thead><tr><th>Concept</th><th>What it means</th><th>In practice</th></tr></thead><tbody><tr><td>Smoke</td><td>Critical paths in the real environment</td><td>Login, search, checkout respond</td></tr><tr><td>Canary</td><td>Small user slice first</td><td>5% with compared metrics</td></tr><tr><td>Observation</td><td>Window with a stop criterion</td><td>Error rate above limit halts</td></tr><tr><td>Rollback</td><td>Fast, proven way back</td><td>Exercised in a controlled environment</td></tr></tbody></table>
+
+<h2>Glossary</h2>
+<ul><li><strong>CD:</strong> Continuous delivery: shipping often and safely. <em>E.g. deploy on every approved merge.</em></li><li><strong>Smoke test:</strong> Quick check of critical paths. <em>E.g. login and home page respond.</em></li><li><strong>Canary:</strong> Releasing first to a small slice. <em>E.g. 5% of users get the version.</em></li><li><strong>Rollback:</strong> Returning to the previous version. <em>E.g. restoring the previous artifact.</em></li><li><strong>Feature flag:</strong> A switch turning behavior on/off. <em>E.g. disabling a feature without redeploy.</em></li><li><strong>Error rate:</strong> Share of requests that fail. <em>E.g. errors above 1% stop the canary.</em></li></ul>
+
+<hr><h2>How it works in practice</h2>
+<p>Smoke runs right after deploy in a controlled environment and answers whether the essential lives: the app boots, dependencies respond, the critical path completes. Canary exposes the version to a small slice and compares error and latency with the current version over a defined window. If it passes, expand; if it fails, roll back automatically or with one command.</p>
+<p>Rollback must be a first-class path: previous artifact available, data migration compatible both ways, and periodic exercise. A forward-only migration turns rollback into backup restore — a different, much slower conversation.</p>
+
+<p><img src="../diagramas-visuais/qualidade-cd-smoke-canario-02.svg" alt="Delivery in verifiable slices"></p><hr>
+<h2>Practical situations</h2>
+<p><strong>Situation 1 — missing variable.</strong> Smoke in staging caught the absent configuration before any user. CI never would: the code was right.</p>
+<p><strong>Situation 2 — canary that saved the peak.</strong> The small slice showed rising errors in a specific flow. Automatic rollback limited impact to a few minutes and few users.</p>
+<p><strong>Situation 3 — impossible rollback.</strong> A destructive migration prevented going back. The rule became compatible migration: add first, remove in a later delivery.</p>
+<hr><h2>A clear, practical example</h2><p>Imagine shipping a checkout change straight to everyone on a Friday afternoon.</p>
+<ol><li>Run smoke on critical paths in the target environment.</li><li>Release to a small slice and watch error and latency for an agreed window.</li><li>If the slice passes, expand in steps; if it fails, execute rollback.</li><li>Exercise rollback periodically, outside incidents, to prove it works.</li></ol>
+
+<p><strong>What changes:</strong> A delivery error becomes a small, reversible signal, not an incident for the whole base.</p><hr>
+<h2>Step by step</h2><p>Chain smoke and canary with an explicit stop criterion. Scripts and limits below are illustrative.</p>
+<pre><code>name: deploy
+on:
+  push:
+    branches: [main]
+jobs:
+  smoke:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - name: Smoke critical paths
+        run: npm run smoke -- --env=staging
+  canary:
+    needs: smoke
+    runs-on: ubuntu-latest
+    steps:
+      - name: Release to small slice
+        run: ./scripts/release.sh --canary=5
+      - name: Watch error budget
+        run: ./scripts/watch.sh --minutes=15 --max-error-rate=1</code></pre>
+<ol><li>Define smoke critical paths with product.</li><li>Automate post-deploy smoke in a controlled environment.</li><li>Release canary with defined slice and observation window.</li><li>Automate stopping on error rate and rollback.</li><li>Exercise rollback routinely and record time to return.</li></ol>
+
+<hr><h2>How to measure impact</h2><p>Hypothetical example, not a result: track each delivery for a quarter.</p>
+<table><thead><tr><th>Metric</th><th>How to measure</th><th>Hypothetical reading</th></tr></thead><tbody><tr><td>Failures caught by smoke</td><td>Defects found before the user</td><td>If frequent, the test environment diverges from real</td></tr><tr><td>Rollback time</td><td>Minutes back to the previous version</td><td>Illustrative target: under 10 min, exercised</td></tr><tr><td>Incident impact</td><td>Users affected per bad delivery</td><td>A good canary keeps this number small</td></tr></tbody></table>
+
+<hr><h2>Trade-offs, honestly</h2>
+<table><thead><tr><th>Choice</th><th>Alternative</th></tr></thead><tbody><tr><td>Delivery in slices</td><td>Single deploy to everyone</td></tr><tr><td>Small, reversible error</td><td>Operational simplicity</td></tr><tr><td>Needs observability and discipline</td><td>Big error when it happens</td></tr><tr><td>Risk: small slice may not represent the whole</td><td>Risk: theoretical rollback at panic time</td></tr></tbody></table>
+
+<hr><h2>Checklist</h2>
+<ul><li>☐ Does smoke cover critical paths in the real environment?</li><li>☐ Does canary have written slice, window and stop criterion?</li><li>☐ Was rollback executed outside an incident recently?</li><li>☐ Do migrations allow going forth and back?</li><li>☐ Is who can stop the delivery named?</li></ul>
+
+<hr><h2>The rule I keep</h2><blockquote>A good deploy is not one that never fails.<br>It fails small, warns early and returns fast.</blockquote><hr>
+<h2>Runbook: apply it with your team</h2><p><strong>Prerequisites</strong></p>
+<ul><li>Versioned artifact with the previous one available</li><li>Error and latency metrics per version</li><li>Critical paths defined with product</li></ul>
+
+<p><strong>Steps</strong></p>
+<ol><li><strong>Smoke:</strong> critical paths in the target environment.</li><li><strong>Canary:</strong> small slice with observation window.</li><li><strong>Decide:</strong> expand or return by the written criterion.</li><li><strong>Rollback:</strong> one command, exercised routinely.</li><li><strong>Record:</strong> what smoke and canary caught.</li></ol>
+
+<p><strong>Verify it works</strong></p>
+<ul><li>Smoke green before exposing users</li><li>Canary compared with the current version</li><li>Rollback time measured in exercise</li></ul>
+
+<p><strong>If it goes wrong — rollback</strong></p>
+<ul><li>If canary fails, roll back first and investigate later.</li><li>If rollback fails, trigger the documented plan B and treat it as a bigger incident.</li><li>After any return, add the case to smoke.</li></ul>
+
+<hr><h2>Lessons learned</h2>
+<ul><li>CI tests code; CD must test the delivery.</li><li>A small slice is the most honest test: real user, contained impact.</li><li>Tested rollback is the difference between a plan and hope.</li></ul>
+
+<hr><h2>References</h2>
+<ul><li><a href="https://docs.github.com/en/actions">GitHub Actions documentation</a></li><li><a href="https://dora.dev/guides/dora-metrics/">DORA — software delivery performance</a></li><li><a href="https://martinfowler.com/articles/continuousIntegration.html">Martin Fowler — Continuous Integration</a></li><li><a href="https://martinfowler.com/bliki/CanaryRelease.html">Martin Fowler — Canary Release</a></li></ul>
+
+<p><em>Topic references — the experience and conclusions are mine.</em></p>
+<footer>Thiago Alessandro · thiago.alessandro@gmail.com · <a href="https://calendar.app.google/2dbU6kWQRWoRL78C8" target="_blank" rel="noopener">Schedule a chat</a></footer>
+</main></body></html>

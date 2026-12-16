@@ -1,0 +1,96 @@
+<!DOCTYPE html><html lang="en"><head><meta charset="utf-8"><meta http-equiv="Cache-Control" content="no-cache, no-store, must-revalidate"><meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Capacity planning step by step — Thiago Alessandro</title>
+<meta name="description" content="Capacity is arithmetic with measurement, not hope with a spreadsheet.">
+<meta property="og:type" content="article"><meta property="article:published_time" content="2026-04-25"><meta property="og:title" content="Capacity planning step by step"><meta property="og:image" content="https://talessandro.github.io/img/capacity-planning-passo-a-passo.svg">
+<style>body{margin:0;background:#fff;color:#222;font-family:Georgia,serif;line-height:1.75;font-size:19px}
+main{max-width:680px;margin:0 auto;padding:48px 22px 72px}
+.top{display:flex;justify-content:space-between;font-family:-apple-system,sans-serif;font-size:14px;color:#666;border-bottom:1px solid #e6e6e6;padding-bottom:14px;margin-bottom:36px}
+.top a{color:#222;text-decoration:none}
+h1{font-family:-apple-system,sans-serif;font-weight:650;font-size:40px;line-height:1.15;letter-spacing:-.02em}
+h2{font-family:-apple-system,sans-serif;font-weight:650;font-size:24px;margin:40px 0 12px}
+p{margin:0 0 20px;text-align:justify;text-justify:inter-word}li{text-align:justify}img{width:100%;border-radius:6px;margin:8px 0 28px}
+table{width:100%;border-collapse:collapse;font-family:-apple-system,sans-serif;font-size:15px;margin:20px 0}
+th,td{border-bottom:1px solid #e6e6e6;padding:10px;text-align:left}th{font-weight:650}
+blockquote{border-left:3px solid #222;margin:28px 0;padding:2px 0 2px 18px}
+hr{border:0;border-top:1px solid #e6e6e6;margin:36px 0}
+code{background:#f5f5f5;padding:2px 6px;border-radius:4px;font-size:16px}
+pre{background:#f7f7f7;border:1px solid #e6e6e6;border-radius:6px;padding:16px;overflow-x:auto;font-size:14px;line-height:1.55}
+footer{border-top:1px solid #e6e6e6;margin-top:48px;padding-top:20px;font-family:-apple-system,sans-serif;font-size:14px;color:#666}</style></head><body><main>
+<div class="top"><a href="index.html">← Articles</a><span><strong>EN</strong> · <a href="../pt/artigos/capacity-planning-passo-a-passo.html">PT-BR</a></span></div>
+<h1>Capacity planning step by step</h1>
+<p><em>Capacity is arithmetic with measurement, not hope with a spreadsheet.</em></p>
+<p><strong>Performance · Part 2/6</strong></p>
+<p><img src="../img/thiago.svg" alt="Thiago Alessandro" style="width:36px;height:36px;border-radius:50%;object-fit:cover;vertical-align:middle;margin:0 8px 0 0"><strong>Thiago Alessandro · <time datetime="2026-04-25">Apr 25, 2026</time> · 5 min read</strong></p>
+<p><img src="../img/capacity-planning-passo-a-passo.svg" alt="Cover"></p>
+<blockquote><strong>TL;DR — Pyramid Principle</strong><br><strong>Conclusion:</strong> Capacity planning compares forecast demand with a limit measured in testing, keeping explicit headroom for peaks and failure.<br><strong>Why:</strong> 1) demand is estimated per journey at peak, not per registered user; 2) capacity is measured until degradation, not declared from the machine spec; 3) headroom is a risk decision: too little falls at peak, too much burns money daily.</blockquote>
+<hr>
+<h2>The common mistake</h2>
+<p>The common mistake is sizing by machine size or registered users. Registered users make no requests; journeys at peak do. And a bigger machine does not fix a database, queue or lock bottleneck.</p>
+<blockquote>“We have plenty of registered users, so it will hold.”</blockquote>
+<p>The second mistake is planning for the average. Systems fall at peak, during campaigns, under mass retries — never on a quiet Tuesday average.</p>
+<p><img src="../diagramas-visuais/capacity-planning-passo-a-passo-01.svg" alt="Sizing by guesswork"></p>
+<hr>
+<h2>Concepts</h2>
+<p>The equation has four terms. If one is a guess, the whole plan is a guess.</p>
+<table><thead><tr><th>Concept</th><th>What it is</th><th>Decision it guides</th></tr></thead><tbody><tr><td><strong>Demand</strong></td><td>requests/s per journey at peak, with growth</td><td>what arrives</td></tr><tr><td><strong>Unit cost</strong></td><td>CPU, memory and I/O per request, measured</td><td>what it consumes</td></tr><tr><td><strong>Capacity</strong></td><td>maximum throughput while holding the SLO</td><td>what it withstands</td></tr><tr><td><strong>Headroom</strong></td><td>margin above peak for failure and surprise</td><td>what protects</td></tr></tbody></table>
+<h2>Glossary</h2>
+<ul><li><strong>Throughput:</strong> requests completed per second within the SLO.</li><li><strong>Peak:</strong> highest demand in a short interval, not the daily average.</li><li><strong>Headroom:</strong> deliberate margin above forecast demand.</li><li><strong>Saturation:</strong> resource at its limit; latency rises non-linearly.</li><li><strong>Ramp:</strong> gradual load increase to find the degradation point.</li><li><strong>Degradation:</strong> p95 and errors worsening before total failure.</li><li><strong>Unit cost:</strong> resource consumed per request or transaction.</li></ul>
+<hr>
+<h2>How it works in practice</h2>
+<p>Start with demand: for each critical journey, estimate requests per second at peak, add growth and known campaigns, and multiply by the unit cost measured in testing — not the imagined cost.</p>
+<p>Then measure real capacity by raising load until the SLO breaks. The distance between forecast peak and breaking point is your headroom. If headroom is thin, options are optimize, scale or reduce demand — in that conversation order, with the cost of each.</p>
+<p><img src="../diagramas-visuais/capacity-planning-passo-a-passo-02.svg" alt="Demand, capacity, headroom"></p>
+<hr>
+<h2>Practical situations</h2>
+<p><strong>Situation 1 — The campaign nobody announced.</strong> marketing doubled traffic on an ordinary day. With explicit headroom it was a scare; without, an incident. Capacity planning includes the commercial calendar.</p><p><strong>Situation 2 — Retry that becomes an attack.</strong> a slow service triggered mass retries and real demand tripled. Demand includes failure behavior, not only happy users.</p><p><strong>Situation 3 — Bigger machine, same bottleneck.</strong> doubling CPU did not move p95 because the limit was database connections. Measuring unit cost per resource avoids buying the wrong resource.</p>
+<hr>
+<h2>A clear, practical example</h2>
+<p>Imagine a service with an illustrative peak of 300 requests/s and expected growth of half that in the quarter.</p>
+<ol><li>Measure unit cost: how much CPU, memory and database each request consumes.</li><li>Test until degradation and note where the SLO breaks, well above peak.</li><li>Set a headroom target and the trigger to scale before reaching it.</li><li>Revisit the math at every campaign, big release or mix change.</li></ol>
+<p><strong>What changes:</strong> scaling becomes a decision with a trigger, not a rushed reaction.</p>
+<hr>
+<h2>Step by step</h2>
+<p>Illustrative generic k6 ramp scenario to find the degradation point:</p>
+<pre>export const options = {
+  scenarios: { ramp: { executor: 'ramping-arrival-rate',
+    startRate: 50, timeUnit: '1s', preAllocatedVUs: 200,
+    stages: [ {duration:'5m',target:300},   // illustrative peak
+              {duration:'5m',target:450},   // peak + growth
+              {duration:'5m',target:600} ] } }, // find the break
+  thresholds: { http_req_duration: ['p(95)&lt;800'],
+                http_req_failed: ['rate&lt;0.01'] },
+};</pre>
+<ol><li>Estimate peak demand per journey, with growth and campaigns.</li><li>Measure unit cost per resource under controlled load.</li><li>Ramp until the SLO breaks; record the point.</li><li>Compute headroom = capacity ÷ forecast peak.</li><li>Set a scaling trigger and an owner for revisiting the math.</li></ol>
+<hr>
+<h2>What it delivered</h2>
+<p>I worked with a capacity and performance COE: the discipline of measuring limits, unit cost and headroom before the peak, instead of discovering the ceiling in production. The practical gain was replacing impulse buying with numbered decisions: optimize here, scale there, accept risk elsewhere.</p>
+<p>When the math is explicit, the business conversation changes: not “we need a bigger machine”, but “with this headroom we withstand this peak; above it, this is the cost and this is the risk”.</p>
+<hr>
+<h2>Trade-offs, honestly</h2>
+<table><thead><tr><th>Option</th><th>Advantage</th><th>Cost / risk</th></tr></thead><tbody><tr><td><strong>Minimal headroom</strong></td><td>cheap on ordinary days</td><td>falls at peak and on failure</td></tr><tr><td><strong>Generous headroom</strong></td><td>sleep well</td><td>pays for idle resources daily</td></tr><tr><td><strong>Optimize first</strong></td><td>cuts unit cost forever</td><td>takes time and demands measurement</td></tr></tbody></table>
+<p>My order: measure, optimize the real bottleneck, and only then buy headroom — with a written trigger to revisit.</p>
+<hr>
+<h2>Checklist</h2>
+<ul><li>☐ Is demand peak per journey, not average or registrations?</li><li>☐ Was unit cost measured, per resource?</li><li>☐ Is capacity the SLO breaking point in a test?</li><li>☐ Is headroom explicit, with a scaling trigger?</li><li>☐ Does the commercial calendar enter the forecast?</li></ul>
+<hr>
+<h2>The rule I keep</h2>
+<blockquote>Capacity without measurement is hope.<br>Headroom without a trigger is waste.</blockquote>
+<hr>
+<h2>Runbook: apply this in your team</h2>
+<p><strong>Prerequisites</strong></p>
+<ul><li>SLO per journey defined</li><li>Resource metrics per service</li><li>Campaign and release calendar</li></ul>
+<p><strong>Steps</strong></p>
+<ol><li>Estimate peak and growth per journey.</li><li>Measure unit cost under controlled load.</li><li>Ramp until degradation; note the limit.</li><li>Compute headroom and set the scaling trigger.</li><li>Revisit after campaigns or mix changes.</li></ol>
+<p><strong>Verify it works</strong></p>
+<ul><li>Headroom known as a number, not a feeling</li><li>Trigger fires before the peak, not during it</li><li>Cost per request tracked over time</li></ul>
+<p><strong>If it goes wrong — rollback</strong></p>
+<ul><li>If peak beats forecast, scale by the trigger and record the deviation.</li><li>If an optimization breaks behavior, revert and measure again.</li><li>If headroom becomes dead cost, reduce it with the same rigor.</li></ul>
+<hr>
+<h2>Lessons learned</h2>
+<ul><li>Whoever sizes for the average falls at peak.</li><li>Buying the wrong resource is the most expensive waste.</li><li>Good headroom is a revisable decision, not a sacred number.</li></ul>
+<hr>
+<h2>References</h2>
+<ul><li><a href="https://sre.google/sre-book/table-of-contents/">Google SRE — Site Reliability Engineering (livro)</a></li><li><a href="https://www.brendangregg.com/usemethod.html">Brendan Gregg — The USE Method</a></li><li><a href="https://grafana.com/docs/k6/latest/">k6 — documentação (thresholds, cenários e rampas)</a></li></ul>
+<p><em>Topic references — the experience and conclusions are mine.</em></p>
+<footer>Thiago Alessandro · thiago.alessandro@gmail.com · <a href="https://calendar.app.google/2dbU6kWQRWoRL78C8" target="_blank" rel="noopener">Schedule a chat</a></footer>
+</main></body></html>

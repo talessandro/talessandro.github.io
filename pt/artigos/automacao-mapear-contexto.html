@@ -1,0 +1,96 @@
+<!DOCTYPE html><html lang="pt-BR"><head><meta charset="utf-8"><meta http-equiv="Cache-Control" content="no-cache, no-store, must-revalidate"><meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Mapear contexto: rotas, estados e erros reais — Thiago Alessandro</title>
+<meta name="description" content="Cenário bom conhece o terreno: por onde se entra, em que estado o sistema pode estar e como ele erra de verdade.">
+<meta property="og:type" content="article"><meta property="article:published_time" content="2026-07-13"><meta property="og:title" content="Mapear contexto: rotas, estados e erros reais"><meta property="og:image" content="https://talessandro.github.io/img/automacao-mapear-contexto.svg">
+<style>body{margin:0;background:#fff;color:#222;font-family:Georgia,serif;line-height:1.75;font-size:19px}
+main{max-width:680px;margin:0 auto;padding:48px 22px 72px}
+.top{display:flex;justify-content:space-between;font-family:-apple-system,sans-serif;font-size:14px;color:#666;border-bottom:1px solid #e6e6e6;padding-bottom:14px;margin-bottom:36px}
+.top a{color:#222;text-decoration:none}
+h1{font-family:-apple-system,sans-serif;font-weight:650;font-size:40px;line-height:1.15;letter-spacing:-.02em}
+h2{font-family:-apple-system,sans-serif;font-weight:650;font-size:24px;margin:40px 0 12px}
+p{margin:0 0 20px;text-align:justify;text-justify:inter-word}li{text-align:justify}img{width:100%;border-radius:6px;margin:8px 0 28px}
+table{width:100%;border-collapse:collapse;font-family:-apple-system,sans-serif;font-size:15px;margin:20px 0}
+th,td{border-bottom:1px solid #e6e6e6;padding:10px;text-align:left}th{font-weight:650}
+blockquote{border-left:3px solid #222;margin:28px 0;padding:2px 0 2px 18px}
+hr{border:0;border-top:1px solid #e6e6e6;margin:36px 0}
+code{background:#f5f5f5;padding:2px 6px;border-radius:4px;font-size:16px}
+footer{border-top:1px solid #e6e6e6;margin-top:48px;padding-top:20px;font-family:-apple-system,sans-serif;font-size:14px;color:#666}</style></head><body><main>
+<div class="top"><a href="index.html">← Artigos</a><span><a href="../../artigos/automacao-mapear-contexto.html">EN</a> · <strong>PT-BR</strong></span></div>
+<h1>Mapear contexto: rotas, estados e erros reais</h1>
+<p><em>Cenário bom conhece o terreno: por onde se entra, em que estado o sistema pode estar e como ele erra de verdade.</em></p>
+<p><img src="../../img/thiago.svg" alt="Thiago Alessandro" style="width:36px;height:36px;border-radius:50%;object-fit:cover;vertical-align:middle;margin:0 8px 0 0"><strong>Thiago Alessandro · <time datetime="2026-07-13">13 jul 2026</time> · 5 min de leitura</strong></p>
+<p><em>Série Automação passo a passo · Parte 4 de 6</em></p>
+<p><img src="../../img/automacao-mapear-contexto.svg" alt="Capa"></p>
+<blockquote><strong>TL;DR — Pyramid Principle</strong><br><strong>Conclusão:</strong> mapear contexto é registrar rotas, estados e erros reais antes de escrever cenário; é esse mapa que separa teste que protege de teste que só passeia pela tela.<br><strong>Por quê:</strong> 1) rota e estado definem o que é alcançável — e o que o teste nunca visita; 2) erro real vem de incidente e log, não da imaginação de quem testa; 3) mapa de contexto vira a matéria-prima dos cenários BDD da próxima etapa.</blockquote>
+<hr>
+<p>O cenário diz: “usuário cancela o pedido”. Simples.</p>
+<p>Mas cancelar muda conforme o estado: pedido pago, enviado, em separação. Cada estado tem regra, tela e erro próprios. Sem mapear, o teste cobre um estado e finge que cobriu o fluxo.</p>
+<p>Contexto é o terreno. Cenário é o caminho sobre ele.</p>
+<hr>
+<h2>O erro comum</h2>
+<p>O erro comum é mapear só o caminho feliz: rota principal, estado inicial, sucesso. Estados intermediários, permissões diferentes e mensagens de erro reais ficam fora — justamente onde o usuário sofre e o bug mora.</p>
+<p>Outro erro: inventar erro plausível em vez de coletar o erro que já aconteceu em produção.</p>
+<blockquote>“Testamos o cancelamento.” — em um estado, de cinco.</blockquote>
+<p><img src="../../diagramas-visuais/automacao-mapear-contexto-01-pt.svg" alt="Só o caminho feliz mapeado"></p>
+<hr>
+<h2>Conceitos explicados</h2>
+<p>Mapear contexto é desenhar o espaço de possibilidades do fluxo: entradas, estados, transições e falhas observadas.</p>
+<table><thead><tr><th>Conceito</th><th>O que é</th><th>Por que importa</th></tr></thead><tbody><tr><td>Rota</td><td>Caminho de entrada: tela, API, deep link, fila</td><td>Cada rota tem pré-condição e permissão próprias</td></tr><tr><td>Estado</td><td>Situação em que o objeto pode estar</td><td>Regra muda conforme o estado do pedido</td></tr><tr><td>Transição</td><td>Mudança de um estado para outro</td><td>Onde regra e efeito colateral acontecem</td></tr><tr><td>Erro real</td><td>Falha já observada: incidente, log, suporte</td><td>Prioriza cenário pelo que já doeu</td></tr></tbody></table>
+<h2>Glossário de conceitos</h2>
+<table><thead><tr><th>Termo</th><th>Em linguagem simples</th><th>Exemplo</th></tr></thead><tbody><tr><td>Contexto</td><td>Terreno onde o cenário acontece</td><td>Pedido pago, usuário admin, estoque baixo</td></tr><tr><td>Pré-condição</td><td>O que precisa ser verdade antes</td><td>Pedido ainda não enviado para poder cancelar</td></tr><tr><td>Deep link</td><td>Entrada direta numa tela interna</td><td>Link do e-mail abre o pedido certo</td></tr><tr><td>Permissão</td><td>Quem pode fazer o quê</td><td>Cliente cancela; atendente estorna</td></tr><tr><td>Estado terminal</td><td>Estado do qual não se sai</td><td>Pedido entregue não volta para separação</td></tr><tr><td>Mensagem de erro</td><td>O que o sistema diz quando falha</td><td>“Prazo de cancelamento expirado”</td></tr><tr><td>Log</td><td>Registro do que o sistema fez</td><td>Erro de integração com o gateway</td></tr></tbody></table>
+<hr>
+<h2>Como funciona na prática</h2>
+<p>No pipeline, com documentação lida e buracos diagnosticados, mapeio o contexto do fluxo-alvo: rotas de entrada, estados possíveis, transições permitidas e proibidas, permissões e erros reais coletados de incidentes, logs e suporte.</p>
+<p>O mapa é enxuto — tabela ou desenho de estados — e cada célula relevante vira candidata a cenário. Transição proibida também é cenário: tentar cancelar pedido enviado deve falhar do jeito certo.</p>
+<p><img src="../../diagramas-visuais/automacao-mapear-contexto-02-pt.svg" alt="Rotas, estados e erros virando cenários"></p>
+<hr>
+<h2>Situações práticas</h2>
+<p><strong>Situação 1 — o estado esquecido.</strong> Cancelamento funcionava no estado inicial, mas quebrava em “em separação”. O mapa de estados expôs a transição que ninguém testava.</p><p><strong>Situação 2 — a rota do e-mail.</strong> Usuários chegavam pelo link do e-mail, não pela tela inicial. Sem mapear a rota, o teste nunca exercitava o caminho real.</p><p><strong>Situação 3 — o erro que já doeu.</strong> Suporte registrava o mesmo erro de integração toda semana. Ele entrou no mapa e virou cenário de regressão prioritário.</p>
+<hr>
+<h2>Exemplo claro e prático</h2>
+<p>Imagine mapear o cancelamento de pedido antes de escrever qualquer cenário.</p>
+<ol><li>Liste rotas: tela do cliente, painel do atendente, API e link do e-mail.</li><li>Desenhe estados e transições: criado, pago, em separação, enviado, entregue, cancelado.</li><li>Colete erros reais: prazo expirado, gateway fora, estoque já baixado.</li><li>Marque no mapa o que vira cenário e o que fica fora, com motivo.</li></ol>
+<p><strong>O que muda:</strong> O cenário nasce sabendo onde pisa — e a transição proibida ganha teste próprio.</p>
+<hr>
+<h2>Passo a passo</h2>
+<ol><li><strong>Liste as rotas de entrada:</strong> Tela, API, deep link, fila e integração, com permissão de cada uma.</li><li><strong>Desenhe estados e transições:</strong> Permitidas e proibidas; estado terminal marcado.</li><li><strong>Colete erros reais:</strong> Incidentes, logs e chamados de suporte do fluxo.</li><li><strong>Cruze com o diagnóstico:</strong> Priorize células do mapa que são buraco crítico.</li><li><strong>Marque candidatos a cenário:</strong> Cada célula relevante vira cenário ou exclusão justificada.</li></ol>
+<pre style="background:#f5f5f5;padding:16px;overflow:auto;font-size:14px;line-height:1.5;border-radius:6px"><code># mapa de contexto — cancelamento de pedido
+rotas: [tela-cliente, painel-atendente, api, link-email]
+estados: [criado, pago, em-separacao, enviado, entregue, cancelado]
+transicoes_proibidas: [enviado-&gt;cancelado, entregue-&gt;cancelado]
+erros_reais: [prazo-expirado, gateway-fora, estoque-baixado]</code></pre>
+<hr>
+<h2>Como medir o impacto</h2>
+<p>Meça o mapa pelo quanto ele revela antes do teste — e pelo quanto o bug escapa depois.</p>
+<table><thead><tr><th>Métrica</th><th>Como ler</th></tr></thead><tbody><tr><td>Estados e transições cobertos</td><td>Percentual do mapa com cenário correspondente, incluindo transições proibidas.</td></tr><tr><td>Erros reais com regressão</td><td>Falhas já observadas que ganharam cenário para não voltar em silêncio.</td></tr><tr><td>Escapes por contexto não mapeado</td><td>Bugs em produção cuja rota ou estado não estava no mapa.</td></tr></tbody></table>
+<p>Exemplo hipotético: se os escapes vêm sempre de um estado que não estava no mapa, o problema é mapeamento — escrever mais cenário no estado já coberto não resolve.</p>
+<hr>
+<h2>Trade-offs, honestamente</h2>
+<table><thead><tr><th>Mapear só o caminho feliz</th><th>Mapear o contexto inteiro</th></tr></thead><tbody><tr><td>cenário nasce rápido</td><td>cenário nasce depois do mapa</td></tr><tr><td>cobre um estado e uma rota</td><td>cobre transições e erros reais</td></tr><tr><td>risco: bug mora no estado esquecido</td><td>risco: mapa virar desenho sem uso</td></tr></tbody></table>
+<p>Minha divisão: mapa enxuto do fluxo-alvo, com decisão por célula — cenário ou exclusão justificada. Mapa que não gera cenário é enfeite.</p>
+<hr>
+<h2>Checklist</h2>
+<ul><li>☐ Rotas de entrada listadas, com permissão de cada uma?</li><li>☐ Estados e transições desenhados, proibidas incluídas?</li><li>☐ Erros reais coletados de incidente, log e suporte?</li><li>☐ Células do mapa marcadas: cenário ou exclusão justificada?</li><li>☐ Mapa cruzado com os buracos do diagnóstico?</li></ul>
+<hr>
+<h2>A regra que eu mantenho</h2>
+<blockquote>Cenário sem contexto passeia.
+Cenário com mapa protege.</blockquote>
+<hr>
+<h2>Runbook: aplique no seu time</h2>
+<p><strong>Pré-requisitos</strong></p>
+<ul><li>Documentação lida e buracos diagnosticados</li><li>Acesso a incidentes, logs ou chamados do fluxo</li><li>Quem conheça os estados reais do objeto</li></ul>
+<p><strong>Passos</strong></p>
+<ol><li><strong>Liste rotas e permissões:</strong> Entradas reais do usuário e do sistema.</li><li><strong>Desenhe estados e transições:</strong> Permitidas, proibidas e terminais.</li><li><strong>Colete erros reais:</strong> Incidente, log e suporte, sem inventar falha.</li><li><strong>Marque os candidatos:</strong> Célula vira cenário ou exclusão com motivo.</li></ol>
+<p><strong>Verifique se funciona</strong></p>
+<ul><li>Todo estado relevante tem cenário ou exclusão justificada</li><li>Transição proibida tem teste do erro esperado</li><li>Erro real recorrente virou regressão</li></ul>
+<p><strong>Se der errado — rollback</strong></p>
+<ul><li>Se o mapa crescer demais, recorte pelo fluxo crítico e mapeie o resto depois.</li><li>Se um estado for inalcançável em teste, registre e teste a transição na camada de API.</li><li>Atualize o mapa a cada incidente: erro novo entra como célula nova.</li></ul>
+<hr>
+<h2>Lições aprendidas</h2>
+<ul><li>O bug costuma morar no estado que ninguém desenhou.</li><li>Erro real coletado vale mais que erro plausível inventado.</li><li>Mapa bom é o que gera cenário — ou exclusão consciente.</li></ul>
+<hr>
+<h2>Referências</h2>
+<ul><li><a href="https://cucumber.io/docs/bdd/">Cucumber — BDD</a></li><li><a href="https://playwright.dev/docs/best-practices">Playwright — boas práticas</a></li><li><a href="https://www.selenium.dev/documentation/">Selenium — documentação</a></li></ul>
+<p><em>Referências do tema — a experiência e as conclusões são minhas.</em></p>
+<footer>Thiago Alessandro · thiago.alessandro@gmail.com · <a href="https://calendar.app.google/2dbU6kWQRWoRL78C8" target="_blank" rel="noopener">Agendar papo</a></footer>
+</main></body></html>

@@ -1,0 +1,99 @@
+<!DOCTYPE html><html lang="pt-BR"><head><meta charset="utf-8"><meta http-equiv="Cache-Control" content="no-cache, no-store, must-revalidate"><meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Diagnosticar o projeto: onde estão os buracos — Thiago Alessandro</title>
+<meta name="description" content="Antes de escrever teste novo, descubra o que já existe, o que não roda e onde o risco está descoberto.">
+<meta property="og:type" content="article"><meta property="article:published_time" content="2026-05-14"><meta property="og:title" content="Diagnosticar o projeto: onde estão os buracos"><meta property="og:image" content="https://talessandro.github.io/img/automacao-diagnosticar-projeto.svg">
+<style>body{margin:0;background:#fff;color:#222;font-family:Georgia,serif;line-height:1.75;font-size:19px}
+main{max-width:680px;margin:0 auto;padding:48px 22px 72px}
+.top{display:flex;justify-content:space-between;font-family:-apple-system,sans-serif;font-size:14px;color:#666;border-bottom:1px solid #e6e6e6;padding-bottom:14px;margin-bottom:36px}
+.top a{color:#222;text-decoration:none}
+h1{font-family:-apple-system,sans-serif;font-weight:650;font-size:40px;line-height:1.15;letter-spacing:-.02em}
+h2{font-family:-apple-system,sans-serif;font-weight:650;font-size:24px;margin:40px 0 12px}
+p{margin:0 0 20px;text-align:justify;text-justify:inter-word}li{text-align:justify}img{width:100%;border-radius:6px;margin:8px 0 28px}
+table{width:100%;border-collapse:collapse;font-family:-apple-system,sans-serif;font-size:15px;margin:20px 0}
+th,td{border-bottom:1px solid #e6e6e6;padding:10px;text-align:left}th{font-weight:650}
+blockquote{border-left:3px solid #222;margin:28px 0;padding:2px 0 2px 18px}
+hr{border:0;border-top:1px solid #e6e6e6;margin:36px 0}
+code{background:#f5f5f5;padding:2px 6px;border-radius:4px;font-size:16px}
+footer{border-top:1px solid #e6e6e6;margin-top:48px;padding-top:20px;font-family:-apple-system,sans-serif;font-size:14px;color:#666}</style></head><body><main>
+<div class="top"><a href="index.html">← Artigos</a><span><a href="../../artigos/automacao-diagnosticar-projeto.html">EN</a> · <strong>PT-BR</strong></span></div>
+<h1>Diagnosticar o projeto: onde estão os buracos</h1>
+<p><em>Antes de escrever teste novo, descubra o que já existe, o que não roda e onde o risco está descoberto.</em></p>
+<p><img src="../../img/thiago.svg" alt="Thiago Alessandro" style="width:36px;height:36px;border-radius:50%;object-fit:cover;vertical-align:middle;margin:0 8px 0 0"><strong>Thiago Alessandro · <time datetime="2026-05-14">14 mai 2026</time> · 5 min de leitura</strong></p>
+<p><em>Série Automação passo a passo · Parte 3 de 6</em></p>
+<p><img src="../../img/automacao-diagnosticar-projeto.svg" alt="Capa"></p>
+<blockquote><strong>TL;DR — Pyramid Principle</strong><br><strong>Conclusão:</strong> diagnóstico é inventário com julgamento: o que existe, o que realmente roda, onde estão os buracos por risco — e só então um plano ordenado de automação.<br><strong>Por quê:</strong> 1) projeto quase nunca parte do zero: há teste esquecido, quebrado ou duplicado; 2) buraco em fluxo crítico vale mais que cobertura nova em tela fácil; 3) diagnóstico transforma “precisamos de mais testes” em lista priorizada e defensável.</blockquote>
+<hr>
+<p>“Precisamos automatizar tudo.” A frase chega antes de qualquer inventário.</p>
+<p>No repositório, porém, já há testes: alguns rodam, alguns foram desligados, alguns testam a mesma coisa três vezes. E o fluxo que mais dói não tem nenhum.</p>
+<p>Diagnosticar é olhar esse mapa antes de desenhar o próximo teste.</p>
+<hr>
+<h2>O erro comum</h2>
+<p>O erro comum é tratar o projeto como folha em branco e sair escrevendo cenário novo. O resultado: duplicação do que já existia, teste quebrado continuando quebrado e o buraco crítico intacto — agora com mais código para manter.</p>
+<p>Outro erro: diagnóstico que vira relatório de cem páginas. Ninguém lê, nada muda.</p>
+<blockquote>“Vamos começar do zero.” — ignorando tudo que já foi pago.</blockquote>
+<p><img src="../../diagramas-visuais/automacao-diagnosticar-projeto-01-pt.svg" alt="Automatizar sem diagnosticar duplica e não cobre"></p>
+<hr>
+<h2>Conceitos explicados</h2>
+<p>Diagnóstico responde quatro perguntas com evidência, não impressão: o que existe, o que roda, o que falha e o que falta onde dói.</p>
+<table><thead><tr><th>Conceito</th><th>O que é</th><th>Por que importa</th></tr></thead><tbody><tr><td>Inventário</td><td>Testes existentes por camada e fluxo</td><td>Evita duplicar o que já está pago</td></tr><tr><td>Saúde da suíte</td><td>O que roda no CI, o que está desligado ou flaky</td><td>Teste desligado é cobertura imaginária</td></tr><tr><td>Buraco</td><td>Fluxo crítico sem proteção em nenhuma camada</td><td>É onde o próximo esforço rende mais</td></tr><tr><td>Duplicação</td><td>Mesma regra provada várias vezes na camada cara</td><td>Candidato a descer de camada ou sair</td></tr></tbody></table>
+<h2>Glossário de conceitos</h2>
+<table><thead><tr><th>Termo</th><th>Em linguagem simples</th><th>Exemplo</th></tr></thead><tbody><tr><td>Suíte</td><td>Conjunto de testes que roda junto</td><td>Suíte de regressão do checkout</td></tr><tr><td>Teste desligado</td><td>Teste que existe mas não executa</td><td>Ignorado no CI há meses</td></tr><tr><td>Flaky</td><td>Passa e falha sem mudança de código</td><td>Falha por tempo, não por bug</td></tr><tr><td>Cobertura</td><td>Quanto do código os testes exercitam</td><td>Alta em tela fácil, zero em pagamento</td></tr><tr><td>Buraco de risco</td><td>Fluxo crítico sem teste que o proteja</td><td>Reembolso sem nenhum cenário</td></tr><tr><td>Duplicação</td><td>Provar a mesma regra repetidas vezes</td><td>Login testado em dez suítes de UI</td></tr><tr><td>Dívida de teste</td><td>Manutenção acumulada e adiada</td><td>Seletores frágeis em toda a suíte</td></tr></tbody></table>
+<hr>
+<h2>Como funciona na prática</h2>
+<p>No pipeline, depois de ler a documentação, diagnostico o projeto: listo testes por camada e fluxo, confiro o que o CI realmente executa, marco desligados e flaky, e cruzo com os fluxos críticos da leitura anterior. O cruzamento revela buracos e duplicações.</p>
+<p>A saída é curta: mapa de uma página e plano ordenado — primeiro o buraco crítico, depois consertar ou aposentar o que está quebrado, por último cenário novo. Diagnóstico bom cabe numa conversa.</p>
+<p><img src="../../diagramas-visuais/automacao-diagnosticar-projeto-02-pt.svg" alt="Do inventário ao plano ordenado"></p>
+<hr>
+<h2>Situações práticas</h2>
+<p><strong>Situação 1 — a suíte fantasma.</strong> Havia centenas de testes no repositório, mas o CI rodava uma fração. O diagnóstico trocou a sensação de cobertura pela cobertura real.</p><p><strong>Situação 2 — o buraco no reembolso.</strong> Compra era testada em três camadas; reembolso, em nenhuma. O plano colocou reembolso na frente de qualquer cenário novo de compra.</p><p><strong>Situação 3 — o flaky que escondia bug.</strong> Um teste falhava “às vezes” e era ignorado. Diagnosticado, a intermitência era uma condição de corrida real no produto.</p>
+<hr>
+<h2>Exemplo claro e prático</h2>
+<p>Imagine herdar um projeto com a missão de “aumentar a automação” e um prazo curto.</p>
+<ol><li>Inventarie testes por camada e fluxo e confira o que o CI executa de verdade.</li><li>Cruze com os fluxos críticos: marque buracos, duplicações e testes desligados.</li><li>Ordene o plano: buraco crítico primeiro, conserto ou aposentadoria do quebrado depois.</li><li>Apresente em uma página: mapa, riscos e ordem — e comece pelo topo.</li></ol>
+<p><strong>O que muda:</strong> O esforço vai para onde o risco está, e ninguém paga duas vezes pela mesma prova.</p>
+<hr>
+<h2>Passo a passo</h2>
+<ol><li><strong>Inventarie por camada e fluxo:</strong> Unidade, API, UI e mobile, ligados ao fluxo que protegem.</li><li><strong>Confira a execução real:</strong> O que o CI roda, quanto demora e o que está desligado ou flaky.</li><li><strong>Cruze com o risco:</strong> Fluxos críticos da documentação contra proteção existente.</li><li><strong>Classifique os achados:</strong> Buraco, duplicação, quebrado, flaky — cada um com destino.</li><li><strong>Ordene o plano:</strong> Crítico primeiro; cenário novo só depois do buraco fechado.</li></ol>
+<pre style="background:#f5f5f5;padding:16px;overflow:auto;font-size:14px;line-height:1.5;border-radius:6px"><code># diagnóstico em uma página (modelo)
+fluxo: reembolso
+  protecao_atual: nenhuma camada
+  risco: alto (dinheiro, irreversivel)
+  acao: cenario de API + um E2E critico
+fluxo: login
+  protecao_atual: 10 cenarios de UI duplicados
+  acao: manter 1 E2E, descer o resto para API</code></pre>
+<hr>
+<h2>Como medir o impacto</h2>
+<p>Meça o diagnóstico pela decisão que ele muda, não pelo tamanho do relatório.</p>
+<table><thead><tr><th>Métrica</th><th>Como ler</th></tr></thead><tbody><tr><td>Buracos críticos fechados</td><td>Fluxos de alto risco que ganharam proteção depois do diagnóstico.</td></tr><tr><td>Testes desligados resolvidos</td><td>Consertados ou aposentados — o que não pode é continuar fingindo cobertura.</td></tr><tr><td>Duplicação removida</td><td>Cenários repetidos na camada cara que desceram ou saíram, liberando tempo de suíte.</td></tr></tbody></table>
+<p>Exemplo hipotético: se o diagnóstico acha três buracos críticos e o plano fecha os três antes de qualquer cenário novo, ele já se pagou — mesmo sem escrever teste “novo” no primeiro mês.</p>
+<hr>
+<h2>Trade-offs, honestamente</h2>
+<table><thead><tr><th>Começar escrevendo</th><th>Diagnosticar antes</th></tr></thead><tbody><tr><td>sensação de progresso imediato</td><td>progresso um pouco mais tarde</td></tr><tr><td>risco: duplicar e manter o buraco</td><td>risco: diagnóstico virar relatório eterno</td></tr><tr><td>cobertura imaginária continua</td><td>cobertura real fica visível</td></tr></tbody></table>
+<p>Minha divisão: diagnóstico com prazo e saída de uma página. Se não couber numa página, ainda não houve julgamento — só coleta.</p>
+<hr>
+<h2>Checklist</h2>
+<ul><li>☐ Inventário por camada e fluxo, conferido contra o CI?</li><li>☐ Testes desligados e flaky listados com destino?</li><li>☐ Buracos cruzados com os fluxos críticos da documentação?</li><li>☐ Duplicações marcadas para descer de camada ou sair?</li><li>☐ Plano ordenado em uma página, crítico primeiro?</li></ul>
+<hr>
+<h2>A regra que eu mantenho</h2>
+<blockquote>Não automatize sobre um mapa que você não viu.
+Diagnóstico primeiro, cenário depois.</blockquote>
+<hr>
+<h2>Runbook: aplique no seu time</h2>
+<p><strong>Pré-requisitos</strong></p>
+<ul><li>Acesso ao repositório e ao histórico do CI</li><li>Lista de fluxos críticos vinda da leitura da documentação</li><li>Tempo reservado e curto: diagnóstico tem prazo</li></ul>
+<p><strong>Passos</strong></p>
+<ol><li><strong>Inventarie e confira:</strong> Testes por camada e fluxo; o que o CI realmente roda.</li><li><strong>Cruze com o risco:</strong> Buracos, duplicações, desligados e flaky classificados.</li><li><strong>Ordene e apresente:</strong> Uma página: mapa, riscos e plano na ordem de execução.</li><li><strong>Execute o topo:</strong> Feche o primeiro buraco crítico antes de expandir.</li></ol>
+<p><strong>Verifique se funciona</strong></p>
+<ul><li>Qualquer pessoa vê, numa página, onde está descoberto</li><li>Nenhum teste desligado sem destino registrado</li><li>O próximo cenário do plano fecha um buraco nomeado</li></ul>
+<p><strong>Se der errado — rollback</strong></p>
+<ul><li>Se o inventário revelar suíte inviável, aposente o que não prova nada em vez de consertar tudo.</li><li>Se o diagnóstico travar, reduza o escopo ao fluxo mais crítico e diagnostique só ele.</li><li>Mantenha o mapa vivo: buraco fechado sai da lista, buraco novo entra.</li></ul>
+<hr>
+<h2>Lições aprendidas</h2>
+<ul><li>Cobertura que não roda no CI é imaginação, não proteção.</li><li>O buraco crítico vale mais que dez cenários em tela fácil.</li><li>Diagnóstico bom é curto porque houve julgamento, não só coleta.</li></ul>
+<hr>
+<h2>Referências</h2>
+<ul><li><a href="https://playwright.dev/docs/best-practices">Playwright — boas práticas</a></li><li><a href="https://www.selenium.dev/documentation/">Selenium — documentação</a></li><li><a href="https://rubydoc.info/gems/capybara">Capybara — documentação da gem</a></li></ul>
+<p><em>Referências do tema — a experiência e as conclusões são minhas.</em></p>
+<footer>Thiago Alessandro · thiago.alessandro@gmail.com · <a href="https://calendar.app.google/2dbU6kWQRWoRL78C8" target="_blank" rel="noopener">Agendar papo</a></footer>
+</main></body></html>

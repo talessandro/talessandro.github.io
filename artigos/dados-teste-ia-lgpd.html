@@ -1,0 +1,53 @@
+<!DOCTYPE html><html lang="en"><head><meta charset="utf-8"><meta http-equiv="Cache-Control" content="no-cache, no-store, must-revalidate"><meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Test data with AI without leaking real data — Thiago Alessandro</title>
+<meta name="description" content="AI needs the shape of the data, not a person's data.">
+<meta property="og:type" content="article"><meta property="article:published_time" content="2026-08-01"><meta property="og:title" content="Test data with AI without leaking real data"><meta property="og:image" content="https://talessandro.github.io/img/dados-teste-ia-lgpd.svg">
+<style>body{margin:0;background:#fff;color:#222;font-family:Georgia,serif;line-height:1.75;font-size:19px}
+main{max-width:680px;margin:0 auto;padding:48px 22px 72px}
+.top{display:flex;justify-content:space-between;font-family:-apple-system,sans-serif;font-size:14px;color:#666;border-bottom:1px solid #e6e6e6;padding-bottom:14px;margin-bottom:36px}
+.top a{color:#222;text-decoration:none}
+h1{font-family:-apple-system,sans-serif;font-weight:650;font-size:40px;line-height:1.15;letter-spacing:-.02em}
+h2{font-family:-apple-system,sans-serif;font-weight:650;font-size:24px;margin:40px 0 12px}
+p{margin:0 0 20px;text-align:justify;text-justify:inter-word}li{text-align:justify}img{width:100%;border-radius:6px;margin:8px 0 28px}
+table{width:100%;border-collapse:collapse;font-family:-apple-system,sans-serif;font-size:15px;margin:20px 0}
+th,td{border-bottom:1px solid #e6e6e6;padding:10px;text-align:left}th{font-weight:650}
+blockquote{border-left:3px solid #222;margin:28px 0;padding:2px 0 2px 18px}
+hr{border:0;border-top:1px solid #e6e6e6;margin:36px 0}
+code{background:#f5f5f5;padding:2px 6px;border-radius:4px;font-size:16px}
+pre{background:#f7f7f7;padding:16px;border-radius:6px;overflow-x:auto;font-size:15px;line-height:1.5}
+footer{border-top:1px solid #e6e6e6;margin-top:48px;padding-top:20px;font-family:-apple-system,sans-serif;font-size:14px;color:#666}</style></head><body><main>
+<div class="top"><a href="index.html">← Articles</a><span><strong>EN</strong> · <a href="../pt/artigos/dados-teste-ia-lgpd.html">PT-BR</a></span></div>
+<h1>Test data with AI without leaking real data</h1>
+<p><em>AI needs the shape of the data, not a person's data.</em></p>
+<p><em>Quality with AI — Part 4 of 6</em></p>
+<p><img src="../img/thiago.svg" alt="Thiago Alessandro" style="width:36px;height:36px;border-radius:50%;object-fit:cover;vertical-align:middle;margin:0 8px 0 0"><strong>Thiago Alessandro · <time datetime="2026-08-01">Aug 1, 2026</time> · 5 min read</strong></p>
+<p><img src="../img/dados-teste-ia-lgpd.svg" alt="Cover"></p>
+<blockquote><strong>TL;DR — Pyramid Principle</strong><br><strong>Conclusion:</strong> To generate test data with AI, hand over the schema and the rules — never real records. Well-made synthetic data tests just as well and leaks nobody.<br><strong>Why:</strong> 1) pasting production into a prompt is a leak, even "just for testing"; 2) Brazil's LGPD covers personal data in any environment; 3) shape and distribution matter more than real values.</blockquote>
+<hr>
+<h2>The common mistake</h2><p>Someone exports a database sample, pastes it into a chat, and asks "generate a thousand more like these". In seconds, real people's names, documents, and addresses landed in an external service, with no legal basis and no record.</p><p>The mistake is born of hurry: real data feels more realistic.</p>
+<blockquote>&quot;It is just a tiny production sample, for testing.&quot;</blockquote>
+<p><img src="../diagramas-visuais/dados-teste-ia-lgpd-01.svg" alt="The silent leak"></p>
+<hr><h2>Concepts, explained</h2><table><thead><tr><th>Concept</th><th>What it means</th><th>Why it matters</th></tr></thead><tbody><tr><td>Synthetic data</td><td>Invented data with realistic shape and rules</td><td>Tests without exposing anyone</td></tr><tr><td>Schema</td><td>The structure and types of the fields</td><td>What AI actually needs to receive</td></tr><tr><td>Minimization</td><td>Using the least data necessary</td><td>A core LGPD principle</td></tr><tr><td>Anonymization</td><td>Removing the link to the person</td><td>Hard to guarantee; synthetic is safer</td></tr></tbody></table>
+<h2>Glossary of concepts</h2><table><thead><tr><th>Term</th><th>In plain language</th><th>Practical example</th></tr></thead><tbody><tr><td>LGPD</td><td>Brazil's personal data protection law</td><td>Regulates collection, use, and sharing</td></tr><tr><td>Personal data</td><td>Information that identifies a person</td><td>Name, tax ID, email, address</td></tr><tr><td>Sensitive data</td><td>A category with stronger protection</td><td>Health, biometrics, religion</td></tr><tr><td>Test data set</td><td>The data used to run tests</td><td>Fictional users with varied cases</td></tr><tr><td>Seed</td><td>The seed that makes generation repeatable</td><td>Same seed, same data set</td></tr><tr><td>Distribution</td><td>How values spread out</td><td>Varied ages, not everyone aged 30</td></tr></tbody></table>
+<hr><h2>How it works in practice</h2><p>The safe path: describe the schema (fields, types, formats, validity rules), ask for generation with controlled variety and named edge cases, and validate the generated set with the system's own rules. No real record enters the prompt.</p><p>When realism matters — age distribution, typical amounts — describe it in ranges and proportions, not real examples.</p>
+<p><img src="../diagramas-visuais/dados-teste-ia-lgpd-02.svg" alt="Shape, not person"></p>
+<hr><h2>Practical situations</h2>
+<p><strong>Situation 1 — the registration data set.</strong> Instead of the real sample, the team described the schema and asked for fictional names with accents, documents with correctly computed check digits, and test-domain emails. Tests passed the same.</p>
+<p><strong>Situation 2 — the report with amounts.</strong> To test sums and rounding, amount ranges and described extremes were enough. No real customer value was needed.</p>
+<p><strong>Situation 3 — the shared environment.</strong> A synthetic set with a fixed seed ended "works on my machine": everyone generates the same set, without copying anyone's database.</p>
+<hr><h2>A clear, practical example</h2><p>Imagine you need 500 test users with valid documents and varied ages.</p><ol><li>Describe the schema: fields, formats, and validity rules, with no real example.</li><li>Ask for distribution in ranges and named edge cases (underage, long name, accents).</li><li>Generate with a fixed seed and validate each record with the system's rules.</li><li>Keep the generator versioned; the set is recreated, not copied.</li></ol><p><strong>What changes:</strong> The set stays realistic where it matters — shape, variety, edges — and no real person was exposed along the way.</p>
+<hr><h2>Step by step</h2><p>Illustrative prompt (schema only, no real data):</p>
+<pre>Schema: name (text, up to 80), document (format X,
+valid check digit), birth date, email (test domain).
+Generate 500 fictional records: ages in varied ranges,
+10% named edge cases. Fixed seed: 42.</pre>
+<ol><li>Hand over schema and rules, never real records.</li><li>Describe distribution in ranges and proportions.</li><li>Ask for named edge cases, in a small proportion.</li><li>Validate the set with the system's own rules.</li><li>Version the generator with a seed; discard loose copies of data sets.</li></ol>
+<hr><h2>How to measure impact (hypothetical)</h2><p>In a pilot, track without promising numbers:</p><ul><li>Time to create a new set vs copying and masking production</li><li>Data defects found by synthetic edge cases</li><li>Incidents or near-incidents of real data in test environments</li></ul>
+<hr><h2>Trade-offs, honestly</h2><table><thead><tr><th>Copy production and mask it</th><th>Generate synthetic from schema</th></tr></thead><tbody><tr><td>immediate realism</td><td>requires describing schema and ranges</td></tr><tr><td>leak and LGPD risk</td><td>nobody exposed</td></tr><tr><td>the set ages and diverges</td><td>versioned generator, fixed seed</td></tr></tbody></table><p>M</p>
+<hr><h2>Checklist before you trust it</h2><ul><li>☐ Did no real record enter the prompt or the environment?</li><li>☐ Did AI receive only schema, rules, and ranges?</li><li>☐ Are edge cases named and in a controlled proportion?</li><li>☐ Was the set validated by the system's rules?</li></ul>
+<hr><h2>The rule I keep</h2><blockquote>Shape and rules go to the AI. A real person, never.</blockquote>
+<hr><h2>Runbook: apply it with your team</h2><p><strong>Prerequisites</strong></p><ul><li>A documented data schema</li><li>Validity rules accessible to validate the set</li></ul><p><strong>Steps</strong></p><ol><li>Pick one data set currently copied from production.</li><li>Describe schema, ranges, and edges; generate synthetic with a seed.</li><li>Validate and run the suite with the new set.</li><li>Retire the old copy and delete loose files.</li></ol><p><strong>Verify it works</strong></p><ul><li>The suite passes with a 100% synthetic set</li><li>No file with real data remains in the environment</li></ul><p><strong>If it goes wrong — rollback</strong></p><ul><li>If the synthetic set misses a case, add the edge to the generator — do not return to the real copy.</li><li>If real data already leaked into a prompt or environment, treat it as an incident: record it and involve whoever owns privacy.</li></ul>
+<hr><h2>Lessons learned</h2><ul><li>Test realism is shape and variety, not identity.</li><li>Masking a copy is a patch; generating from schema is design.</li><li>A fixed seed turns data into reviewable code.</li></ul>
+<hr><h2>References</h2><ul><li><a href="https://istqb.org/certifications/certified-tester-ai-testing-ct-ai/">ISTQB® — Certified Tester AI Testing (CT-AI), official page</a></li><li><a href="https://www.gov.br/anpd/pt-br">ANPD — Brazil's National Data Protection Authority</a></li><li><a href="https://owasp.org/www-project-top-10-for-large-language-model-applications/">OWASP — Top 10 for LLM Applications</a></li></ul><p><em>Topic references — the experience and conclusions are mine.</em></p>
+<footer>Thiago Alessandro · thiago.alessandro@gmail.com · <a href="https://calendar.app.google/2dbU6kWQRWoRL78C8" target="_blank" rel="noopener">Book a chat</a></footer>
+</main></body></html>

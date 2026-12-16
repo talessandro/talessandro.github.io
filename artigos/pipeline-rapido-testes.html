@@ -1,0 +1,104 @@
+<!DOCTYPE html><html lang="en"><head><meta charset="utf-8"><meta http-equiv="Cache-Control" content="no-cache, no-store, must-revalidate"><meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Fast pipeline: parallelize, cache and select by impact — Thiago Alessandro</title>
+<meta name="description" content="Speed without losing signal: split the work, reuse what did not change and run what the change touches.">
+<meta property="og:type" content="article"><meta property="article:published_time" content="2026-07-23"><meta property="og:title" content="Fast pipeline: parallelize, cache and select by impact"><meta property="og:image" content="https://talessandro.github.io/img/pipeline-rapido-testes.svg">
+<style>body{margin:0;background:#fff;color:#222;font-family:Georgia,serif;line-height:1.75;font-size:19px}
+main{max-width:680px;margin:0 auto;padding:48px 22px 72px}
+.top{display:flex;justify-content:space-between;font-family:-apple-system,sans-serif;font-size:14px;color:#666;border-bottom:1px solid #e6e6e6;padding-bottom:14px;margin-bottom:36px}
+.top a{color:#222;text-decoration:none}
+h1{font-family:-apple-system,sans-serif;font-weight:650;font-size:40px;line-height:1.15;letter-spacing:-.02em}
+h2{font-family:-apple-system,sans-serif;font-weight:650;font-size:24px;margin:40px 0 12px}
+p{margin:0 0 20px;text-align:justify;text-justify:inter-word}li{text-align:justify}img{width:100%;border-radius:6px;margin:8px 0 28px}
+table{width:100%;border-collapse:collapse;font-family:-apple-system,sans-serif;font-size:15px;margin:20px 0}
+th,td{border-bottom:1px solid #e6e6e6;padding:10px;text-align:left}th{font-weight:650}
+blockquote{border-left:3px solid #222;margin:28px 0;padding:2px 0 2px 18px}
+hr{border:0;border-top:1px solid #e6e6e6;margin:36px 0}
+code{background:#f5f5f5;padding:2px 6px;border-radius:4px;font-size:16px}
+pre{background:#f5f5f5;padding:16px;overflow:auto;border-radius:6px;font-size:14px;line-height:1.5}pre code{background:none;padding:0;font-size:14px}
+footer{border-top:1px solid #e6e6e6;margin-top:48px;padding-top:20px;font-family:-apple-system,sans-serif;font-size:14px;color:#666}</style></head><body><main>
+<div class="top"><a href="index.html">← Articles</a><span><strong>EN</strong> · <a href="../pt/artigos/pipeline-rapido-testes.html">PT-BR</a></span></div>
+<h1>Fast pipeline: parallelize, cache and select by impact</h1>
+<p><em>Speed without losing signal: split the work, reuse what did not change and run what the change touches.</em></p>
+<p><em>Quality CI/CD series · Part 4/6</em></p>
+<p><img src="../img/thiago.svg" alt="Thiago Alessandro" style="width:36px;height:36px;border-radius:50%;object-fit:cover;vertical-align:middle;margin:0 8px 0 0"><strong>Thiago Alessandro · <time datetime="2026-07-23">Jul 23, 2026</time> · 5 min read</strong></p>
+<p><img src="../img/pipeline-rapido-testes.svg" alt="Cover"></p>
+<blockquote><strong>TL;DR — Pyramid Principle</strong><br><strong>Conclusion:</strong> A fast pipeline comes from three levers in this order: parallelize what is independent, cache what does not change and select tests by impact — measuring before and after so you do not trade signal for hurry.<br><strong>Why:</strong> 1) pipeline time is queue time for every team decision; 2) most of the time is usually waiting, installing and repeating, not testing; 3) impact selection without a safety net on the main branch creates a silent hole.</blockquote><hr>
+<p>The pipeline takes forty minutes. The tests, added up, take six.</p>
+<p>The rest is installing dependencies from scratch, pulling images, waiting in queue and running the whole suite to change a text. The team is not paying for quality; it is paying for waste.</p>
+<p>Speeding up a pipeline is not cutting tests. It is stopping repeated work that produces no new signal.</p>
+
+<hr><h2>The common mistake</h2>
+<p>The common mistake is attacking the symptom by cutting “slow” tests without measuring where time goes. The test disappears, the waste stays, and the escape shows up later.</p>
+<p>Another mistake is caching everything with a wrong key: the pipeline becomes fast and wrong, reusing old dependencies as if they were new.</p>
+
+<blockquote>“The pipeline is slow because we have many tests.” — it is almost never only that.</blockquote>
+<p><img src="../diagramas-visuais/pipeline-rapido-testes-01.svg" alt="Where the time really goes"></p><hr>
+<h2>Concepts</h2>
+<table><thead><tr><th>Concept</th><th>What it means</th><th>In practice</th></tr></thead><tbody><tr><td>Parallelize</td><td>Independent jobs at the same time</td><td>Suite shards on 4 runners</td></tr><tr><td>Cache</td><td>Reuse what did not change</td><td>Dependencies keyed by lockfile</td></tr><tr><td>Impact selection</td><td>Run tests tied to the change</td><td>File → affected tests map</td></tr><tr><td>Safety net</td><td>Full suite outside the PR</td><td>Full on main branch and nightly</td></tr></tbody></table>
+
+<h2>Glossary</h2>
+<ul><li><strong>Shard:</strong> A slice of the suite running in parallel. <em>E.g. 4 shards, each with 1/4 of the tests.</em></li><li><strong>Cache:</strong> Storing a result to reuse later. <em>E.g. dependencies downloaded once.</em></li><li><strong>Cache key:</strong> Identifier deciding whether the cache is valid. <em>E.g. the lockfile hash.</em></li><li><strong>Impact selection:</strong> Choosing tests affected by the change. <em>E.g. calculation changed, run its tests.</em></li><li><strong>Runner:</strong> Machine that executes the job. <em>E.g. each shard gets a runner.</em></li><li><strong>Critical path:</strong> The longest step defining the total. <em>E.g. the slowest shard sets the time.</em></li></ul>
+
+<hr><h2>How it works in practice</h2>
+<p>Start by measuring: duration per job and step, median and high percentile. Then apply the levers in rising risk order. Parallelizing is almost always safe if tests are independent. Cache demands a correct key — lockfile changed, cache invalidates. Impact selection is the most powerful and most dangerous: a wrong map means a test that did not run and nobody noticed.</p>
+<p>That is why impact selection needs a safety net: the full suite on the main branch after merge and a scheduled run. If something escapes selection, the net catches it in hours, not in production.</p>
+
+<p><img src="../diagramas-visuais/pipeline-rapido-testes-02.svg" alt="Three levers, in this order"></p><hr>
+<h2>Practical situations</h2>
+<p><strong>Situation 1 — install dominating.</strong> Installing dependencies took longer than testing. Cache keyed by the lockfile cut the step without changing any test.</p>
+<p><strong>Situation 2 — unbalanced shard.</strong> One shard held the heavy tests and set the total time. Balancing by historical duration evened the shards.</p>
+<p><strong>Situation 3 — selection with a hole.</strong> A shared file was missing from the impact map. The full suite on the main branch caught the escape and the map was fixed.</p>
+<hr><h2>A clear, practical example</h2><p>Imagine a PR that changes a button and waits for the whole forty-minute suite.</p>
+<ol><li>Measure how much time is queue, install, build and actual testing.</li><li>Parallelize the suite into shards balanced by duration.</li><li>Cache dependencies with a lockfile-based key.</li><li>Select tests by impact on the PR and run the full suite after merge.</li></ol>
+
+<p><strong>What changes:</strong> The signal arrives in minutes with the same decision coverage — and the full suite still exists as a net.</p><hr>
+<h2>Step by step</h2><p>Use a shard matrix and dependency cache. Tune shard count to measured time, not enthusiasm.</p>
+<pre><code>name: ci
+on: [pull_request]
+jobs:
+  test:
+    runs-on: ubuntu-latest
+    strategy:
+      matrix:
+        shard: [1, 2, 3, 4]
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 20
+          cache: npm
+      - run: npm ci
+      - run: npm test -- --ci --shard=${{ matrix.shard }}/4</code></pre>
+<ol><li>Measure duration per step at median and 90th percentile.</li><li>Split the suite into independent, balanced shards.</li><li>Enable cache with a lockfile key and verify invalidation.</li><li>Add impact selection only with a full-suite net.</li><li>Measure again and publish the before/after to the team.</li></ol>
+
+<hr><h2>How to measure impact</h2><p>Hypothetical example, not a result: compare two weeks before and after each lever.</p>
+<table><thead><tr><th>Metric</th><th>How to measure</th><th>Hypothetical reading</th></tr></thead><tbody><tr><td>Total PR time</td><td>Pipeline median and p90</td><td>If the median falls from 40 to 12 min, the review queue moves</td></tr><tr><td>Queue time</td><td>Wait until the job starts</td><td>High queue asks for more parallelism or fewer useless jobs</td></tr><tr><td>Selection escapes</td><td>Failures found only by the full suite</td><td>If it rises, the impact map has holes</td></tr></tbody></table>
+
+<hr><h2>Trade-offs, honestly</h2>
+<table><thead><tr><th>Choice</th><th>Alternative</th></tr></thead><tbody><tr><td>Fast pipeline with a net</td><td>Full pipeline on every PR</td></tr><tr><td>Signal in minutes</td><td>Complete signal, but late</td></tr><tr><td>Needs continuous map and measurement</td><td>Simple to explain</td></tr><tr><td>Risk: holed selection without a net</td><td>Risk: team stops waiting and merges in the dark</td></tr></tbody></table>
+
+<hr><h2>Checklist</h2>
+<ul><li>☐ Do you know how long each step takes?</li><li>☐ Are shards balanced by duration, not count?</li><li>☐ Does the cache key invalidate when the lockfile changes?</li><li>☐ Does impact selection have a full-suite net?</li><li>☐ Was the before/after measured, not felt?</li></ul>
+
+<hr><h2>The rule I keep</h2><blockquote>Do not cut tests to gain time.<br>Cut waiting, repetition and work without signal.</blockquote><hr>
+<h2>Runbook: apply it with your team</h2><p><strong>Prerequisites</strong></p>
+<ul><li>Visible duration per job and step</li><li>Tests independent enough to parallelize</li><li>Stable lockfile for the cache key</li></ul>
+
+<p><strong>Steps</strong></p>
+<ol><li><strong>Measure:</strong> median and p90 per step.</li><li><strong>Parallelize:</strong> shards balanced by duration.</li><li><strong>Cache:</strong> dependencies keyed by lockfile.</li><li><strong>Select:</strong> impact on PR, full on main.</li><li><strong>Check:</strong> selection escapes every week.</li></ol>
+
+<p><strong>Verify it works</strong></p>
+<ul><li>Pipeline median in minutes, not tens</li><li>Cache hits when nothing changed and invalidates when it does</li><li>Full suite green on the main branch</li></ul>
+
+<p><strong>If it goes wrong — rollback</strong></p>
+<ul><li>If selection lets something escape, return to the full suite on the PR until the map is fixed.</li><li>If cache produces a strange result, clear it and review the key before blaming the test.</li><li>If shards unbalance, rebalance by historical duration.</li></ul>
+
+<hr><h2>Lessons learned</h2>
+<ul><li>Almost every slow pipeline is waste, not excess testing.</li><li>Cache without a correct key is speed with a lie.</li><li>Impact selection is only safe with a safety net.</li></ul>
+
+<hr><h2>References</h2>
+<ul><li><a href="https://docs.github.com/en/actions">GitHub Actions documentation</a></li><li><a href="https://dora.dev/guides/dora-metrics/">DORA — software delivery performance</a></li><li><a href="https://martinfowler.com/articles/continuousIntegration.html">Martin Fowler — Continuous Integration</a></li></ul>
+
+<p><em>Topic references — the experience and conclusions are mine.</em></p>
+<footer>Thiago Alessandro · thiago.alessandro@gmail.com · <a href="https://calendar.app.google/2dbU6kWQRWoRL78C8" target="_blank" rel="noopener">Schedule a chat</a></footer>
+</main></body></html>

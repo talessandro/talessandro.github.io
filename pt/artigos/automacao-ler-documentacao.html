@@ -1,0 +1,97 @@
+<!DOCTYPE html><html lang="pt-BR"><head><meta charset="utf-8"><meta http-equiv="Cache-Control" content="no-cache, no-store, must-revalidate"><meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Ler a documentação antes de gerar teste — Thiago Alessandro</title>
+<meta name="description" content="Teste gerado sem ler a regra testa a imaginação de quem escreveu — ou de quem gerou.">
+<meta property="og:type" content="article"><meta property="article:published_time" content="2026-03-17"><meta property="og:title" content="Ler a documentação antes de gerar teste"><meta property="og:image" content="https://talessandro.github.io/img/automacao-ler-documentacao.svg">
+<style>body{margin:0;background:#fff;color:#222;font-family:Georgia,serif;line-height:1.75;font-size:19px}
+main{max-width:680px;margin:0 auto;padding:48px 22px 72px}
+.top{display:flex;justify-content:space-between;font-family:-apple-system,sans-serif;font-size:14px;color:#666;border-bottom:1px solid #e6e6e6;padding-bottom:14px;margin-bottom:36px}
+.top a{color:#222;text-decoration:none}
+h1{font-family:-apple-system,sans-serif;font-weight:650;font-size:40px;line-height:1.15;letter-spacing:-.02em}
+h2{font-family:-apple-system,sans-serif;font-weight:650;font-size:24px;margin:40px 0 12px}
+p{margin:0 0 20px;text-align:justify;text-justify:inter-word}li{text-align:justify}img{width:100%;border-radius:6px;margin:8px 0 28px}
+table{width:100%;border-collapse:collapse;font-family:-apple-system,sans-serif;font-size:15px;margin:20px 0}
+th,td{border-bottom:1px solid #e6e6e6;padding:10px;text-align:left}th{font-weight:650}
+blockquote{border-left:3px solid #222;margin:28px 0;padding:2px 0 2px 18px}
+hr{border:0;border-top:1px solid #e6e6e6;margin:36px 0}
+code{background:#f5f5f5;padding:2px 6px;border-radius:4px;font-size:16px}
+footer{border-top:1px solid #e6e6e6;margin-top:48px;padding-top:20px;font-family:-apple-system,sans-serif;font-size:14px;color:#666}</style></head><body><main>
+<div class="top"><a href="index.html">← Artigos</a><span><a href="../../artigos/automacao-ler-documentacao.html">EN</a> · <strong>PT-BR</strong></span></div>
+<h1>Ler a documentação antes de gerar teste</h1>
+<p><em>Teste gerado sem ler a regra testa a imaginação de quem escreveu — ou de quem gerou.</em></p>
+<p><img src="../../img/thiago.svg" alt="Thiago Alessandro" style="width:36px;height:36px;border-radius:50%;object-fit:cover;vertical-align:middle;margin:0 8px 0 0"><strong>Thiago Alessandro · <time datetime="2026-03-17">17 mar 2026</time> · 5 min de leitura</strong></p>
+<p><em>Série Automação passo a passo · Parte 2 de 6</em></p>
+<p><img src="../../img/automacao-ler-documentacao.svg" alt="Capa"></p>
+<blockquote><strong>TL;DR — Pyramid Principle</strong><br><strong>Conclusão:</strong> antes de gerar qualquer cenário, leia a documentação do produto e transforme regra, exceção e limite em pergunta explícita; cenário bom nasce de fonte, não de chute.<br><strong>Por quê:</strong> 1) documentação guarda exceção e limite que a tela não mostra; 2) ler antes expõe contradição entre regra escrita e comportamento real; 3) cenário rastreável à fonte é revisável por produto, não só por QA.</blockquote>
+<hr>
+<p>A tela mostra um campo de desconto. O teste óbvio: aplicar 10% e conferir o total.</p>
+<p>A documentação diz outra coisa: desconto não acumula com cupom, tem teto por categoria e expira em data específica. Nada disso aparece na tela.</p>
+<p>Quem não lê, automatiza o óbvio e deixa o risco de fora.</p>
+<hr>
+<h2>O erro comum</h2>
+<p>O erro comum é gerar cenário a partir da interface ou de um resumo solto — e, hoje, pedir para uma IA gerar a suíte a partir de um prompt genérico. O resultado cobre o caminho feliz com nomes bonitos e ignora exceção, limite e regra de negócio.</p>
+<p>Depois o teste “passa” contra um comportamento errado, porque ninguém conferiu a fonte. Verde sem fonte é só decoração.</p>
+<blockquote>“A tela já mostra tudo.” — mostra o caminho feliz, só.</blockquote>
+<p><img src="../../diagramas-visuais/automacao-ler-documentacao-01-pt.svg" alt="Sem fonte, cenário é chute"></p>
+<hr>
+<h2>Conceitos explicados</h2>
+<p>Ler documentação é trabalho de extração: separar regra, exceção, limite e lacuna. Cada item vira cenário, pergunta ou decisão registrada.</p>
+<table><thead><tr><th>Conceito</th><th>O que é</th><th>Por que importa</th></tr></thead><tbody><tr><td>Regra</td><td>O comportamento esperado, escrito</td><td>Base do cenário principal</td></tr><tr><td>Exceção</td><td>Quando a regra não se aplica</td><td>Onde moram os bugs caros</td></tr><tr><td>Limite</td><td>Valores de borda: mínimo, máximo, prazo</td><td>Teste de fronteira nasce aqui</td></tr><tr><td>Lacuna</td><td>O que a documentação não diz</td><td>Vira pergunta para produto, não chute no teste</td></tr></tbody></table>
+<h2>Glossário de conceitos</h2>
+<table><thead><tr><th>Termo</th><th>Em linguagem simples</th><th>Exemplo</th></tr></thead><tbody><tr><td>Fonte da verdade</td><td>Documento que manda na regra</td><td>Especificação aprovada do desconto</td></tr><tr><td>Rastreabilidade</td><td>Ligar cenário à regra que ele prova</td><td>Cenário cita a seção da especificação</td></tr><tr><td>Caso de borda</td><td>Valor no limite da regra</td><td>Desconto exatamente no teto</td></tr><tr><td>Critério de aceite</td><td>Condição para considerar pronto</td><td>“Cupom e desconto não acumulam”</td></tr><tr><td>Contradição</td><td>Documento diz uma coisa, sistema faz outra</td><td>Prazo escrito ≠ prazo na tela</td></tr><tr><td>Pergunta aberta</td><td>Lacuna registrada para decisão</td><td>“Desconto vale para item em promoção?”</td></tr><tr><td>Oráculo</td><td>Como saber o resultado esperado</td><td>Tabela de cálculo da especificação</td></tr></tbody></table>
+<hr>
+<h2>Como funciona na prática</h2>
+<p>No meu pipeline, depois do setup vem a leitura: especificação, critérios de aceite, contratos de API, histórico de incidentes e até o texto de ajuda. Marco cada regra com a fonte, listo exceções e limites, e separo lacunas como perguntas.</p>
+<p>Só então gero cenários — manualmente ou com apoio de IA — pedindo que cada um cite a regra que prova. Cenário sem fonte volta para a fila de perguntas. Isso muda a revisão: produto valida regra, QA valida cobertura.</p>
+<p><img src="../../diagramas-visuais/automacao-ler-documentacao-02-pt.svg" alt="Da documentação ao cenário rastreável"></p>
+<hr>
+<h2>Situações práticas</h2>
+<p><strong>Situação 1 — o teto escondido.</strong> A especificação tinha teto de desconto por categoria. Sem ler, o teste aceitaria qualquer valor; lendo, o caso de borda virou o cenário mais valioso.</p><p><strong>Situação 2 — a contradição de prazo.</strong> Documento dizia 30 dias, tela aplicava 15. A leitura expôs a divergência antes da automação congelar o comportamento errado em teste.</p><p><strong>Situação 3 — a lacuna virando pergunta.</strong> Ninguém sabia se desconto acumulava com promoção. Em vez de chutar no teste, a pergunta foi para produto e a resposta entrou na especificação.</p>
+<hr>
+<h2>Exemplo claro e prático</h2>
+<p>Imagine automatizar a aplicação de cupom numa loja, com a especificação disponível e um assistente gerando cenários.</p>
+<ol><li>Leia a especificação e extraia: regra de acúmulo, teto, validade e categorias excluídas.</li><li>Marque lacunas como perguntas e confirme com produto antes de gerar.</li><li>Gere cenários citando a seção da regra que cada um prova, incluindo bordas.</li><li>Revise: cenário sem fonte é removido ou vira pergunta registrada.</li></ol>
+<p><strong>O que muda:</strong> A suíte passa a provar a regra escrita — e a documentação sai melhor do que entrou.</p>
+<hr>
+<h2>Passo a passo</h2>
+<ol><li><strong>Colete as fontes:</strong> Especificação, critérios de aceite, contrato de API, ajuda e incidentes recentes.</li><li><strong>Extraia regra, exceção e limite:</strong> Anote com a seção de origem; nada de memória solta.</li><li><strong>Registre lacunas:</strong> Pergunta aberta com dono e prazo, nunca chute disfarçado de teste.</li><li><strong>Gere citando a fonte:</strong> Cada cenário aponta a regra que prova, inclusive os de borda.</li><li><strong>Devolva contradições:</strong> Documento × comportamento divergente vira defeito ou correção da fonte.</li></ol>
+<pre style="background:#f5f5f5;padding:16px;overflow:auto;font-size:14px;line-height:1.5;border-radius:6px"><code># extração da leitura — antes de qualquer cenário
+regra: cupom não acumula com desconto de categoria (spec §3.2)
+excecao: frete grátis acumula com cupom (spec §3.4)
+limite: teto de 20% por categoria; validade até a data do cupom
+lacuna: cupom vale em item já em promoção? -&gt; pergunta p/ produto
+oraculo: tabela de cálculo da spec §4.1</code></pre>
+<hr>
+<h2>Como medir o impacto</h2>
+<p>Meça a leitura pelo que ela evita: cenário inútil, retrabalho e bug de regra escapando.</p>
+<table><thead><tr><th>Métrica</th><th>Como ler</th></tr></thead><tbody><tr><td>Cenários com fonte citada</td><td>Percentual da suíte rastreável a uma regra escrita; o resto é opinião automatizada.</td></tr><tr><td>Lacunas e contradições achadas</td><td>Quantidade por leitura — sinal de que a fonte está sendo usada, não arquivada.</td></tr><tr><td>Defeitos de regra escapados</td><td>Bugs de regra de negócio em produção que a documentação já descrevia.</td></tr></tbody></table>
+<p>Exemplo hipotético: se 40% dos cenários não citam fonte e os bugs escapados são de regra conhecida, falta leitura — não falta teste.</p>
+<hr>
+<h2>Trade-offs, honestamente</h2>
+<table><thead><tr><th>Gerar direto da tela</th><th>Ler antes de gerar</th></tr></thead><tbody><tr><td>suíte nasce rápido</td><td>suíte nasce um pouco depois</td></tr><tr><td>cobre o caminho feliz</td><td>cobre exceção e limite</td></tr><tr><td>risco: congelar comportamento errado</td><td>risco: leitura virar estudo infinito</td></tr></tbody></table>
+<p>Minha divisão: leitura com caixa de tempo e produto de saída claro — regras extraídas, lacunas listadas, cenários citando fonte. Ler sem entregar extração é só leitura.</p>
+<hr>
+<h2>Checklist</h2>
+<ul><li>☐ Fontes coletadas: especificação, aceite, contrato, incidentes?</li><li>☐ Regra, exceção e limite extraídos com seção de origem?</li><li>☐ Lacunas registradas como perguntas com dono?</li><li>☐ Cada cenário cita a regra que prova?</li><li>☐ Contradições devolvidas para correção da fonte ou do sistema?</li></ul>
+<hr>
+<h2>A regra que eu mantenho</h2>
+<blockquote>Sem fonte, cenário é chute.
+Com fonte, é prova.</blockquote>
+<hr>
+<h2>Runbook: aplique no seu time</h2>
+<p><strong>Pré-requisitos</strong></p>
+<ul><li>Acesso à especificação e aos critérios de aceite</li><li>Canal com produto para responder lacunas</li><li>Lugar para registrar extração e perguntas</li></ul>
+<p><strong>Passos</strong></p>
+<ol><li><strong>Colete e leia as fontes:</strong> Especificação, contrato, ajuda e incidentes do fluxo.</li><li><strong>Extraia e anote:</strong> Regra, exceção, limite e oráculo, sempre com a seção.</li><li><strong>Pergunte as lacunas:</strong> Registre, atribua dono e só gere o que tem fonte.</li><li><strong>Gere e revise:</strong> Cenários citando regra; sem fonte, volta para pergunta.</li></ol>
+<p><strong>Verifique se funciona</strong></p>
+<ul><li>Qualquer pessoa acha a regra por trás de um cenário em minutos</li><li>Lacunas têm resposta ou estão explicitamente abertas</li><li>Bordas da especificação têm cenário correspondente</li></ul>
+<p><strong>Se der errado — rollback</strong></p>
+<ul><li>Se a documentação estiver desatualizada, trate o comportamento confirmado com produto como fonte provisória e registre a divergência.</li><li>Se a leitura travar a entrega, gere só os cenários de regra confirmada e deixe o resto como pergunta visível.</li><li>Nunca congele em teste um comportamento que contradiz a fonte sem decisão registrada.</li></ul>
+<hr>
+<h2>Lições aprendidas</h2>
+<ul><li>A tela mostra o caminho feliz; a documentação guarda o resto do risco.</li><li>Lacuna registrada vale mais que cenário inventado.</li><li>Quem lê antes revisa melhor depois — inclusive o que uma IA gerar.</li></ul>
+<hr>
+<h2>Referências</h2>
+<ul><li><a href="https://cucumber.io/docs/bdd/">Cucumber — BDD e especificação</a></li><li><a href="https://cucumber.io/docs/gherkin/reference/">Gherkin — referência</a></li><li><a href="https://playwright.dev/docs/best-practices">Playwright — boas práticas de teste</a></li></ul>
+<p><em>Referências do tema — a experiência e as conclusões são minhas.</em></p>
+<footer>Thiago Alessandro · thiago.alessandro@gmail.com · <a href="https://calendar.app.google/2dbU6kWQRWoRL78C8" target="_blank" rel="noopener">Agendar papo</a></footer>
+</main></body></html>

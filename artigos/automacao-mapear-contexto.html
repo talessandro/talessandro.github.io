@@ -1,0 +1,96 @@
+<!DOCTYPE html><html lang="en"><head><meta charset="utf-8"><meta http-equiv="Cache-Control" content="no-cache, no-store, must-revalidate"><meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Map the context: routes, states and real errors — Thiago Alessandro</title>
+<meta name="description" content="A good scenario knows the terrain: where you enter, what state the system can be in and how it really fails.">
+<meta property="og:type" content="article"><meta property="article:published_time" content="2026-07-13"><meta property="og:title" content="Map the context: routes, states and real errors"><meta property="og:image" content="https://talessandro.github.io/img/automacao-mapear-contexto.svg">
+<style>body{margin:0;background:#fff;color:#222;font-family:Georgia,serif;line-height:1.75;font-size:19px}
+main{max-width:680px;margin:0 auto;padding:48px 22px 72px}
+.top{display:flex;justify-content:space-between;font-family:-apple-system,sans-serif;font-size:14px;color:#666;border-bottom:1px solid #e6e6e6;padding-bottom:14px;margin-bottom:36px}
+.top a{color:#222;text-decoration:none}
+h1{font-family:-apple-system,sans-serif;font-weight:650;font-size:40px;line-height:1.15;letter-spacing:-.02em}
+h2{font-family:-apple-system,sans-serif;font-weight:650;font-size:24px;margin:40px 0 12px}
+p{margin:0 0 20px;text-align:justify;text-justify:inter-word}li{text-align:justify}img{width:100%;border-radius:6px;margin:8px 0 28px}
+table{width:100%;border-collapse:collapse;font-family:-apple-system,sans-serif;font-size:15px;margin:20px 0}
+th,td{border-bottom:1px solid #e6e6e6;padding:10px;text-align:left}th{font-weight:650}
+blockquote{border-left:3px solid #222;margin:28px 0;padding:2px 0 2px 18px}
+hr{border:0;border-top:1px solid #e6e6e6;margin:36px 0}
+code{background:#f5f5f5;padding:2px 6px;border-radius:4px;font-size:16px}
+footer{border-top:1px solid #e6e6e6;margin-top:48px;padding-top:20px;font-family:-apple-system,sans-serif;font-size:14px;color:#666}</style></head><body><main>
+<div class="top"><a href="index.html">← Articles</a><span><strong>EN</strong> · <a href="../pt/artigos/automacao-mapear-contexto.html">PT-BR</a></span></div>
+<h1>Map the context: routes, states and real errors</h1>
+<p><em>A good scenario knows the terrain: where you enter, what state the system can be in and how it really fails.</em></p>
+<p><img src="../img/thiago.svg" alt="Thiago Alessandro" style="width:36px;height:36px;border-radius:50%;object-fit:cover;vertical-align:middle;margin:0 8px 0 0"><strong>Thiago Alessandro · <time datetime="2026-07-13">Jul 13, 2026</time> · 5 min read</strong></p>
+<p><em>Automation step by step series · Part 4 of 6</em></p>
+<p><img src="../img/automacao-mapear-contexto.svg" alt="Cover"></p>
+<blockquote><strong>TL;DR — Pyramid Principle</strong><br><strong>Conclusion:</strong> mapping context means recording routes, states and real errors before writing scenarios; that map separates a test that protects from a test that merely strolls across the screen.<br><strong>Why:</strong> 1) route and state define what is reachable — and what the test never visits; 2) real errors come from incidents and logs, not from the tester’s imagination; 3) the context map becomes raw material for the BDD scenarios of the next step.</blockquote>
+<hr>
+<p>The scenario says: “user cancels the order”. Simple.</p>
+<p>But cancelling changes with state: paid, shipped, being picked. Each state has its own rule, screen and error. Without mapping, the test covers one state and pretends it covered the flow.</p>
+<p>Context is the terrain. A scenario is a path over it.</p>
+<hr>
+<h2>The common mistake</h2>
+<p>The common mistake is mapping only the happy path: main route, initial state, success. Intermediate states, different permissions and real error messages stay out — exactly where the user suffers and the bug lives.</p>
+<p>Another mistake: inventing a plausible error instead of collecting the error that already happened in production.</p>
+<blockquote>“We tested cancellation.” — in one state out of five.</blockquote>
+<p><img src="../diagramas-visuais/automacao-mapear-contexto-01.svg" alt="Only the happy path mapped"></p>
+<hr>
+<h2>Concepts explained</h2>
+<p>Mapping context means drawing the flow’s space of possibilities: entries, states, transitions and observed failures.</p>
+<table><thead><tr><th>Concept</th><th>What it is</th><th>Why it matters</th></tr></thead><tbody><tr><td>Route</td><td>Entry path: screen, API, deep link, queue</td><td>Each route has its own precondition and permission</td></tr><tr><td>State</td><td>Situation the object can be in</td><td>The rule changes with the order state</td></tr><tr><td>Transition</td><td>Change from one state to another</td><td>Where rule and side effect happen</td></tr><tr><td>Real error</td><td>Failure already observed: incident, log, support</td><td>Prioritizes scenarios by what already hurt</td></tr></tbody></table>
+<h2>Concept glossary</h2>
+<table><thead><tr><th>Term</th><th>In plain language</th><th>Example</th></tr></thead><tbody><tr><td>Context</td><td>Terrain where the scenario happens</td><td>Paid order, admin user, low stock</td></tr><tr><td>Precondition</td><td>What must be true beforehand</td><td>Order not yet shipped to allow cancelling</td></tr><tr><td>Deep link</td><td>Direct entry into an internal screen</td><td>Email link opens the right order</td></tr><tr><td>Permission</td><td>Who can do what</td><td>Customer cancels; agent refunds</td></tr><tr><td>Terminal state</td><td>A state you cannot leave</td><td>Delivered order never returns to picking</td></tr><tr><td>Error message</td><td>What the system says when it fails</td><td>“Cancellation deadline expired”</td></tr><tr><td>Log</td><td>Record of what the system did</td><td>Gateway integration error</td></tr></tbody></table>
+<hr>
+<h2>How it works in practice</h2>
+<p>In the pipeline, with documentation read and holes diagnosed, I map the target flow’s context: entry routes, possible states, allowed and forbidden transitions, permissions and real errors collected from incidents, logs and support.</p>
+<p>The map is lean — a table or state drawing — and each relevant cell becomes a scenario candidate. A forbidden transition is also a scenario: trying to cancel a shipped order must fail in the right way.</p>
+<p><img src="../diagramas-visuais/automacao-mapear-contexto-02.svg" alt="Routes, states and errors becoming scenarios"></p>
+<hr>
+<h2>Practical situations</h2>
+<p><strong>Situation 1 — the forgotten state.</strong> Cancellation worked in the initial state but broke in “being picked”. The state map exposed the transition nobody tested.</p><p><strong>Situation 2 — the email route.</strong> Users arrived via the email link, not the home screen. Without mapping the route, the test never exercised the real path.</p><p><strong>Situation 3 — the error that already hurt.</strong> Support logged the same integration error every week. It entered the map and became a priority regression scenario.</p>
+<hr>
+<h2>A clear, practical example</h2>
+<p>Imagine mapping order cancellation before writing any scenario.</p>
+<ol><li>List routes: customer screen, agent panel, API and email link.</li><li>Draw states and transitions: created, paid, being picked, shipped, delivered, cancelled.</li><li>Collect real errors: expired deadline, gateway down, stock already deducted.</li><li>Mark on the map what becomes a scenario and what stays out, with a reason.</li></ol>
+<p><strong>What changes:</strong> The scenario is born knowing where it steps — and the forbidden transition gets its own test.</p>
+<hr>
+<h2>Step by step</h2>
+<ol><li><strong>List entry routes:</strong> Screen, API, deep link, queue and integration, with each one’s permission.</li><li><strong>Draw states and transitions:</strong> Allowed and forbidden; terminal states marked.</li><li><strong>Collect real errors:</strong> Incidents, logs and support tickets for the flow.</li><li><strong>Cross with the diagnosis:</strong> Prioritize map cells that are critical holes.</li><li><strong>Mark scenario candidates:</strong> Each relevant cell becomes a scenario or a justified exclusion.</li></ol>
+<pre style="background:#f5f5f5;padding:16px;overflow:auto;font-size:14px;line-height:1.5;border-radius:6px"><code># context map — order cancellation
+routes: [customer-screen, agent-panel, api, email-link]
+states: [created, paid, being-picked, shipped, delivered, cancelled]
+forbidden_transitions: [shipped-&gt;cancelled, delivered-&gt;cancelled]
+real_errors: [deadline-expired, gateway-down, stock-deducted]</code></pre>
+<hr>
+<h2>How to measure impact</h2>
+<p>Measure the map by how much it reveals before testing — and how much escapes afterwards.</p>
+<table><thead><tr><th>Metric</th><th>How to read it</th></tr></thead><tbody><tr><td>States and transitions covered</td><td>Share of the map with a matching scenario, forbidden transitions included.</td></tr><tr><td>Real errors with regression</td><td>Already-observed failures that gained a scenario so they do not return silently.</td></tr><tr><td>Escapes from unmapped context</td><td>Production bugs whose route or state was not on the map.</td></tr></tbody></table>
+<p>Hypothetical example: if escapes always come from a state missing from the map, the problem is mapping — more scenarios in the already-covered state will not fix it.</p>
+<hr>
+<h2>Trade-offs, honestly</h2>
+<table><thead><tr><th>Map only the happy path</th><th>Map the whole context</th></tr></thead><tbody><tr><td>scenario is born fast</td><td>scenario is born after the map</td></tr><tr><td>covers one state and one route</td><td>covers transitions and real errors</td></tr><tr><td>risk: bug lives in the forgotten state</td><td>risk: map becomes an unused drawing</td></tr></tbody></table>
+<p>My split: a lean map of the target flow, with a decision per cell — scenario or justified exclusion. A map that generates no scenario is decoration.</p>
+<hr>
+<h2>Checklist</h2>
+<ul><li>☐ Entry routes listed, with each one’s permission?</li><li>☐ States and transitions drawn, forbidden ones included?</li><li>☐ Real errors collected from incidents, logs and support?</li><li>☐ Map cells marked: scenario or justified exclusion?</li><li>☐ Map crossed with the diagnosis holes?</li></ul>
+<hr>
+<h2>The rule I keep</h2>
+<blockquote>A scenario without context strolls.
+A scenario with a map protects.</blockquote>
+<hr>
+<h2>Runbook: apply it with your team</h2>
+<p><strong>Prerequisites</strong></p>
+<ul><li>Documentation read and holes diagnosed</li><li>Access to incidents, logs or tickets for the flow</li><li>Someone who knows the object’s real states</li></ul>
+<p><strong>Steps</strong></p>
+<ol><li><strong>List routes and permissions:</strong> Real entries for user and system.</li><li><strong>Draw states and transitions:</strong> Allowed, forbidden and terminal.</li><li><strong>Collect real errors:</strong> Incident, log and support, without inventing failure.</li><li><strong>Mark the candidates:</strong> Cell becomes scenario or exclusion with a reason.</li></ol>
+<p><strong>Verify it works</strong></p>
+<ul><li>Every relevant state has a scenario or justified exclusion</li><li>Forbidden transition has a test of the expected error</li><li>Recurring real error became a regression</li></ul>
+<p><strong>If it goes wrong — rollback</strong></p>
+<ul><li>If the map grows too much, cut by the critical flow and map the rest later.</li><li>If a state is unreachable in testing, record it and test the transition at the API layer.</li><li>Update the map at every incident: a new error enters as a new cell.</li></ul>
+<hr>
+<h2>Lessons learned</h2>
+<ul><li>The bug usually lives in the state nobody drew.</li><li>A collected real error beats an invented plausible one.</li><li>A good map generates scenarios — or conscious exclusions.</li></ul>
+<hr>
+<h2>References</h2>
+<ul><li><a href="https://cucumber.io/docs/bdd/">Cucumber — BDD</a></li><li><a href="https://playwright.dev/docs/best-practices">Playwright — best practices</a></li><li><a href="https://www.selenium.dev/documentation/">Selenium — documentation</a></li></ul>
+<p><em>Topic references — the experience and conclusions are mine.</em></p>
+<footer>Thiago Alessandro · thiago.alessandro@gmail.com · <a href="https://calendar.app.google/2dbU6kWQRWoRL78C8" target="_blank" rel="noopener">Book a chat</a></footer>
+</main></body></html>

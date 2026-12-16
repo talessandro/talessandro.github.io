@@ -1,0 +1,55 @@
+<!DOCTYPE html><html lang="en"><head><meta charset="utf-8"><meta http-equiv="Cache-Control" content="no-cache, no-store, must-revalidate"><meta name="viewport" content="width=device-width, initial-scale=1">
+<title>AI generating automation: review it like junior code — Thiago Alessandro</title>
+<meta name="description" content="Generated test code is a fast draft. Trust comes from review.">
+<meta property="og:type" content="article"><meta property="article:published_time" content="2026-04-05"><meta property="og:title" content="AI generating automation: review it like junior code"><meta property="og:image" content="https://talessandro.github.io/img/ia-gerando-automacao-revisao.svg">
+<style>body{margin:0;background:#fff;color:#222;font-family:Georgia,serif;line-height:1.75;font-size:19px}
+main{max-width:680px;margin:0 auto;padding:48px 22px 72px}
+.top{display:flex;justify-content:space-between;font-family:-apple-system,sans-serif;font-size:14px;color:#666;border-bottom:1px solid #e6e6e6;padding-bottom:14px;margin-bottom:36px}
+.top a{color:#222;text-decoration:none}
+h1{font-family:-apple-system,sans-serif;font-weight:650;font-size:40px;line-height:1.15;letter-spacing:-.02em}
+h2{font-family:-apple-system,sans-serif;font-weight:650;font-size:24px;margin:40px 0 12px}
+p{margin:0 0 20px;text-align:justify;text-justify:inter-word}li{text-align:justify}img{width:100%;border-radius:6px;margin:8px 0 28px}
+table{width:100%;border-collapse:collapse;font-family:-apple-system,sans-serif;font-size:15px;margin:20px 0}
+th,td{border-bottom:1px solid #e6e6e6;padding:10px;text-align:left}th{font-weight:650}
+blockquote{border-left:3px solid #222;margin:28px 0;padding:2px 0 2px 18px}
+hr{border:0;border-top:1px solid #e6e6e6;margin:36px 0}
+code{background:#f5f5f5;padding:2px 6px;border-radius:4px;font-size:16px}
+pre{background:#f7f7f7;padding:16px;border-radius:6px;overflow-x:auto;font-size:15px;line-height:1.5}
+footer{border-top:1px solid #e6e6e6;margin-top:48px;padding-top:20px;font-family:-apple-system,sans-serif;font-size:14px;color:#666}</style></head><body><main>
+<div class="top"><a href="index.html">← Articles</a><span><strong>EN</strong> · <a href="../pt/artigos/ia-gerando-automacao-revisao.html">PT-BR</a></span></div>
+<h1>AI generating automation: review it like junior code</h1>
+<p><em>Generated test code is a fast draft. Trust comes from review.</em></p>
+<p><em>Quality with AI — Part 2 of 6</em></p>
+<p><img src="../img/thiago.svg" alt="Thiago Alessandro" style="width:36px;height:36px;border-radius:50%;object-fit:cover;vertical-align:middle;margin:0 8px 0 0"><strong>Thiago Alessandro · <time datetime="2026-04-05">Apr 5, 2026</time> · 5 min read</strong></p>
+<p><img src="../img/ia-gerando-automacao-revisao.svg" alt="Cover"></p>
+<blockquote><strong>TL;DR — Pyramid Principle</strong><br><strong>Conclusion:</strong> Treat AI-generated automation like code from a talented, hurried junior: useful, but it only lands after line-by-line review.<br><strong>Why:</strong> 1) it nails the happy path and misses the assertion; 2) fragile selectors and fixed sleeps become tomorrow's flakiness; 3) reviewing is cheaper than debugging a suite nobody trusts.</blockquote>
+<hr>
+<h2>The common mistake</h2><p>The generated test passes on the first run and everyone celebrates. Nobody notices the assertion compares the screen to itself, the selector depends on DOM position, and there is a five-second sleep hidden in the middle.</p><p>A test that always passes is not a test: it is expensive decoration.</p>
+<blockquote>&quot;It passed first try. Merge it.&quot;</blockquote>
+<p><img src="../diagramas-visuais/ia-gerando-automacao-revisao-01.svg" alt="Passing is not proving"></p>
+<hr><h2>Concepts, explained</h2><table><thead><tr><th>Concept</th><th>What it means</th><th>Why it matters</th></tr></thead><tbody><tr><td>Assertion</td><td>The check that can truly fail</td><td>Without it, the test only executes, it does not prove</td></tr><tr><td>Stable selector</td><td>An identifier designed for tests, not screen position</td><td>Survives visual changes</td></tr><tr><td>Flakiness</td><td>Intermittent failure with no code change</td><td>Destroys trust in the pipeline</td></tr><tr><td>Test review</td><td>Reading the test like production code</td><td>Where quality actually enters</td></tr></tbody></table>
+<h2>Glossary of concepts</h2><table><thead><tr><th>Term</th><th>In plain language</th><th>Practical example</th></tr></thead><tbody><tr><td>Fixed sleep</td><td>Waiting X seconds and hoping</td><td>sleep(5) before clicking</td></tr><tr><td>Wait for condition</td><td>Waiting for the right state to appear</td><td>Waiting for the button to enable</td></tr><tr><td>Mock</td><td>A controlled stand-in for a dependency</td><td>A fake payment API in the test</td></tr><tr><td>Fixture</td><td>Data and state prepared for the test</td><td>A test user created beforehand</td></tr><tr><td>Tautological test</td><td>Compares output to itself</td><td>assert text == screen text</td></tr><tr><td>Page object</td><td>Wrapping a screen in a reusable class</td><td>LoginPage with a signIn() method</td></tr></tbody></table>
+<hr><h2>How it works in practice</h2><p>The healthy flow: AI generates the skeleton from the already-approved scenario (part 1 of this series), following house patterns — stable selectors, waits for conditions, existing page objects. The human reviews as they would a junior: does the assertion prove the rule? Would the test fail if the rule broke?</p><p>The review test is simple and brutal: break the code on purpose (or imagine the break) and see if the test goes red.</p>
+<p><img src="../diagramas-visuais/ia-gerando-automacao-revisao-02.svg" alt="Review that protects"></p>
+<hr><h2>Practical situations</h2>
+<p><strong>Situation 1 — the empty assertion.</strong> The generated checkout test checked that the success page "existed". We replaced it with checking the order number and amount — then it started failing when it should.</p>
+<p><strong>Situation 2 — the positional selector.</strong> Generated with nth-child, the test broke with every new banner. Review swapped in a test identifier and the problem left the suite.</p>
+<p><strong>Situation 3 — the hidden sleep.</strong> Five fixed seconds in every test added up to pipeline minutes. Waiting for conditions cut the time and the intermittence together.</p>
+<hr><h2>A clear, practical example</h2><p>Imagine AI generated a login test that always passes, even with a wrong password.</p><ol><li>Read the assertion: does it verify the logged-in area or only that the page loaded?</li><li>Break it on purpose: use an invalid password and see if the test goes red.</li><li>Replace positional selectors and sleeps with stable identifiers and waits for conditions.</li><li>Only then approve — and record the pattern for the next generation.</li></ol><p><strong>What changes:</strong> The test stops being green decoration and becomes a trustworthy alarm: red means a real problem.</p>
+<hr><h2>Step by step</h2><p>Illustrative review checklist, to paste into the PR:</p>
+<pre>Generated test review:
+[ ] Does the assertion prove the rule (clear oracle)?
+[ ] Would it fail if the rule broke?
+[ ] Stable selectors, no DOM position?
+[ ] No fixed sleep; waits for conditions?
+[ ] Own test data, no real data?</pre>
+<ol><li>Generate from the approved scenario, with house patterns in the prompt.</li><li>Review the assertion first, selector and waits after.</li><li>Make the test fail on purpose once (controlled break).</li><li>Run it several times in a row to hunt intermittence.</li><li>Approve like production code: a human signs.</li></ol>
+<hr><h2>How to measure impact (hypothetical)</h2><p>In a pilot, track without promising numbers:</p><ul><li>Writing + review time vs hand-writing the same test</li><li>Share of generated tests rejected or rewritten in review</li><li>Flakiness of generated vs hand-written tests</li></ul>
+<hr><h2>Trade-offs, honestly</h2><table><thead><tr><th>Accept generated code as-is</th><th>Review like junior code</th></tr></thead><tbody><tr><td>immediate speed</td><td>review takes senior time</td></tr><tr><td>suite grows fast</td><td>suite grows at the pace of trust</td></tr><tr><td>risk: an alarm nobody hears</td><td>risk: a bottleneck if everything goes through one person</td></tr></tbody></table><p>M</p>
+<hr><h2>Checklist before you trust it</h2><ul><li>☐ Does the assertion prove the rule, with a clear oracle?</li><li>☐ Has the test failed on purpose once?</li><li>☐ Are selectors stable and waits condition-based?</li><li>☐ Did it run repeatedly without intermittence?</li></ul>
+<hr><h2>The rule I keep</h2><blockquote>A generated test is a draft. Whoever merges signs that it knows how to fail.</blockquote>
+<hr><h2>Runbook: apply it with your team</h2><p><strong>Prerequisites</strong></p><ul><li>An approved scenario with an expected result</li><li>Written house patterns (selector, waits, structure)</li></ul><p><strong>Steps</strong></p><ol><li>Pick three tests to generate as a pilot.</li><li>Generate with house patterns in the prompt.</li><li>Review with the checklist and make each fail on purpose.</li><li>Run the suite repeatedly and watch for intermittence.</li></ol><p><strong>Verify it works</strong></p><ul><li>Each test goes red when the rule breaks</li><li>No fixed sleep or positional selector landed</li></ul><p><strong>If it goes wrong — rollback</strong></p><ul><li>A generated test that proves nothing leaves the suite, no mercy.</li><li>If review becomes the bottleneck, shrink the generated batch, not the rigor.</li></ul>
+<hr><h2>Lessons learned</h2><ul><li>Passing first try is a warning sign, not quality.</li><li>The golden question: "would this fail if the rule broke?"</li><li>House patterns in the prompt beat a bigger model.</li></ul>
+<hr><h2>References</h2><ul><li><a href="https://istqb.org/certifications/certified-tester-ai-testing-ct-ai/">ISTQB® — Certified Tester AI Testing (CT-AI), official page</a></li><li><a href="https://playwright.dev/docs/best-practices">Playwright — Best practices</a></li><li><a href="https://martinfowler.com/articles/practical-test-pyramid.html">Martin Fowler — The Practical Test Pyramid</a></li></ul><p><em>Topic references — the experience and conclusions are mine.</em></p>
+<footer>Thiago Alessandro · thiago.alessandro@gmail.com · <a href="https://calendar.app.google/2dbU6kWQRWoRL78C8" target="_blank" rel="noopener">Book a chat</a></footer>
+</main></body></html>

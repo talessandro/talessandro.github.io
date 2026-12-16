@@ -1,0 +1,104 @@
+<!DOCTYPE html><html lang="pt-BR"><head><meta charset="utf-8"><meta http-equiv="Cache-Control" content="no-cache, no-store, must-revalidate"><meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Pipeline rápido: paralelizar, cache e seleção por impacto — Thiago Alessandro</title>
+<meta name="description" content="Velocidade sem perder sinal: divida o trabalho, reuse o que não mudou e rode o que a mudança toca.">
+<meta property="og:type" content="article"><meta property="article:published_time" content="2026-07-23"><meta property="og:title" content="Pipeline rápido: paralelizar, cache e seleção por impacto"><meta property="og:image" content="https://talessandro.github.io/img/pipeline-rapido-testes.svg">
+<style>body{margin:0;background:#fff;color:#222;font-family:Georgia,serif;line-height:1.75;font-size:19px}
+main{max-width:680px;margin:0 auto;padding:48px 22px 72px}
+.top{display:flex;justify-content:space-between;font-family:-apple-system,sans-serif;font-size:14px;color:#666;border-bottom:1px solid #e6e6e6;padding-bottom:14px;margin-bottom:36px}
+.top a{color:#222;text-decoration:none}
+h1{font-family:-apple-system,sans-serif;font-weight:650;font-size:40px;line-height:1.15;letter-spacing:-.02em}
+h2{font-family:-apple-system,sans-serif;font-weight:650;font-size:24px;margin:40px 0 12px}
+p{margin:0 0 20px;text-align:justify;text-justify:inter-word}li{text-align:justify}img{width:100%;border-radius:6px;margin:8px 0 28px}
+table{width:100%;border-collapse:collapse;font-family:-apple-system,sans-serif;font-size:15px;margin:20px 0}
+th,td{border-bottom:1px solid #e6e6e6;padding:10px;text-align:left}th{font-weight:650}
+blockquote{border-left:3px solid #222;margin:28px 0;padding:2px 0 2px 18px}
+hr{border:0;border-top:1px solid #e6e6e6;margin:36px 0}
+code{background:#f5f5f5;padding:2px 6px;border-radius:4px;font-size:16px}
+pre{background:#f5f5f5;padding:16px;overflow:auto;border-radius:6px;font-size:14px;line-height:1.5}pre code{background:none;padding:0;font-size:14px}
+footer{border-top:1px solid #e6e6e6;margin-top:48px;padding-top:20px;font-family:-apple-system,sans-serif;font-size:14px;color:#666}</style></head><body><main>
+<div class="top"><a href="index.html">← Artigos</a><span><a href="../../artigos/pipeline-rapido-testes.html">EN</a> · <strong>PT-BR</strong></span></div>
+<h1>Pipeline rápido: paralelizar, cache e seleção por impacto</h1>
+<p><em>Velocidade sem perder sinal: divida o trabalho, reuse o que não mudou e rode o que a mudança toca.</em></p>
+<p><em>Série CI/CD de qualidade · Parte 4/6</em></p>
+<p><img src="../../img/thiago.svg" alt="Thiago Alessandro" style="width:36px;height:36px;border-radius:50%;object-fit:cover;vertical-align:middle;margin:0 8px 0 0"><strong>Thiago Alessandro · <time datetime="2026-07-23">23 jul 2026</time> · 5 min de leitura</strong></p>
+<p><img src="../../img/pipeline-rapido-testes.svg" alt="Capa"></p>
+<blockquote><strong>TL;DR — Pyramid Principle</strong><br><strong>Conclusão:</strong> Pipeline rápido vem de três alavancas nessa ordem: paralelizar o que é independente, cachear o que não muda e selecionar testes por impacto — medindo antes e depois para não trocar sinal por pressa.<br><strong>Por quê:</strong> 1) tempo de pipeline é tempo de fila para toda decisão do time; 2) a maior parte do tempo costuma ser espera, instalação e repetição, não teste; 3) seleção por impacto sem rede de segurança na branch principal cria buraco silencioso.</blockquote><hr>
+<p>O pipeline leva quarenta minutos. Os testes, somados, levam seis.</p>
+<p>O resto é instalar dependência do zero, baixar imagem, esperar job em fila e rodar a suíte inteira para mudar um texto. O time não está pagando por qualidade; está pagando por desperdício.</p>
+<p>Acelerar pipeline não é cortar teste. É parar de repetir trabalho que não produz sinal novo.</p>
+
+<hr><h2>O erro comum</h2>
+<p>O erro comum é atacar o sintoma cortando testes “lentos” sem medir onde o tempo vai. Some o teste, fica o desperdício, e o escape aparece depois.</p>
+<p>Outro erro é cachear tudo sem chave correta: o pipeline fica rápido e errado, reusando dependência velha como se fosse nova.</p>
+
+<blockquote>“O pipeline é lento porque temos muitos testes.” — quase nunca é só isso.</blockquote>
+<p><img src="../../diagramas-visuais/pipeline-rapido-testes-01-pt.svg" alt="Onde o tempo realmente vai"></p><hr>
+<h2>Conceitos</h2>
+<table><thead><tr><th>Conceito</th><th>O que significa</th><th>Na prática</th></tr></thead><tbody><tr><td>Paralelizar</td><td>Jobs independentes ao mesmo tempo</td><td>Shards da suíte em 4 runners</td></tr><tr><td>Cache</td><td>Reusar o que não mudou</td><td>Dependências com chave do lockfile</td></tr><tr><td>Seleção por impacto</td><td>Rodar testes ligados à mudança</td><td>Mapa arquivo → testes afetados</td></tr><tr><td>Rede de segurança</td><td>Suíte completa fora do PR</td><td>Completa na branch principal e à noite</td></tr></tbody></table>
+
+<h2>Glossário</h2>
+<ul><li><strong>Shard:</strong> Fatia da suíte rodando em paralelo. <em>Ex.: 4 shards, cada um com 1/4 dos testes.</em></li><li><strong>Cache:</strong> Guardar resultado para reusar depois. <em>Ex.: dependências baixadas uma vez.</em></li><li><strong>Chave de cache:</strong> Identificador que decide se o cache vale. <em>Ex.: hash do lockfile.</em></li><li><strong>Seleção por impacto:</strong> Escolher testes afetados pela mudança. <em>Ex.: mudou o cálculo, roda testes do cálculo.</em></li><li><strong>Runner:</strong> Máquina que executa o job. <em>Ex.: cada shard ganha um runner.</em></li><li><strong>Caminho crítico:</strong> A etapa mais longa que define o total. <em>Ex.: o shard mais lento manda no tempo.</em></li></ul>
+
+<hr><h2>Como funciona na prática</h2>
+<p>Comece medindo: duração por job e por etapa, mediana e percentil alto. Depois aplique as alavancas na ordem de risco crescente. Paralelizar é quase sempre seguro se os testes são independentes. Cache exige chave correta — lockfile mudou, cache invalida. Seleção por impacto é a mais poderosa e a mais perigosa: mapa errado significa teste que não rodou e ninguém percebeu.</p>
+<p>Por isso seleção por impacto pede rede de segurança: suíte completa na branch principal após o merge e execução programada. Se algo escapar da seleção, a rede pega em horas, não em produção.</p>
+
+<p><img src="../../diagramas-visuais/pipeline-rapido-testes-02-pt.svg" alt="Três alavancas, nessa ordem"></p><hr>
+<h2>Situações práticas</h2>
+<p><strong>Situação 1 — instalação dominando.</strong> Instalar dependências levava mais que testar. Cache com chave do lockfile cortou a etapa sem mudar nenhum teste.</p>
+<p><strong>Situação 2 — shard desequilibrado.</strong> Um shard tinha os testes pesados e mandava no tempo total. Balancear por duração histórica igualou os shards.</p>
+<p><strong>Situação 3 — seleção com buraco.</strong> Um arquivo compartilhado não estava no mapa de impacto. A suíte completa na branch principal pegou o escape e o mapa foi corrigido.</p>
+<hr><h2>Exemplo claro e prático</h2><p>Imagine um PR que muda um botão e espera a suíte inteira de quarenta minutos.</p>
+<ol><li>Meça quanto tempo é fila, instalação, build e teste de verdade.</li><li>Paralelize a suíte em shards balanceados por duração.</li><li>Cacheie dependências com chave baseada no lockfile.</li><li>Selecione testes por impacto no PR e rode a suíte completa após o merge.</li></ol>
+
+<p><strong>O que muda:</strong> O sinal chega em minutos com a mesma cobertura de decisão — e a suíte completa continua existindo como rede.</p><hr>
+<h2>Passo a passo</h2><p>Use matriz de shards e cache de dependências. Ajuste o número de shards ao tempo medido, não ao entusiasmo.</p>
+<pre><code>name: ci
+on: [pull_request]
+jobs:
+  test:
+    runs-on: ubuntu-latest
+    strategy:
+      matrix:
+        shard: [1, 2, 3, 4]
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 20
+          cache: npm
+      - run: npm ci
+      - run: npm test -- --ci --shard=${{ matrix.shard }}/4</code></pre>
+<ol><li>Meça duração por etapa na mediana e no percentil 90.</li><li>Divida a suíte em shards independentes e balanceados.</li><li>Ative cache com chave do lockfile e verifique a invalidação.</li><li>Adicione seleção por impacto só com suíte completa de rede.</li><li>Meça de novo e publique o antes/depois para o time.</li></ol>
+
+<hr><h2>Como medir o impacto</h2><p>Exemplo hipotético, não resultado: compare duas semanas antes e depois de cada alavanca.</p>
+<table><thead><tr><th>Métrica</th><th>Como medir</th><th>Leitura hipotética</th></tr></thead><tbody><tr><td>Tempo total do PR</td><td>Mediana e p90 do pipeline</td><td>Se a mediana cair de 40 para 12 min, a fila de revisão anda</td></tr><tr><td>Tempo de fila</td><td>Espera até o job começar</td><td>Fila alta pede mais paralelismo ou menos job inútil</td></tr><tr><td>Escapes da seleção</td><td>Falhas achadas só na suíte completa</td><td>Se subir, o mapa de impacto está furado</td></tr></tbody></table>
+
+<hr><h2>Trade-offs, honestamente</h2>
+<table><thead><tr><th>Escolha</th><th>Alternativa</th></tr></thead><tbody><tr><td>Pipeline rápido com rede</td><td>Pipeline completo em todo PR</td></tr><tr><td>Sinal em minutos</td><td>Sinal completo, mas tarde</td></tr><tr><td>Exige mapa e medição contínuos</td><td>Simples de explicar</td></tr><tr><td>Risco: seleção furada sem rede</td><td>Risco: time para de esperar e mergeia no escuro</td></tr></tbody></table>
+
+<hr><h2>Checklist</h2>
+<ul><li>☐ Você sabe quanto tempo cada etapa leva?</li><li>☐ Shards estão balanceados por duração, não por contagem?</li><li>☐ A chave de cache invalida quando o lockfile muda?</li><li>☐ Seleção por impacto tem suíte completa como rede?</li><li>☐ O antes/depois foi medido, não sentido?</li></ul>
+
+<hr><h2>A regra que eu mantenho</h2><blockquote>Não corte teste para ganhar tempo.<br>Corte espera, repetição e trabalho sem sinal.</blockquote><hr>
+<h2>Runbook: aplique no seu time</h2><p><strong>Pré-requisitos</strong></p>
+<ul><li>Duração por job e etapa visível</li><li>Testes independentes o bastante para paralelizar</li><li>Lockfile estável para chave de cache</li></ul>
+
+<p><strong>Passos</strong></p>
+<ol><li><strong>Meça:</strong> mediana e p90 por etapa.</li><li><strong>Paralelize:</strong> shards balanceados por duração.</li><li><strong>Cacheie:</strong> dependências com chave do lockfile.</li><li><strong>Selecione:</strong> impacto no PR, completa na principal.</li><li><strong>Confira:</strong> escapes da seleção toda semana.</li></ol>
+
+<p><strong>Verifique se funciona</strong></p>
+<ul><li>Mediana do pipeline em minutos, não dezenas</li><li>Cache acerta quando nada mudou e invalida quando muda</li><li>Suíte completa verde na branch principal</li></ul>
+
+<p><strong>Se der errado — rollback</strong></p>
+<ul><li>Se a seleção deixar escapar, volte à suíte completa no PR até corrigir o mapa.</li><li>Se o cache gerar resultado estranho, limpe e revise a chave antes de culpar o teste.</li><li>Se shards desequilibrarem, rebalanceie por duração histórica.</li></ul>
+
+<hr><h2>Lições aprendidas</h2>
+<ul><li>Quase todo pipeline lento é desperdício, não excesso de teste.</li><li>Cache sem chave correta é velocidade com mentira.</li><li>Seleção por impacto só é segura com rede de segurança.</li></ul>
+
+<hr><h2>Referências</h2>
+<ul><li><a href="https://docs.github.com/en/actions">GitHub Actions documentation</a></li><li><a href="https://dora.dev/guides/dora-metrics/">DORA — software delivery performance</a></li><li><a href="https://martinfowler.com/articles/continuousIntegration.html">Martin Fowler — Continuous Integration</a></li></ul>
+
+<p><em>Referências do tema — a experiência e as conclusões são minhas.</em></p>
+<footer>Thiago Alessandro · thiago.alessandro@gmail.com · <a href="https://calendar.app.google/2dbU6kWQRWoRL78C8" target="_blank" rel="noopener">Agendar papo</a></footer>
+</main></body></html>

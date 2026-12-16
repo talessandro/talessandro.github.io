@@ -1,0 +1,97 @@
+<!DOCTYPE html><html lang="en"><head><meta charset="utf-8"><meta http-equiv="Cache-Control" content="no-cache, no-store, must-revalidate"><meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Black Friday without heroics: peak rehearsal — Thiago Alessandro</title>
+<meta name="description" content="Peak day is not the day to discover limits. It is the day to repeat the rehearsal.">
+<meta property="og:type" content="article"><meta property="article:published_time" content="2026-12-12"><meta property="og:title" content="Black Friday without heroics: peak rehearsal"><meta property="og:image" content="https://talessandro.github.io/img/black-friday-ensaio-pico.svg">
+<style>body{margin:0;background:#fff;color:#222;font-family:Georgia,serif;line-height:1.75;font-size:19px}
+main{max-width:680px;margin:0 auto;padding:48px 22px 72px}
+.top{display:flex;justify-content:space-between;font-family:-apple-system,sans-serif;font-size:14px;color:#666;border-bottom:1px solid #e6e6e6;padding-bottom:14px;margin-bottom:36px}
+.top a{color:#222;text-decoration:none}
+h1{font-family:-apple-system,sans-serif;font-weight:650;font-size:40px;line-height:1.15;letter-spacing:-.02em}
+h2{font-family:-apple-system,sans-serif;font-weight:650;font-size:24px;margin:40px 0 12px}
+p{margin:0 0 20px;text-align:justify;text-justify:inter-word}li{text-align:justify}img{width:100%;border-radius:6px;margin:8px 0 28px}
+table{width:100%;border-collapse:collapse;font-family:-apple-system,sans-serif;font-size:15px;margin:20px 0}
+th,td{border-bottom:1px solid #e6e6e6;padding:10px;text-align:left}th{font-weight:650}
+blockquote{border-left:3px solid #222;margin:28px 0;padding:2px 0 2px 18px}
+hr{border:0;border-top:1px solid #e6e6e6;margin:36px 0}
+code{background:#f5f5f5;padding:2px 6px;border-radius:4px;font-size:16px}
+pre{background:#f7f7f7;border:1px solid #e6e6e6;border-radius:6px;padding:16px;overflow-x:auto;font-size:14px;line-height:1.55}
+footer{border-top:1px solid #e6e6e6;margin-top:48px;padding-top:20px;font-family:-apple-system,sans-serif;font-size:14px;color:#666}</style></head><body><main>
+<div class="top"><a href="index.html">← Articles</a><span><strong>EN</strong> · <a href="../pt/artigos/black-friday-ensaio-pico.html">PT-BR</a></span></div>
+<h1>Black Friday without heroics: peak rehearsal</h1>
+<p><em>Peak day is not the day to discover limits. It is the day to repeat the rehearsal.</em></p>
+<p><strong>Performance · Part 6/6</strong></p>
+<p><img src="../img/thiago.svg" alt="Thiago Alessandro" style="width:36px;height:36px;border-radius:50%;object-fit:cover;vertical-align:middle;margin:0 8px 0 0"><strong>Thiago Alessandro · <time datetime="2026-12-12">Dec 12, 2026</time> · 5 min read</strong></p>
+<p><img src="../img/black-friday-ensaio-pico.svg" alt="Cover"></p>
+<blockquote><strong>TL;DR — Pyramid Principle</strong><br><strong>Conclusion:</strong> A calm Black Friday is a rehearsal done weeks earlier: forecast with margin, full ramp, simulated failure and operations with roster and rollback ready.<br><strong>Why:</strong> 1) a forecast without margin errs low exactly on the most expensive day; 2) a full rehearsal reveals bottlenecks, queues and dependencies a short test hides; 3) freeze and rehearsed rollback trade heroics for procedure.</blockquote>
+<hr>
+<h2>The common mistake</h2>
+<p>The common mistake is treating the date as a known surprise: everyone knows when it is, but the peak test waits until the eve. Then any bottleneck becomes an emergency and any fix becomes a bet.</p>
+<blockquote>“On the day we will scale and sort it out.”</blockquote>
+<p>The second mistake is rehearsing only the happy path at high load. On the real day, a dependency degrades, retries multiply demand and queues grow — exactly what was not rehearsed.</p>
+<p><img src="../diagramas-visuais/black-friday-ensaio-pico-01.svg" alt="Heroics as a plan"></p>
+<hr>
+<h2>Concepts</h2>
+<p>The rehearsal has four acts. Skipping one charges interest on game day.</p>
+<table><thead><tr><th>Concept</th><th>What it is</th><th>Decision it guides</th></tr></thead><tbody><tr><td><strong>Forecast</strong></td><td>expected peak + margin, per journey</td><td>how much may arrive</td></tr><tr><td><strong>Load rehearsal</strong></td><td>ramp above peak, real mix</td><td>whether it holds, with what headroom</td></tr><tr><td><strong>Failure rehearsal</strong></td><td>slow dependency, instance down, full queue</td><td>how it degrades</td></tr><tr><td><strong>Operations</strong></td><td>roster, on-call, communication, rollback</td><td>who does what, without improvisation</td></tr></tbody></table>
+<h2>Glossary</h2>
+<ul><li><strong>Peak:</strong> highest demand in a short interval of the critical day.</li><li><strong>Ramp:</strong> gradual load increase in steps with holds.</li><li><strong>Throughput:</strong> requests completed per second successfully.</li><li><strong>p95:</strong> time below which 95% of requests fall.</li><li><strong>Saturation:</strong> resource at its limit, creating queues and waiting.</li><li><strong>Graceful degradation:</strong> reducing quality or function without falling entirely.</li><li><strong>Freeze:</strong> halting risky changes before the peak.</li><li><strong>Rollback:</strong> rehearsed return to the previous version or configuration.</li></ul>
+<hr>
+<h2>How it works in practice</h2>
+<p>Weeks ahead, close the forecast with the business: peak per journey, campaigns, send times and an honest margin. Run the full ramp above that peak, with realistic mix and data, and fix the first bottleneck — repeating until headroom is comfortable.</p>
+<p>Then rehearse failure: slow dependency, instance loss, accumulating queue. Define graceful degradation — what switches off first to protect purchase and payment. Freeze risky changes, build the roster and leave rollback tested, not merely documented.</p>
+<p><img src="../diagramas-visuais/black-friday-ensaio-pico-02.svg" alt="Rehearse before the date"></p>
+<hr>
+<h2>Practical situations</h2>
+<p><strong>Situation 1 — Campaign at a single moment.</strong> one send concentrated demand into minutes. A smooth-ramp rehearsal did not foresee the jolt; a spike rehearsal did. A forecast includes the curve's shape, not only its height.</p><p><strong>Situation 2 — Slow third-party dependency.</strong> the bottleneck was not the system, it was a degrading partner. Timeout, circuit breaker and bounded queues kept their slowness from becoming our outage.</p><p><strong>Situation 3 — Rollback never tested.</strong> the procedure existed on paper and failed in rehearsal. Better to find out in rehearsal: rollback is code, and untested code does not work under pressure.</p>
+<hr>
+<h2>A clear, practical example</h2>
+<p>Imagine a store six weeks from the date, with an illustrative peak forecast well above an ordinary day.</p>
+<ol><li>Weeks 1–2: forecast with margin and full ramp; fix the bottleneck.</li><li>Weeks 3–4: repeat the ramp and rehearse dependency and instance failure.</li><li>Week 5: risk freeze, on-call roster and tested rollback.</li><li>Game day: monitor SLO and headroom; execute the procedure, invent nothing.</li></ol>
+<p><strong>What changes:</strong> the peak becomes a repeat of a known rehearsal, not a premiere under fire.</p>
+<hr>
+<h2>Step by step</h2>
+<p>Illustrative generic k6 rehearsal: ramp above peak with a spike step (example numbers):</p>
+<pre>export const options = {
+  scenarios: { rehearsal: { executor: 'ramping-arrival-rate',
+    startRate: 100, timeUnit: '1s', preAllocatedVUs: 500,
+    stages: [ {duration:'10m',target:600},  // illustrative peak
+              {duration:'15m',target:600},  // sustain the peak
+              {duration:'2m', target:900},  // campaign spike
+              {duration:'10m',target:600} ] } },
+  thresholds: { http_req_duration: ['p(95)&lt;800'],
+                http_req_failed: ['rate&lt;0.01'] },
+};</pre>
+<ol><li>Close the per-journey forecast with margin and curve shape.</li><li>Run the full ramp above peak; fix and repeat.</li><li>Rehearse failure: slow dependency, instance down, full queue.</li><li>Define graceful degradation and what switches off first.</li><li>Freeze, roster, communication and tested rollback before the day.</li></ol>
+<hr>
+<h2>How to measure impact (hypothetical)</h2>
+<p>Hypothetical example: if the rehearsal sustains peak plus margin within the SLO, with graceful degradation under simulated failure, the expected impact is crossing the date without a capacity incident — and, if something escapes the forecast, degrading with control instead of falling.</p>
+<p>Measure game day against the rehearsal: demand curve, p95, errors and remaining headroom. A large deviation between rehearsal and reality is the retrospective agenda, not a reason for blame.</p>
+<hr>
+<h2>Trade-offs, honestly</h2>
+<table><thead><tr><th>Option</th><th>Advantage</th><th>Cost / risk</th></tr></thead><tbody><tr><td><strong>Huge headroom</strong></td><td>sleep well at peak</td><td>expensive for weeks</td></tr><tr><td><strong>Long freeze</strong></td><td>protects the date</td><td>delays delivery and piles up change</td></tr><tr><td><strong>Degrade features</strong></td><td>protects the critical journey</td><td>users lose secondary features</td></tr></tbody></table>
+<p>My split: headroom sized by rehearsal, short explicit freeze, degradation agreed beforehand — never decided by shouting.</p>
+<hr>
+<h2>Checklist</h2>
+<ul><li>☐ Forecast with margin and curve shape, closed with the business?</li><li>☐ Ramp above peak repeated after fixes?</li><li>☐ Dependency and instance failure rehearsed?</li><li>☐ Graceful degradation defined and tested?</li><li>☐ Roster, communication and rollback ready and tested?</li></ul>
+<hr>
+<h2>The rule I keep</h2>
+<blockquote>Peak is not a premiere.<br>It is the second time you see that load.</blockquote>
+<hr>
+<h2>Runbook: apply this in your team</h2>
+<p><strong>Prerequisites</strong></p>
+<ul><li>Peak forecast with margin</li><li>Environment and data for a full ramp</li><li>SLO and graceful degradation defined</li></ul>
+<p><strong>Steps</strong></p>
+<ol><li>Run the load rehearsal above peak.</li><li>Fix the bottleneck and repeat until headroom exists.</li><li>Rehearse failure and graceful degradation.</li><li>Freeze risk; build roster and rollback.</li><li>On game day, execute the procedure and monitor headroom.</li></ol>
+<p><strong>Verify it works</strong></p>
+<ul><li>Peak plus margin within the SLO in rehearsal</li><li>Simulated failure degrades without falling</li><li>Rollback executed in rehearsal, timed</li></ul>
+<p><strong>If it goes wrong — rollback</strong></p>
+<ul><li>If demand beats the forecast, activate agreed degradation.</li><li>If a dependency falls, open the circuit and protect the critical journey.</li><li>If a deploy breaks, roll back immediately; investigate later.</li></ul>
+<hr>
+<h2>Lessons learned</h2>
+<ul><li>A known date admits no capacity surprise.</li><li>Rehearse failure, not only load.</li><li>Heroics are a symptom of a rehearsal that never happened.</li></ul>
+<hr>
+<h2>References</h2>
+<ul><li><a href="https://sre.google/sre-book/table-of-contents/">Google SRE — Site Reliability Engineering (livro)</a></li><li><a href="https://grafana.com/docs/k6/latest/">k6 — documentação (thresholds, cenários e rampas)</a></li><li><a href="https://www.brendangregg.com/usemethod.html">Brendan Gregg — The USE Method</a></li></ul>
+<p><em>Topic references — the experience and conclusions are mine.</em></p>
+<footer>Thiago Alessandro · thiago.alessandro@gmail.com · <a href="https://calendar.app.google/2dbU6kWQRWoRL78C8" target="_blank" rel="noopener">Schedule a chat</a></footer>
+</main></body></html>

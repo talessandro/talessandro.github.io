@@ -1,0 +1,104 @@
+<!DOCTYPE html><html lang="pt-BR"><head><meta charset="utf-8"><meta http-equiv="Cache-Control" content="no-cache, no-store, must-revalidate"><meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Teste flaky: quarentena, dono e prazo — Thiago Alessandro</title>
+<meta name="description" content="Flaky não se resolve com retry eterno: isola, dá dono, põe prazo e corrige a causa.">
+<meta property="og:type" content="article"><meta property="article:published_time" content="2026-05-25"><meta property="og:title" content="Teste flaky: quarentena, dono e prazo"><meta property="og:image" content="https://talessandro.github.io/img/teste-flaky-quarentena.svg">
+<style>body{margin:0;background:#fff;color:#222;font-family:Georgia,serif;line-height:1.75;font-size:19px}
+main{max-width:680px;margin:0 auto;padding:48px 22px 72px}
+.top{display:flex;justify-content:space-between;font-family:-apple-system,sans-serif;font-size:14px;color:#666;border-bottom:1px solid #e6e6e6;padding-bottom:14px;margin-bottom:36px}
+.top a{color:#222;text-decoration:none}
+h1{font-family:-apple-system,sans-serif;font-weight:650;font-size:40px;line-height:1.15;letter-spacing:-.02em}
+h2{font-family:-apple-system,sans-serif;font-weight:650;font-size:24px;margin:40px 0 12px}
+p{margin:0 0 20px;text-align:justify;text-justify:inter-word}li{text-align:justify}img{width:100%;border-radius:6px;margin:8px 0 28px}
+table{width:100%;border-collapse:collapse;font-family:-apple-system,sans-serif;font-size:15px;margin:20px 0}
+th,td{border-bottom:1px solid #e6e6e6;padding:10px;text-align:left}th{font-weight:650}
+blockquote{border-left:3px solid #222;margin:28px 0;padding:2px 0 2px 18px}
+hr{border:0;border-top:1px solid #e6e6e6;margin:36px 0}
+code{background:#f5f5f5;padding:2px 6px;border-radius:4px;font-size:16px}
+pre{background:#f5f5f5;padding:16px;overflow:auto;border-radius:6px;font-size:14px;line-height:1.5}pre code{background:none;padding:0;font-size:14px}
+footer{border-top:1px solid #e6e6e6;margin-top:48px;padding-top:20px;font-family:-apple-system,sans-serif;font-size:14px;color:#666}</style></head><body><main>
+<div class="top"><a href="index.html">← Artigos</a><span><a href="../../artigos/teste-flaky-quarentena.html">EN</a> · <strong>PT-BR</strong></span></div>
+<h1>Teste flaky: quarentena, dono e prazo</h1>
+<p><em>Flaky não se resolve com retry eterno: isola, dá dono, põe prazo e corrige a causa.</em></p>
+<p><em>Série CI/CD de qualidade · Parte 3/6</em></p>
+<p><img src="../../img/thiago.svg" alt="Thiago Alessandro" style="width:36px;height:36px;border-radius:50%;object-fit:cover;vertical-align:middle;margin:0 8px 0 0"><strong>Thiago Alessandro · <time datetime="2026-05-25">25 mai 2026</time> · 5 min de leitura</strong></p>
+<p><img src="../../img/teste-flaky-quarentena.svg" alt="Capa"></p>
+<blockquote><strong>TL;DR — Pyramid Principle</strong><br><strong>Conclusão:</strong> Teste flaky deve sair do caminho bloqueante por quarentena com dono e prazo curto, enquanto a causa — tempo, ordem, rede ou estado compartilhado — é corrigida e provada com repetição.<br><strong>Por quê:</strong> 1) flaky no bloqueio destrói a confiança em todo o pipeline; 2) retry sem registro esconde defeito intermitente de verdade; 3) quarentena sem prazo vira cemitério de testes.</blockquote><hr>
+<p>O mesmo PR passou, falhou e passou de novo. Sem mudar uma linha.</p>
+<p>Na terceira vez, ninguém leu o erro. Apertaram “rodar de novo” e seguiram. O pipeline virou uma moeda: cara mergeia, coroa espera.</p>
+<p>Teste flaky não é azar. É um defeito — no teste, no ambiente ou, pior, no produto — pedindo investigação.</p>
+
+<hr><h2>O erro comum</h2>
+<p>O erro comum é adicionar retry automático e chamar de solução. Retry pode ser rede de segurança temporária, mas sem contagem ele apaga a evidência e também esconde falha intermitente real do produto.</p>
+<p>O outro erro é deletar o teste flaky em silêncio. A cobertura some e o risco que ele protegia volta sem aviso.</p>
+
+<blockquote>“Roda de novo que passa.”</blockquote>
+<p><img src="../../diagramas-visuais/teste-flaky-quarentena-01-pt.svg" alt="Retry sem registro apaga o sinal"></p><hr>
+<h2>Conceitos</h2>
+<table><thead><tr><th>Conceito</th><th>O que significa</th><th>Na prática</th></tr></thead><tbody><tr><td>Detectar</td><td>Mesmo código, resultados diferentes</td><td>Histórico de execuções por teste</td></tr><tr><td>Quarentena</td><td>Fora do bloqueio, ainda executando</td><td>Job separado, não bloqueante</td></tr><tr><td>Diagnosticar</td><td>Causa provável nomeada</td><td>Tempo, ordem, rede, estado</td></tr><tr><td>Retornar</td><td>Estável sob repetição</td><td>N execuções verdes seguidas</td></tr></tbody></table>
+
+<h2>Glossário</h2>
+<ul><li><strong>Flaky:</strong> Teste que passa e falha sem mudança de código. <em>Ex.: falha só quando roda em paralelo.</em></li><li><strong>Quarentena:</strong> Isolar o teste do bloqueio, sem deletar. <em>Ex.: roda em job separado com aviso.</em></li><li><strong>Retry:</strong> Reexecutar automaticamente após falha. <em>Ex.: tentar até 3 vezes.</em></li><li><strong>Determinístico:</strong> Mesma entrada, mesmo resultado, sempre. <em>Ex.: relógio fixo no teste.</em></li><li><strong>Estado compartilhado:</strong> Dados que um teste deixa para o outro. <em>Ex.: registro criado e não limpo.</em></li><li><strong>Dono:</strong> Quem responde pela correção até o prazo. <em>Ex.: autor do teste ou do fluxo.</em></li></ul>
+
+<hr><h2>Como funciona na prática</h2>
+<p>Primeiro, prove que é flaky: rode o mesmo commit várias vezes e registre a taxa de falha. Depois tire do bloqueio para proteger o time, mantendo a execução em job de quarentena que publica resultado. Quarentena é um contrato: dono nomeado, prazo curto — dias, não meses — e critério de retorno.</p>
+<p>Na investigação, procure as causas clássicas: dependência de horário real, ordem de execução, rede externa, dados compartilhados, espera fixa curta demais. Corrija a causa, não o sintoma: relógio injetado, isolamento de dados, espera por condição.</p>
+
+<p><img src="../../diagramas-visuais/teste-flaky-quarentena-02-pt.svg" alt="Ciclo da quarentena"></p><hr>
+<h2>Situações práticas</h2>
+<p><strong>Situação 1 — o teste da meia-noite.</strong> Um teste de expiração falhava perto da virada do dia. Relógio injetado acabou com a dependência do horário real.</p>
+<p><strong>Situação 2 — ordem importa.</strong> Sozinho passava; na suíte, falhava. Outro teste deixava um registro que mudava o resultado. Isolamento de dados resolveu os dois.</p>
+<p><strong>Situação 3 — flaky que era bug.</strong> A falha intermitente era uma condição de corrida no produto. O retry teria escondido exatamente o defeito que o teste achou.</p>
+<hr><h2>Exemplo claro e prático</h2><p>Imagine um teste de checkout que falha uma vez a cada cinco execuções.</p>
+<ol><li>Meça a taxa: rode o mesmo commit dez vezes e conte as falhas.</li><li>Mova o teste para quarentena com dono e prazo de uma semana.</li><li>Investigue tempo, ordem, rede e estado até nomear a causa.</li><li>Corrija e exija dez execuções verdes seguidas antes de voltar ao bloqueio.</li></ol>
+
+<p><strong>O que muda:</strong> O pipeline volta a ser confiável e o teste volta a proteger — ou é removido com decisão explícita.</p><hr>
+<h2>Passo a passo</h2><p>Separe a suíte estável da quarentena. A quarentena roda com repetição para medir estabilidade, sem bloquear merge.</p>
+<pre><code>name: tests
+on: [pull_request]
+jobs:
+  stable:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - run: npm ci
+      - run: npm test -- --ci --testPathIgnorePatterns=quarantine
+  quarantine:
+    runs-on: ubuntu-latest
+    continue-on-error: true
+    steps:
+      - uses: actions/checkout@v4
+      - run: npm ci
+      - run: npm test -- --ci quarantine --repeat=5</code></pre>
+<ol><li>Marque o teste flaky e registre taxa, dono e prazo em um arquivo ou issue.</li><li>Exclua a quarentena do job bloqueante.</li><li>Rode a quarentena com repetição e publique o resultado.</li><li>Corrija a causa e prove estabilidade.</li><li>Retorne ao bloqueio ou delete com justificativa registrada.</li></ol>
+
+<hr><h2>Como medir o impacto</h2><p>Exemplo hipotético, não resultado: acompanhe a saúde da suíte por mês.</p>
+<table><thead><tr><th>Métrica</th><th>Como medir</th><th>Leitura hipotética</th></tr></thead><tbody><tr><td>Taxa de flaky</td><td>% de execuções com falha intermitente</td><td>Se cair de 8% para 1%, o vermelho volta a ser crível</td></tr><tr><td>Idade da quarentena</td><td>Dias do teste mais antigo isolado</td><td>Acima do prazo combinado é alerta, não rotina</td></tr><tr><td>Retornos estáveis</td><td>Testes que voltaram e ficaram verdes</td><td>Mostra se quarentena corrige ou só estaciona</td></tr></tbody></table>
+
+<hr><h2>Trade-offs, honestamente</h2>
+<table><thead><tr><th>Escolha</th><th>Alternativa</th></tr></thead><tbody><tr><td>Quarentena com prazo</td><td>Retry eterno</td></tr><tr><td>Protege o time hoje</td><td>Esconde a causa para sempre</td></tr><tr><td>Exige dono e disciplina</td><td>Não exige nada de ninguém</td></tr><tr><td>Risco: prazo estourar sem consequência</td><td>Risco: defeito real mascarado</td></tr></tbody></table>
+
+<hr><h2>Checklist</h2>
+<ul><li>☐ A taxa de falha foi medida no mesmo commit?</li><li>☐ O teste isolado tem dono e prazo visíveis?</li><li>☐ A causa foi nomeada: tempo, ordem, rede ou estado?</li><li>☐ O retorno exige repetição verde, não uma passagem?</li><li>☐ Prazo vencido gera decisão: corrigir, reescrever ou deletar?</li></ul>
+
+<hr><h2>A regra que eu mantenho</h2><blockquote>Flaky fora do bloqueio, nunca fora de vista.<br>Quarentena sem dono e prazo é só um nome bonito para abandono.</blockquote><hr>
+<h2>Runbook: aplique no seu time</h2><p><strong>Pré-requisitos</strong></p>
+<ul><li>Histórico de execuções do pipeline</li><li>Forma de rodar um teste isolado e repetido</li><li>Lugar visível para registrar dono e prazo</li></ul>
+
+<p><strong>Passos</strong></p>
+<ol><li><strong>Prove:</strong> repita o mesmo commit e meça a taxa.</li><li><strong>Isole:</strong> quarentena fora do bloqueio, ainda executando.</li><li><strong>Atribua:</strong> dono e prazo curto, por escrito.</li><li><strong>Corrija:</strong> ataque tempo, ordem, rede ou estado.</li><li><strong>Retorne:</strong> só após repetição verde consistente.</li></ol>
+
+<p><strong>Verifique se funciona</strong></p>
+<ul><li>Job bloqueante sem falha intermitente conhecida</li><li>Quarentena pequena e com idade sob controle</li><li>Nenhum retry sem contagem e relatório</li></ul>
+
+<p><strong>Se der errado — rollback</strong></p>
+<ul><li>Se o prazo vencer, escale: reescrever ou deletar com decisão registrada.</li><li>Se vários testes flaky surgirem juntos, investigue o ambiente antes dos testes.</li><li>Se a causa for defeito do produto, trate como bug, não como flaky.</li></ul>
+
+<hr><h2>Lições aprendidas</h2>
+<ul><li>Flaky é defeito com endereço, não azar.</li><li>Retry sem contagem apaga evidência.</li><li>Quarentena funciona quando tem dono, prazo e critério de retorno.</li></ul>
+
+<hr><h2>Referências</h2>
+<ul><li><a href="https://docs.github.com/en/actions">GitHub Actions documentation</a></li><li><a href="https://dora.dev/guides/dora-metrics/">DORA — software delivery performance</a></li><li><a href="https://martinfowler.com/articles/continuousIntegration.html">Martin Fowler — Continuous Integration</a></li><li><a href="https://martinfowler.com/articles/nonDeterminism.html">Martin Fowler — Non-Determinism in Tests</a></li></ul>
+
+<p><em>Referências do tema — a experiência e as conclusões são minhas.</em></p>
+<footer>Thiago Alessandro · thiago.alessandro@gmail.com · <a href="https://calendar.app.google/2dbU6kWQRWoRL78C8" target="_blank" rel="noopener">Agendar papo</a></footer>
+</main></body></html>

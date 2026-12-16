@@ -1,0 +1,102 @@
+<!DOCTYPE html><html lang="pt-BR"><head><meta charset="utf-8"><meta http-equiv="Cache-Control" content="no-cache, no-store, must-revalidate"><meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Gerar automação executável a partir dos cenários — Thiago Alessandro</title>
+<meta name="description" content="O cenário especificado vira código na camada certa — gerado ou escrito, sempre revisado como código.">
+<meta property="og:type" content="article"><meta property="article:published_time" content="2026-11-06"><meta property="og:title" content="Gerar automação executável a partir dos cenários"><meta property="og:image" content="https://talessandro.github.io/img/gerar-automacao-executavel.svg">
+<style>body{margin:0;background:#fff;color:#222;font-family:Georgia,serif;line-height:1.75;font-size:19px}
+main{max-width:680px;margin:0 auto;padding:48px 22px 72px}
+.top{display:flex;justify-content:space-between;font-family:-apple-system,sans-serif;font-size:14px;color:#666;border-bottom:1px solid #e6e6e6;padding-bottom:14px;margin-bottom:36px}
+.top a{color:#222;text-decoration:none}
+h1{font-family:-apple-system,sans-serif;font-weight:650;font-size:40px;line-height:1.15;letter-spacing:-.02em}
+h2{font-family:-apple-system,sans-serif;font-weight:650;font-size:24px;margin:40px 0 12px}
+p{margin:0 0 20px;text-align:justify;text-justify:inter-word}li{text-align:justify}img{width:100%;border-radius:6px;margin:8px 0 28px}
+table{width:100%;border-collapse:collapse;font-family:-apple-system,sans-serif;font-size:15px;margin:20px 0}
+th,td{border-bottom:1px solid #e6e6e6;padding:10px;text-align:left}th{font-weight:650}
+blockquote{border-left:3px solid #222;margin:28px 0;padding:2px 0 2px 18px}
+hr{border:0;border-top:1px solid #e6e6e6;margin:36px 0}
+code{background:#f5f5f5;padding:2px 6px;border-radius:4px;font-size:16px}
+footer{border-top:1px solid #e6e6e6;margin-top:48px;padding-top:20px;font-family:-apple-system,sans-serif;font-size:14px;color:#666}</style></head><body><main>
+<div class="top"><a href="index.html">← Artigos</a><span><a href="../../artigos/gerar-automacao-executavel.html">EN</a> · <strong>PT-BR</strong></span></div>
+<h1>Gerar automação executável a partir dos cenários</h1>
+<p><em>O cenário especificado vira código na camada certa — gerado ou escrito, sempre revisado como código.</em></p>
+<p><img src="../../img/thiago.svg" alt="Thiago Alessandro" style="width:36px;height:36px;border-radius:50%;object-fit:cover;vertical-align:middle;margin:0 8px 0 0"><strong>Thiago Alessandro · <time datetime="2026-11-06">6 nov 2026</time> · 5 min de leitura</strong></p>
+<p><em>Série Automação passo a passo · Parte 6 de 6</em></p>
+<p><img src="../../img/gerar-automacao-executavel.svg" alt="Capa"></p>
+<blockquote><strong>TL;DR — Pyramid Principle</strong><br><strong>Conclusão:</strong> automação executável nasce do cenário-especificação ligado a código na camada certa, com dado controlado e execução no CI; gerar acelera, mas quem assina a qualidade é a revisão.<br><strong>Por quê:</strong> 1) cenário já especificado remove a adivinhação do que automatizar; 2) camada certa decide custo: API rápida, UI só onde o usuário precisa provar; 3) código gerado sem revisão importa flaky e seletor frágil em escala.</blockquote>
+<hr>
+<p>Chegamos à última etapa do pipeline: transformar cenário em automação que roda.</p>
+<p>Setup feito, documentação lida, buracos diagnosticados, contexto mapeado, regra especificada em Gherkin. Agora o código tem de onde nascer.</p>
+<p>Sem as etapas anteriores, gerar automação é só produzir teste rápido — e errado rápido.</p>
+<hr>
+<h2>O erro comum</h2>
+<p>O erro comum é gerar a suíte inteira de uma vez — colando código de assistente ou gravando clique — e comemorar a quantidade. O resultado: seletor frágil, espera com sleep, dado compartilhado e uma suíte que ninguém consegue manter nem confiar.</p>
+<p>Quantidade sem camada e sem revisão é dívida com nome de cobertura.</p>
+<blockquote>“Geramos 200 testes numa tarde.” — e 200 problemas para manter.</blockquote>
+<p><img src="../../diagramas-visuais/gerar-automacao-executavel-01-pt.svg" alt="Gerar tudo de uma vez cria dívida"></p>
+<hr>
+<h2>Conceitos explicados</h2>
+<p>Executável significa: roda sozinho, no CI, com dado controlado, falha pelo motivo certo e qualquer pessoa do time consegue manter.</p>
+<table><thead><tr><th>Conceito</th><th>O que é</th><th>Por que importa</th></tr></thead><tbody><tr><td>Camada certa</td><td>API, UI ou mobile conforme o que se prova</td><td>Custo e estabilidade nascem dessa escolha</td></tr><tr><td>Passo ligado</td><td>Frase do Gherkin conectada a código reutilizável</td><td>Regra reutiliza; clique, não</td></tr><tr><td>Dado controlado</td><td>Fixture criada e limpa pelo próprio teste</td><td>Sem depender de dado que outro teste mudou</td></tr><tr><td>Asserção</td><td>Verificação do resultado observável</td><td>Falha diz o que quebrou, não só que quebrou</td></tr></tbody></table>
+<h2>Glossário de conceitos</h2>
+<table><thead><tr><th>Termo</th><th>Em linguagem simples</th><th>Exemplo</th></tr></thead><tbody><tr><td>Step definition</td><td>Código que executa um passo do Gherkin</td><td>“Cliente cancela” chama a API de cancelamento</td></tr><tr><td>Page object</td><td>Objeto que encapsula uma tela e suas ações</td><td>Tela de pedido com método cancelar</td></tr><tr><td>Seletor</td><td>Como o teste encontra um elemento</td><td>Por papel e texto, não por posição no HTML</td></tr><tr><td>Espera inteligente</td><td>Esperar a condição, não um tempo fixo</td><td>Aguardar o estado “cancelado” aparecer</td></tr><tr><td>Fixture</td><td>Dado preparado antes do cenário</td><td>Pedido pago criado via API</td></tr><tr><td>Retry</td><td>Reexecutar em falha transitória conhecida</td><td>Rede instável, nunca para esconder bug</td></tr><tr><td>Suíte</td><td>Conjunto que roda junto no CI</td><td>Regressão crítica a cada PR</td></tr></tbody></table>
+<hr>
+<h2>Como funciona na prática</h2>
+<p>Cada cenário aprovado vira código na camada que o mapa indicou: regra e transição, em geral, descem para API — com Rest Assured, por exemplo; jornada do usuário fica na UI com Playwright, Selenium ou Capybara; mobile, com Appium. Passo do Gherkin liga em código que fala a linguagem do negócio e esconde o detalhe da tela.</p>
+<p>Gerar com assistente acelera o rascunho, mas o código gerado passa pela mesma revisão de código humano: seletor estável, espera por condição, dado isolado, asserção que explica a falha. Depois, CI a cada PR, com resultado visível e flaky tratado como defeito.</p>
+<p><img src="../../diagramas-visuais/gerar-automacao-executavel-02-pt.svg" alt="Do cenário ao CI confiável"></p>
+<hr>
+<h2>Situações práticas</h2>
+<p><strong>Situação 1 — o rascunho revisado.</strong> Código gerado a partir do cenário veio com sleep e seletor frágil. A revisão trocou por espera de condição e seletor por papel — o cenário não mudou.</p><p><strong>Situação 2 — a regra que desceu.</strong> Cancelamento era testado só clicando. Ligado à API, o mesmo cenário rodou rápido e a UI ficou com um único caminho crítico.</p><p><strong>Situação 3 — o flaky aposentado.</strong> Teste intermitente foi investigado como defeito: dado compartilhado entre cenários. Isolado o dado, a suíte voltou a ser confiável.</p>
+<hr>
+<h2>Exemplo claro e prático</h2>
+<p>Imagine transformar o cenário de cancelamento de pedido pago em automação executável.</p>
+<ol><li>Escolha a camada: regra de cancelamento via API; um caminho crítico pela tela.</li><li>Ligue os passos: Dado cria pedido pago via fixture; Quando cancela; Então confere estorno e estado.</li><li>Revise o código gerado ou escrito: seletor estável, espera por condição, dado isolado.</li><li>Coloque no CI do PR e trate qualquer intermitência como defeito com dono.</li></ol>
+<p><strong>O que muda:</strong> O cenário especificado vira prova automática a cada mudança — rápida, legível e confiável.</p>
+<hr>
+<h2>Passo a passo</h2>
+<ol><li><strong>Escolha a camada por cenário:</strong> Regra desce para API; jornada crítica fica na UI ou no mobile.</li><li><strong>Ligue passo a código de negócio:</strong> Step definition reutilizável, detalhe de tela encapsulado.</li><li><strong>Controle o dado:</strong> Fixture cria e limpa; cenário não depende de outro cenário.</li><li><strong>Revise como código:</strong> Seletor, espera, asserção e legibilidade — gerado ou não.</li><li><strong>Execute no CI e cuide da saúde:</strong> Resultado visível no PR; flaky é defeito, não azar.</li></ol>
+<pre style="background:#f5f5f5;padding:16px;overflow:auto;font-size:14px;line-height:1.5;border-radius:6px"><code>// passo ligado ao cenário — regra via API, sem clique
+Given('um pedido pago e ainda não enviado', async () =&gt; {
+  pedido = await api.criarPedidoPago(); // fixture isolada
+});
+When('o cliente cancela o pedido', async () =&gt; {
+  resposta = await api.cancelar(pedido.id);
+});
+Then('o estorno é registrado', async () =&gt; {
+  expect(resposta.status).toBe(200);
+  expect(await api.estado(pedido.id)).toBe('cancelado');
+});</code></pre>
+<hr>
+<h2>Como medir o impacto</h2>
+<p>Meça a automação executável pela confiança que ela sustenta no dia a dia do time.</p>
+<table><thead><tr><th>Métrica</th><th>Como ler</th></tr></thead><tbody><tr><td>Tempo de suíte no PR</td><td>Duração da regressão crítica; suíte lenta é suíte pulada.</td></tr><tr><td>Taxa de flaky</td><td>Execuções intermitentes sem mudança de código; cada uma corrói a confiança.</td></tr><tr><td>Falha que explica</td><td>Percentual de falhas cujo relatório aponta a regra quebrada sem investigação manual.</td></tr></tbody></table>
+<p>Exemplo hipotético: se a suíte leva uma hora e falha “às vezes” sem motivo, o time para de olhar — e a automação vira custo, não proteção, por maior que seja a quantidade de testes.</p>
+<hr>
+<h2>Trade-offs, honestamente</h2>
+<table><thead><tr><th>Gerar tudo de uma vez</th><th>Gerar cenário a cenário, revisando</th></tr></thead><tbody><tr><td>quantidade impressiona no começo</td><td>quantidade cresce com confiança</td></tr><tr><td>flaky e seletor frágil em escala</td><td>padrão de código nasce revisado</td></tr><tr><td>manutenção explode depois</td><td>manutenção cabe no fluxo do time</td></tr></tbody></table>
+<p>Minha divisão: gerar acelera o rascunho, revisão decide o que fica. Cenário crítico primeiro, na camada certa, e só então volume.</p>
+<hr>
+<h2>Checklist</h2>
+<ul><li>☐ Cenário aprovado e especificado antes do código?</li><li>☐ Camada escolhida pelo que se prova, não pelo hábito?</li><li>☐ Dado criado e limpo pelo próprio cenário?</li><li>☐ Seletor estável e espera por condição, sem sleep?</li><li>☐ Suíte roda no CI do PR, com flaky tratado como defeito?</li></ul>
+<hr>
+<h2>A regra que eu mantenho</h2>
+<blockquote>Gerar é rascunho.
+Revisar e rodar no CI é automação.</blockquote>
+<hr>
+<h2>Runbook: aplique no seu time</h2>
+<p><strong>Pré-requisitos</strong></p>
+<ul><li>Cenários especificados e revisados com produto</li><li>Setup e configuração por camada prontos</li><li>CI onde a suíte vai rodar a cada PR</li></ul>
+<p><strong>Passos</strong></p>
+<ol><li><strong>Escolha camada e cenário:</strong> Comece pelo buraco crítico do diagnóstico.</li><li><strong>Ligue os passos:</strong> Código de negócio reutilizável, tela encapsulada.</li><li><strong>Revise e ajuste:</strong> Seletor, espera, dado e asserção sob o mesmo padrão.</li><li><strong>Coloque no CI:</strong> Resultado no PR e saúde da suíte acompanhada.</li></ol>
+<p><strong>Verifique se funciona</strong></p>
+<ul><li>Suíte verde em clone limpo e no CI, com o mesmo resultado</li><li>Falha induzida aponta a regra quebrada no relatório</li><li>Nenhum cenário depende de dado de outro cenário</li></ul>
+<p><strong>Se der errado — rollback</strong></p>
+<ul><li>Se a suíte ficar flaky, quarentena com dono e prazo — nunca retry infinito escondendo bug.</li><li>Se a camada de UI se mostrar cara demais, desça a regra para API e mantenha um caminho crítico.</li><li>Se o código gerado não passar na revisão, reescreva o passo; o cenário continua válido.</li></ul>
+<hr>
+<h2>Lições aprendidas</h2>
+<ul><li>Automação executável é a última etapa, não a primeira.</li><li>Código gerado merece a mesma revisão que código humano.</li><li>Confiança é a métrica: suíte que ninguém olha não protege nada.</li></ul>
+<hr>
+<h2>Referências</h2>
+<ul><li><a href="https://cucumber.io/docs/cucumber/">Cucumber — documentação</a></li><li><a href="https://playwright.dev/docs/best-practices">Playwright — boas práticas</a></li><li><a href="https://www.selenium.dev/documentation/">Selenium — documentação</a></li><li><a href="https://appium.io/docs/en/latest/">Appium — documentação</a></li><li><a href="https://rest-assured.io/">Rest Assured</a></li></ul>
+<p><em>Referências do tema — a experiência e as conclusões são minhas.</em></p>
+<footer>Thiago Alessandro · thiago.alessandro@gmail.com · <a href="https://calendar.app.google/2dbU6kWQRWoRL78C8" target="_blank" rel="noopener">Agendar papo</a></footer>
+</main></body></html>

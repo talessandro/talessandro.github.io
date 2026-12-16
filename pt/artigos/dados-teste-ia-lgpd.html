@@ -1,0 +1,53 @@
+<!DOCTYPE html><html lang="pt-BR"><head><meta charset="utf-8"><meta http-equiv="Cache-Control" content="no-cache, no-store, must-revalidate"><meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Dados de teste com IA sem vazar dado real — Thiago Alessandro</title>
+<meta name="description" content="A IA precisa do formato do dado, não do dado da pessoa.">
+<meta property="og:type" content="article"><meta property="article:published_time" content="2026-08-01"><meta property="og:title" content="Dados de teste com IA sem vazar dado real"><meta property="og:image" content="https://talessandro.github.io/img/dados-teste-ia-lgpd.svg">
+<style>body{margin:0;background:#fff;color:#222;font-family:Georgia,serif;line-height:1.75;font-size:19px}
+main{max-width:680px;margin:0 auto;padding:48px 22px 72px}
+.top{display:flex;justify-content:space-between;font-family:-apple-system,sans-serif;font-size:14px;color:#666;border-bottom:1px solid #e6e6e6;padding-bottom:14px;margin-bottom:36px}
+.top a{color:#222;text-decoration:none}
+h1{font-family:-apple-system,sans-serif;font-weight:650;font-size:40px;line-height:1.15;letter-spacing:-.02em}
+h2{font-family:-apple-system,sans-serif;font-weight:650;font-size:24px;margin:40px 0 12px}
+p{margin:0 0 20px;text-align:justify;text-justify:inter-word}li{text-align:justify}img{width:100%;border-radius:6px;margin:8px 0 28px}
+table{width:100%;border-collapse:collapse;font-family:-apple-system,sans-serif;font-size:15px;margin:20px 0}
+th,td{border-bottom:1px solid #e6e6e6;padding:10px;text-align:left}th{font-weight:650}
+blockquote{border-left:3px solid #222;margin:28px 0;padding:2px 0 2px 18px}
+hr{border:0;border-top:1px solid #e6e6e6;margin:36px 0}
+code{background:#f5f5f5;padding:2px 6px;border-radius:4px;font-size:16px}
+pre{background:#f7f7f7;padding:16px;border-radius:6px;overflow-x:auto;font-size:15px;line-height:1.5}
+footer{border-top:1px solid #e6e6e6;margin-top:48px;padding-top:20px;font-family:-apple-system,sans-serif;font-size:14px;color:#666}</style></head><body><main>
+<div class="top"><a href="index.html">← Artigos</a><span><a href="../../artigos/dados-teste-ia-lgpd.html">EN</a> · <strong>PT-BR</strong></span></div>
+<h1>Dados de teste com IA sem vazar dado real</h1>
+<p><em>A IA precisa do formato do dado, não do dado da pessoa.</em></p>
+<p><em>Qualidade com IA — Parte 4 de 6</em></p>
+<p><img src="../../img/thiago.svg" alt="Thiago Alessandro" style="width:36px;height:36px;border-radius:50%;object-fit:cover;vertical-align:middle;margin:0 8px 0 0"><strong>Thiago Alessandro · <time datetime="2026-08-01">1 ago 2026</time> · 5 min de leitura</strong></p>
+<p><img src="../../img/dados-teste-ia-lgpd.svg" alt="Capa"></p>
+<blockquote><strong>TL;DR — Pyramid Principle</strong><br><strong>Conclusão:</strong> Para gerar dado de teste com IA, entregue o esquema e as regras — nunca registros reais. Dado sintético bem feito testa igual e não vaza ninguém.<br><strong>Por quê:</strong> 1) colar produção no prompt é vazamento, mesmo "só para testar"; 2) a LGPD trata dado pessoal em qualquer ambiente; 3) formato e distribuição importam mais que o valor real.</blockquote>
+<hr>
+<h2>O erro comum</h2><p>Alguém exporta uma amostra do banco, cola no chat e pede "gera mais mil iguais a esses". Em segundos, nome, documento e endereço de pessoas reais foram parar num serviço externo, sem base legal e sem registro.</p><p>O erro nasce da pressa: dado real parece mais realista.</p>
+<blockquote>&quot;É só uma amostrinha de produção, para testar.&quot;</blockquote>
+<p><img src="../../diagramas-visuais/dados-teste-ia-lgpd-01-pt.svg" alt="O vazamento silencioso"></p>
+<hr><h2>Conceitos, explicados</h2><table><thead><tr><th>Conceito</th><th>O que significa</th><th>Por que importa</th></tr></thead><tbody><tr><td>Dado sintético</td><td>Dado inventado com formato e regras realistas</td><td>Testa sem expor ninguém</td></tr><tr><td>Esquema (schema)</td><td>Estrutura e tipos dos campos</td><td>É o que a IA precisa receber</td></tr><tr><td>Minimização</td><td>Usar o mínimo de dado necessário</td><td>Princípio central da LGPD</td></tr><tr><td>Anonimização</td><td>Remover a ligação com a pessoa</td><td>Difícil de garantir; sintético é mais seguro</td></tr></tbody></table>
+<h2>Glossário de conceitos</h2><table><thead><tr><th>Termo</th><th>Em linguagem simples</th><th>Exemplo prático</th></tr></thead><tbody><tr><td>LGPD</td><td>Lei brasileira de proteção de dados pessoais</td><td>Regula coleta, uso e compartilhamento</td></tr><tr><td>Dado pessoal</td><td>Informação que identifica uma pessoa</td><td>Nome, CPF, e-mail, endereço</td></tr><tr><td>Dado sensível</td><td>Categoria com proteção reforçada</td><td>Saúde, biometria, religião</td></tr><tr><td>Massa de teste</td><td>Conjunto de dados para executar testes</td><td>Usuários fictícios com casos variados</td></tr><tr><td>Seed</td><td>Semente que torna a geração repetível</td><td>Mesma seed, mesma massa</td></tr><tr><td>Distribuição</td><td>Como os valores se espalham</td><td>Idades variadas, não todo mundo com 30</td></tr></tbody></table>
+<hr><h2>Como funciona na prática</h2><p>O caminho seguro: descreva o esquema (campos, tipos, formatos, regras de validade), peça a geração com variedade controlada e casos de borda nomeados, e valide a massa gerada com as mesmas regras do sistema. Nenhum registro real entra no prompt.</p><p>Quando o realismo importa — distribuição de idade, valores típicos — descreva em faixas e proporções, não com exemplos reais.</p>
+<p><img src="../../diagramas-visuais/dados-teste-ia-lgpd-02-pt.svg" alt="Formato, não pessoa"></p>
+<hr><h2>Situações práticas</h2>
+<p><strong>Situação 1 — a massa de cadastro.</strong> Em vez da amostra real, o time descreveu o esquema e pediu nomes fictícios com acentos, documentos com dígito válido calculado e e-mails de domínio de teste. Os testes passaram igual.</p>
+<p><strong>Situação 2 — o relatório com valores.</strong> Para testar somas e arredondamento, bastaram faixas de valor e casos extremos descritos. Nenhum valor real de cliente foi necessário.</p>
+<p><strong>Situação 3 — o ambiente compartilhado.</strong> A massa sintética com seed fixa acabou com o "na minha máquina funciona": todo mundo gera a mesma massa, sem copiar banco de ninguém.</p>
+<hr><h2>Exemplo claro e prático</h2><p>Imagine que você precisa de 500 usuários de teste com documento válido e idades variadas.</p><ol><li>Descreva o esquema: campos, formatos e regras de validade, sem nenhum exemplo real.</li><li>Peça distribuição em faixas e casos de borda nomeados (menor de idade, nome longo, acento).</li><li>Gere com seed fixa e valide cada registro com as regras do sistema.</li><li>Guarde o gerador versionado; a massa se recria, não se copia.</li></ol><p><strong>O que muda:</strong> A massa fica realista onde importa — formato, variedade, borda — e nenhuma pessoa real foi exposta no caminho.</p>
+<hr><h2>Passo a passo</h2><p>Prompt ilustrativo (só esquema, nenhum dado real):</p>
+<pre>Esquema: nome (texto, até 80), documento (formato X,
+dígito válido), nascimento (data), e-mail (domínio teste).
+Gere 500 registros fictícios: idades em faixas variadas,
+10% casos de borda nomeados. Seed fixa: 42.</pre>
+<ol><li>Entregue esquema e regras, nunca registros reais.</li><li>Descreva distribuição em faixas e proporções.</li><li>Peça casos de borda nomeados, em proporção pequena.</li><li>Valide a massa com as regras do próprio sistema.</li><li>Versione o gerador com seed; descarte cópias soltas de massa.</li></ol>
+<hr><h2>Como medir impacto (hipotético)</h2><p>Num piloto, acompanhe sem prometer número:</p><ul><li>Tempo para criar massa nova vs copiar e mascarar produção</li><li>Defeitos de dado encontrados pelos casos de borda sintéticos</li><li>Incidentes ou quase-incidentes de dado real em ambiente de teste</li></ul>
+<hr><h2>Trade-offs, honestamente</h2><table><thead><tr><th>Copiar produção e mascarar</th><th>Gerar sintético por esquema</th></tr></thead><tbody><tr><td>realismo imediato</td><td>exige descrever esquema e faixas</td></tr><tr><td>risco de vazamento e LGPD</td><td>nenhuma pessoa exposta</td></tr><tr><td>massa envelhece e diverge</td><td>gerador versionado, seed fixa</td></tr></tbody></table><p>M</p>
+<hr><h2>Checklist antes de confiar</h2><ul><li>☐ Nenhum registro real entrou no prompt ou no ambiente?</li><li>☐ A IA recebeu só esquema, regras e faixas?</li><li>☐ Casos de borda estão nomeados e em proporção controlada?</li><li>☐ A massa foi validada pelas regras do sistema?</li></ul>
+<hr><h2>A regra que eu mantenho</h2><blockquote>Formato e regra vão para a IA. Pessoa real, nunca.</blockquote>
+<hr><h2>Runbook: aplique no seu time</h2><p><strong>Pré-requisitos</strong></p><ul><li>Esquema dos dados documentado</li><li>Regras de validade acessíveis para validar a massa</li></ul><p><strong>Passos</strong></p><ol><li>Escolha uma massa hoje copiada de produção.</li><li>Descreva esquema, faixas e bordas; gere sintético com seed.</li><li>Valide e rode a suíte com a massa nova.</li><li>Aposente a cópia antiga e apague os arquivos soltos.</li></ol><p><strong>Verifique se funciona</strong></p><ul><li>Suíte passa com massa 100% sintética</li><li>Nenhum arquivo com dado real restou no ambiente</li></ul><p><strong>Se der errado — rollback</strong></p><ul><li>Se a massa sintética não cobrir um caso, adicione a borda ao gerador — não volte à cópia real.</li><li>Se dado real já vazou para prompt ou ambiente, trate como incidente: registre e envolva quem cuida de privacidade.</li></ul>
+<hr><h2>Lições aprendidas</h2><ul><li>Realismo de teste é formato e variedade, não identidade.</li><li>Mascarar cópia é remendo; gerar por esquema é desenho.</li><li>Seed fixa transforma massa em código revisável.</li></ul>
+<hr><h2>Referências</h2><ul><li><a href="https://istqb.org/certifications/certified-tester-ai-testing-ct-ai/">ISTQB® — Certified Tester AI Testing (CT-AI), página oficial</a></li><li><a href="https://www.gov.br/anpd/pt-br">ANPD — Autoridade Nacional de Proteção de Dados</a></li><li><a href="https://owasp.org/www-project-top-10-for-large-language-model-applications/">OWASP — Top 10 para aplicações com LLM</a></li></ul><p><em>Referências do tema — a experiência e as conclusões são minhas.</em></p>
+<footer>Thiago Alessandro · thiago.alessandro@gmail.com · <a href="https://calendar.app.google/2dbU6kWQRWoRL78C8" target="_blank" rel="noopener">Agendar papo</a></footer>
+</main></body></html>

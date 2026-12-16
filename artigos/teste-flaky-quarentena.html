@@ -1,0 +1,104 @@
+<!DOCTYPE html><html lang="en"><head><meta charset="utf-8"><meta http-equiv="Cache-Control" content="no-cache, no-store, must-revalidate"><meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Flaky tests: quarantine, owner and deadline — Thiago Alessandro</title>
+<meta name="description" content="Flaky is not solved with eternal retry: isolate it, give it an owner, set a deadline and fix the cause.">
+<meta property="og:type" content="article"><meta property="article:published_time" content="2026-05-25"><meta property="og:title" content="Flaky tests: quarantine, owner and deadline"><meta property="og:image" content="https://talessandro.github.io/img/teste-flaky-quarentena.svg">
+<style>body{margin:0;background:#fff;color:#222;font-family:Georgia,serif;line-height:1.75;font-size:19px}
+main{max-width:680px;margin:0 auto;padding:48px 22px 72px}
+.top{display:flex;justify-content:space-between;font-family:-apple-system,sans-serif;font-size:14px;color:#666;border-bottom:1px solid #e6e6e6;padding-bottom:14px;margin-bottom:36px}
+.top a{color:#222;text-decoration:none}
+h1{font-family:-apple-system,sans-serif;font-weight:650;font-size:40px;line-height:1.15;letter-spacing:-.02em}
+h2{font-family:-apple-system,sans-serif;font-weight:650;font-size:24px;margin:40px 0 12px}
+p{margin:0 0 20px;text-align:justify;text-justify:inter-word}li{text-align:justify}img{width:100%;border-radius:6px;margin:8px 0 28px}
+table{width:100%;border-collapse:collapse;font-family:-apple-system,sans-serif;font-size:15px;margin:20px 0}
+th,td{border-bottom:1px solid #e6e6e6;padding:10px;text-align:left}th{font-weight:650}
+blockquote{border-left:3px solid #222;margin:28px 0;padding:2px 0 2px 18px}
+hr{border:0;border-top:1px solid #e6e6e6;margin:36px 0}
+code{background:#f5f5f5;padding:2px 6px;border-radius:4px;font-size:16px}
+pre{background:#f5f5f5;padding:16px;overflow:auto;border-radius:6px;font-size:14px;line-height:1.5}pre code{background:none;padding:0;font-size:14px}
+footer{border-top:1px solid #e6e6e6;margin-top:48px;padding-top:20px;font-family:-apple-system,sans-serif;font-size:14px;color:#666}</style></head><body><main>
+<div class="top"><a href="index.html">← Articles</a><span><strong>EN</strong> · <a href="../pt/artigos/teste-flaky-quarentena.html">PT-BR</a></span></div>
+<h1>Flaky tests: quarantine, owner and deadline</h1>
+<p><em>Flaky is not solved with eternal retry: isolate it, give it an owner, set a deadline and fix the cause.</em></p>
+<p><em>Quality CI/CD series · Part 3/6</em></p>
+<p><img src="../img/thiago.svg" alt="Thiago Alessandro" style="width:36px;height:36px;border-radius:50%;object-fit:cover;vertical-align:middle;margin:0 8px 0 0"><strong>Thiago Alessandro · <time datetime="2026-05-25">May 25, 2026</time> · 5 min read</strong></p>
+<p><img src="../img/teste-flaky-quarentena.svg" alt="Cover"></p>
+<blockquote><strong>TL;DR — Pyramid Principle</strong><br><strong>Conclusion:</strong> A flaky test should leave the blocking path through quarantine with an owner and a short deadline, while the cause — time, order, network or shared state — is fixed and proven by repetition.<br><strong>Why:</strong> 1) flaky in the block destroys trust in the whole pipeline; 2) retry without records hides a truly intermittent defect; 3) quarantine without a deadline becomes a test graveyard.</blockquote><hr>
+<p>The same PR passed, failed and passed again. Without changing a line.</p>
+<p>By the third time, nobody read the error. They pressed “re-run” and moved on. The pipeline became a coin: heads merges, tails waits.</p>
+<p>A flaky test is not bad luck. It is a defect — in the test, the environment or, worse, the product — asking for investigation.</p>
+
+<hr><h2>The common mistake</h2>
+<p>The common mistake is adding automatic retry and calling it a solution. Retry can be a temporary safety net, but without counting it erases the evidence and also hides a real intermittent product failure.</p>
+<p>The other mistake is silently deleting the flaky test. Coverage disappears and the risk it protected returns without warning.</p>
+
+<blockquote>“Run it again, it will pass.”</blockquote>
+<p><img src="../diagramas-visuais/teste-flaky-quarentena-01.svg" alt="Retry without records erases the signal"></p><hr>
+<h2>Concepts</h2>
+<table><thead><tr><th>Concept</th><th>What it means</th><th>In practice</th></tr></thead><tbody><tr><td>Detect</td><td>Same code, different results</td><td>Execution history per test</td></tr><tr><td>Quarantine</td><td>Out of the block, still running</td><td>Separate non-blocking job</td></tr><tr><td>Diagnose</td><td>Probable cause named</td><td>Time, order, network, state</td></tr><tr><td>Return</td><td>Stable under repetition</td><td>N consecutive green runs</td></tr></tbody></table>
+
+<h2>Glossary</h2>
+<ul><li><strong>Flaky:</strong> A test that passes and fails with no code change. <em>E.g. fails only when running in parallel.</em></li><li><strong>Quarantine:</strong> Isolating the test from the block, not deleting it. <em>E.g. runs in a separate job with a warning.</em></li><li><strong>Retry:</strong> Re-running automatically after failure. <em>E.g. try up to 3 times.</em></li><li><strong>Deterministic:</strong> Same input, same result, always. <em>E.g. a fixed clock in the test.</em></li><li><strong>Shared state:</strong> Data one test leaves for another. <em>E.g. a record created and not cleaned.</em></li><li><strong>Owner:</strong> Who answers for the fix by the deadline. <em>E.g. the test or flow author.</em></li></ul>
+
+<hr><h2>How it works in practice</h2>
+<p>First prove it is flaky: run the same commit several times and record the failure rate. Then remove it from the block to protect the team, keeping execution in a quarantine job that publishes results. Quarantine is a contract: named owner, short deadline — days, not months — and a return criterion.</p>
+<p>In the investigation, look for the classic causes: dependence on real time, execution order, external network, shared data, fixed waits that are too short. Fix the cause, not the symptom: injected clock, data isolation, waiting on a condition.</p>
+
+<p><img src="../diagramas-visuais/teste-flaky-quarentena-02.svg" alt="The quarantine cycle"></p><hr>
+<h2>Practical situations</h2>
+<p><strong>Situation 1 — the midnight test.</strong> An expiration test failed near day rollover. An injected clock ended the dependence on real time.</p>
+<p><strong>Situation 2 — order matters.</strong> Alone it passed; in the suite it failed. Another test left a record that changed the result. Data isolation fixed both.</p>
+<p><strong>Situation 3 — flaky that was a bug.</strong> The intermittent failure was a race condition in the product. Retry would have hidden exactly the defect the test found.</p>
+<hr><h2>A clear, practical example</h2><p>Imagine a checkout test that fails once in every five runs.</p>
+<ol><li>Measure the rate: run the same commit ten times and count failures.</li><li>Move the test to quarantine with an owner and a one-week deadline.</li><li>Investigate time, order, network and state until the cause is named.</li><li>Fix it and require ten consecutive green runs before returning to the block.</li></ol>
+
+<p><strong>What changes:</strong> The pipeline becomes trustworthy again and the test protects again — or is removed by explicit decision.</p><hr>
+<h2>Step by step</h2><p>Separate the stable suite from quarantine. Quarantine runs with repetition to measure stability, without blocking merge.</p>
+<pre><code>name: tests
+on: [pull_request]
+jobs:
+  stable:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - run: npm ci
+      - run: npm test -- --ci --testPathIgnorePatterns=quarantine
+  quarantine:
+    runs-on: ubuntu-latest
+    continue-on-error: true
+    steps:
+      - uses: actions/checkout@v4
+      - run: npm ci
+      - run: npm test -- --ci quarantine --repeat=5</code></pre>
+<ol><li>Mark the flaky test and record rate, owner and deadline in a file or issue.</li><li>Exclude quarantine from the blocking job.</li><li>Run quarantine with repetition and publish the result.</li><li>Fix the cause and prove stability.</li><li>Return to the block or delete with recorded justification.</li></ol>
+
+<hr><h2>How to measure impact</h2><p>Hypothetical example, not a result: track suite health monthly.</p>
+<table><thead><tr><th>Metric</th><th>How to measure</th><th>Hypothetical reading</th></tr></thead><tbody><tr><td>Flaky rate</td><td>% of runs with intermittent failure</td><td>If it falls from 8% to 1%, red becomes believable again</td></tr><tr><td>Quarantine age</td><td>Days of the oldest isolated test</td><td>Past the agreed deadline is an alert, not routine</td></tr><tr><td>Stable returns</td><td>Tests that returned and stayed green</td><td>Shows whether quarantine fixes or just parks</td></tr></tbody></table>
+
+<hr><h2>Trade-offs, honestly</h2>
+<table><thead><tr><th>Choice</th><th>Alternative</th></tr></thead><tbody><tr><td>Quarantine with deadline</td><td>Eternal retry</td></tr><tr><td>Protects the team today</td><td>Hides the cause forever</td></tr><tr><td>Needs owner and discipline</td><td>Asks nothing of anyone</td></tr><tr><td>Risk: deadline slips without consequence</td><td>Risk: real defect masked</td></tr></tbody></table>
+
+<hr><h2>Checklist</h2>
+<ul><li>☐ Was the failure rate measured on the same commit?</li><li>☐ Does the isolated test show owner and deadline?</li><li>☐ Is the cause named: time, order, network or state?</li><li>☐ Does return require green repetition, not one pass?</li><li>☐ Does an expired deadline force a decision: fix, rewrite or delete?</li></ul>
+
+<hr><h2>The rule I keep</h2><blockquote>Flaky out of the block, never out of sight.<br>Quarantine without owner and deadline is just a pretty name for abandonment.</blockquote><hr>
+<h2>Runbook: apply it with your team</h2><p><strong>Prerequisites</strong></p>
+<ul><li>Pipeline execution history</li><li>A way to run one test isolated and repeated</li><li>A visible place to record owner and deadline</li></ul>
+
+<p><strong>Steps</strong></p>
+<ol><li><strong>Prove:</strong> repeat the same commit and measure the rate.</li><li><strong>Isolate:</strong> quarantine out of the block, still running.</li><li><strong>Assign:</strong> owner and short deadline, in writing.</li><li><strong>Fix:</strong> attack time, order, network or state.</li><li><strong>Return:</strong> only after consistent green repetition.</li></ol>
+
+<p><strong>Verify it works</strong></p>
+<ul><li>Blocking job with no known intermittent failure</li><li>Quarantine small and age under control</li><li>No retry without counting and reporting</li></ul>
+
+<p><strong>If it goes wrong — rollback</strong></p>
+<ul><li>If the deadline expires, escalate: rewrite or delete by recorded decision.</li><li>If several flaky tests appear together, investigate the environment before the tests.</li><li>If the cause is a product defect, treat it as a bug, not as flaky.</li></ul>
+
+<hr><h2>Lessons learned</h2>
+<ul><li>Flaky is a defect with an address, not bad luck.</li><li>Uncounted retry erases evidence.</li><li>Quarantine works with owner, deadline and a return criterion.</li></ul>
+
+<hr><h2>References</h2>
+<ul><li><a href="https://docs.github.com/en/actions">GitHub Actions documentation</a></li><li><a href="https://dora.dev/guides/dora-metrics/">DORA — software delivery performance</a></li><li><a href="https://martinfowler.com/articles/continuousIntegration.html">Martin Fowler — Continuous Integration</a></li><li><a href="https://martinfowler.com/articles/nonDeterminism.html">Martin Fowler — Non-Determinism in Tests</a></li></ul>
+
+<p><em>Topic references — the experience and conclusions are mine.</em></p>
+<footer>Thiago Alessandro · thiago.alessandro@gmail.com · <a href="https://calendar.app.google/2dbU6kWQRWoRL78C8" target="_blank" rel="noopener">Schedule a chat</a></footer>
+</main></body></html>

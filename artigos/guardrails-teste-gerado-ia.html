@@ -1,0 +1,55 @@
+<!DOCTYPE html><html lang="en"><head><meta charset="utf-8"><meta http-equiv="Cache-Control" content="no-cache, no-store, must-revalidate"><meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Guardrails: who tests the generated test — Thiago Alessandro</title>
+<meta name="description" content="Closing the series: the system that stops a generated test from lying.">
+<meta property="og:type" content="article"><meta property="article:published_time" content="2026-11-25"><meta property="og:title" content="Guardrails: who tests the generated test"><meta property="og:image" content="https://talessandro.github.io/img/guardrails-teste-gerado-ia.svg">
+<style>body{margin:0;background:#fff;color:#222;font-family:Georgia,serif;line-height:1.75;font-size:19px}
+main{max-width:680px;margin:0 auto;padding:48px 22px 72px}
+.top{display:flex;justify-content:space-between;font-family:-apple-system,sans-serif;font-size:14px;color:#666;border-bottom:1px solid #e6e6e6;padding-bottom:14px;margin-bottom:36px}
+.top a{color:#222;text-decoration:none}
+h1{font-family:-apple-system,sans-serif;font-weight:650;font-size:40px;line-height:1.15;letter-spacing:-.02em}
+h2{font-family:-apple-system,sans-serif;font-weight:650;font-size:24px;margin:40px 0 12px}
+p{margin:0 0 20px;text-align:justify;text-justify:inter-word}li{text-align:justify}img{width:100%;border-radius:6px;margin:8px 0 28px}
+table{width:100%;border-collapse:collapse;font-family:-apple-system,sans-serif;font-size:15px;margin:20px 0}
+th,td{border-bottom:1px solid #e6e6e6;padding:10px;text-align:left}th{font-weight:650}
+blockquote{border-left:3px solid #222;margin:28px 0;padding:2px 0 2px 18px}
+hr{border:0;border-top:1px solid #e6e6e6;margin:36px 0}
+code{background:#f5f5f5;padding:2px 6px;border-radius:4px;font-size:16px}
+pre{background:#f7f7f7;padding:16px;border-radius:6px;overflow-x:auto;font-size:15px;line-height:1.5}
+footer{border-top:1px solid #e6e6e6;margin-top:48px;padding-top:20px;font-family:-apple-system,sans-serif;font-size:14px;color:#666}</style></head><body><main>
+<div class="top"><a href="index.html">← Articles</a><span><strong>EN</strong> · <a href="../pt/artigos/guardrails-teste-gerado-ia.html">PT-BR</a></span></div>
+<h1>Guardrails: who tests the generated test</h1>
+<p><em>Closing the series: the system that stops a generated test from lying.</em></p>
+<p><em>Quality with AI — Part 6 of 6</em></p>
+<p><img src="../img/thiago.svg" alt="Thiago Alessandro" style="width:36px;height:36px;border-radius:50%;object-fit:cover;vertical-align:middle;margin:0 8px 0 0"><strong>Thiago Alessandro · <time datetime="2026-11-25">Nov 25, 2026</time> · 5 min read</strong></p>
+<p><img src="../img/guardrails-teste-gerado-ia.svg" alt="Cover"></p>
+<blockquote><strong>TL;DR — Pyramid Principle</strong><br><strong>Conclusion:</strong> A guardrail is the set of automatic and human checks a generated test must pass before it protects anything: proving it knows how to fail, being stable, and having a traceable oracle.<br><strong>Why:</strong> 1) generating got cheap; trusting is still expensive; 2) deterministic checks catch what tired review lets through; 3) without guardrails, the suite grows and trust falls.</blockquote>
+<hr>
+<h2>The common mistake</h2><p>The whole series pointed here: a generated scenario can invent rules, generated automation can prove nothing, an agent can become a stamp. If every piece depends only on goodwill and tired review, one day the lying test gets in — and spends years showing false green.</p><p>A guardrail is not distrust of AI.</p>
+<blockquote>&quot;The suite has been green for months. All must be well.&quot;</blockquote>
+<p><img src="../diagramas-visuais/guardrails-teste-gerado-ia-01.svg" alt="Green that lies"></p>
+<hr><h2>Concepts, explained</h2><table><thead><tr><th>Concept</th><th>What it means</th><th>Why it matters</th></tr></thead><tbody><tr><td>Guardrail</td><td>A check that blocks what does not prove quality</td><td>Automatic where possible, human where needed</td></tr><tr><td>Mutation testing</td><td>Breaking code on purpose to see if the test catches it</td><td>Proves the test knows how to fail</td></tr><tr><td>Traceable oracle</td><td>Expected result tied to acceptance criteria</td><td>No oracle, no merge</td></tr><tr><td>Quality gate</td><td>A pipeline rule that blocks or warns</td><td>Deterministic, the same for everyone</td></tr></tbody></table>
+<h2>Glossary of concepts</h2><table><thead><tr><th>Term</th><th>In plain language</th><th>Practical example</th></tr></thead><tbody><tr><td>Mutant</td><td>A code version with an injected defect</td><td>Changing &gt; to &gt;= and seeing who catches it</td></tr><tr><td>Mutation score</td><td>% of mutants the tests killed</td><td>High means tests that bite</td></tr><tr><td>Quarantine</td><td>Isolating an unstable test with owner and deadline</td><td>Out of the gate, inside the radar</td></tr><tr><td>Deterministic</td><td>Same input, same result</td><td>A gate cannot depend on mood</td></tr><tr><td>Evidence</td><td>Recorded proof of the check</td><td>The controlled-break log</td></tr><tr><td>Peer review</td><td>Another person reads before merge</td><td>Whoever generated does not approve alone</td></tr></tbody></table>
+<hr><h2>How it works in practice</h2><p>The layered design: before merge, the generated test passes automatic checks — runs repeatedly without intermittence, no fixed sleep or fragile selector, an assertion present and tied to the approved scenario. Then the trial by fire: mutation or a controlled break shows it goes red when the rule breaks.</p><p>On top, the human reviews what machines cannot judge: the rule is right, the risk is worth the test, the oracle is the acceptance criteria.</p>
+<p><img src="../diagramas-visuais/guardrails-teste-gerado-ia-02.svg" alt="Guardrail layers"></p>
+<hr><h2>Practical situations</h2>
+<p><strong>Situation 1 — the surviving mutant.</strong> The discount test passed with the rule broken on purpose: it compared the total to itself. Mutation exposed in minutes what months of green had hidden.</p>
+<p><strong>Situation 2 — quarantine with a deadline.</strong> An intermittent generated test was isolated with an owner and a date to fix or delete. It left the gate without leaving the radar — and was fixed that week.</p>
+<p><strong>Situation 3 — the oracle with no source.</strong> A new test pointed to no acceptance criteria. The gate blocked the merge until the author tied the expected result to the agreed rule.</p>
+<hr><h2>A clear, practical example</h2><p>Imagine a generated test for the rule "free shipping above 200" entering the suite.</p><ol><li>Automatic checks: runs repeatedly, no sleep, stable selector, assertion present.</li><li>Controlled break: change the limit to 250 in the code and confirm red.</li><li>Human review: the expected 200 came from acceptance criteria, not the prompt.</li><li>Evidence recorded on the PR; a human merge releases it.</li></ol><p><strong>What changes:</strong> The test lands proving it knows how to fail — and the suite stays an alarm the team believes.</p>
+<hr><h2>Step by step</h2><p>Illustrative guardrail checklist for the pipeline:</p>
+<pre>Generated test guardrails:
+[ ] Stable across repeated runs, no fixed sleep
+[ ] Assertion tied to acceptance criteria
+[ ] Goes red on controlled break / mutation
+[ ] Human review of rule and risk
+[ ] Evidence recorded on the PR</pre>
+<ol><li>Automate the verifiable: stability, pattern, assertion presence.</li><li>Require proof of failure: mutation or controlled break in critical flows.</li><li>Tie each test to the acceptance criteria it protects.</li><li>Keep human review of rule, risk, and oracle.</li><li>Record evidence and treat intermittence with quarantine, owner, and deadline.</li></ol>
+<hr><h2>How to measure impact (hypothetical)</h2><p>Over time, track without promising numbers:</p><ul><li>Escape rate of flows covered by generated tests</li><li>Mutation score in critical modules</li><li>% of generated tests blocked by each guardrail layer</li></ul>
+<hr><h2>Trade-offs, honestly</h2><table><thead><tr><th>Trust and merge fast</th><th>Layered guardrails</th></tr></thead><tbody><tr><td>suite grows without friction</td><td>merging a test takes longer</td></tr><tr><td>accumulated false green</td><td>red means a real problem</td></tr><tr><td>risk discovered by users</td><td>cost paid in checking, not incidents</td></tr></tbody></table><p>M</p>
+<hr><h2>Checklist before you trust it</h2><ul><li>☐ Did the test prove it goes red when the rule breaks?</li><li>☐ Is the expected result tied to acceptance criteria?</li><li>☐ Was stability verified across repeated runs?</li><li>☐ Did a human review rule and risk?</li></ul>
+<hr><h2>The rule I keep</h2><blockquote>Whoever generates does not approve. A test only protects after proving it knows how to fail.</blockquote>
+<hr><h2>Runbook: apply it with your team</h2><p><strong>Prerequisites</strong></p><ul><li>A pipeline able to run checks on the PR</li><li>Acceptance criteria accessible and tied to tests</li></ul><p><strong>Steps</strong></p><ol><li>Pick critical flows and enable automatic checks.</li><li>Add controlled breaks or mutation in those flows.</li><li>Require the test–acceptance-criteria link on the PR.</li><li>Measure what each layer blocks and tune rigor by risk.</li></ol><p><strong>Verify it works</strong></p><ul><li>New generated tests arrive with controlled-failure evidence</li><li>Escape rate is tracked and discussed, not hidden</li></ul><p><strong>If it goes wrong — rollback</strong></p><ul><li>If a guardrail blocks too much without signal, loosen that layer and measure again.</li><li>If a defect escapes, add the layer that would have caught it — without blaming whoever generated.</li></ul>
+<hr><h2>Lessons learned</h2><ul><li>Suite trust is built with evidence, not accumulated green.</li><li>Mutation is the machine asking "do you know how to fail?"</li><li>A good guardrail is proportional to risk.</li></ul>
+<hr><h2>References</h2><ul><li><a href="https://istqb.org/certifications/certified-tester-ai-testing-ct-ai/">ISTQB® — Certified Tester AI Testing (CT-AI), official page</a></li><li><a href="https://martinfowler.com/articles/practical-test-pyramid.html">Martin Fowler — The Practical Test Pyramid</a></li><li><a href="https://playwright.dev/docs/best-practices">Playwright — Best practices</a></li></ul><p><em>Topic references — the experience and conclusions are mine.</em></p>
+<footer>Thiago Alessandro · thiago.alessandro@gmail.com · <a href="https://calendar.app.google/2dbU6kWQRWoRL78C8" target="_blank" rel="noopener">Book a chat</a></footer>
+</main></body></html>

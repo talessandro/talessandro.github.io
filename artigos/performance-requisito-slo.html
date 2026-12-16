@@ -1,0 +1,96 @@
+<!DOCTYPE html><html lang="en"><head><meta charset="utf-8"><meta http-equiv="Cache-Control" content="no-cache, no-store, must-revalidate"><meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Performance is a requirement: SLO before the test — Thiago Alessandro</title>
+<meta name="description" content="Without a target, a load test is just a pretty chart.">
+<meta property="og:type" content="article"><meta property="article:published_time" content="2026-02-25"><meta property="og:title" content="Performance is a requirement: SLO before the test"><meta property="og:image" content="https://talessandro.github.io/img/performance-requisito-slo.svg">
+<style>body{margin:0;background:#fff;color:#222;font-family:Georgia,serif;line-height:1.75;font-size:19px}
+main{max-width:680px;margin:0 auto;padding:48px 22px 72px}
+.top{display:flex;justify-content:space-between;font-family:-apple-system,sans-serif;font-size:14px;color:#666;border-bottom:1px solid #e6e6e6;padding-bottom:14px;margin-bottom:36px}
+.top a{color:#222;text-decoration:none}
+h1{font-family:-apple-system,sans-serif;font-weight:650;font-size:40px;line-height:1.15;letter-spacing:-.02em}
+h2{font-family:-apple-system,sans-serif;font-weight:650;font-size:24px;margin:40px 0 12px}
+p{margin:0 0 20px;text-align:justify;text-justify:inter-word}li{text-align:justify}img{width:100%;border-radius:6px;margin:8px 0 28px}
+table{width:100%;border-collapse:collapse;font-family:-apple-system,sans-serif;font-size:15px;margin:20px 0}
+th,td{border-bottom:1px solid #e6e6e6;padding:10px;text-align:left}th{font-weight:650}
+blockquote{border-left:3px solid #222;margin:28px 0;padding:2px 0 2px 18px}
+hr{border:0;border-top:1px solid #e6e6e6;margin:36px 0}
+code{background:#f5f5f5;padding:2px 6px;border-radius:4px;font-size:16px}
+pre{background:#f7f7f7;border:1px solid #e6e6e6;border-radius:6px;padding:16px;overflow-x:auto;font-size:14px;line-height:1.55}
+footer{border-top:1px solid #e6e6e6;margin-top:48px;padding-top:20px;font-family:-apple-system,sans-serif;font-size:14px;color:#666}</style></head><body><main>
+<div class="top"><a href="index.html">← Articles</a><span><strong>EN</strong> · <a href="../pt/artigos/performance-requisito-slo.html">PT-BR</a></span></div>
+<h1>Performance is a requirement: SLO before the test</h1>
+<p><em>Without a target, a load test is just a pretty chart.</em></p>
+<p><strong>Performance · Part 1/6</strong></p>
+<p><img src="../img/thiago.svg" alt="Thiago Alessandro" style="width:36px;height:36px;border-radius:50%;object-fit:cover;vertical-align:middle;margin:0 8px 0 0"><strong>Thiago Alessandro · <time datetime="2026-02-25">Feb 25, 2026</time> · 5 min read</strong></p>
+<p><img src="../img/performance-requisito-slo.svg" alt="Cover"></p>
+<blockquote><strong>TL;DR — Pyramid Principle</strong><br><strong>Conclusion:</strong> Performance belongs in the requirement as an SLO — a measurable target per critical journey — before any load test.<br><strong>Why:</strong> 1) without a target, “fast” is opinion and everyone defends a different number; 2) p95 and error rate describe real users; the average hides the tail; 3) the SLO becomes the test's acceptance criterion and an error budget for release decisions.</blockquote>
+<hr>
+<h2>The common mistake</h2>
+<p>The classic mistake is starting with the tool. Someone runs a test, produces a chart, and the meeting argues whether the result is “good”. Nobody can say good for whom, on which journey, under how much load, for how long.</p>
+<blockquote>“It is fast on average, so it is fine.”</blockquote>
+<p>Another classic: an average target. Low average latency coexists with a long tail of waiting users — exactly the people buying, paying or giving up.</p>
+<p><img src="../diagramas-visuais/performance-requisito-slo-01.svg" alt="Fast on average, slow for users"></p>
+<hr>
+<h2>Concepts</h2>
+<p>Three pieces are enough to start. The rest is refinement.</p>
+<table><thead><tr><th>Concept</th><th>What it is</th><th>Decision it guides</th></tr></thead><tbody><tr><td><strong>SLI</strong></td><td>measured indicator: p95 latency, error %, availability</td><td>what we observe</td></tr><tr><td><strong>SLO</strong></td><td>SLI target over a window, e.g. p95 below X over 28 days</td><td>what we promise</td></tr><tr><td><strong>Error budget</strong></td><td>how much we may fail before slowing changes</td><td>what we decide</td></tr></tbody></table>
+<h2>Glossary</h2>
+<ul><li><strong>SLO:</strong> service-level target over a time window.</li><li><strong>SLI:</strong> indicator measuring experience, not the machine.</li><li><strong>p95:</strong> 95% of requests below this time; the tail shows up.</li><li><strong>Throughput:</strong> requests completed per second, successfully.</li><li><strong>Latency:</strong> time between asking and receiving the useful answer.</li><li><strong>Error budget:</strong> allowed failure margin before pausing releases.</li><li><strong>Saturation:</strong> resource near its limit; queues and waiting spike.</li></ul>
+<hr>
+<h2>How it works in practice</h2>
+<p>Pick a few journeys that hurt when they fail: sign in, search, pay, complete. For each, define latency and error SLIs measured as close to the user as you can instrument.</p>
+<p>Then set the target with a window and a reference load: for example, p95 below an illustrative limit, errors below a small fraction, during the expected peak. Only then does the load test have something to prove — and monitoring something to alert on.</p>
+<p><img src="../diagramas-visuais/performance-requisito-slo-02.svg" alt="From journey to budget"></p>
+<hr>
+<h2>Practical situations</h2>
+<p><strong>Situation 1 — The green average.</strong> the dashboard showed a healthy average while checkout p95 degraded at peak. Moving the target to p95 changed the conversation from “it is fine” to “who is waiting”.</p><p><strong>Situation 2 — Target without an owner.</strong> a beautiful SLO in a document, with no alert and no review, became decoration. An SLO without a reading ritual is formatted intention.</p><p><strong>Situation 3 — Impossible target.</strong> demanding perfection all the time freezes the team. The error budget exists to allow calculated risk, not to punish.</p>
+<hr>
+<h2>A clear, practical example</h2>
+<p>Imagine a store that decides: search and checkout are the critical journeys; the rest is secondary.</p>
+<ol><li>Measure p95 and errors on those two journeys for a real week.</li><li>Set illustrative targets and a 28-day window, agreed with product.</li><li>Turn the targets into load-test thresholds and alerts.</li><li>When the budget tightens, prioritize reliability over features.</li></ol>
+<p><strong>What changes:</strong> the test stops being opinion and becomes proof against an explicit promise.</p>
+<hr>
+<h2>Step by step</h2>
+<p>Illustrative generic k6 scenario — numbers are examples, replace them with your SLO:</p>
+<pre>export const options = {
+  scenarios: { peak: { executor: 'ramping-arrival-rate',
+    startRate: 20, timeUnit: '1s',
+    stages: [{duration:'5m',target:200},{duration:'10m',target:200}] } },
+  thresholds: {
+    http_req_duration: ['p(95)&lt;800'],   // illustrative
+    http_req_failed: ['rate&lt;0.01'],     // illustrative
+  },
+};</pre>
+<ol><li>List critical journeys and the expected peak for each.</li><li>Define SLI, SLO and window; record who decides with the budget.</li><li>Encode targets as thresholds; a test breaking a threshold fails.</li><li>Run in a production-like environment with representative data.</li><li>Publish results against the SLO, not against the average.</li></ol>
+<hr>
+<h2>What it delivered</h2>
+<p>In my trajectory, treating availability as an explicit target — not as hope — sustained a level of ~99.7% availability over a relevant period, with release decisions guided by error margin, not by feeling.</p>
+<p>The number alone is not the point. The point is that a limit was agreed before the incident, so the conversation during the incident was about budget and priority, not about who was right.</p>
+<hr>
+<h2>Trade-offs, honestly</h2>
+<table><thead><tr><th>Option</th><th>Advantage</th><th>Cost / risk</th></tr></thead><tbody><tr><td><strong>Vague target</strong></td><td>flexible, nobody disagrees</td><td>decides nothing</td></tr><tr><td><strong>SLO with window</strong></td><td>decides releases and priority</td><td>requires honest measurement</td></tr><tr><td><strong>Perfect target</strong></td><td>looks ambitious</td><td>freezes delivery and breeds cynicism</td></tr></tbody></table>
+<p>My split: few SLOs, on the journeys that hurt, demanding but reachable. An SLO for everything is an SLO for nothing.</p>
+<hr>
+<h2>Checklist</h2>
+<ul><li>☐ Critical journeys named, few, and in writing?</li><li>☐ Does the SLI measure user experience, not just CPU?</li><li>☐ Does the target have a window, reference load and owner?</li><li>☐ Is the test threshold the same number as the SLO?</li><li>☐ Does the error budget change any real decision?</li></ul>
+<hr>
+<h2>The rule I keep</h2>
+<blockquote>Without an SLO, performance is opinion.<br>With an SLO, it becomes a criterion.</blockquote>
+<hr>
+<h2>Runbook: apply this in your team</h2>
+<p><strong>Prerequisites</strong></p>
+<ul><li>Latency and error instrumentation per journey</li><li>Expected peak estimated with product</li><li>Representative test environment</li></ul>
+<p><strong>Steps</strong></p>
+<ol><li>Pick 2–3 critical journeys.</li><li>Define SLI, SLO, window and owner.</li><li>Encode thresholds and alerts with the same number.</li><li>Run the test at the reference load.</li><li>Review the budget in a fixed ritual.</li></ol>
+<p><strong>Verify it works</strong></p>
+<ul><li>p95 and errors visible per journey</li><li>Test fails when it breaks the SLO</li><li>Release decisions cite the budget</li></ul>
+<p><strong>If it goes wrong — rollback</strong></p>
+<ul><li>If the target was born wrong, renegotiate openly; do not ignore it.</li><li>If measurement lies, fix the SLI before charging the team.</li><li>If the budget blew up, pause new risk until margin recovers.</li></ul>
+<hr>
+<h2>Lessons learned</h2>
+<ul><li>The average is comfort; p95 is the user.</li><li>A target without window and owner governs nothing.</li><li>An error budget turns arguments into decisions.</li></ul>
+<hr>
+<h2>References</h2>
+<ul><li><a href="https://sre.google/sre-book/service-level-objectives/">Google SRE — Service Level Objectives</a></li><li><a href="https://sre.google/workbook/alerting-on-slos/">Google SRE Workbook — Alerting on SLOs</a></li><li><a href="https://grafana.com/docs/k6/latest/using-k6/thresholds/">k6 — Thresholds</a></li></ul>
+<p><em>Topic references — the experience and conclusions are mine.</em></p>
+<footer>Thiago Alessandro · thiago.alessandro@gmail.com · <a href="https://calendar.app.google/2dbU6kWQRWoRL78C8" target="_blank" rel="noopener">Schedule a chat</a></footer>
+</main></body></html>

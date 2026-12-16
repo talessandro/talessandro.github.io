@@ -1,0 +1,103 @@
+<!DOCTYPE html><html lang="en"><head><meta charset="utf-8"><meta http-equiv="Cache-Control" content="no-cache, no-store, must-revalidate"><meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Gates: what blocks merge and what only warns — Thiago Alessandro</title>
+<meta name="description" content="A good gate separates real risk from noise — with an owner, a deadline and a promotion criterion.">
+<meta property="og:type" content="article"><meta property="article:published_time" content="2026-03-27"><meta property="og:title" content="Gates: what blocks merge and what only warns"><meta property="og:image" content="https://talessandro.github.io/img/gates-qualidade-merge.svg">
+<style>body{margin:0;background:#fff;color:#222;font-family:Georgia,serif;line-height:1.75;font-size:19px}
+main{max-width:680px;margin:0 auto;padding:48px 22px 72px}
+.top{display:flex;justify-content:space-between;font-family:-apple-system,sans-serif;font-size:14px;color:#666;border-bottom:1px solid #e6e6e6;padding-bottom:14px;margin-bottom:36px}
+.top a{color:#222;text-decoration:none}
+h1{font-family:-apple-system,sans-serif;font-weight:650;font-size:40px;line-height:1.15;letter-spacing:-.02em}
+h2{font-family:-apple-system,sans-serif;font-weight:650;font-size:24px;margin:40px 0 12px}
+p{margin:0 0 20px;text-align:justify;text-justify:inter-word}li{text-align:justify}img{width:100%;border-radius:6px;margin:8px 0 28px}
+table{width:100%;border-collapse:collapse;font-family:-apple-system,sans-serif;font-size:15px;margin:20px 0}
+th,td{border-bottom:1px solid #e6e6e6;padding:10px;text-align:left}th{font-weight:650}
+blockquote{border-left:3px solid #222;margin:28px 0;padding:2px 0 2px 18px}
+hr{border:0;border-top:1px solid #e6e6e6;margin:36px 0}
+code{background:#f5f5f5;padding:2px 6px;border-radius:4px;font-size:16px}
+pre{background:#f5f5f5;padding:16px;overflow:auto;border-radius:6px;font-size:14px;line-height:1.5}pre code{background:none;padding:0;font-size:14px}
+footer{border-top:1px solid #e6e6e6;margin-top:48px;padding-top:20px;font-family:-apple-system,sans-serif;font-size:14px;color:#666}</style></head><body><main>
+<div class="top"><a href="index.html">← Articles</a><span><strong>EN</strong> · <a href="../pt/artigos/gates-qualidade-merge.html">PT-BR</a></span></div>
+<h1>Gates: what blocks merge and what only warns</h1>
+<p><em>A good gate separates real risk from noise — with an owner, a deadline and a promotion criterion.</em></p>
+<p><em>Quality CI/CD series · Part 2/6</em></p>
+<p><img src="../img/thiago.svg" alt="Thiago Alessandro" style="width:36px;height:36px;border-radius:50%;object-fit:cover;vertical-align:middle;margin:0 8px 0 0"><strong>Thiago Alessandro · <time datetime="2026-03-27">Mar 27, 2026</time> · 5 min read</strong></p>
+<p><img src="../img/gates-qualidade-merge.svg" alt="Cover"></p>
+<blockquote><strong>TL;DR — Pyramid Principle</strong><br><strong>Conclusion:</strong> Block merge only for what signals a probable defect or unacceptable risk; everything else warns with an owner and a date to become a block or leave.<br><strong>Why:</strong> 1) blocking everything breeds bypass and contempt for the pipeline; 2) warning without an owner becomes decoration nobody reads; 3) an explicit criterion turns opinion debates into reviewable decisions.</blockquote><hr>
+<p>The pipeline has been red for three days.</p>
+<p>Not because of a new bug: because of a coverage report nobody understands and a scanner repeating the same old warning. The team already merges “despite the red”.</p>
+<p>When everything blocks, nothing blocks. A gate is a decision about risk, not a collection of tools.</p>
+
+<hr><h2>The common mistake</h2>
+<p>The common mistake is switching every available tool to blocking on day one. The intent is quality; the effect is queue, exception and finally silent shutdown.</p>
+<p>The opposite mistake is leaving everything as a warning to “not slow the team”. A warning without consequence does not protect either.</p>
+
+<blockquote>“Make it a warning for now.” — forever.</blockquote>
+<p><img src="../diagramas-visuais/gates-qualidade-merge-01.svg" alt="Everything blocks, nothing blocks"></p><hr>
+<h2>Concepts</h2>
+<table><thead><tr><th>Concept</th><th>What it means</th><th>In practice</th></tr></thead><tbody><tr><td>Blocking</td><td>Probable defect or unacceptable risk</td><td>A rule test broke</td></tr><tr><td>Warning</td><td>Useful signal, not yet trustworthy or critical</td><td>Coverage dipped a little</td></tr><tr><td>Informational</td><td>Context for review</td><td>Diff size, report</td></tr><tr><td>Promotion</td><td>Warning becomes block by criterion</td><td>Zero false positives for two weeks</td></tr></tbody></table>
+
+<h2>Glossary</h2>
+<ul><li><strong>Gate:</strong> Quality gate: a condition to move forward. <em>E.g. green tests to merge.</em></li><li><strong>Blocking:</strong> Prevents merge while failing. <em>E.g. a broken build blocks.</em></li><li><strong>Warning:</strong> Shows the problem without preventing. <em>E.g. coverage fell, but it merges.</em></li><li><strong>False positive:</strong> An alarm with no real defect. <em>E.g. a scanner flags safe code.</em></li><li><strong>Bypass:</strong> Manually overriding the gate. <em>E.g. an admin merges on red.</em></li><li><strong>Owner:</strong> Person responsible for fixing or removing. <em>E.g. whoever enabled the warning tends it.</em></li></ul>
+
+<hr><h2>How it works in practice</h2>
+<p>Classify each check by two questions: if it fails, how likely is a real defect? And what is the cost of letting it through? High probability and high cost block. The rest warns — but a warning needs an owner, a deadline and a criterion for promotion or removal.</p>
+<p>Review gates like a product: how often they blocked rightly, how often they were bypassed, how many warnings became action. A gate that never catches anything and only delays should leave; a warning that is always right should block.</p>
+
+<p><img src="../diagramas-visuais/gates-qualidade-merge-02.svg" alt="The gate decision"></p><hr>
+<h2>Practical situations</h2>
+<p><strong>Situation 1 — coverage as a block.</strong> A rigid threshold failed good PRs over trivial lines. It became a warning with a weekly trend; blocking stayed for tests and build.</p>
+<p><strong>Situation 2 — security scanner.</strong> Old warnings hid a new critical one. Splitting by severity made the critical block and the rest queue with an owner.</p>
+<p><strong>Situation 3 — the Friday bypass.</strong> A forced merge with no record broke the branch. Bypass started requiring written justification on the PR.</p>
+<hr><h2>A clear, practical example</h2><p>Imagine a pipeline with nine red checks and a team that no longer looks at any of them.</p>
+<ol><li>List each check and the last time it caught a real defect.</li><li>Keep blocking only what caught a defect or prevents unacceptable risk.</li><li>Turn the rest into warnings with an owner and review date.</li><li>On that date, promote, fix or remove — no automatic extension.</li></ol>
+
+<p><strong>What changes:</strong> Red means “stop” again, because it appears when it matters.</p><hr>
+<h2>Step by step</h2><p>Separate blocking jobs from advisory ones in the workflow. The advisory job uses continue-on-error and publishes a report; it must not be a required check.</p>
+<pre><code>name: quality-gates
+on: [pull_request]
+jobs:
+  blocking:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - run: npm ci
+      - run: npm test -- --ci
+  advisory:
+    runs-on: ubuntu-latest
+    continue-on-error: true
+    steps:
+      - uses: actions/checkout@v4
+      - run: npm run coverage:report</code></pre>
+<ol><li>Inventory current checks and their hit history.</li><li>Classify as blocking, warning or informational.</li><li>Configure branch protection with blockers only.</li><li>Give every warning an owner and deadline.</li><li>Review monthly: promote, fix or remove.</li></ol>
+
+<hr><h2>How to measure impact</h2><p>Hypothetical example, not a result: observe one month before and after reclassification.</p>
+<table><thead><tr><th>Metric</th><th>How to measure</th><th>Hypothetical reading</th></tr></thead><tbody><tr><td>Bypasses per month</td><td>Forced merges on red</td><td>If it falls from 12 to 2, the gate regained authority</td></tr><tr><td>Block precision</td><td>% of reds with a real defect</td><td>Illustrative target: above 80%</td></tr><tr><td>Warnings resolved</td><td>Warnings acted on within deadline</td><td>Below half means warnings became decoration</td></tr></tbody></table>
+
+<hr><h2>Trade-offs, honestly</h2>
+<table><thead><tr><th>Choice</th><th>Alternative</th></tr></thead><tbody><tr><td>Few strong blocks</td><td>Many weak blocks</td></tr><tr><td>Rare, respected red</td><td>Frequent, ignored red</td></tr><tr><td>Needs continuous curation</td><td>Looks rigorous on paper</td></tr><tr><td>Risk: an important warning promotes late</td><td>Risk: bypass becomes culture</td></tr></tbody></table>
+
+<hr><h2>Checklist</h2>
+<ul><li>☐ Did each block catch a real defect or prevent unacceptable risk?</li><li>☐ Does each warning have an owner and review date?</li><li>☐ Does bypass require recorded justification?</li><li>☐ Is there a written criterion to promote a warning?</li><li>☐ Is a useless gate removed, not kept out of embarrassment?</li></ul>
+
+<hr><h2>The rule I keep</h2><blockquote>A gate that blocks everything protects nothing.<br>Block the risk; warn the rest with an owner and deadline.</blockquote><hr>
+<h2>Runbook: apply it with your team</h2><p><strong>Prerequisites</strong></p>
+<ul><li>List of pipeline checks</li><li>Recent history of failures and bypasses</li><li>Permission to edit branch protection</li></ul>
+
+<p><strong>Steps</strong></p>
+<ol><li><strong>Inventory:</strong> check, owner, last real catch.</li><li><strong>Classify:</strong> blocking, warning or informational.</li><li><strong>Configure:</strong> only blockers as required.</li><li><strong>Record:</strong> bypass only with justification on the PR.</li><li><strong>Review:</strong> monthly promote, fix or remove.</li></ol>
+
+<p><strong>Verify it works</strong></p>
+<ul><li>Blocking red is rare and taken seriously</li><li>Warnings show a visible owner in the report</li><li>Bypass appears in review, not hidden</li></ul>
+
+<p><strong>If it goes wrong — rollback</strong></p>
+<ul><li>If a block queues work without catching defects, demote it to a warning with a deadline.</li><li>If a warning catches a serious defect, promote it immediately and communicate.</li><li>If bypass becomes routine, stop and treat the cause, not the symptom.</li></ul>
+
+<hr><h2>Lessons learned</h2>
+<ul><li>Gate authority comes from precision, not quantity.</li><li>A warning without owner and deadline is decoration.</li><li>Gate curation is continuous work, not one-time configuration.</li></ul>
+
+<hr><h2>References</h2>
+<ul><li><a href="https://docs.github.com/en/actions">GitHub Actions documentation</a></li><li><a href="https://dora.dev/guides/dora-metrics/">DORA — software delivery performance</a></li><li><a href="https://martinfowler.com/articles/continuousIntegration.html">Martin Fowler — Continuous Integration</a></li></ul>
+
+<p><em>Topic references — the experience and conclusions are mine.</em></p>
+<footer>Thiago Alessandro · thiago.alessandro@gmail.com · <a href="https://calendar.app.google/2dbU6kWQRWoRL78C8" target="_blank" rel="noopener">Schedule a chat</a></footer>
+</main></body></html>

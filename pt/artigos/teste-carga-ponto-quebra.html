@@ -1,0 +1,96 @@
+<!DOCTYPE html><html lang="pt-BR"><head><meta charset="utf-8"><meta http-equiv="Cache-Control" content="no-cache, no-store, must-revalidate"><meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Teste de carga: cenário, rampa e ponto de quebra — Thiago Alessandro</title>
+<meta name="description" content="O objetivo não é derrubar. É saber onde, como e por quê.">
+<meta property="og:type" content="article"><meta property="article:published_time" content="2026-06-23"><meta property="og:title" content="Teste de carga: cenário, rampa e ponto de quebra"><meta property="og:image" content="https://talessandro.github.io/img/teste-carga-ponto-quebra.svg">
+<style>body{margin:0;background:#fff;color:#222;font-family:Georgia,serif;line-height:1.75;font-size:19px}
+main{max-width:680px;margin:0 auto;padding:48px 22px 72px}
+.top{display:flex;justify-content:space-between;font-family:-apple-system,sans-serif;font-size:14px;color:#666;border-bottom:1px solid #e6e6e6;padding-bottom:14px;margin-bottom:36px}
+.top a{color:#222;text-decoration:none}
+h1{font-family:-apple-system,sans-serif;font-weight:650;font-size:40px;line-height:1.15;letter-spacing:-.02em}
+h2{font-family:-apple-system,sans-serif;font-weight:650;font-size:24px;margin:40px 0 12px}
+p{margin:0 0 20px;text-align:justify;text-justify:inter-word}li{text-align:justify}img{width:100%;border-radius:6px;margin:8px 0 28px}
+table{width:100%;border-collapse:collapse;font-family:-apple-system,sans-serif;font-size:15px;margin:20px 0}
+th,td{border-bottom:1px solid #e6e6e6;padding:10px;text-align:left}th{font-weight:650}
+blockquote{border-left:3px solid #222;margin:28px 0;padding:2px 0 2px 18px}
+hr{border:0;border-top:1px solid #e6e6e6;margin:36px 0}
+code{background:#f5f5f5;padding:2px 6px;border-radius:4px;font-size:16px}
+pre{background:#f7f7f7;border:1px solid #e6e6e6;border-radius:6px;padding:16px;overflow-x:auto;font-size:14px;line-height:1.55}
+footer{border-top:1px solid #e6e6e6;margin-top:48px;padding-top:20px;font-family:-apple-system,sans-serif;font-size:14px;color:#666}</style></head><body><main>
+<div class="top"><a href="index.html">← Artigos</a><span><a href="../../artigos/teste-carga-ponto-quebra.html">EN</a> · <strong>PT-BR</strong></span></div>
+<h1>Teste de carga: cenário, rampa e ponto de quebra</h1>
+<p><em>O objetivo não é derrubar. É saber onde, como e por quê.</em></p>
+<p><strong>Performance · Parte 3/6</strong></p>
+<p><img src="../../img/thiago.svg" alt="Thiago Alessandro" style="width:36px;height:36px;border-radius:50%;object-fit:cover;vertical-align:middle;margin:0 8px 0 0"><strong>Thiago Alessandro · <time datetime="2026-06-23">23 jun 2026</time> · 5 min de leitura</strong></p>
+<p><img src="../../img/teste-carga-ponto-quebra.svg" alt="Capa"></p>
+<blockquote><strong>TL;DR — Pyramid Principle</strong><br><strong>Conclusão:</strong> Teste de carga bom tem cenário fiel à jornada, rampa em degraus com pausa, e termina no ponto de quebra conhecido — não no susto.<br><strong>Por quê:</strong> 1) cenário errado valida um sistema que não é o seu: mix e dados mandam; 2) rampa com degraus separa degradação gradual de colapso súbito; 3) ponto de quebra conhecido vira folga, alerta e decisão de capacidade.</blockquote>
+<hr>
+<h2>O erro comum</h2>
+<p>O erro comum é o “teste de estresse” como espetáculo: jogar carga máxima de uma vez, ver cair, comemorar que achou o limite. Você achou um tombo, não um limite — sem saber qual recurso saturou primeiro nem em que carga o SLO quebrou.</p>
+<blockquote>“Derrubamos o ambiente, então o teste funcionou.”</blockquote>
+<p>Outro erro: cenário de uma rota só, sem think time, com o mesmo usuário e o mesmo dado. Isso testa cache quente e caminho feliz, não o pico real.</p>
+<p><img src="../../diagramas-visuais/teste-carga-ponto-quebra-01-pt.svg" alt="Um tranco só prova pouco"></p>
+<hr>
+<h2>Conceitos</h2>
+<p>Quatro tipos, quatro perguntas diferentes. Misturar os nomes mistura as conclusões.</p>
+<table><thead><tr><th>Conceito</th><th>O que é</th><th>Decisão que orienta</th></tr></thead><tbody><tr><td><strong>Carga (load)</strong></td><td>pico esperado, sustentado</td><td>aguenta o dia importante?</td></tr><tr><td><strong>Estresse (stress)</strong></td><td>acima do pico até quebrar</td><td>onde e como quebra?</td></tr><tr><td><strong>Pico (spike)</strong></td><td>salto súbito e curto</td><td>absorve o tranco?</td></tr><tr><td><strong>Resistência (soak)</strong></td><td>carga moderada por horas</td><td>vaza memória, fila, conexão?</td></tr></tbody></table>
+<h2>Glossário</h2>
+<ul><li><strong>Rampa:</strong> subida gradual de carga em degraus.</li><li><strong>Ponto de quebra:</strong> carga em que o SLO deixa de ser atendido.</li><li><strong>Throughput:</strong> requisições concluídas por segundo com sucesso.</li><li><strong>p95:</strong> tempo abaixo do qual ficam 95% das requisições.</li><li><strong>Saturação:</strong> recurso no limite, gerando fila e espera.</li><li><strong>Think time:</strong> pausa entre ações do usuário simulado.</li><li><strong>VU:</strong> usuário virtual que executa o cenário.</li><li><strong>Degradação:</strong> piora progressiva antes do colapso.</li></ul>
+<hr>
+<h2>Como funciona na prática</h2>
+<p>Monte o cenário a partir do mix real: proporção de jornadas, dados variados, autenticação de verdade e think time plausível. Ambiente parecido com produção em tamanho relativo — ou declare o fator de escala e suas limitações.</p>
+<p>Suba em degraus, segure cada um até estabilizar, e observe p95, erro e saturação por recurso. Continue além do pico até o SLO quebrar. O relatório é a curva inteira, não o último número.</p>
+<p><img src="../../diagramas-visuais/teste-carga-ponto-quebra-02-pt.svg" alt="Sobe, segura, observa"></p>
+<hr>
+<h2>Situações práticas</h2>
+<p><strong>Situação 1 — Cache quente mentiroso.</strong> a mesma busca repetida respondia do cache e o teste parecia ótimo. Com dados variados, o banco apareceu — era ele o limite.</p><p><strong>Situação 2 — Gerador virou gargalo.</strong> a máquina geradora saturou antes do sistema e o “limite” era do teste. Monitore o gerador como parte do experimento.</p><p><strong>Situação 3 — Quebra graciosa.</strong> acima do pico, o sistema degradou com erro controlado em vez de cair inteiro. Isso também é resultado — e dos bons.</p>
+<hr>
+<h2>Exemplo claro e prático</h2>
+<p>Imagine validar o pico de uma campanha: jornada de busca e compra, mix proporcional ao tráfego real.</p>
+<ol><li>Degraus ilustrativos: metade do pico, pico, pico e meio, dobro.</li><li>Segure cada degrau por alguns minutos e anote p95, erro e saturação.</li><li>Pare quando o SLO quebrar ou o erro disparar; registre o ponto.</li><li>Repita após a correção do gargalo e compare as curvas.</li></ol>
+<p><strong>O que muda:</strong> você sabe a folga real e o primeiro recurso que entrega os pontos.</p>
+<hr>
+<h2>Passo a passo</h2>
+<p>Cenário ilustrativo em k6 genérico (em JMeter, o equivalente é thread group com ramp-up e throughput timer):</p>
+<pre>export const options = {
+  scenarios: { degraus: { executor: 'ramping-arrival-rate',
+    startRate: 50, timeUnit: '1s', preAllocatedVUs: 300,
+    stages: [ {duration:'3m',target:150}, {duration:'5m',target:150},
+              {duration:'3m',target:300}, {duration:'5m',target:300},
+              {duration:'3m',target:450}, {duration:'5m',target:450} ] } },
+  thresholds: { http_req_duration: ['p(95)&lt;800'],
+                http_req_failed: ['rate&lt;0.01'] }, // ilustrativo
+};</pre>
+<ol><li>Defina mix de jornadas, dados e think time a partir do tráfego real.</li><li>Valide o cenário com carga baixa: erro zero e métricas coerentes.</li><li>Suba em degraus com pausa; observe p95, erro e saturação.</li><li>Passe do pico até quebrar o SLO; registre carga e recurso limitante.</li><li>Relate a curva, a folga e o próximo gargalo a atacar.</li></ol>
+<hr>
+<h2>O que entregou</h2>
+<p>Já participei de validações de carga em escala de milhões de acessos simultâneos. O que fica dessa experiência não é o número grande: é que escala assim só é crível com cenário fiel, rampa disciplinada e observação por recurso — senão o teste valida o gerador, o cache ou a imaginação.</p>
+<p>Ponto de quebra conhecido muda a conversa de risco: em vez de “achamos que aguenta”, vira “aguenta até aqui, degrada assim, e este é o primeiro limite”.</p>
+<hr>
+<h2>Trade-offs, honestamente</h2>
+<table><thead><tr><th>Opção</th><th>Vantagem</th><th>Custo / risco</th></tr></thead><tbody><tr><td><strong>Teste curto e barato</strong></td><td>rápido de rodar</td><td>não vê vazamento nem fila lenta</td></tr><tr><td><strong>Rampa completa</strong></td><td>curva e limite reais</td><td>exige ambiente e tempo</td></tr><tr><td><strong>Só rota principal</strong></td><td>simples de montar</td><td>ignora mix que quebra o sistema</td></tr></tbody></table>
+<p>Minha divisão: rampa completa antes de pico importante; teste curto e frequente para regressão entre picos.</p>
+<hr>
+<h2>Checklist</h2>
+<ul><li>☐ Mix, dados e think time parecem o tráfego real?</li><li>☐ Gerador monitorado e longe de saturar?</li><li>☐ Degraus com pausa até estabilizar?</li><li>☐ Ponto de quebra registrado com recurso limitante?</li><li>☐ Relatório mostra a curva, não só o pico?</li></ul>
+<hr>
+<h2>A regra que eu mantenho</h2>
+<blockquote>Derrubar é fácil.<br>Saber onde quebra é o trabalho.</blockquote>
+<hr>
+<h2>Runbook: aplique no seu time</h2>
+<p><strong>Pré-requisitos</strong></p>
+<ul><li>SLO e pico esperado definidos</li><li>Ambiente e dados representativos</li><li>Observabilidade de p95, erro e saturação</li></ul>
+<p><strong>Passos</strong></p>
+<ol><li>Monte cenário com mix e dados reais.</li><li>Valide com carga baixa.</li><li>Suba em degraus com pausa, observando recursos.</li><li>Cruze o pico até quebrar o SLO.</li><li>Relate curva, folga e gargalo.</li></ol>
+<p><strong>Verifique se funciona</strong></p>
+<ul><li>Erro zero em carga baixa</li><li>Curva p95 × carga coerente entre repetições</li><li>Limite atribuído a um recurso concreto</li></ul>
+<p><strong>Se der errado — rollback</strong></p>
+<ul><li>Se o gerador saturar, descarte a rodada e escale o gerador.</li><li>Se o ambiente divergir de produção, declare o fator de escala.</li><li>Se quebrar cedo demais, corrija um gargalo por vez e repita.</li></ul>
+<hr>
+<h2>Lições aprendidas</h2>
+<ul><li>Cenário fiel vale mais que carga bruta.</li><li>Degrau com pausa separa degradação de colapso.</li><li>Limite conhecido é folga; limite imaginado é risco.</li></ul>
+<hr>
+<h2>Referências</h2>
+<ul><li><a href="https://grafana.com/docs/k6/latest/">k6 — documentação (thresholds, cenários e rampas)</a></li><li><a href="https://jmeter.apache.org/usermanual/index.html">Apache JMeter — User's Manual</a></li><li><a href="https://www.brendangregg.com/usemethod.html">Brendan Gregg — The USE Method</a></li></ul>
+<p><em>Referências do tema — a experiência e as conclusões são minhas.</em></p>
+<footer>Thiago Alessandro · thiago.alessandro@gmail.com · <a href="https://calendar.app.google/2dbU6kWQRWoRL78C8" target="_blank" rel="noopener">Agendar papo</a></footer>
+</main></body></html>

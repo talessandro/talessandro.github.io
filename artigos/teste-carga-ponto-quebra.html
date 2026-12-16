@@ -1,0 +1,96 @@
+<!DOCTYPE html><html lang="en"><head><meta charset="utf-8"><meta http-equiv="Cache-Control" content="no-cache, no-store, must-revalidate"><meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Load testing: scenario, ramp and breaking point — Thiago Alessandro</title>
+<meta name="description" content="The goal is not to knock it down. It is to know where, how and why.">
+<meta property="og:type" content="article"><meta property="article:published_time" content="2026-06-23"><meta property="og:title" content="Load testing: scenario, ramp and breaking point"><meta property="og:image" content="https://talessandro.github.io/img/teste-carga-ponto-quebra.svg">
+<style>body{margin:0;background:#fff;color:#222;font-family:Georgia,serif;line-height:1.75;font-size:19px}
+main{max-width:680px;margin:0 auto;padding:48px 22px 72px}
+.top{display:flex;justify-content:space-between;font-family:-apple-system,sans-serif;font-size:14px;color:#666;border-bottom:1px solid #e6e6e6;padding-bottom:14px;margin-bottom:36px}
+.top a{color:#222;text-decoration:none}
+h1{font-family:-apple-system,sans-serif;font-weight:650;font-size:40px;line-height:1.15;letter-spacing:-.02em}
+h2{font-family:-apple-system,sans-serif;font-weight:650;font-size:24px;margin:40px 0 12px}
+p{margin:0 0 20px;text-align:justify;text-justify:inter-word}li{text-align:justify}img{width:100%;border-radius:6px;margin:8px 0 28px}
+table{width:100%;border-collapse:collapse;font-family:-apple-system,sans-serif;font-size:15px;margin:20px 0}
+th,td{border-bottom:1px solid #e6e6e6;padding:10px;text-align:left}th{font-weight:650}
+blockquote{border-left:3px solid #222;margin:28px 0;padding:2px 0 2px 18px}
+hr{border:0;border-top:1px solid #e6e6e6;margin:36px 0}
+code{background:#f5f5f5;padding:2px 6px;border-radius:4px;font-size:16px}
+pre{background:#f7f7f7;border:1px solid #e6e6e6;border-radius:6px;padding:16px;overflow-x:auto;font-size:14px;line-height:1.55}
+footer{border-top:1px solid #e6e6e6;margin-top:48px;padding-top:20px;font-family:-apple-system,sans-serif;font-size:14px;color:#666}</style></head><body><main>
+<div class="top"><a href="index.html">← Articles</a><span><strong>EN</strong> · <a href="../pt/artigos/teste-carga-ponto-quebra.html">PT-BR</a></span></div>
+<h1>Load testing: scenario, ramp and breaking point</h1>
+<p><em>The goal is not to knock it down. It is to know where, how and why.</em></p>
+<p><strong>Performance · Part 3/6</strong></p>
+<p><img src="../img/thiago.svg" alt="Thiago Alessandro" style="width:36px;height:36px;border-radius:50%;object-fit:cover;vertical-align:middle;margin:0 8px 0 0"><strong>Thiago Alessandro · <time datetime="2026-06-23">Jun 23, 2026</time> · 5 min read</strong></p>
+<p><img src="../img/teste-carga-ponto-quebra.svg" alt="Cover"></p>
+<blockquote><strong>TL;DR — Pyramid Principle</strong><br><strong>Conclusion:</strong> A good load test has a scenario faithful to the journey, a stepped ramp with holds, and ends at a known breaking point — not a scare.<br><strong>Why:</strong> 1) the wrong scenario validates a system that is not yours: mix and data rule; 2) a stepped ramp separates gradual degradation from sudden collapse; 3) a known breaking point becomes headroom, alerts and capacity decisions.</blockquote>
+<hr>
+<h2>The common mistake</h2>
+<p>The common mistake is the “stress test” as spectacle: throw maximum load at once, watch it fall, celebrate finding the limit. You found a tumble, not a limit — without knowing which resource saturated first or at what load the SLO broke.</p>
+<blockquote>“We knocked the environment down, so the test worked.”</blockquote>
+<p>Another mistake: a single-route scenario, no think time, same user and same data. That tests a warm cache and the happy path, not the real peak.</p>
+<p><img src="../diagramas-visuais/teste-carga-ponto-quebra-01.svg" alt="One big blast proves little"></p>
+<hr>
+<h2>Concepts</h2>
+<p>Four types, four different questions. Mixing the names mixes the conclusions.</p>
+<table><thead><tr><th>Concept</th><th>What it is</th><th>Decision it guides</th></tr></thead><tbody><tr><td><strong>Load</strong></td><td>expected peak, sustained</td><td>does it hold the big day?</td></tr><tr><td><strong>Stress</strong></td><td>above peak until it breaks</td><td>where and how does it break?</td></tr><tr><td><strong>Spike</strong></td><td>sudden short jump</td><td>does it absorb the jolt?</td></tr><tr><td><strong>Soak</strong></td><td>moderate load for hours</td><td>does it leak memory, queues, connections?</td></tr></tbody></table>
+<h2>Glossary</h2>
+<ul><li><strong>Ramp:</strong> gradual load increase in steps.</li><li><strong>Breaking point:</strong> load at which the SLO stops being met.</li><li><strong>Throughput:</strong> requests completed per second successfully.</li><li><strong>p95:</strong> time below which 95% of requests fall.</li><li><strong>Saturation:</strong> resource at its limit, creating queues and waiting.</li><li><strong>Think time:</strong> pause between simulated user actions.</li><li><strong>VU:</strong> virtual user executing the scenario.</li><li><strong>Degradation:</strong> progressive worsening before collapse.</li></ul>
+<hr>
+<h2>How it works in practice</h2>
+<p>Build the scenario from the real mix: journey proportions, varied data, real authentication and plausible think time. Environment similar to production in relative size — or declare the scale factor and its limitations.</p>
+<p>Raise load in steps, hold each until it stabilizes, and watch p95, errors and saturation per resource. Continue past the peak until the SLO breaks. The report is the whole curve, not the last number.</p>
+<p><img src="../diagramas-visuais/teste-carga-ponto-quebra-02.svg" alt="Ramp, hold, observe"></p>
+<hr>
+<h2>Practical situations</h2>
+<p><strong>Situation 1 — The lying warm cache.</strong> the same repeated search answered from cache and the test looked great. With varied data, the database appeared — it was the limit.</p><p><strong>Situation 2 — The generator became the bottleneck.</strong> the load generator saturated before the system and the “limit” belonged to the test. Monitor the generator as part of the experiment.</p><p><strong>Situation 3 — Graceful breaking.</strong> above peak, the system degraded with controlled errors instead of falling entirely. That is also a result — a good one.</p>
+<hr>
+<h2>A clear, practical example</h2>
+<p>Imagine validating a campaign peak: search and purchase journeys, mix proportional to real traffic.</p>
+<ol><li>Illustrative steps: half the peak, peak, peak and a half, double.</li><li>Hold each step for a few minutes and note p95, errors and saturation.</li><li>Stop when the SLO breaks or errors spike; record the point.</li><li>Repeat after fixing the bottleneck and compare curves.</li></ol>
+<p><strong>What changes:</strong> you know the real headroom and the first resource to give up.</p>
+<hr>
+<h2>Step by step</h2>
+<p>Illustrative generic k6 scenario (in JMeter, the equivalent is a thread group with ramp-up and a throughput timer):</p>
+<pre>export const options = {
+  scenarios: { steps: { executor: 'ramping-arrival-rate',
+    startRate: 50, timeUnit: '1s', preAllocatedVUs: 300,
+    stages: [ {duration:'3m',target:150}, {duration:'5m',target:150},
+              {duration:'3m',target:300}, {duration:'5m',target:300},
+              {duration:'3m',target:450}, {duration:'5m',target:450} ] } },
+  thresholds: { http_req_duration: ['p(95)&lt;800'],
+                http_req_failed: ['rate&lt;0.01'] }, // illustrative
+};</pre>
+<ol><li>Define journey mix, data and think time from real traffic.</li><li>Validate the scenario at low load: zero errors, coherent metrics.</li><li>Raise in steps with holds; watch p95, errors and saturation.</li><li>Go past peak until the SLO breaks; record load and limiting resource.</li><li>Report the curve, the headroom and the next bottleneck to attack.</li></ol>
+<hr>
+<h2>What it delivered</h2>
+<p>I have taken part in load validations at a scale of millions of simultaneous accesses. What stays from that experience is not the big number: it is that such scale is only credible with a faithful scenario, a disciplined ramp and per-resource observation — otherwise the test validates the generator, the cache or the imagination.</p>
+<p>A known breaking point changes the risk conversation: instead of “we think it holds”, it becomes “it holds up to here, degrades like this, and this is the first limit”.</p>
+<hr>
+<h2>Trade-offs, honestly</h2>
+<table><thead><tr><th>Option</th><th>Advantage</th><th>Cost / risk</th></tr></thead><tbody><tr><td><strong>Short cheap test</strong></td><td>fast to run</td><td>misses leaks and slow queues</td></tr><tr><td><strong>Full ramp</strong></td><td>real curve and limit</td><td>needs environment and time</td></tr><tr><td><strong>Main route only</strong></td><td>simple to build</td><td>ignores the mix that breaks the system</td></tr></tbody></table>
+<p>My split: full ramp before an important peak; short frequent tests for regression between peaks.</p>
+<hr>
+<h2>Checklist</h2>
+<ul><li>☐ Do mix, data and think time resemble real traffic?</li><li>☐ Is the generator monitored and far from saturating?</li><li>☐ Steps with holds until stable?</li><li>☐ Breaking point recorded with the limiting resource?</li><li>☐ Does the report show the curve, not only the peak?</li></ul>
+<hr>
+<h2>The rule I keep</h2>
+<blockquote>Knocking it down is easy.<br>Knowing where it breaks is the work.</blockquote>
+<hr>
+<h2>Runbook: apply this in your team</h2>
+<p><strong>Prerequisites</strong></p>
+<ul><li>SLO and expected peak defined</li><li>Representative environment and data</li><li>Observability for p95, errors and saturation</li></ul>
+<p><strong>Steps</strong></p>
+<ol><li>Build the scenario with real mix and data.</li><li>Validate at low load.</li><li>Raise in steps with holds, watching resources.</li><li>Cross the peak until the SLO breaks.</li><li>Report curve, headroom and bottleneck.</li></ol>
+<p><strong>Verify it works</strong></p>
+<ul><li>Zero errors at low load</li><li>p95 × load curve coherent across repetitions</li><li>Limit attributed to a concrete resource</li></ul>
+<p><strong>If it goes wrong — rollback</strong></p>
+<ul><li>If the generator saturates, discard the run and scale the generator.</li><li>If the environment diverges from production, declare the scale factor.</li><li>If it breaks too early, fix one bottleneck at a time and repeat.</li></ul>
+<hr>
+<h2>Lessons learned</h2>
+<ul><li>A faithful scenario beats raw load.</li><li>Steps with holds separate degradation from collapse.</li><li>A known limit is headroom; an imagined limit is risk.</li></ul>
+<hr>
+<h2>References</h2>
+<ul><li><a href="https://grafana.com/docs/k6/latest/">k6 — documentação (thresholds, cenários e rampas)</a></li><li><a href="https://jmeter.apache.org/usermanual/index.html">Apache JMeter — User's Manual</a></li><li><a href="https://www.brendangregg.com/usemethod.html">Brendan Gregg — The USE Method</a></li></ul>
+<p><em>Topic references — the experience and conclusions are mine.</em></p>
+<footer>Thiago Alessandro · thiago.alessandro@gmail.com · <a href="https://calendar.app.google/2dbU6kWQRWoRL78C8" target="_blank" rel="noopener">Schedule a chat</a></footer>
+</main></body></html>

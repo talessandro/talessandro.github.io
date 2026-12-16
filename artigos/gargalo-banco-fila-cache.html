@@ -1,0 +1,95 @@
+<!DOCTYPE html><html lang="en"><head><meta charset="utf-8"><meta http-equiv="Cache-Control" content="no-cache, no-store, must-revalidate"><meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Bottleneck: database, queue, cache or code? — Thiago Alessandro</title>
+<meta name="description" content="Slow is not a diagnosis. It is a symptom with four suspects.">
+<meta property="og:type" content="article"><meta property="article:published_time" content="2026-08-21"><meta property="og:title" content="Bottleneck: database, queue, cache or code?"><meta property="og:image" content="https://talessandro.github.io/img/gargalo-banco-fila-cache.svg">
+<style>body{margin:0;background:#fff;color:#222;font-family:Georgia,serif;line-height:1.75;font-size:19px}
+main{max-width:680px;margin:0 auto;padding:48px 22px 72px}
+.top{display:flex;justify-content:space-between;font-family:-apple-system,sans-serif;font-size:14px;color:#666;border-bottom:1px solid #e6e6e6;padding-bottom:14px;margin-bottom:36px}
+.top a{color:#222;text-decoration:none}
+h1{font-family:-apple-system,sans-serif;font-weight:650;font-size:40px;line-height:1.15;letter-spacing:-.02em}
+h2{font-family:-apple-system,sans-serif;font-weight:650;font-size:24px;margin:40px 0 12px}
+p{margin:0 0 20px;text-align:justify;text-justify:inter-word}li{text-align:justify}img{width:100%;border-radius:6px;margin:8px 0 28px}
+table{width:100%;border-collapse:collapse;font-family:-apple-system,sans-serif;font-size:15px;margin:20px 0}
+th,td{border-bottom:1px solid #e6e6e6;padding:10px;text-align:left}th{font-weight:650}
+blockquote{border-left:3px solid #222;margin:28px 0;padding:2px 0 2px 18px}
+hr{border:0;border-top:1px solid #e6e6e6;margin:36px 0}
+code{background:#f5f5f5;padding:2px 6px;border-radius:4px;font-size:16px}
+pre{background:#f7f7f7;border:1px solid #e6e6e6;border-radius:6px;padding:16px;overflow-x:auto;font-size:14px;line-height:1.55}
+footer{border-top:1px solid #e6e6e6;margin-top:48px;padding-top:20px;font-family:-apple-system,sans-serif;font-size:14px;color:#666}</style></head><body><main>
+<div class="top"><a href="index.html">← Articles</a><span><strong>EN</strong> · <a href="../pt/artigos/gargalo-banco-fila-cache.html">PT-BR</a></span></div>
+<h1>Bottleneck: database, queue, cache or code?</h1>
+<p><em>Slow is not a diagnosis. It is a symptom with four suspects.</em></p>
+<p><strong>Performance · Part 4/6</strong></p>
+<p><img src="../img/thiago.svg" alt="Thiago Alessandro" style="width:36px;height:36px;border-radius:50%;object-fit:cover;vertical-align:middle;margin:0 8px 0 0"><strong>Thiago Alessandro · <time datetime="2026-08-21">Aug 21, 2026</time> · 5 min read</strong></p>
+<p><img src="../img/gargalo-banco-fila-cache.svg" alt="Cover"></p>
+<blockquote><strong>TL;DR — Pyramid Principle</strong><br><strong>Conclusion:</strong> A bottleneck is found by measuring utilization, saturation and errors of each resource under load — and fixing one at a time, with re-measurement.<br><strong>Why:</strong> 1) rising p95 says it hurts, not where: database, queue, cache and code imitate each other; 2) saturation (queueing) appears before collapse and points at the limiting resource; 3) fixing without re-measuring trades one bottleneck for another and calls it progress.</blockquote>
+<hr>
+<h2>The common mistake</h2>
+<p>The common mistake is treating symptom as cause: high CPU becomes “needs a bigger machine”, even when the CPU is busy waiting on locks, serializing JSON or retrying. Buying resources without diagnosis is the most expensive way to stay slow.</p>
+<blockquote>“CPU is high, so the problem is CPU.”</blockquote>
+<p>The second mistake is looking only at average utilization. A resource at 60% on average can be saturated in the second-long peaks that form the p95.</p>
+<p><img src="../diagramas-visuais/gargalo-banco-fila-cache-01.svg" alt="Guessing the culprit"></p>
+<hr>
+<h2>Concepts</h2>
+<p>Each suspect leaves a signature. Learn to read the four before spending.</p>
+<table><thead><tr><th>Concept</th><th>What it is</th><th>Decision it guides</th></tr></thead><tbody><tr><td><strong>Database</strong></td><td>slow queries, locks, exhausted pool</td><td>execution plan, lock waits</td></tr><tr><td><strong>Queue</strong></td><td>consumption behind production, message age rising</td><td>queue depth and age</td></tr><tr><td><strong>Cache</strong></td><td>hit rate falling, miss storm at peak</td><td>hit rate and miss latency</td></tr><tr><td><strong>Code</strong></td><td>CPU on useless work: N+1, serialization, retries</td><td>profiling and call counts</td></tr></tbody></table>
+<h2>Glossary</h2>
+<ul><li><strong>Saturation:</strong> work queued beyond the resource's capacity.</li><li><strong>Utilization:</strong> fraction of time the resource is busy.</li><li><strong>p95:</strong> time below which 95% of requests fall.</li><li><strong>Throughput:</strong> requests completed per second successfully.</li><li><strong>Connection pool:</strong> limit of simultaneous database connections.</li><li><strong>Hit rate:</strong> fraction of reads served by cache.</li><li><strong>Backpressure:</strong> slowing intake when consumption cannot keep up.</li><li><strong>Lock:</strong> waiting for exclusive access to data.</li></ul>
+<hr>
+<h2>How it works in practice</h2>
+<p>Use the USE method: for each resource — CPU, memory, disk, network, pool, queue — check utilization, saturation and errors during the load that reproduces the symptom. The bottleneck is the saturated resource while the others wait.</p>
+<p>Then isolate: one change at a time, same load, same measurement. If p95 did not move, it was not that — and you learned something cheap. If it moved, the next bottleneck appears; that is normal, not failure.</p>
+<p><img src="../diagramas-visuais/gargalo-banco-fila-cache-02.svg" alt="Utilization, saturation, errors"></p>
+<hr>
+<h2>Practical situations</h2>
+<p><strong>Situation 1 — Small pool, idle database.</strong> the database was idle and the application slow: the connection pool queued everything. A bigger machine would not touch that; tuning pool and query would.</p><p><strong>Situation 2 — Cache that became an avalanche.</strong> on expiry, thousands of requests hit the database at once. The bottleneck was synchronized expiration, not the database.</p><p><strong>Situation 3 — Queue growing in silence.</strong> the API answered fast by enqueueing, but message age had been rising for hours. Journey latency includes the queue, not only the HTTP response.</p>
+<hr>
+<h2>A clear, practical example</h2>
+<p>Imagine a checkout with p95 degrading only at peak, moderate CPU and low errors.</p>
+<ol><li>Reproduce with a ramp until p95 degrades; freeze load there.</li><li>Check USE on database, pool, queue, cache and CPU at that plateau.</li><li>Find the saturated resource: for example, lock waits on a hot table.</li><li>Fix only that, repeat the same load and compare the curve.</li></ol>
+<p><strong>What changes:</strong> the fix targets the limiting resource and the proof is the curve, not opinion.</p>
+<hr>
+<h2>Step by step</h2>
+<p>Illustrative constant load in generic k6 to observe the symptom plateau:</p>
+<pre>export const options = {
+  scenarios: { plateau: { executor: 'constant-arrival-rate',
+    rate: 300, timeUnit: '1s', duration: '10m', // illustrative
+    preAllocatedVUs: 200 } },
+  thresholds: { http_req_duration: ['p(95)&lt;800'],
+                http_req_failed: ['rate&lt;0.01'] },
+};
+// during the plateau: utilization, saturation, errors per resource</pre>
+<ol><li>Reproduce the symptom under controlled, stable load.</li><li>Measure utilization, saturation and errors of each resource.</li><li>Name the saturated resource and the evidence.</li><li>Fix one factor, repeat the same load, compare p95 and throughput.</li><li>Document the next bottleneck that appeared.</li></ol>
+<hr>
+<h2>How to measure impact (hypothetical)</h2>
+<p>Hypothetical example: if the plateau shows lock waits as the dominant saturation and, after the fix, the same test sustains the peak with p95 inside the SLO and more headroom, the impact is the curve difference — not a promise.</p>
+<p>Always measure three things before and after: maximum load within the SLO, p95 at that load, and cost per request. If only one improves at the expense of the others, you moved the problem.</p>
+<hr>
+<h2>Trade-offs, honestly</h2>
+<table><thead><tr><th>Option</th><th>Advantage</th><th>Cost / risk</th></tr></thead><tbody><tr><td><strong>Scale everything</strong></td><td>fast to execute</td><td>expensive and may miss the bottleneck</td></tr><tr><td><strong>Optimize the bottleneck</strong></td><td>permanent unit-cost gain</td><td>needs diagnosis and time</td></tr><tr><td><strong>Cache in front</strong></td><td>relieves repeated reads</td><td>adds invalidation and stale data</td></tr></tbody></table>
+<p>My order: diagnose with USE, fix the saturated resource, and scale only what measurement points at.</p>
+<hr>
+<h2>Checklist</h2>
+<ul><li>☐ Symptom reproduced under controlled load?</li><li>☐ Utilization, saturation and errors checked per resource?</li><li>☐ Culprit named with evidence, not a guess?</li><li>☐ One change at a time, same load, re-measured?</li><li>☐ Next bottleneck recorded?</li></ul>
+<hr>
+<h2>The rule I keep</h2>
+<blockquote>Slow is a symptom.<br>Saturation points at the culprit.</blockquote>
+<hr>
+<h2>Runbook: apply this in your team</h2>
+<p><strong>Prerequisites</strong></p>
+<ul><li>Load that reproduces the symptom</li><li>Per-resource dashboards: database, queue, cache, CPU</li><li>SLO to judge improvement</li></ul>
+<p><strong>Steps</strong></p>
+<ol><li>Freeze load at the symptom plateau.</li><li>Apply USE to each resource.</li><li>Fix the saturated resource, one factor at a time.</li><li>Repeat the load and compare the curve.</li><li>Record the next limit.</li></ol>
+<p><strong>Verify it works</strong></p>
+<ul><li>p95 inside the SLO at target load</li><li>Culprit saturation visibly dropped</li><li>Throughput rose without errors rising too</li></ul>
+<p><strong>If it goes wrong — rollback</strong></p>
+<ul><li>If the fix worsens things, revert and return to the plateau.</li><li>If the bottleneck migrates, repeat the method; do not scale blindly.</li><li>If nothing saturates, distrust the measurement and the scenario.</li></ul>
+<hr>
+<h2>Lessons learned</h2>
+<ul><li>High CPU can be waiting in disguise.</li><li>A queue is latency, even with fast HTTP.</li><li>One bottleneck at a time, one proof per fix.</li></ul>
+<hr>
+<h2>References</h2>
+<ul><li><a href="https://www.brendangregg.com/usemethod.html">Brendan Gregg — The USE Method</a></li><li><a href="https://sre.google/sre-book/table-of-contents/">Google SRE — Site Reliability Engineering (livro)</a></li><li><a href="https://grafana.com/docs/k6/latest/">k6 — documentação (thresholds, cenários e rampas)</a></li></ul>
+<p><em>Topic references — the experience and conclusions are mine.</em></p>
+<footer>Thiago Alessandro · thiago.alessandro@gmail.com · <a href="https://calendar.app.google/2dbU6kWQRWoRL78C8" target="_blank" rel="noopener">Schedule a chat</a></footer>
+</main></body></html>

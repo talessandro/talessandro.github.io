@@ -1,0 +1,103 @@
+<!DOCTYPE html><html lang="en"><head><meta charset="utf-8"><meta http-equiv="Cache-Control" content="no-cache, no-store, must-revalidate"><meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Minimum CI that protects the PR — Thiago Alessandro</title>
+<meta name="description" content="A few fast, required checks beat a huge pipeline nobody waits for.">
+<meta property="og:type" content="article"><meta property="article:published_time" content="2026-01-27"><meta property="og:title" content="Minimum CI that protects the PR"><meta property="og:image" content="https://talessandro.github.io/img/ci-minimo-protege-pr.svg">
+<style>body{margin:0;background:#fff;color:#222;font-family:Georgia,serif;line-height:1.75;font-size:19px}
+main{max-width:680px;margin:0 auto;padding:48px 22px 72px}
+.top{display:flex;justify-content:space-between;font-family:-apple-system,sans-serif;font-size:14px;color:#666;border-bottom:1px solid #e6e6e6;padding-bottom:14px;margin-bottom:36px}
+.top a{color:#222;text-decoration:none}
+h1{font-family:-apple-system,sans-serif;font-weight:650;font-size:40px;line-height:1.15;letter-spacing:-.02em}
+h2{font-family:-apple-system,sans-serif;font-weight:650;font-size:24px;margin:40px 0 12px}
+p{margin:0 0 20px;text-align:justify;text-justify:inter-word}li{text-align:justify}img{width:100%;border-radius:6px;margin:8px 0 28px}
+table{width:100%;border-collapse:collapse;font-family:-apple-system,sans-serif;font-size:15px;margin:20px 0}
+th,td{border-bottom:1px solid #e6e6e6;padding:10px;text-align:left}th{font-weight:650}
+blockquote{border-left:3px solid #222;margin:28px 0;padding:2px 0 2px 18px}
+hr{border:0;border-top:1px solid #e6e6e6;margin:36px 0}
+code{background:#f5f5f5;padding:2px 6px;border-radius:4px;font-size:16px}
+pre{background:#f5f5f5;padding:16px;overflow:auto;border-radius:6px;font-size:14px;line-height:1.5}pre code{background:none;padding:0;font-size:14px}
+footer{border-top:1px solid #e6e6e6;margin-top:48px;padding-top:20px;font-family:-apple-system,sans-serif;font-size:14px;color:#666}</style></head><body><main>
+<div class="top"><a href="index.html">← Articles</a><span><strong>EN</strong> · <a href="../pt/artigos/ci-minimo-protege-pr.html">PT-BR</a></span></div>
+<h1>Minimum CI that protects the PR</h1>
+<p><em>A few fast, required checks beat a huge pipeline nobody waits for.</em></p>
+<p><em>Quality CI/CD series · Part 1/6</em></p>
+<p><img src="../img/thiago.svg" alt="Thiago Alessandro" style="width:36px;height:36px;border-radius:50%;object-fit:cover;vertical-align:middle;margin:0 8px 0 0"><strong>Thiago Alessandro · <time datetime="2026-01-27">Jan 27, 2026</time> · 5 min read</strong></p>
+<p><img src="../img/ci-minimo-protege-pr.svg" alt="Cover"></p>
+<blockquote><strong>TL;DR — Pyramid Principle</strong><br><strong>Conclusion:</strong> Minimum CI protects the PR when it runs in a few minutes, fails for clear reasons and blocks merge with no silent exception.<br><strong>Why:</strong> 1) late feedback turns a small error into large rework; 2) an optional check becomes an ignored check under pressure; 3) starting small lets you harden based on real failures, not fear.</blockquote><hr>
+<p>The PR opens at ten. The pipeline finishes after lunch.</p>
+<p>By then the author has switched context, the reviewer approved in the dark and three other PRs joined the queue. When red appears, nobody knows whether the failure belongs to the change, the branch or the environment.</p>
+<p>Minimum CI is not weak CI. It is the smallest set of checks that still stops the obvious error from reaching the main branch.</p>
+
+<hr><h2>The common mistake</h2>
+<p>The common mistake is starting with the dream pipeline: every suite, every browser, every report. It is slow, fails for side reasons and the team learns to press “re-run” without reading.</p>
+<p>The other extreme also fails: only a build that compiles. Compiling says nothing about a broken rule.</p>
+
+<blockquote>“We will add the tests to CI later.”</blockquote>
+<p><img src="../diagramas-visuais/ci-minimo-protege-pr-01.svg" alt="Big pipeline, small protection"></p><hr>
+<h2>Concepts</h2>
+<table><thead><tr><th>Concept</th><th>What it means</th><th>In practice</th></tr></thead><tbody><tr><td>Fast feedback</td><td>The author still remembers the code</td><td>Lint, types and unit tests first</td></tr><tr><td>Readable failure</td><td>The cause shows without archaeology</td><td>The job name says what broke</td></tr><tr><td>Real blocking</td><td>Red prevents merge</td><td>Required check on the branch</td></tr><tr><td>Guided growth</td><td>A new check answers an escape</td><td>An incident becomes a test, not a ritual</td></tr></tbody></table>
+
+<h2>Glossary</h2>
+<ul><li><strong>CI:</strong> Continuous integration: every change is checked automatically. <em>E.g. opening the PR triggers tests.</em></li><li><strong>PR:</strong> A request to merge a change into the main branch. <em>E.g. the PR changes the login screen.</em></li><li><strong>Lint:</strong> Automatic check for style and simple errors. <em>E.g. an unused variable fails.</em></li><li><strong>Build:</strong> Assembling the artifact that would ship. <em>E.g. the build fails if a file is missing.</em></li><li><strong>Required check:</strong> A verification that must pass to merge. <em>E.g. green unit tests are required.</em></li><li><strong>Main branch:</strong> The code line representing the current product. <em>E.g. only CI-approved code lands there.</em></li></ul>
+
+<hr><h2>How it works in practice</h2>
+<p>Order by cost and value: first what is fast and catches frequent errors, then what is slow and rare. Lint and types in seconds, unit tests in minutes, build at the end of the critical path. Long suites can run in parallel or outside the initial block, as long as someone reads the result.</p>
+<p>The decisive point is the contract: if a check is required, it must be trustworthy. A check that fails unrelated to the change teaches the team to ignore all the others.</p>
+
+<p><img src="../diagramas-visuais/ci-minimo-protege-pr-02.svg" alt="Order of minimum CI"></p><hr>
+<h2>Practical situations</h2>
+<p><strong>Situation 1 — the one-line PR.</strong> A text change waited for the whole suite. Splitting fast checks from the rest returned the signal in minutes and review happened again with green CI on screen.</p>
+<p><strong>Situation 2 — green build, broken rule.</strong> The project compiled, but a discount calculation was wrong. Adding unit tests to the block caught the class of error a build never would.</p>
+<p><strong>Situation 3 — the check nobody read.</strong> A huge report failed on old warnings. It left the required path until cleaned; whatever blocks must deserve attention.</p>
+<hr><h2>A clear, practical example</h2><p>Imagine a team that merges first and finds the error in the afternoon deploy.</p>
+<ol><li>List the three errors that escaped most in recent months, without hunting for blame.</li><li>Pick the cheapest check that would catch each and put it on the PR.</li><li>Mark those checks as required and agree: red does not merge.</li><li>Review in two weeks which failures were real and which were noise.</li></ol>
+
+<p><strong>What changes:</strong> The PR becomes where the error appears, while it is still cheap and the author is still present.</p><hr>
+<h2>Step by step</h2><p>Start with a single readable workflow, no secrets and no decorative steps. The commands below are illustrative; swap in your project&#x27;s.</p>
+<pre><code>name: ci
+on: [pull_request]
+jobs:
+  check:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - name: Install
+        run: npm ci
+      - name: Lint and types
+        run: npm run lint &amp;&amp; npm run typecheck
+      - name: Unit tests
+        run: npm test -- --ci
+      - name: Build
+        run: npm run build</code></pre>
+<ol><li>Create the workflow triggered on pull_request.</li><li>Install dependencies reproducibly, with a lockfile.</li><li>Run lint, types, unit tests and build in named steps.</li><li>Protect the main branch requiring that job.</li><li>When an error escapes, add the check that would catch it — one at a time.</li></ol>
+
+<hr><h2>How to measure impact</h2><p>Hypothetical example, not a result: track for four weeks and compare with the previous period.</p>
+<table><thead><tr><th>Metric</th><th>How to measure</th><th>Hypothetical reading</th></tr></thead><tbody><tr><td>Time to first signal</td><td>Median from PR to first finished job</td><td>If it falls from 35 to 8 min, review uses CI again</td></tr><tr><td>Real PR failures</td><td>% of reds caused by the change</td><td>Rises at first; that is CI doing its job</td></tr><tr><td>Escapes to main</td><td>Errors found after merge</td><td>If it falls from 6 to 2 a month, the minimum protects</td></tr></tbody></table>
+
+<hr><h2>Trade-offs, honestly</h2>
+<table><thead><tr><th>Choice</th><th>Alternative</th></tr></thead><tbody><tr><td>Minimum CI</td><td>Full CI from day one</td></tr><tr><td>Fast, trustworthy signal</td><td>Broad coverage, but slow</td></tr><tr><td>May miss a rare error</td><td>Noise teaches ignoring red</td></tr><tr><td>Grows by evidence</td><td>Grows by anticipation</td></tr></tbody></table>
+
+<hr><h2>Checklist</h2>
+<ul><li>☐ Does the first signal arrive in a few minutes?</li><li>☐ Does each job name explain its failure?</li><li>☐ Does red really block merge?</li><li>☐ Are noisy checks out of the block until fixed?</li><li>☐ Did every recent escape become a new check or a recorded decision?</li></ul>
+
+<hr><h2>The rule I keep</h2><blockquote>Minimum CI is not little CI.<br>It is the smallest CI that still changes the merge decision.</blockquote><hr>
+<h2>Runbook: apply it with your team</h2><p><strong>Prerequisites</strong></p>
+<ul><li>Repository with tests that run locally</li><li>Versioned lockfile</li><li>Permission to protect the main branch</li></ul>
+
+<p><strong>Steps</strong></p>
+<ol><li><strong>Measure:</strong> current PR-to-signal time and recent escapes.</li><li><strong>Build:</strong> lint, types, unit tests and build in one workflow.</li><li><strong>Block:</strong> make the job required.</li><li><strong>Observe:</strong> classify each red as real or noise.</li><li><strong>Harden:</strong> add one check per escape, not ten per precaution.</li></ol>
+
+<p><strong>Verify it works</strong></p>
+<ul><li>Median CI in a few minutes</li><li>No merge with a required check red</li><li>Failures readable without opening five screens</li></ul>
+
+<p><strong>If it goes wrong — rollback</strong></p>
+<ul><li>If a check becomes noise, remove it from the block and open an owned task.</li><li>If time explodes, parallelize or split before removing tests.</li><li>Never disable the block “just today” without recording who approved.</li></ul>
+
+<hr><h2>Lessons learned</h2>
+<ul><li>Speed is part of signal quality, not a luxury.</li><li>A required check must be more trustworthy than the team&#x27;s hurry.</li><li>A good pipeline grows by answering real escapes.</li></ul>
+
+<hr><h2>References</h2>
+<ul><li><a href="https://docs.github.com/en/actions">GitHub Actions documentation</a></li><li><a href="https://dora.dev/guides/dora-metrics/">DORA — software delivery performance</a></li><li><a href="https://martinfowler.com/articles/continuousIntegration.html">Martin Fowler — Continuous Integration</a></li></ul>
+
+<p><em>Topic references — the experience and conclusions are mine.</em></p>
+<footer>Thiago Alessandro · thiago.alessandro@gmail.com · <a href="https://calendar.app.google/2dbU6kWQRWoRL78C8" target="_blank" rel="noopener">Schedule a chat</a></footer>
+</main></body></html>

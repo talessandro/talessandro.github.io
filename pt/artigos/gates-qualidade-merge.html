@@ -1,0 +1,103 @@
+<!DOCTYPE html><html lang="pt-BR"><head><meta charset="utf-8"><meta http-equiv="Cache-Control" content="no-cache, no-store, must-revalidate"><meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Gates: o que bloqueia merge e o que só avisa — Thiago Alessandro</title>
+<meta name="description" content="Gate bom separa risco real de ruído — e tem dono, prazo e critério de promoção.">
+<meta property="og:type" content="article"><meta property="article:published_time" content="2026-03-27"><meta property="og:title" content="Gates: o que bloqueia merge e o que só avisa"><meta property="og:image" content="https://talessandro.github.io/img/gates-qualidade-merge.svg">
+<style>body{margin:0;background:#fff;color:#222;font-family:Georgia,serif;line-height:1.75;font-size:19px}
+main{max-width:680px;margin:0 auto;padding:48px 22px 72px}
+.top{display:flex;justify-content:space-between;font-family:-apple-system,sans-serif;font-size:14px;color:#666;border-bottom:1px solid #e6e6e6;padding-bottom:14px;margin-bottom:36px}
+.top a{color:#222;text-decoration:none}
+h1{font-family:-apple-system,sans-serif;font-weight:650;font-size:40px;line-height:1.15;letter-spacing:-.02em}
+h2{font-family:-apple-system,sans-serif;font-weight:650;font-size:24px;margin:40px 0 12px}
+p{margin:0 0 20px;text-align:justify;text-justify:inter-word}li{text-align:justify}img{width:100%;border-radius:6px;margin:8px 0 28px}
+table{width:100%;border-collapse:collapse;font-family:-apple-system,sans-serif;font-size:15px;margin:20px 0}
+th,td{border-bottom:1px solid #e6e6e6;padding:10px;text-align:left}th{font-weight:650}
+blockquote{border-left:3px solid #222;margin:28px 0;padding:2px 0 2px 18px}
+hr{border:0;border-top:1px solid #e6e6e6;margin:36px 0}
+code{background:#f5f5f5;padding:2px 6px;border-radius:4px;font-size:16px}
+pre{background:#f5f5f5;padding:16px;overflow:auto;border-radius:6px;font-size:14px;line-height:1.5}pre code{background:none;padding:0;font-size:14px}
+footer{border-top:1px solid #e6e6e6;margin-top:48px;padding-top:20px;font-family:-apple-system,sans-serif;font-size:14px;color:#666}</style></head><body><main>
+<div class="top"><a href="index.html">← Artigos</a><span><a href="../../artigos/gates-qualidade-merge.html">EN</a> · <strong>PT-BR</strong></span></div>
+<h1>Gates: o que bloqueia merge e o que só avisa</h1>
+<p><em>Gate bom separa risco real de ruído — e tem dono, prazo e critério de promoção.</em></p>
+<p><em>Série CI/CD de qualidade · Parte 2/6</em></p>
+<p><img src="../../img/thiago.svg" alt="Thiago Alessandro" style="width:36px;height:36px;border-radius:50%;object-fit:cover;vertical-align:middle;margin:0 8px 0 0"><strong>Thiago Alessandro · <time datetime="2026-03-27">27 mar 2026</time> · 5 min de leitura</strong></p>
+<p><img src="../../img/gates-qualidade-merge.svg" alt="Capa"></p>
+<blockquote><strong>TL;DR — Pyramid Principle</strong><br><strong>Conclusão:</strong> Bloqueie merge só pelo que indica defeito provável ou risco inaceitável; o resto avisa com dono e data para virar bloqueio ou sair.<br><strong>Por quê:</strong> 1) bloquear tudo gera bypass e desprezo pelo pipeline; 2) avisar sem dono vira decoração que ninguém lê; 3) critério explícito transforma discussão de opinião em decisão revisável.</blockquote><hr>
+<p>O pipeline está vermelho há três dias.</p>
+<p>Não por um bug novo: por um relatório de cobertura que ninguém entende e um scanner que aponta o mesmo aviso antigo. O time já mergeia “apesar do vermelho”.</p>
+<p>Quando tudo bloqueia, nada bloqueia. Gate é uma decisão sobre risco, não uma coleção de ferramentas.</p>
+
+<hr><h2>O erro comum</h2>
+<p>O erro comum é ligar toda ferramenta disponível como bloqueante no primeiro dia. A intenção é qualidade; o efeito é fila, exceção e, por fim, desligamento silencioso.</p>
+<p>O erro oposto é deixar tudo como aviso para “não travar o time”. Aviso sem consequência também não protege.</p>
+
+<blockquote>“Coloca como warning por enquanto.” — para sempre.</blockquote>
+<p><img src="../../diagramas-visuais/gates-qualidade-merge-01-pt.svg" alt="Tudo bloqueia, nada bloqueia"></p><hr>
+<h2>Conceitos</h2>
+<table><thead><tr><th>Conceito</th><th>O que significa</th><th>Na prática</th></tr></thead><tbody><tr><td>Bloqueante</td><td>Defeito provável ou risco inaceitável</td><td>Teste da regra quebrou</td></tr><tr><td>Aviso</td><td>Sinal útil, ainda não confiável ou não crítico</td><td>Cobertura caiu um pouco</td></tr><tr><td>Informativo</td><td>Contexto para revisão</td><td>Tamanho do diff, relatório</td></tr><tr><td>Promoção</td><td>Aviso vira bloqueio com critério</td><td>Zero falsos positivos por duas semanas</td></tr></tbody></table>
+
+<h2>Glossário</h2>
+<ul><li><strong>Gate:</strong> Portão de qualidade: condição para avançar. <em>Ex.: testes verdes para mergear.</em></li><li><strong>Bloqueante:</strong> Impede o merge enquanto falhar. <em>Ex.: build quebrado bloqueia.</em></li><li><strong>Aviso (warning):</strong> Mostra o problema sem impedir. <em>Ex.: cobertura caiu, mas mergeia.</em></li><li><strong>Falso positivo:</strong> Alarme sem defeito real. <em>Ex.: scanner acusa código seguro.</em></li><li><strong>Bypass:</strong> Passar por cima do gate manualmente. <em>Ex.: admin mergeia com vermelho.</em></li><li><strong>Dono:</strong> Pessoa responsável por resolver ou remover. <em>Ex.: quem ligou o aviso cuida dele.</em></li></ul>
+
+<hr><h2>Como funciona na prática</h2>
+<p>Classifique cada verificação por duas perguntas: se falhar, quão provável é um defeito real? E qual o custo de deixar passar? Probabilidade alta e custo alto bloqueiam. O resto avisa — mas aviso precisa de dono, prazo e critério de promoção ou remoção.</p>
+<p>Revise os gates como produto: quantas vezes bloquearam com razão, quantas foram bypass, quantos avisos viraram ação. Gate que nunca pega nada e só atrasa deve sair; aviso que sempre acerta deve bloquear.</p>
+
+<p><img src="../../diagramas-visuais/gates-qualidade-merge-02-pt.svg" alt="Decisão do gate"></p><hr>
+<h2>Situações práticas</h2>
+<p><strong>Situação 1 — cobertura como bloqueio.</strong> Um limiar rígido reprovava PRs bons por linhas triviais. Virou aviso com tendência semanal; o bloqueio ficou para testes e build.</p>
+<p><strong>Situação 2 — scanner de segurança.</strong> Avisos antigos escondiam um novo crítico. Separar severidade fez o crítico bloquear e o restante entrar em fila com dono.</p>
+<p><strong>Situação 3 — o bypass de sexta.</strong> Um merge forçado sem registro quebrou a branch. Bypass passou a exigir justificativa escrita no PR.</p>
+<hr><h2>Exemplo claro e prático</h2><p>Imagine um pipeline com nove checks vermelhos e um time que já não olha nenhum.</p>
+<ol><li>Liste cada check e a última vez que ele pegou um defeito real.</li><li>Mantenha bloqueante só o que pegou defeito ou evita risco inaceitável.</li><li>Transforme o resto em aviso com dono e data de revisão.</li><li>Na data, promova, corrija ou remova — sem prorrogar no automático.</li></ol>
+
+<p><strong>O que muda:</strong> O vermelho volta a significar “pare”, porque ele aparece quando importa.</p><hr>
+<h2>Passo a passo</h2><p>Separe jobs bloqueantes de consultivos no workflow. O job consultivo usa continue-on-error e publica relatório; ele não pode ser check obrigatório.</p>
+<pre><code>name: quality-gates
+on: [pull_request]
+jobs:
+  blocking:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - run: npm ci
+      - run: npm test -- --ci
+  advisory:
+    runs-on: ubuntu-latest
+    continue-on-error: true
+    steps:
+      - uses: actions/checkout@v4
+      - run: npm run coverage:report</code></pre>
+<ol><li>Inventarie os checks atuais e seu histórico de acerto.</li><li>Classifique em bloqueante, aviso ou informativo.</li><li>Configure proteção de branch só com os bloqueantes.</li><li>Dê dono e prazo a cada aviso.</li><li>Revise mensalmente: promover, corrigir ou remover.</li></ol>
+
+<hr><h2>Como medir o impacto</h2><p>Exemplo hipotético, não resultado: observe um mês antes e depois da reclassificação.</p>
+<table><thead><tr><th>Métrica</th><th>Como medir</th><th>Leitura hipotética</th></tr></thead><tbody><tr><td>Bypass por mês</td><td>Merges forçados com vermelho</td><td>Se cair de 12 para 2, o gate recuperou autoridade</td></tr><tr><td>Precisão do bloqueio</td><td>% de vermelhos com defeito real</td><td>Meta ilustrativa: acima de 80%</td></tr><tr><td>Avisos resolvidos</td><td>Avisos com ação dentro do prazo</td><td>Se ficar abaixo de metade, aviso virou decoração</td></tr></tbody></table>
+
+<hr><h2>Trade-offs, honestamente</h2>
+<table><thead><tr><th>Escolha</th><th>Alternativa</th></tr></thead><tbody><tr><td>Poucos bloqueios fortes</td><td>Muitos bloqueios fracos</td></tr><tr><td>Vermelho raro e respeitado</td><td>Vermelho frequente e ignorado</td></tr><tr><td>Exige curadoria contínua</td><td>Parece rigoroso no papel</td></tr><tr><td>Risco: aviso importante demora a promover</td><td>Risco: bypass vira cultura</td></tr></tbody></table>
+
+<hr><h2>Checklist</h2>
+<ul><li>☐ Cada bloqueio pegou defeito real ou evita risco inaceitável?</li><li>☐ Cada aviso tem dono e data de revisão?</li><li>☐ Bypass exige justificativa registrada?</li><li>☐ Existe critério escrito para promover aviso a bloqueio?</li><li>☐ Gate inútil é removido, não mantido por vergonha?</li></ul>
+
+<hr><h2>A regra que eu mantenho</h2><blockquote>Gate que bloqueia tudo não protege nada.<br>Bloqueie o risco; avise o resto com dono e prazo.</blockquote><hr>
+<h2>Runbook: aplique no seu time</h2><p><strong>Pré-requisitos</strong></p>
+<ul><li>Lista de checks do pipeline</li><li>Histórico recente de falhas e bypass</li><li>Permissão para editar proteção de branch</li></ul>
+
+<p><strong>Passos</strong></p>
+<ol><li><strong>Inventarie:</strong> check, dono, última captura real.</li><li><strong>Classifique:</strong> bloqueante, aviso ou informativo.</li><li><strong>Configure:</strong> só bloqueantes como obrigatórios.</li><li><strong>Registre:</strong> bypass só com justificativa no PR.</li><li><strong>Revise:</strong> mensalmente promova, corrija ou remova.</li></ol>
+
+<p><strong>Verifique se funciona</strong></p>
+<ul><li>Vermelho bloqueante é raro e levado a sério</li><li>Avisos têm dono visível no relatório</li><li>Bypass aparece em revisão, não escondido</li></ul>
+
+<p><strong>Se der errado — rollback</strong></p>
+<ul><li>Se um bloqueio gerar fila sem capturar defeito, rebaixe a aviso com prazo.</li><li>Se um aviso capturar defeito grave, promova na hora e comunique.</li><li>Se bypass virar rotina, pare e trate a causa, não o sintoma.</li></ul>
+
+<hr><h2>Lições aprendidas</h2>
+<ul><li>Autoridade do gate vem da precisão, não da quantidade.</li><li>Aviso sem dono e prazo é só decoração.</li><li>Curadoria de gate é trabalho contínuo, não configuração única.</li></ul>
+
+<hr><h2>Referências</h2>
+<ul><li><a href="https://docs.github.com/en/actions">GitHub Actions documentation</a></li><li><a href="https://dora.dev/guides/dora-metrics/">DORA — software delivery performance</a></li><li><a href="https://martinfowler.com/articles/continuousIntegration.html">Martin Fowler — Continuous Integration</a></li></ul>
+
+<p><em>Referências do tema — a experiência e as conclusões são minhas.</em></p>
+<footer>Thiago Alessandro · thiago.alessandro@gmail.com · <a href="https://calendar.app.google/2dbU6kWQRWoRL78C8" target="_blank" rel="noopener">Agendar papo</a></footer>
+</main></body></html>

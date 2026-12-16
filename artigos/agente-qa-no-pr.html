@@ -1,0 +1,54 @@
+<!DOCTYPE html><html lang="en"><head><meta charset="utf-8"><meta http-equiv="Cache-Control" content="no-cache, no-store, must-revalidate"><meta name="viewport" content="width=device-width, initial-scale=1">
+<title>QA agent on the PR: what it checks and what it does not decide — Thiago Alessandro</title>
+<meta name="description" content="A good agent points and suggests. Approving risk is still a human job.">
+<meta property="og:type" content="article"><meta property="article:published_time" content="2026-06-04"><meta property="og:title" content="QA agent on the PR: what it checks and what it does not decide"><meta property="og:image" content="https://talessandro.github.io/img/agente-qa-no-pr.svg">
+<style>body{margin:0;background:#fff;color:#222;font-family:Georgia,serif;line-height:1.75;font-size:19px}
+main{max-width:680px;margin:0 auto;padding:48px 22px 72px}
+.top{display:flex;justify-content:space-between;font-family:-apple-system,sans-serif;font-size:14px;color:#666;border-bottom:1px solid #e6e6e6;padding-bottom:14px;margin-bottom:36px}
+.top a{color:#222;text-decoration:none}
+h1{font-family:-apple-system,sans-serif;font-weight:650;font-size:40px;line-height:1.15;letter-spacing:-.02em}
+h2{font-family:-apple-system,sans-serif;font-weight:650;font-size:24px;margin:40px 0 12px}
+p{margin:0 0 20px;text-align:justify;text-justify:inter-word}li{text-align:justify}img{width:100%;border-radius:6px;margin:8px 0 28px}
+table{width:100%;border-collapse:collapse;font-family:-apple-system,sans-serif;font-size:15px;margin:20px 0}
+th,td{border-bottom:1px solid #e6e6e6;padding:10px;text-align:left}th{font-weight:650}
+blockquote{border-left:3px solid #222;margin:28px 0;padding:2px 0 2px 18px}
+hr{border:0;border-top:1px solid #e6e6e6;margin:36px 0}
+code{background:#f5f5f5;padding:2px 6px;border-radius:4px;font-size:16px}
+pre{background:#f7f7f7;padding:16px;border-radius:6px;overflow-x:auto;font-size:15px;line-height:1.5}
+footer{border-top:1px solid #e6e6e6;margin-top:48px;padding-top:20px;font-family:-apple-system,sans-serif;font-size:14px;color:#666}</style></head><body><main>
+<div class="top"><a href="index.html">← Articles</a><span><strong>EN</strong> · <a href="../pt/artigos/agente-qa-no-pr.html">PT-BR</a></span></div>
+<h1>QA agent on the PR: what it checks and what it does not decide</h1>
+<p><em>A good agent points and suggests. Approving risk is still a human job.</em></p>
+<p><em>Quality with AI — Part 3 of 6</em></p>
+<p><img src="../img/thiago.svg" alt="Thiago Alessandro" style="width:36px;height:36px;border-radius:50%;object-fit:cover;vertical-align:middle;margin:0 8px 0 0"><strong>Thiago Alessandro · <time datetime="2026-06-04">Jun 4, 2026</time> · 5 min read</strong></p>
+<p><img src="../img/agente-qa-no-pr.svg" alt="Cover"></p>
+<blockquote><strong>TL;DR — Pyramid Principle</strong><br><strong>Conclusion:</strong> A QA agent on the PR earns its keep by what it checks without tiring — diff coverage, missing tests, broken patterns — and by what it explicitly does not decide: approving, merging, accepting risk.<br><strong>Why:</strong> 1) human review misses the repetitive; 2) an agent without limits becomes a rubber stamp; 3) the written boundary is what makes the agent trustworthy.</blockquote>
+<hr>
+<h2>The common mistake</h2><p>The team adds an agent to "review quality" and, within weeks, it is approving PRs, commenting the obvious, and nobody reads it anymore. The problem is not the agent: it is that nobody wrote down what it may and may not do.</p><p>An agent without a boundary becomes noise or, worse, false authority: "the agent approved it" starts replacing the judgment of whoever answers for the risk.</p>
+<blockquote>&quot;The agent approved it, so we can merge.&quot;</blockquote>
+<p><img src="../diagramas-visuais/agente-qa-no-pr-01.svg" alt="False authority"></p>
+<hr><h2>Concepts, explained</h2><table><thead><tr><th>Concept</th><th>What it means</th><th>Why it matters</th></tr></thead><tbody><tr><td>QA agent</td><td>A program that reads the PR and runs quality checks</td><td>It points; it does not decide risk</td></tr><tr><td>Diff</td><td>What changed in the code, line by line</td><td>The scope of the check</td></tr><tr><td>Gate</td><td>A check that blocks or warns in the pipeline</td><td>A deterministic rule, not an opinion</td></tr><tr><td>Human-in-the-loop</td><td>A human decides at critical points</td><td>Merge and risk are human</td></tr></tbody></table>
+<h2>Glossary of concepts</h2><table><thead><tr><th>Term</th><th>In plain language</th><th>Practical example</th></tr></thead><tbody><tr><td>PR (pull request)</td><td>A request to join code into the base</td><td>A PR with the new discount rule</td></tr><tr><td>Diff coverage</td><td>How much of the new code has tests</td><td>New lines without tests show up</td></tr><tr><td>Lint</td><td>Automatic code-pattern checking</td><td>An off-pattern name gets flagged</td></tr><tr><td>Contract</td><td>A format agreement between services</td><td>An API response changes silently</td></tr><tr><td>Actionable comment</td><td>Points at a problem and suggests a fix</td><td>"Missing test for boundary X"</td></tr><tr><td>False positive</td><td>An alert about a problem that does not exist</td><td>The agent complains about correct code</td></tr></tbody></table>
+<hr><h2>How it works in practice</h2><p>In my practice with development agents, the design that works is: agents write and review with TDD, BDD, integration and contract tests running along the way, and merge stays human. The QA agent fits that line: it reads the diff, runs the agreed checks, and comments only what is actionable.</p><p>What it checks well: new code without tests, tests without strong assertions, broken house patterns, changed contracts without contract tests, sensitive files touched.</p>
+<p><img src="../diagramas-visuais/agente-qa-no-pr-02.svg" alt="A written boundary"></p>
+<hr><h2>Practical situations</h2>
+<p><strong>Situation 1 — the diff without tests.</strong> The agent flagged 30 new lines of rule with no test and suggested boundary scenarios. The author wrote two tests; human review focused on the rule.</p>
+<p><strong>Situation 2 — the broken contract.</strong> An API field changed its name and the agent cross-checked the contract test, which would fail at the consumer. The PR was fixed before any deploy.</p>
+<p><strong>Situation 3 — the useless comment.</strong> At first the agent commented on style in every PR and the team ignored everything. We cut it to actionable only; the read rate came back.</p>
+<hr><h2>A clear, practical example</h2><p>Imagine a PR that changes the free-shipping rule and no new test comes with it.</p><ol><li>The agent reads the diff and flags: new rule without tests, boundary uncovered.</li><li>It suggests scenarios (below, at, and above the limit) without writing the decision.</li><li>The author adds the tests; the human reviewer judges the rule.</li><li>Merge only after human approval, as always.</li></ol><p><strong>What changes:</strong> Human review stops hunting the obvious and spends time where it matters: the rule and the risk.</p>
+<hr><h2>Step by step</h2><p>Illustrative boundary to write into the repository:</p>
+<pre>The QA agent MAY: flag new code without tests,
+weak tests, broken patterns, changed contracts;
+suggest scenarios.
+The QA agent MAY NOT: approve PRs, merge,
+accept risk, change business rules.</pre>
+<ol><li>Write the boundary: what it checks, what it never decides.</li><li>Start with few high-signal checks, actionable comments only.</li><li>Measure false positives and cut what the team ignores.</li><li>Keep approval and merge human, without exception.</li><li>Review the boundary whenever the agent gains a new capability.</li></ol>
+<hr><h2>How to measure impact (hypothetical)</h2><p>In a pilot, track without promising numbers:</p><ul><li>% of agent comments that produced action on the PR</li><li>Human review time before and after</li><li>Escaped defects in PRs with and without the agent</li></ul>
+<hr><h2>Trade-offs, honestly</h2><table><thead><tr><th>Agent with power to approve</th><th>Agent that points, human that decides</th></tr></thead><tbody><tr><td>flow looks faster</td><td>merge still requires people</td></tr><tr><td>risk with no clear owner</td><td>the risk owner is whoever approves</td></tr><tr><td>noise becomes a stamp</td><td>high signal, real reading</td></tr></tbody></table><p>M</p>
+<hr><h2>Checklist before you trust it</h2><ul><li>☐ Is the agent's boundary written and visible?</li><li>☐ Are comments actionable and short?</li><li>☐ Do approval and merge stay human?</li><li>☐ Are false positives measured and cut?</li></ul>
+<hr><h2>The rule I keep</h2><blockquote>The agent checks without tiring. Risk and merge have human names on them.</blockquote>
+<hr><h2>Runbook: apply it with your team</h2><p><strong>Prerequisites</strong></p><ul><li>A pipeline with tests running on the PR</li><li>Written house patterns for the agent to follow</li></ul><p><strong>Steps</strong></p><ol><li>Pick one repository as a pilot.</li><li>Enable few high-signal checks, comments only.</li><li>Measure action generated and false positives for a few weeks.</li><li>Cut noise; add a new check only with proven signal.</li></ol><p><strong>Verify it works</strong></p><ul><li>Comments generate action, not ignoring</li><li>No merge happened "because the agent approved it"</li></ul><p><strong>If it goes wrong — rollback</strong></p><ul><li>If it becomes noise, turn off weak checks and keep the signal.</li><li>If someone delegates the decision to the agent, require explicit human approval again.</li></ul>
+<hr><h2>Lessons learned</h2><ul><li>A written boundary beats a clever prompt.</li><li>Actionable comment or silence: there is no useful middle ground.</li><li>A good agent saves human attention for the rule.</li></ul>
+<hr><h2>References</h2><ul><li><a href="https://istqb.org/certifications/certified-tester-ai-testing-ct-ai/">ISTQB® — Certified Tester AI Testing (CT-AI), official page</a></li><li><a href="https://martinfowler.com/articles/practical-test-pyramid.html">Martin Fowler — The Practical Test Pyramid</a></li><li><a href="https://testing.googleblog.com/">Google Testing Blog</a></li></ul><p><em>Topic references — the experience and conclusions are mine.</em></p>
+<footer>Thiago Alessandro · thiago.alessandro@gmail.com · <a href="https://calendar.app.google/2dbU6kWQRWoRL78C8" target="_blank" rel="noopener">Book a chat</a></footer>
+</main></body></html>

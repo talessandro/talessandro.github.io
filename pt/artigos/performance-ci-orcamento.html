@@ -1,0 +1,97 @@
+<!DOCTYPE html><html lang="pt-BR"><head><meta charset="utf-8"><meta http-equiv="Cache-Control" content="no-cache, no-store, must-revalidate"><meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Performance no CI: orçamento e regressão — Thiago Alessandro</title>
+<meta name="description" content="Regressão de performance raramente grita. Ela acumula.">
+<meta property="og:type" content="article"><meta property="article:published_time" content="2026-10-18"><meta property="og:title" content="Performance no CI: orçamento e regressão"><meta property="og:image" content="https://talessandro.github.io/img/performance-ci-orcamento.svg">
+<style>body{margin:0;background:#fff;color:#222;font-family:Georgia,serif;line-height:1.75;font-size:19px}
+main{max-width:680px;margin:0 auto;padding:48px 22px 72px}
+.top{display:flex;justify-content:space-between;font-family:-apple-system,sans-serif;font-size:14px;color:#666;border-bottom:1px solid #e6e6e6;padding-bottom:14px;margin-bottom:36px}
+.top a{color:#222;text-decoration:none}
+h1{font-family:-apple-system,sans-serif;font-weight:650;font-size:40px;line-height:1.15;letter-spacing:-.02em}
+h2{font-family:-apple-system,sans-serif;font-weight:650;font-size:24px;margin:40px 0 12px}
+p{margin:0 0 20px;text-align:justify;text-justify:inter-word}li{text-align:justify}img{width:100%;border-radius:6px;margin:8px 0 28px}
+table{width:100%;border-collapse:collapse;font-family:-apple-system,sans-serif;font-size:15px;margin:20px 0}
+th,td{border-bottom:1px solid #e6e6e6;padding:10px;text-align:left}th{font-weight:650}
+blockquote{border-left:3px solid #222;margin:28px 0;padding:2px 0 2px 18px}
+hr{border:0;border-top:1px solid #e6e6e6;margin:36px 0}
+code{background:#f5f5f5;padding:2px 6px;border-radius:4px;font-size:16px}
+pre{background:#f7f7f7;border:1px solid #e6e6e6;border-radius:6px;padding:16px;overflow-x:auto;font-size:14px;line-height:1.55}
+footer{border-top:1px solid #e6e6e6;margin-top:48px;padding-top:20px;font-family:-apple-system,sans-serif;font-size:14px;color:#666}</style></head><body><main>
+<div class="top"><a href="index.html">← Artigos</a><span><a href="../../artigos/performance-ci-orcamento.html">EN</a> · <strong>PT-BR</strong></span></div>
+<h1>Performance no CI: orçamento e regressão</h1>
+<p><em>Regressão de performance raramente grita. Ela acumula.</em></p>
+<p><strong>Performance · Parte 5/6</strong></p>
+<p><img src="../../img/thiago.svg" alt="Thiago Alessandro" style="width:36px;height:36px;border-radius:50%;object-fit:cover;vertical-align:middle;margin:0 8px 0 0"><strong>Thiago Alessandro · <time datetime="2026-10-18">18 out 2026</time> · 5 min de leitura</strong></p>
+<p><img src="../../img/performance-ci-orcamento.svg" alt="Capa"></p>
+<blockquote><strong>TL;DR — Pyramid Principle</strong><br><strong>Conclusão:</strong> Performance no CI funciona com orçamento pequeno e estável por PR, baseline comparável e gate que bloqueia regressão real — não ruído.<br><strong>Por quê:</strong> 1) sem gate, cada PR rouba um pouco de p95 e ninguém é dono da soma; 2) teste curto e determinístico no PR; rampa completa fora dele, em agenda; 3) orçamento com margem e tendência separa regressão de variação do ambiente.</blockquote>
+<hr>
+<h2>O erro comum</h2>
+<p>O erro comum é deixar performance para o “teste grande” antes do release importante. Quando ele roda, a regressão já tem semanas e dezenas de autores. Achar o culpado vira arqueologia.</p>
+<blockquote>“Depois a gente roda o teste de carga e vê.”</blockquote>
+<p>O erro oposto é gate rígido em ambiente ruidoso: o CI falha por variação, o time aprende a ignorar, e o gate morre como enfeite vermelho.</p>
+<p><img src="../../diagramas-visuais/performance-ci-orcamento-01-pt.svg" alt="Lento por mil PRs"></p>
+<hr>
+<h2>Conceitos</h2>
+<p>Três camadas, três ritmos. Uma só não cobre as outras.</p>
+<table><thead><tr><th>Conceito</th><th>O que é</th><th>Decisão que orienta</th></tr></thead><tbody><tr><td><strong>PR (minutos)</strong></td><td>carga curta, jornada crítica, orçamento de p95/erro</td><td>regressão óbvia, na hora</td></tr><tr><td><strong>Noturno/agendado</strong></td><td>rampa maior, mix completo, soak curto</td><td>deriva e limite, com calma</td></tr><tr><td><strong>Pré-pico</strong></td><td>rampa completa até quebrar, folga recalculada</td><td>capacidade para a data que importa</td></tr></tbody></table>
+<h2>Glossário</h2>
+<ul><li><strong>Orçamento (budget):</strong> limite combinado de p95, erro ou tamanho que não se cruza sem decisão.</li><li><strong>Baseline:</strong> curva boa de referência para comparar.</li><li><strong>Regressão:</strong> piora mensurável em relação ao baseline.</li><li><strong>Gate:</strong> checagem que bloqueia ou avisa no pipeline.</li><li><strong>p95:</strong> tempo abaixo do qual ficam 95% das requisições.</li><li><strong>Throughput:</strong> requisições concluídas por segundo com sucesso.</li><li><strong>Ruído:</strong> variação do ambiente que imita regressão.</li><li><strong>Rampa:</strong> subida gradual de carga em degraus.</li></ul>
+<hr>
+<h2>Como funciona na prática</h2>
+<p>No PR, rode pouco e sempre igual: mesma carga curta, mesmos dados, mesmo orçamento derivado do SLO com margem para ruído. Compare com baseline recente e mostre a diferença na própria discussão do PR, onde o autor ainda lembra o que fez.</p>
+<p>Fora do PR, rode o teste maior em agenda fixa e acompanhe a tendência. Gate bloqueia regressão clara; tendência avisa deriva lenta. Os dois juntos cobrem o tombo e a erosão.</p>
+<p><img src="../../diagramas-visuais/performance-ci-orcamento-02-pt.svg" alt="Orçamento, baseline, gate"></p>
+<hr>
+<h2>Situações práticas</h2>
+<p><strong>Situação 1 — Query nova, p95 novo.</strong> um PR adicionou uma consulta por item da lista. O gate curto apontou a jornada e o autor corrigiu no mesmo dia — sem arqueologia.</p><p><strong>Situação 2 — Gate que chorava lobo.</strong> ambiente compartilhado variava demais e o gate falhava sem regressão. Margem maior e repetição da medição devolveram a confiança.</p><p><strong>Situação 3 — Deriva de meses.</strong> nenhum PR quebrou o orçamento, mas a tendência noturna mostrou p95 subindo devagar. Era acúmulo de pequenas escolhas, tratado como projeto, não como culpa.</p>
+<hr>
+<h2>Exemplo claro e prático</h2>
+<p>Imagine uma API com orçamento ilustrativo de p95 por jornada crítica no CI.</p>
+<ol><li>Defina carga curta e fixa que exercita a jornada crítica.</li><li>Fixe orçamento com margem sobre o baseline estável.</li><li>Publique o delta de p95 e erro no PR; bloqueie só regressão clara.</li><li>Rode rampa maior à noite e revise a tendência semanalmente.</li></ol>
+<p><strong>O que muda:</strong> regressão aparece quando ainda é barata de corrigir.</p>
+<hr>
+<h2>Passo a passo</h2>
+<p>Configuração ilustrativa em k6 genérico para o gate de PR (curto, fixo, comparável):</p>
+<pre>export const options = {
+  scenarios: { gate: { executor: 'constant-arrival-rate',
+    rate: 50, timeUnit: '1s', duration: '3m', // ilustrativo
+    preAllocatedVUs: 50 } },
+  thresholds: {
+    http_req_duration: ['p(95)&lt;600'],  // orçamento ilustrativo
+    http_req_failed: ['rate&lt;0.005'],
+  },
+};
+// CI: falhar o job se threshold quebrar; anexar delta vs baseline</pre>
+<ol><li>Escolha a jornada crítica e uma carga curta e fixa.</li><li>Meça baseline estável repetindo o teste algumas vezes.</li><li>Fixe orçamento = baseline + margem para ruído, abaixo do SLO.</li><li>Bloqueie regressão clara; avise deriva na tendência agendada.</li><li>Revise orçamento quando a arquitetura mudar de verdade.</li></ol>
+<hr>
+<h2>Como medir impacto (hipotético)</h2>
+<p>Exemplo hipotético: se, num trimestre, o gate pega regressões ainda no PR e a tendência noturna fica estável dentro do orçamento, o impacto é tempo de correção evitado e pico sem surpresa — meça em incidentes de performance e retrabalho, não em vaidade de gráfico.</p>
+<p>Acompanhe também o custo do próprio gate: duração do pipeline e taxa de falso positivo. Gate que atrasa tudo e erra muito será desligado, e com razão.</p>
+<hr>
+<h2>Trade-offs, honestamente</h2>
+<table><thead><tr><th>Opção</th><th>Vantagem</th><th>Custo / risco</th></tr></thead><tbody><tr><td><strong>Gate rígido</strong></td><td>protege o orçamento</td><td>falso positivo mata a confiança</td></tr><tr><td><strong>Só aviso</strong></td><td>ninguém é bloqueado</td><td>aviso ignorado vira paisagem</td></tr><tr><td><strong>Teste grande no PR</strong></td><td>cobertura máxima</td><td>pipeline lento, feedback tardio</td></tr></tbody></table>
+<p>Minha divisão: gate curto bloqueando regressão clara no PR, teste grande agendado vigiando deriva e limite.</p>
+<hr>
+<h2>Checklist</h2>
+<ul><li>☐ Orçamento derivado do SLO, com margem para ruído?</li><li>☐ Carga do gate curta, fixa e comparável?</li><li>☐ Delta visível no PR para o autor?</li><li>☐ Tendência agendada revisada por alguém com nome?</li><li>☐ Falso positivo medido e tratado?</li></ul>
+<hr>
+<h2>A regra que eu mantenho</h2>
+<blockquote>Regressão pega no PR é barata.<br>Regressão achada no pico é incidente.</blockquote>
+<hr>
+<h2>Runbook: aplique no seu time</h2>
+<p><strong>Pré-requisitos</strong></p>
+<ul><li>SLO e jornada crítica definidos</li><li>Ambiente de CI estável o bastante</li><li>Baseline medido com repetições</li></ul>
+<p><strong>Passos</strong></p>
+<ol><li>Fixe carga curta e orçamento com margem.</li><li>Rode no PR e publique o delta.</li><li>Bloqueie regressão clara; avise o resto.</li><li>Agende rampa maior e revise tendência.</li><li>Recalibre após mudança arquitetural real.</li></ol>
+<p><strong>Verifique se funciona</strong></p>
+<ul><li>Gate reprova regressão plantada de propósito</li><li>Falso positivo raro e investigado</li><li>Tendência estável dentro do orçamento</li></ul>
+<p><strong>Se der errado — rollback</strong></p>
+<ul><li>Se o ruído dominar, aumente margem ou estabilize o ambiente.</li><li>Se o gate atrasar demais, encurte a carga, não desligue a checagem.</li><li>Se o orçamento ficar obsoleto, renegocie com baseline novo.</li></ul>
+<hr>
+<h2>Lições aprendidas</h2>
+<ul><li>Erosão lenta é a regressão mais comum.</li><li>Gate sem baseline pune ruído e perde o time.</li><li>Feedback no PR vale mais que relatório no release.</li></ul>
+<hr>
+<h2>Referências</h2>
+<ul><li><a href="https://grafana.com/docs/k6/latest/using-k6/thresholds/">k6 — Thresholds</a></li><li><a href="https://web.dev/articles/performance-budgets-101">web.dev — Performance budgets 101</a></li><li><a href="https://sre.google/workbook/alerting-on-slos/">Google SRE Workbook — Alerting on SLOs</a></li></ul>
+<p><em>Referências do tema — a experiência e as conclusões são minhas.</em></p>
+<footer>Thiago Alessandro · thiago.alessandro@gmail.com · <a href="https://calendar.app.google/2dbU6kWQRWoRL78C8" target="_blank" rel="noopener">Agendar papo</a></footer>
+</main></body></html>
