@@ -48,6 +48,8 @@ footer{border-top:1px solid #e6e6e6;margin-top:48px;padding-top:20px;font-family
 <p><strong>Situation 1 — the screen that called everything.</strong> A key activation screen made a chain of calls and failed in a different way each week. With a journey endpoint, partial failure became an explicit state in the response — the screen degraded gracefully instead of breaking, and support tickets about that flow collapsed.</p>
 <p><strong>Situation 2 — the same journey, two channels.</strong> Web and mobile needed the same journey with different layouts. Because the BFF was organized by domain, both channels consumed the same contract and only rendered differently. No duplicated logic, no drift.</p>
 <p><strong>Situation 3 — the service that changed shape.</strong> A downstream service changed its payload. Only the BFF mapping changed; the front contract did not move. The release that used to be a coordinated event became a boring deploy.</p>
+
+<hr><h2>A clear, practical example</h2><p>Imagine a banking app where the home screen calls accounts, cards, loans and offers services, on both web and mobile.</p><ol><li>Instead of one BFF per channel, the team builds one BFF for the home journey, owned by the home team.</li><li>That BFF composes the four services once and defines what shows when offers fail: hide the card, keep the balance.</li><li>Web and mobile consume the same contract, adapting only presentation.</li><li>A new loans widget is added in one place, and both channels inherit the same failure behavior.</li></ol><p><strong>What changes:</strong> Journey logic exists once, so channels stop diverging in small, expensive ways.</p>
 <hr>
 <h2>What it delivered</h2>
 <p><strong>~-90%</strong> bugs/incidents · <strong>+~25%</strong> activations</p>

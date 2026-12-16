@@ -38,6 +38,8 @@ footer{border-top:1px solid #e6e6e6;margin-top:48px;padding-top:20px;font-family
 <hr>
 <h2>Situações práticas</h2>
 <p><strong>Situação 1 — a API sempre ligada.</strong> Um serviço stateless em instâncias superdimensionadas queima dinheiro no idle e no pico. Dimensionar certo mais Graviton é sem glamour — e exatamente por isso funciona: mesmo produto, menor custo por requisição.</p><p><strong>Situação 2 — o banco que domina a conta.</strong> Quando um workload é o orçamento, um salto de geração medido com suas queries importa mais que desconto de frota negociado no escuro. Benchmark primeiro, compromisso depois.</p><p><strong>Situação 3 — frotas de agentes.</strong> Agentes criam muitos ambientes concorrentes e em rajada. Núcleos eficientes e comunicação rápida entre núcleos deixam de ser detalhe de datasheet e viram a diferença entre escalar a frota e escalar a fatura.</p>
+
+<hr><h2>Exemplo claro e prático</h2><p>Imagine uma API de pagamentos cujo tipo de instância foi escolhido anos atrás e nunca remedido.</p><ol><li>Faça benchmark da carga real na nova geração ARM.</li><li>Compare latência e custo por mil requisições, não preço de tabela.</li><li>Confira compatibilidade de bibliotecas e imagens antes de migrar.</li><li>Implante aos poucos observando taxas de erro.</li></ol><p><strong>O que muda:</strong> Custo-performance vira decisão de arquitetura medida, não chute.</p>
 <hr>
 <h2>Como medir impacto</h2>
 <p><strong>Exemplo hipotético:</strong> isto é um conceito para aplicar, não um resultado que estou alegando aqui. Meça a base por algumas semanas, aplique num escopo delimitado e compare as mesmas medidas depois. As metas são suas; o ponto é medir resultado, não atividade.</p>

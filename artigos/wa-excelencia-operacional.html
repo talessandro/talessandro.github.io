@@ -46,6 +46,8 @@ footer{border-top:1px solid #e6e6e6;margin-top:48px;padding-top:20px;font-family
 <p><strong>Situation 1 — the alert with no next step.</strong> On call received a red graph and no instruction. We wrote the runbook from that night's improvisation, linked it to the alert, and the next occurrence became a procedure instead of a panic.</p>
 <p><strong>Situation 2 — the manual routine.</strong> A recurring operational task lived in a checklist and in one person's habits. Turned into code, it ran the same way every time, left a log, and stopped depending on who was available.</p>
 <p><strong>Situation 3 — the repeated incident.</strong> The same failure returned wearing a different costume. The postmortem traced both to one cause, and the fix went to the cause — not to another layer of vigilance.</p>
+
+<hr><h2>A clear, practical example</h2><p>Imagine a 3 a.m. alert for a full disk, and the on-call engineer has never seen this service.</p><ol><li>Link the alert directly to a runbook with the first three checks.</li><li>Show disk growth, top writers, and recent deploys on one dashboard.</li><li>Automate log rotation so the known cause stops recurring.</li><li>Review the incident next day and update the runbook with what was missing.</li></ol><p><strong>What changes:</strong> Half-asleep, the engineer still resolves it without waking the author.</p>
 <hr>
 <h2>How to measure impact</h2>
 <p><strong>Hypothetical example:</strong> this is a concept to apply, not a result I am claiming here. Baseline for a few weeks, apply it to one bounded scope, and compare the same measures afterwards. The targets are yours to set; the point is measuring outcome, not activity.</p>

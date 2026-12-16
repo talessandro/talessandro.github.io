@@ -37,6 +37,8 @@ footer{border-top:1px solid #e6e6e6;margin-top:48px;padding-top:20px;font-family
 <hr>
 <h2>Situações práticas</h2>
 <p><strong>Situação 1 — a dependência crítica.</strong> Um scanner apontou vulnerabilidade crítica numa biblioteca compartilhada. Em vez de pânico geral, o gate bloqueou entregas novas dos serviços afetados, exceções cobriram o resto com datas e a mitigação chegou a ~85% dos achados críticos no ciclo.</p><p><strong>Situação 2 — a fronteira que vazava.</strong> Serviços insistiam em acessar o banco um do outro. Uma fitness function checando regras de importação e conexão pegou isso no CI, em minutos, com o time dono nomeado — a lista da revisão de arquitetura finalmente encolheu.</p><p><strong>Situação 3 — a exceção que expirou.</strong> Um time entregou com exceção datada e depois esqueceu. O prazo fez o acompanhamento que reunião nunca fez.</p>
+
+<hr><h2>Exemplo claro e prático</h2><p>Imagine uma regra de arquitetura — nenhum serviço lê o banco de outro — sendo quebrada um pouco mais a cada trimestre.</p><ol><li>Codifique a regra como verificação automática no CI que falha o build.</li><li>Permita exceções só com motivo escrito e data de validade.</li><li>Mostre as violações num dashboard revisado pelo grupo de arquitetura.</li><li>Remova exceções vencidas ou renove explicitamente, nunca em silêncio.</li></ol><p><strong>O que muda:</strong> A regra se impõe todo dia, e exceções continuam decisões visíveis em vez de deriva.</p>
 <hr>
 <h2>O que entregou</h2>
 <p><strong>~85%</strong> das vulnerabilidades críticas mitigadas</p>

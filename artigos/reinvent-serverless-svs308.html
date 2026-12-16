@@ -47,6 +47,8 @@ footer{border-top:1px solid #e6e6e6;margin-top:48px;padding-top:20px;font-family
 <p><strong>Situation 1 — the batch that became a reaction.</strong> Steps that waited for a scheduled batch started reacting to each document as it arrived. The queue absorbed peaks; nobody watched a clock anymore.</p>
 <p><strong>Situation 2 — the duplicate that changed nothing.</strong> A retry delivered the same event twice. The consumer recognized the processed id and skipped it. Idempotency turned an incident into a log line.</p>
 <p><strong>Situation 3 — the slow step we isolated.</strong> One validation depended on an external response. Moving it behind a queue kept the rest of the flow fast and made the wait visible instead of contagious.</p>
+
+<hr><h2>A clear, practical example</h2><p>Imagine an uploaded invoice waits for an hourly batch before anyone can approve it.</p><ol><li>Emit an event the moment the file lands in storage.</li><li>Trigger extraction immediately, in parallel per document.</li><li>Make each step idempotent so retries never duplicate charges.</li><li>Notify the approver as soon as fields are ready.</li></ol><p><strong>What changes:</strong> Waiting disappears between steps, and the user feels the system is instant.</p>
 <hr>
 <h2>How to measure impact</h2>
 <p><strong>Hypothetical example:</strong> this is a concept to apply, not a result I am claiming here. Baseline for a few weeks, apply it to one bounded scope, and compare the same measures afterwards. The targets are yours to set; the point is measuring outcome, not activity.</p>

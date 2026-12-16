@@ -54,6 +54,8 @@ footer{border-top:1px solid #e6e6e6;margin-top:48px;padding-top:20px;font-family
 <p><strong>Situation 1 — the Monday pile.</strong> Agents draft all weekend; Monday starts with a wall of green PRs and no owner. We capped open draft PRs per reviewer and gave the queue a daily owner. Generation slowed on paper; merged deliveries went up, because nothing aged in the pile.</p>
 <p><strong>Situation 2 — the beautiful, wrong PR.</strong> Tests pass, description is perfect, but the change quietly alters a billing rule nobody asked for. Review is where intent is checked against the spec. That catch takes two minutes in a small PR — and is nearly impossible in a 2,000-line one.</p>
 <p><strong>Situation 3 — review as rubber stamp.</strong> When the queue grows, reviewers start approving to clear it. That is the moment to stop generating, not to review faster. A rubber stamp is an incident scheduled for later.</p>
+
+<hr><h2>A clear, practical example</h2><p>Imagine agents open twelve green PRs over the weekend, but only two people can approve them on Monday.</p><ol><li>Cap work in progress: no new PRs until the review queue drops below four.</li><li>Triage by risk: small, reversible changes get a fast lane; migrations get deep review.</li><li>Split any PR mixing refactor and behavior change before asking for review.</li><li>Reserve two daily review blocks and track waiting time, not just coding time.</li></ol><p><strong>What changes:</strong> The queue drains in days, and generation speed finally becomes shipped value.</p>
 <hr>
 <h2>What it delivered</h2>
 <p><img src="../diagramas-visuais/review-gargalo-03-resultados.svg" alt="Results in %"></p>

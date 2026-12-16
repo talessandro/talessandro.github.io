@@ -38,7 +38,9 @@ footer{border-top:1px solid #e6e6e6;margin-top:48px;padding-top:20px;font-family
 <p><img src="../../diagramas-visuais/reinvent-observabilidade-cop404-02-pt.svg" alt="Um trace, ciclo inteiro"></p>
 <hr>
 <h2>Situações práticas</h2>
-<p><strong>Situação 1 — respostas degradam, dashboards verdes.</strong> Uma edição de prompt vai ao ar e a qualidade cai enquanto a latência melhora. Com versão do prompt em todo trace e scores de eval alertando.</p><p><strong>Situação 2 — retrieval esvazia em silêncio.</strong> Uma mudança de índice retorna chunks mais fracos.</p><p><strong>Situação 3 — pico de custo sem pico de tráfego.</strong> Tokens por requisição sobem depois de uma mudança de template. Custo por requisição no trace atribui o pico a uma versão de prompt.</p><hr>
+<p><strong>Situação 1 — respostas degradam, dashboards verdes.</strong> Uma edição de prompt vai ao ar e a qualidade cai enquanto a latência melhora. Com versão do prompt em todo trace e scores de eval alertando.</p><p><strong>Situação 2 — retrieval esvazia em silêncio.</strong> Uma mudança de índice retorna chunks mais fracos.</p><p><strong>Situação 3 — pico de custo sem pico de tráfego.</strong> Tokens por requisição sobem depois de uma mudança de template. Custo por requisição no trace atribui o pico a uma versão de prompt.</p>
+<hr><h2>Exemplo claro e prático</h2><p>Imagine usuários dizendo que o chatbot piorou, mas os dashboards de latência e erro estão verdes.</p><ol><li>Rastreie cada resposta com versão do prompt, documentos recuperados e modelo.</li><li>Registre tokens, custo e latência nesse mesmo trace.</li><li>Avalie uma amostra de respostas quanto a fundamento e tom.</li><li>Compare qualidade antes e depois de cada mudança de prompt.</li></ol><p><strong>O que muda:</strong> Dá para saber se a regressão veio de retrieval, prompt, modelo ou custo.</p>
+<hr>
 <h2>Como medir impacto</h2>
 <p><strong>Exemplo hipotético:</strong> isto é um conceito para aplicar, não um resultado que estou alegando aqui. Meça a base por algumas semanas, aplique num escopo delimitado e compare as mesmas medidas depois. As metas são suas; o ponto é medir resultado, não atividade.</p>
 <ul>

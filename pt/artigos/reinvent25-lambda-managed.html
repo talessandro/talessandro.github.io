@@ -39,7 +39,9 @@ footer{border-top:1px solid #e6e6e6;margin-top:48px;padding-top:20px;font-family
 <p><img src="../../diagramas-visuais/reinvent25-lambda-managed-02-pt.svg" alt="O formato decide o compute"></p>
 <hr>
 <h2>Situações práticas</h2>
-<p><strong>Situação 1 — a API estável.</strong> O tráfego é alto o dia todo, todo dia.</p><p><strong>Situação 2 — o requisito de hardware.</strong> Uma carga precisa de uma família de instância específica — otimizada para memória, ou uma geração Graviton mais nova.</p><p><strong>Situação 3 — a fronteira de confiança.</strong> Dois times querem compartilhar capacidade, mas as funções não deveriam compartilhar fronteira de segurança.</p><hr>
+<p><strong>Situação 1 — a API estável.</strong> O tráfego é alto o dia todo, todo dia.</p><p><strong>Situação 2 — o requisito de hardware.</strong> Uma carga precisa de uma família de instância específica — otimizada para memória, ou uma geração Graviton mais nova.</p><p><strong>Situação 3 — a fronteira de confiança.</strong> Dois times querem compartilhar capacidade, mas as funções não deveriam compartilhar fronteira de segurança.</p>
+<hr><h2>Exemplo claro e prático</h2><p>Imagine uma função precisando de hardware especial e vida longa aquecida, forçando migração para servidores manuais.</p><ol><li>Mantenha o modelo de função orientado a eventos e seu deploy.</li><li>Rode em instâncias gerenciadas com o perfil de hardware escolhido.</li><li>Deixe a plataforma cuidar de patch, escala e posicionamento.</li><li>Pague pela capacidade que controla sem cuidar de máquinas.</li></ol><p><strong>O que muda:</strong> Você ganha controle de servidor sem abrir mão do jeito serverless.</p>
+<hr>
 <h2>Como medir impacto</h2>
 <p><strong>Exemplo hipotético:</strong> isto é um conceito para aplicar, não um resultado que estou alegando aqui. Meça a base por algumas semanas, aplique num escopo delimitado e compare as mesmas medidas depois. As metas são suas; o ponto é medir resultado, não atividade.</p>
 <ul>

@@ -44,6 +44,8 @@ footer{border-top:1px solid #e6e6e6;margin-top:48px;padding-top:20px;font-family
 <p><strong>Situação 1 — o painel verde que mentia.</strong> A cobertura era alta, mas um caminho crítico de cobrança quase não tinha proteção. Mapeamos o risco primeiro e movemos o esforço para lá. O número quase não mudou; a exposição caiu muito.</p>
 <p><strong>Situação 2 — o fluxo que ninguém queria testar.</strong> Uma integração legada era difícil de automatizar, então vivia sendo pulada. O risco dizia o contrário: difícil e crítico significa testar primeiro, mesmo que o primeiro teste seja feio.</p>
 <p><strong>Situação 3 — a página de baixo risco comendo a semana.</strong> Uma página estática tinha testes exaustivos porque eram fáceis de escrever. Cortamos para uma checagem de fumaça e devolvemos a semana para checkout e acesso.</p>
+
+<hr><h2>Exemplo claro e prático</h2><p>Imagine um time orgulhoso da cobertura alta de testes que ainda sobe um bug em pagamento dividido num feriado.</p><ol><li>Mapeie os fluxos mais arriscados por dinheiro, perda de dados e irreversibilidade, não pela facilidade de testar.</li><li>Concentre testes profundos ali: pagamento dividido, reembolso e retries sob falha.</li><li>Deixe telas de baixo risco com checagens leves, como smoke tests e revisão visual.</li><li>Depois de cada incidente, pergunte qual risco estava sem teste e rebalanceie a estratégia.</li></ol><p><strong>O que muda:</strong> O esforço de teste segue o risco, e a cobertura protege a receita em vez de enfeitar um dashboard.</p>
 <hr>
 <h2>O que entregou</h2>
 <p><img src="../../diagramas-visuais/qa-estrategia-risco-03-pt.svg" alt="Checklist de resultados"></p>

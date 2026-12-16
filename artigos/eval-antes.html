@@ -63,6 +63,8 @@ footer{border-top:1px solid #e6e6e6;margin-top:48px;padding-top:20px;font-family
 <p><strong>Situation 1 — "what if we use the cheaper model?"</strong> Product asked, and got a table in minutes: same cases, cost, latency and accuracy side by side. The argument ended with numbers.</p>
 <p><strong>Situation 2 — the prompt change that "felt better".</strong> Engineering re-ran the frozen set and read the diff in numbers. One field improved, another regressed. The eval caught the trade before customers did.</p>
 <p><strong>Situation 3 — a partner format starts failing.</strong> New layout, extraction errors in production. We did not debate: those cases entered the next eval version, validation was adjusted, the run repeated. The failure became a test.</p>
+
+<hr><h2>A clear, practical example</h2><p>Imagine choosing a model to extract totals and due dates from invoices, including scanned and crooked ones.</p><ol><li>Freeze a set of representative invoices with the correct fields labelled.</li><li>Run every candidate model on the same set with the same prompt.</li><li>Record cost, latency and accuracy per model in one table.</li><li>Pick the cheapest model that clears your accuracy bar.</li></ol><p><strong>What changes:</strong> The choice rests on comparable numbers, not on a demo with one clean invoice.</p>
 <hr>
 <h2>What it delivered</h2>
 <p><img src="../diagramas-visuais/eval-antes-04-resultados.svg" alt="Results in percent"></p>

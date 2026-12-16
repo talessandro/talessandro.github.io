@@ -37,6 +37,8 @@ footer{border-top:1px solid #e6e6e6;margin-top:48px;padding-top:20px;font-family
 <hr>
 <h2>Practical situations</h2>
 <p><strong>Situation 1 — the environment nobody used at night.</strong> Non-production environments ran around the clock for a team that worked office hours. Scheduling them off outside working hours was a one-line policy with an immediate, boring, permanent saving.</p><p><strong>Situation 2 — the expensive model for easy documents.</strong> Every document went to the largest model. The architecture decision was routing, not negotiation.</p><p><strong>Situation 3 — the legacy that would not die.</strong> A legacy system survived because switching it off felt risky and keeping it felt free. Giving it an owner, a migration date and a switch-off date cut its cost ~-80% — most of the saving was simply permission to finish.</p>
+
+<hr><h2>A clear, practical example</h2><p>Imagine a reporting service whose cloud cost grows every month while usage stays flat.</p><ol><li>Measure cost per report generated, not just the total bill.</li><li>Assign an owner who sees that number next to the service's metrics.</li><li>Schedule non-production environments to turn off at night and on weekends.</li><li>Review the biggest cost drivers in the architecture meeting, with a decision each time.</li></ol><p><strong>What changes:</strong> Cost becomes a design variable with an owner, instead of weather everyone discusses.</p>
 <hr>
 <h2>What it delivered</h2>
 <p><strong>~-20%</strong> cloud cost</p>

@@ -52,6 +52,8 @@ footer{border-top:1px solid #e6e6e6;margin-top:48px;padding-top:20px;font-family
 <p><strong>Situação 1 — o padrão famoso.</strong> A primeira versão usava o maior modelo porque era o mais seguro na demo. O eval mostrou um modelo menor empatando na completude, nos mesmos documentos, por uma fração do custo. Segurança era sensação; eval era evidência.</p>
 <p><strong>Situação 2 — o campo que sempre falha.</strong> Um campo derrubava o modelo pequeno. Em vez de subir toda chamada, roteamos só os documentos com aquele padrão para o modelo maior. Custo ficou baixo, completude segurou.</p>
 <p><strong>Situação 3 — o lançamento do modelo novo.</strong> Um lançamento promete melhor e mais barato. Sem eval, trocar é aposta e ficar é inércia. Com eval, é uma tarde: rode os mesmos documentos, compare custo, latência e acerto, decida com números.</p>
+
+<hr><h2>Exemplo claro e prático</h2><p>Imagine o maior modelo lendo cada fatura e respondendo lindamente. Todo mundo concorda, até alguém perguntar da conta.</p><ol><li>Defina a tarefa de forma estreita: extrair três campos num schema fixo.</li><li>Monte um eval com faturas que incluem digitalização ruim e campo faltante.</li><li>Teste um modelo pequeno contra esse eval primeiro.</li><li>Mantenha o modelo grande só para casos que o pequeno marca como incertos.</li></ol><p><strong>O que muda:</strong> A produção roda no menor modelo que passa, e o custo fica previsível.</p>
 <hr>
 <h2>Como medir impacto</h2>
 <p><strong>Exemplo hipotético:</strong> isto é um conceito para aplicar, não um resultado que estou alegando aqui. Meça a base por algumas semanas, aplique num escopo delimitado e compare as mesmas medidas depois. As metas são suas; o ponto é medir resultado, não atividade.</p>

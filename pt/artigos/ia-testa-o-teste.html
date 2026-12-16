@@ -52,6 +52,8 @@ footer{border-top:1px solid #e6e6e6;margin-top:48px;padding-top:20px;font-family
 <p><strong>Situação 1 — o teste tautológico.</strong> Um agente afirmou a saída atual do código, bug incluído. O eval de cenário pegou: o teste descrevia o código, não o requisito. Reescrito a partir da spec, ele falhou — corretamente.</p>
 <p><strong>Situação 2 — a suíte instável.</strong> Testes falhavam aleatoriamente e o time aprendeu a rodar de novo. Colocamos teste instável em quarentena, com dono e prazo. Suíte que as pessoas ignoram é pior que suíte nenhuma.</p>
 <p><strong>Situação 3 — mutation sobrevive.</strong> A cobertura parecia alta, mas código mutado ainda passava. Os testes executavam linhas sem checar comportamento. Adicionar asserções onde a mutation sobrevivia fez a cobertura significar algo de novo.</p>
+
+<hr><h2>Exemplo claro e prático</h2><p>Imagine um agente escrevendo testes para uma regra de desconto e todos passando. Os testes só repetem o que o código já faz, bug incluído.</p><ol><li>Escreva o comportamento esperado primeiro, a partir da regra de negócio, não do código.</li><li>Peça ao agente cenários, incluindo bordas como zero e vencimento.</li><li>Quebre o código de propósito e confira se algum teste falha de verdade.</li><li>Mantenha só testes que pegam quebra real, não os que espelham o código.</li></ol><p><strong>O que muda:</strong> Cobertura vira proteção, porque cada teste provou que consegue falhar.</p>
 <hr>
 <h2>Como medir impacto</h2>
 <p><strong>Exemplo hipotético:</strong> isto é um conceito para aplicar, não um resultado que estou alegando aqui. Meça a base por algumas semanas, aplique num escopo delimitado e compare as mesmas medidas depois. As metas são suas; o ponto é medir resultado, não atividade.</p>

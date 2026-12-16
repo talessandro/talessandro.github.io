@@ -37,6 +37,8 @@ footer{border-top:1px solid #e6e6e6;margin-top:48px;padding-top:20px;font-family
 <hr>
 <h2>Practical situations</h2>
 <p><strong>Situation 1 — the double-click.</strong> A customer taps pay twice on a slow connection. This single rule removed a whole class of support tickets and refunds.</p><p><strong>Situation 2 — the timeout that charged.</strong> The partner authorized, the response was lost, and our side marked failure. Ambiguity became a state, not a guess.</p><p><strong>Situation 3 — a new payment method.</strong> Adding a digital method used to mean touching every checkout. Adoption followed because the cost of saying yes dropped.</p>
+
+<hr><h2>A clear, practical example</h2><p>Imagine three product teams charging cards through the same partner, each with its own retry logic and error messages.</p><ol><li>Centralise charges in one internal gateway with a single API for all products.</li><li>Tokenise cards at the partner so raw card data never touches your systems.</li><li>Require an idempotency key per charge so retries never double-charge.</li><li>Reconcile gateway records against the partner's report every day.</li></ol><p><strong>What changes:</strong> When a payment fails, one team can say exactly where the money is.</p>
 <hr>
 <h2>What it delivered</h2>
 <p><img src="../diagramas-visuais/gateway-pagamentos-interno-03.svg" alt="Results, in %"></p>

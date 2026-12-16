@@ -39,7 +39,9 @@ footer{border-top:1px solid #e6e6e6;margin-top:48px;padding-top:20px;font-family
 <p><img src="../diagramas-visuais/reinvent25-trainium3-02.svg" alt="From workload to decision"></p>
 <hr>
 <h2>Practical situations</h2>
-<p><strong>Situation 1 — the invoice flow.</strong> Extraction volume grows every month and the per-call price quietly becomes a budget line.</p><p><strong>Situation 2 — the benchmark trap.</strong> A vendor chart shows a spectacular speedup on a model you do not run, with a batch size you never use.</p><p><strong>Situation 3 — latency is a cost too.</strong> The cheapest stack answers slowly, users retry, and support tickets rise.</p><hr>
+<p><strong>Situation 1 — the invoice flow.</strong> Extraction volume grows every month and the per-call price quietly becomes a budget line.</p><p><strong>Situation 2 — the benchmark trap.</strong> A vendor chart shows a spectacular speedup on a model you do not run, with a batch size you never use.</p><p><strong>Situation 3 — latency is a cost too.</strong> The cheapest stack answers slowly, users retry, and support tickets rise.</p>
+<hr><h2>A clear, practical example</h2><p>Imagine training costs doubling while the product team cannot say what each useful result costs.</p><ol><li>Define the useful unit: a trained model that passes eval.</li><li>Compare custom silicon against GPUs on that unit, end to end.</li><li>Include data loading and checkpoint time, not chip specs alone.</li><li>Commit capacity only where the workload is steady.</li></ol><p><strong>What changes:</strong> You own the cost curve per result, not per token in isolation.</p>
+<hr>
 <h2>How to measure impact</h2>
 <p><strong>Hypothetical example:</strong> this is a concept to apply, not a result I am claiming here. Baseline for a few weeks, apply it to one bounded scope, and compare the same measures afterwards. The targets are yours to set; the point is measuring outcome, not activity.</p>
 <ul>

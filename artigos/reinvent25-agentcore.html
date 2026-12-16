@@ -38,6 +38,8 @@ footer{border-top:1px solid #e6e6e6;margin-top:48px;padding-top:20px;font-family
 <hr>
 <h2>Practical situations</h2>
 <p><strong>Situation 1 — two users, one agent.</strong> Without session isolation, context leaks between conversations and one user’s data shapes another’s answer. A runtime that isolates each session turns a privacy incident into an architecture property.</p><p><strong>Situation 2 — the helpful destructive tool.</strong> The agent finds a delete or refund tool and a persuasive reason to use it. Policy at the gateway denies the call deterministically, whatever the model reasoned.</p><p><strong>Situation 3 — memory that helps, not haunts.</strong> Preferences remembered across sessions make the agent useful; everything remembered forever makes it unpredictable. Deliberate memory — what is kept, for whom, for how long — is a product decision, not a default.</p>
+
+<hr><h2>A clear, practical example</h2><p>Imagine an agent that works in a notebook but, in production, shares sessions and calls tools unchecked.</p><ol><li>Run each session in isolated runtime with its own identity.</li><li>Give tools narrow permissions per task, not broad access.</li><li>Persist memory and state outside the prompt.</li><li>Trace tool calls and enforce policy before execution.</li></ol><p><strong>What changes:</strong> The agent survives production because isolation and policy are built in.</p>
 <hr>
 <h2>How to measure impact</h2>
 <p><strong>Hypothetical example:</strong> this is a concept to apply, not a result I am claiming here. Baseline for a few weeks, apply it to one bounded scope, and compare the same measures afterwards. The targets are yours to set; the point is measuring outcome, not activity.</p>

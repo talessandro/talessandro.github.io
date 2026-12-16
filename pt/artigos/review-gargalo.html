@@ -54,6 +54,8 @@ footer{border-top:1px solid #e6e6e6;margin-top:48px;padding-top:20px;font-family
 <p><strong>Situação 1 — a pilha de segunda.</strong> Agentes rascunham o fim de semana inteiro; a segunda começa com uma parede de PRs verdes e nenhum dono. Limitamos PRs draft abertos por revisor e demos um dono diário para a fila. A geração desacelerou no papel; as entregas mergeadas subiram, porque nada envelhecia na pilha.</p>
 <p><strong>Situação 2 — o PR lindo e errado.</strong> Testes passam, descrição perfeita, mas a mudança altera em silêncio uma regra de cobrança que ninguém pediu. Review é onde a intenção é conferida contra a spec. Essa captura leva dois minutos num PR pequeno — e é quase impossível num de 2.000 linhas.</p>
 <p><strong>Situação 3 — review como carimbo.</strong> Quando a fila cresce, revisor começa a aprovar para limpar. Esse é o momento de parar de gerar, não de revisar mais rápido. Carimbo é incidente agendado para depois.</p>
+
+<hr><h2>Exemplo claro e prático</h2><p>Imagine agentes abrindo doze PRs verdes no fim de semana, mas só duas pessoas podendo aprová-los na segunda.</p><ol><li>Limite o trabalho em andamento: nada de PR novo até a fila de review cair abaixo de quatro.</li><li>Priorize por risco: mudança pequena e reversível vai na via rápida; migração recebe review profundo.</li><li>Separe qualquer PR que misture refatoração e mudança de comportamento antes de pedir review.</li><li>Reserve dois blocos diários de review e meça o tempo de espera, não só o de código.</li></ol><p><strong>O que muda:</strong> A fila escoa em dias, e a velocidade de geração finalmente vira valor entregue.</p>
 <hr>
 <h2>O que entregou</h2>
 <p><img src="../../diagramas-visuais/review-gargalo-03-resultados-pt.svg" alt="Resultados em %"></p>

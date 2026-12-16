@@ -37,6 +37,8 @@ footer{border-top:1px solid #e6e6e6;margin-top:48px;padding-top:20px;font-family
 <hr>
 <h2>Practical situations</h2>
 <p><strong>Situation 1 — the commercial what-if.</strong> “What if this segment pays less on weekends?” Before, a sprint of work. With simulation, an afternoon: run the candidate rules over recent transactions, read the margin delta, decide with numbers instead of opinions.</p><p><strong>Situation 2 — migrating the base.</strong> Moving the customer base to a new pricing structure is where margin quietly leaks. Simulation per segment, applied in waves with reconciliation after each wave, closed the migration with 0% margin loss — the number we committed to before starting.</p><p><strong>Situation 3 — the disputed invoice.</strong> A customer questions a charge. The answer takes minutes and ends the discussion either way.</p>
+
+<hr><h2>A clear, practical example</h2><p>Imagine a store where changing a weekend promotion requires a deploy, and nobody can explain why a customer paid a given price.</p><ol><li>Move price rules into a separate engine that receives product, customer segment and date, and returns the price plus the rules applied.</li><li>Add a simulation screen where commercial staff test a new rule on last week's orders before activating it.</li><li>Version every rule with author, reason and validity period, so any charged price can be replayed later.</li><li>Activate rules by schedule or flag, with an instant rollback to the previous version.</li></ol><p><strong>What changes:</strong> Price changes stop being deploys, surprises show up in simulation, and every cent has an audit trail.</p>
 <hr>
 <h2>What it delivered</h2>
 <p><img src="../diagramas-visuais/motor-precificacao-desacoplado-03.svg" alt="Results, in %"></p>

@@ -48,6 +48,8 @@ footer{border-top:1px solid #e6e6e6;margin-top:48px;padding-top:20px;font-family
 <p><strong>Situation 1 — the wave we rolled back.</strong> One journey behaved differently under real load. We routed it back the same day, fixed the difference with production data, and re-cut the following week. A rollback that boring is the whole strategy working.</p>
 <p><strong>Situation 2 — the behavior nobody documented.</strong> A pricing edge case existed only in the monolith code and in customers’ expectations. Dual-running caught the divergence before the write switch. The monolith, read carefully, was the specification.</p>
 <p><strong>Situation 3 — the last server.</strong> By wave five, the remainder was small enough to retire without ceremony. The cost line that had justified the program mostly disappeared — measured wave by wave, not promised at the end.</p>
+
+<hr><h2>A clear, practical example</h2><p>Imagine a billing monolith where every release risks breaking invoicing, but the business cannot pause for a rewrite.</p><ol><li>Map the modules by risk and change frequency, and pick the least coupled one, such as notifications, as wave one.</li><li>Put a routing layer in front so traffic can move to the new service or back to the monolith with a flag.</li><li>Migrate one wave at a time, comparing outputs in shadow mode before switching real traffic.</li><li>Only delete the old code after the new path has run clean through a full billing cycle.</li></ol><p><strong>What changes:</strong> The monolith shrinks wave by wave, releases keep flowing, and every cut can be reversed in minutes.</p>
 <hr>
 <h2>What it delivered</h2>
 <p><img src="../diagramas-visuais/monolito-cinco-ondas-03.svg" alt="Checklist and results"></p>

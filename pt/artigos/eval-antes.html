@@ -63,6 +63,8 @@ footer{border-top:1px solid #e6e6e6;margin-top:48px;padding-top:20px;font-family
 <p><strong>Situação 1 — "e se usarmos o modelo mais barato?"</strong> Produto perguntou e recebeu uma tabela em minutos: mesmos casos, custo, latência e acurácia lado a lado. A discussão terminou com números.</p>
 <p><strong>Situação 2 — a mudança de prompt que "parecia melhor".</strong> Engenharia rodou o conjunto congelado de novo e leu o diff em números. Um campo melhorou, outro regrediu. O eval pegou o trade antes dos clientes.</p>
 <p><strong>Situação 3 — um formato de parceiro começa a falhar.</strong> Layout novo, erros de extração em produção. Não debatemos: aqueles casos entraram na próxima versão do eval, a validação foi ajustada, a rodada repetiu. A falha virou teste.</p>
+
+<hr><h2>Exemplo claro e prático</h2><p>Imagine escolher um modelo para extrair totais e vencimentos de faturas, incluindo escaneadas e tortas.</p><ol><li>Congele um conjunto de faturas representativas com os campos corretos rotulados.</li><li>Rode cada modelo candidato no mesmo conjunto com o mesmo prompt.</li><li>Registre custo, latência e acurácia por modelo numa tabela só.</li><li>Escolha o modelo mais barato que passa da sua régua de acurácia.</li></ol><p><strong>O que muda:</strong> A escolha se apoia em números comparáveis, não numa demo com uma fatura limpa.</p>
 <hr>
 <h2>O que isso entregou</h2>
 <p><img src="../../diagramas-visuais/eval-antes-04-resultados.svg" alt="Resultados em porcentagem"></p>

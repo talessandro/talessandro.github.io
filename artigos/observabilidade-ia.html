@@ -48,6 +48,8 @@ footer{border-top:1px solid #e6e6e6;margin-top:48px;padding-top:20px;font-family
 <p><strong>Situation 1 — green dashboard, bad answers.</strong> Availability is perfect while completeness quietly falls after a prompt change. The quality trend alerts before customers do. Rollback is one version, identified in minutes because every case carries its prompt version.</p>
 <p><strong>Situation 2 — the expensive easy case.</strong> Cost per case looks fine on average and terrible on simple inputs routed to a premium model. The trace shows where money buys nothing. Routing changes, quality holds, cost follows evidence.</p>
 <p><strong>Situation 3 — incident without archaeology.</strong> A bad output reaches a customer. Instead of guessing, you open the trace: input, prompt, model, tools, output. The cause is visible in one screen. Resolution stops being a search party and becomes a fix.</p>
+
+<hr><h2>A clear, practical example</h2><p>Imagine a support agent with great uptime that quietly starts giving wrong refund deadlines after a prompt change.</p><ol><li>Log every answer with prompt version, model, retrieved documents and the final text shown to the user.</li><li>Sample real conversations daily and score them against a small rubric: correct, complete, safe.</li><li>Alert on quality signals, such as rising escalations to humans, not only on latency and errors.</li><li>When scores drop, replay the failing cases against the previous prompt before shipping a fix.</li></ol><p><strong>What changes:</strong> The team notices bad answers in hours, not from customer complaints weeks later.</p>
 <hr>
 <h2>What it delivered</h2>
 <p><strong>~-94%</strong> resolution time</p>

@@ -44,6 +44,8 @@ footer{border-top:1px solid #e6e6e6;margin-top:48px;padding-top:20px;font-family
 <p><strong>Situation 1 — the green dashboard that lied.</strong> Coverage was high, yet a critical billing path had almost no protection. We mapped risk first and moved effort there. The number barely changed; the exposure dropped a lot.</p>
 <p><strong>Situation 2 — the flow nobody wanted to test.</strong> A legacy integration was hard to automate, so it kept being skipped. Risk said the opposite: hard and critical means test first, even if the first test is ugly.</p>
 <p><strong>Situation 3 — the low-risk page eating the week.</strong> A static page had exhaustive tests because they were easy to write. We cut them to a smoke check and gave the week back to checkout and access flows.</p>
+
+<hr><h2>A clear, practical example</h2><p>Imagine a team proud of high test coverage that still ships a bug in split payments on a holiday weekend.</p><ol><li>Map the riskiest flows by money, data loss and irreversibility, not by how easy they are to test.</li><li>Concentrate deep tests there: split payments, refunds and retries under failure.</li><li>Let low-risk screens rely on lighter checks, such as smoke tests and visual review.</li><li>After each incident, ask which risk was untested and rebalance the strategy.</li></ol><p><strong>What changes:</strong> Testing effort follows risk, so coverage protects revenue instead of flattering a dashboard.</p>
 <hr>
 <h2>What it delivered</h2>
 <p><img src="../diagramas-visuais/qa-estrategia-risco-03.svg" alt="Results checklist"></p>

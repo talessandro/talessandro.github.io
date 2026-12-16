@@ -38,6 +38,8 @@ footer{border-top:1px solid #e6e6e6;margin-top:48px;padding-top:20px;font-family
 <hr>
 <h2>Practical situations</h2>
 <p><strong>Situation 1 — the domain the model never met.</strong> Internal codes, product rules and jargon appear in every request as pasted context. Training that knowledge in removes the paste, shortens prompts and makes answers consistent instead of improvised.</p><p><strong>Situation 2 — extraction that must be complete.</strong> Reading documents and returning every field is unforgiving: missing one value is a wrong answer. A model shaped on your document types, judged by completeness evals, beats a bigger general model guessing.</p><p><strong>Situation 3 — cost at scale.</strong> A frontier model on every trivial task is a budget leak. Routing by task — small or custom model for the routine, frontier for the hard — is where cost falls without completeness falling with it.</p>
+
+<hr><h2>A clear, practical example</h2><p>Imagine a model that must speak your industry's private terminology, which public data never taught it.</p><ol><li>Curate proprietary documents and examples as training signal.</li><li>Blend them during training, not only in a final fine-tune.</li><li>Evaluate on domain tasks outsiders cannot benchmark.</li><li>Guard the data pipeline so private knowledge stays private.</li></ol><p><strong>What changes:</strong> Your data becomes the model's advantage, not just its context.</p>
 <hr>
 <h2>How to measure impact</h2>
 <p><strong>Hypothetical example:</strong> this is a concept to apply, not a result I am claiming here. Baseline for a few weeks, apply it to one bounded scope, and compare the same measures afterwards. The targets are yours to set; the point is measuring outcome, not activity.</p>

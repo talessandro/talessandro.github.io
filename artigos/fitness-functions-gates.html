@@ -37,6 +37,8 @@ footer{border-top:1px solid #e6e6e6;margin-top:48px;padding-top:20px;font-family
 <hr>
 <h2>Practical situations</h2>
 <p><strong>Situation 1 — the critical dependency.</strong> A scanner flagged a critical vulnerability in a shared library. Instead of a company-wide panic, the gate blocked new releases of affected services, exceptions covered the rest with dates, and mitigation reached ~85% of critical findings in the cycle.</p><p><strong>Situation 2 — the boundary that kept leaking.</strong> Services kept reaching into each other's databases. A fitness function checking import and connection rules caught it in CI, in minutes, with the owning team named — the architecture review list finally shrank.</p><p><strong>Situation 3 — the exception that expired.</strong> A team shipped with a dated exception, then forgot it. The deadline did the follow-up that meetings never did.</p>
+
+<hr><h2>A clear, practical example</h2><p>Imagine an architecture rule — no service reads another service's database — that is broken a little more each quarter.</p><ol><li>Encode the rule as an automated check in CI that fails the build.</li><li>Allow exceptions only with a written reason and an expiry date.</li><li>Show violations on a dashboard reviewed by the architecture group.</li><li>Remove expired exceptions or renew them explicitly, never silently.</li></ol><p><strong>What changes:</strong> The rule enforces itself daily, and exceptions stay visible decisions instead of drift.</p>
 <hr>
 <h2>What it delivered</h2>
 <p><strong>~85%</strong> of critical vulnerabilities mitigated</p>

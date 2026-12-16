@@ -46,6 +46,8 @@ footer{border-top:1px solid #e6e6e6;margin-top:48px;padding-top:20px;font-family
 <p><strong>Situation 1 — the broad permission.</strong> A service could read far more than its flow needed. Logging actual use made the cut obvious, and the blast radius shrank.</p>
 <p><strong>Situation 2 — the deletion request.</strong> A person asked for their data to be erased. With purpose and location mapped, deletion was a procedure with a trail — not an expedition across systems.</p>
 <p><strong>Situation 3 — the partner integration.</strong> The partner needed to match records, not to hold sensitive values. Tokenization gave them a stable reference and kept the raw data on our side, under our controls.</p>
+
+<hr><h2>A clear, practical example</h2><p>Imagine a developer asks for production database access to debug one customer ticket.</p><ol><li>Grant temporary, read-only access to a masked replica instead.</li><li>Scope it to the tables the ticket actually needs, with an expiry of hours.</li><li>Log every query so the access leaves evidence, not just trust.</li><li>Automate revocation and alert if the access is ever used again.</li></ol><p><strong>What changes:</strong> The ticket gets solved without standing access nobody remembers granting.</p>
 <hr>
 <h2>How to measure impact</h2>
 <p><strong>Hypothetical example:</strong> this is a concept to apply, not a result I am claiming here. Baseline for a few weeks, apply it to one bounded scope, and compare the same measures afterwards. The targets are yours to set; the point is measuring outcome, not activity.</p>

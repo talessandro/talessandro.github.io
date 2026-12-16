@@ -46,6 +46,8 @@ footer{border-top:1px solid #e6e6e6;margin-top:48px;padding-top:20px;font-family
 <p><strong>Situação 1 — a permissão ampla.</strong> Um serviço lia muito além do que o fluxo precisava. Registrar o uso real deixou o corte óbvio, e o raio de impacto encolheu.</p>
 <p><strong>Situação 2 — o pedido de exclusão.</strong> Uma pessoa pediu o apagamento dos seus dados. Com finalidade e localização mapeadas, a exclusão foi procedimento com trilha — não expedição entre sistemas.</p>
 <p><strong>Situação 3 — a integração com parceiro.</strong> O parceiro precisava conciliar registros, não guardar valores sensíveis. A tokenização deu referência estável e manteve o dado bruto do nosso lado.</p>
+
+<hr><h2>Exemplo claro e prático</h2><p>Imagine um desenvolvedor pedindo acesso ao banco de produção para depurar um chamado de cliente.</p><ol><li>Conceda acesso temporário e somente leitura a uma réplica mascarada.</li><li>Limite às tabelas que o chamado realmente precisa, com expiração em horas.</li><li>Registre cada consulta para o acesso deixar evidência, não só confiança.</li><li>Automatize a revogação e alerte se o acesso for usado de novo.</li></ol><p><strong>O que muda:</strong> O chamado se resolve sem acesso permanente que ninguém lembra de ter concedido.</p>
 <hr>
 <h2>Como medir impacto</h2>
 <p><strong>Exemplo hipotético:</strong> isto é um conceito para aplicar, não um resultado que estou alegando aqui. Meça a base por algumas semanas, aplique num escopo delimitado e compare as mesmas medidas depois. As metas são suas; o ponto é medir resultado, não atividade.</p>

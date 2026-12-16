@@ -46,6 +46,8 @@ footer{border-top:1px solid #e6e6e6;margin-top:48px;padding-top:20px;font-family
 <p><strong>Situação 1 — o serviço novo.</strong> Antes do primeiro deploy, a revisão trouxe cedo as perguntas desconfortáveis: quem opera, quais dados guarda, como se recupera. Corrigir desenho é barato; corrigir produção, não.</p>
 <p><strong>Situação 2 — o legado que todos temem.</strong> Em vez de pintar tudo de vermelho, escolhemos os riscos que poderiam parar o negócio e os sequenciamos. A lista encurtou e, pela primeira vez, virou ação.</p>
 <p><strong>Situação 3 — o não deliberado.</strong> Uma recomendação era certa em geral e errada para o estágio daquele workload. Registramos o não, o motivo e o gatilho para revisitar. Isso também é arquitetura.</p>
+
+<hr><h2>Exemplo claro e prático</h2><p>Imagine uma planilha de revisão quase toda verde, mas os backups nunca tendo sido restaurados de verdade.</p><ol><li>Pergunte qual falha única machucaria o cliente primeiro, não quais caixas estão desmarcadas.</li><li>Nomeie esse risco de restauração, seu dono e uma data para testá-lo.</li><li>Discuta o trade-off: ensaios de restauração custam tempo, mas provam a recuperação.</li><li>Registre riscos menores como explicitamente aceitos em vez de fingir que estão resolvidos.</li></ol><p><strong>O que muda:</strong> A revisão produz prioridades e donos, não só uma nota reconfortante.</p>
 <hr>
 <h2>Como medir impacto</h2>
 <p><strong>Exemplo hipotético:</strong> isto é um conceito para aplicar, não um resultado que estou alegando aqui. Meça a base por algumas semanas, aplique num escopo delimitado e compare as mesmas medidas depois. As metas são suas; o ponto é medir resultado, não atividade.</p>

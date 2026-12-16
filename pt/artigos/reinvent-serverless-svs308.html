@@ -47,6 +47,8 @@ footer{border-top:1px solid #e6e6e6;margin-top:48px;padding-top:20px;font-family
 <p><strong>Situação 1 — o lote que virou reação.</strong> Etapas que esperavam um lote agendado passaram a reagir a cada documento ao chegar. A fila absorvia picos; ninguém mais olhava para o relógio.</p>
 <p><strong>Situação 2 — o duplicado que não mudou nada.</strong> Um retry entregou o mesmo evento duas vezes. O consumidor reconheceu o id processado e pulou. A idempotência transformou incidente em linha de log.</p>
 <p><strong>Situação 3 — a etapa lenta que isolamos.</strong> Uma validação dependia de resposta externa. Movê-la para trás de uma fila manteve o resto do fluxo rápido e tornou a espera visível, em vez de contagiosa.</p>
+
+<hr><h2>Exemplo claro e prático</h2><p>Imagine uma fatura enviada esperando um lote de hora em hora antes de alguém aprovar.</p><ol><li>Emita um evento no momento em que o arquivo chega ao storage.</li><li>Dispare a extração na hora, em paralelo por documento.</li><li>Torne cada etapa idempotente para retry nunca duplicar cobrança.</li><li>Avise o aprovador assim que os campos estiverem prontos.</li></ol><p><strong>O que muda:</strong> A espera some entre as etapas e o usuário sente o sistema instantâneo.</p>
 <hr>
 <h2>Como medir impacto</h2>
 <p><strong>Exemplo hipotético:</strong> isto é um conceito para aplicar, não um resultado que estou alegando aqui. Meça a base por algumas semanas, aplique num escopo delimitado e compare as mesmas medidas depois. As metas são suas; o ponto é medir resultado, não atividade.</p>

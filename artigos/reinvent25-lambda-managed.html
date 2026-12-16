@@ -39,7 +39,9 @@ footer{border-top:1px solid #e6e6e6;margin-top:48px;padding-top:20px;font-family
 <p><img src="../diagramas-visuais/reinvent25-lambda-managed-02.svg" alt="Shape decides the compute"></p>
 <hr>
 <h2>Practical situations</h2>
-<p><strong>Situation 1 — the steady API.</strong> Traffic is high all day, every day.</p><p><strong>Situation 2 — the hardware requirement.</strong> A workload needs a specific instance family — memory-optimized, or a newer Graviton generation.</p><p><strong>Situation 3 — the trust boundary.</strong> Two teams want to share capacity, but their functions should not share a security boundary.</p><hr>
+<p><strong>Situation 1 — the steady API.</strong> Traffic is high all day, every day.</p><p><strong>Situation 2 — the hardware requirement.</strong> A workload needs a specific instance family — memory-optimized, or a newer Graviton generation.</p><p><strong>Situation 3 — the trust boundary.</strong> Two teams want to share capacity, but their functions should not share a security boundary.</p>
+<hr><h2>A clear, practical example</h2><p>Imagine a function needing special hardware and long warm life, forcing a move to hand-managed servers.</p><ol><li>Keep the event-driven function model and its deployment flow.</li><li>Run it on managed instances with the hardware profile you pick.</li><li>Let the platform handle patching, scaling and placement.</li><li>Pay for capacity you control without babysitting machines.</li></ol><p><strong>What changes:</strong> You get server control without giving up serverless manners.</p>
+<hr>
 <h2>How to measure impact</h2>
 <p><strong>Hypothetical example:</strong> this is a concept to apply, not a result I am claiming here. Baseline for a few weeks, apply it to one bounded scope, and compare the same measures afterwards. The targets are yours to set; the point is measuring outcome, not activity.</p>
 <ul>
