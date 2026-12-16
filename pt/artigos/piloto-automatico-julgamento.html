@@ -44,6 +44,25 @@ footer{border-top:1px solid #e6e6e6;margin-top:48px;padding-top:20px;font-family
 </tbody></table>
 <p>Repare no padrão: nenhum desses conceitos é truque de prompt. É desenho de software clássico — modelagem de domínio, contrato, decisão registrada — com um consumidor novo: o agente.</p>
 <hr>
+<h2>Glossário de conceitos</h2>
+<p>Os termos que a palestra usa, em linguagem simples — com um exemplo de cada um.</p>
+<table><thead><tr><th>Termo</th><th>Em linguagem simples</th><th>Exemplo prático</th></tr></thead><tbody>
+<tr><td><strong>Piloto automático</strong></td><td>IA executando a tarefa sozinha, dentro de limites que um humano definiu.</td><td>Agente escreve o código da regra de desconto; humano define a regra e aprova o merge.</td></tr>
+<tr><td><strong>Brownfield / greenfield</strong></td><td>Brownfield é sistema legado já em produção; greenfield é projeto novo, do zero.</td><td>Adicionar IA num faturamento de anos é brownfield; um protótipo novo é greenfield.</td></tr>
+<tr><td><strong>AI readiness</strong></td><td>Estar pronto para usar IA com segurança: testes, observabilidade e domínio organizado.</td><td>Antes de gerar código no legado, o time cria testes de contrato nos fluxos críticos.</td></tr>
+<tr><td><strong>TDD</strong></td><td>Escrever o teste antes do código, para definir o comportamento esperado.</td><td>Teste diz &quot;desconto não passa de X&quot; antes de o agente implementar.</td></tr>
+<tr><td><strong>Teste de contrato</strong></td><td>Teste que garante que quem consome uma saída continua recebendo o formato combinado.</td><td>Se o agente muda um campo da fatura, o contrato quebra no CI, não no cliente.</td></tr>
+<tr><td><strong>Teste de mutação</strong></td><td>Muda o código de propósito para conferir se os testes percebem o erro.</td><td>Trocar &quot;maior que&quot; por &quot;menor que&quot; e ver se algum teste falha.</td></tr>
+<tr><td><strong>Fitness function</strong></td><td>Regra automática que protege uma decisão de arquitetura.</td><td>CI reprova se um módulo passar a depender de outro que deveria ficar isolado.</td></tr>
+<tr><td><strong>ADR</strong></td><td>Registro curto de uma decisão: contexto, escolha, alternativas e consequência.</td><td>&quot;Usamos fila aqui porque o pico é curto; custo: entrega eventual.&quot;</td></tr>
+<tr><td><strong>Trade-off</strong></td><td>Troca consciente: ganhar uma coisa abrindo mão de outra.</td><td>Modelo maior acerta mais, mas custa e demora mais por tarefa.</td></tr>
+<tr><td><strong>Modelo frontier</strong></td><td>O modelo de IA mais capaz da geração atual, usado para raciocinar.</td><td>Frontier desenha a mudança; modelo menor escreve a parte mecânica.</td></tr>
+<tr><td><strong>Eval</strong></td><td>Teste de qualidade da IA com casos conhecidos, para comparar modelos com evidência.</td><td>Rodar os mesmos casos em dois modelos e comparar acerto, custo e latência.</td></tr>
+<tr><td><strong>Observabilidade</strong></td><td>Conseguir enxergar o que o sistema fez por dentro: logs, traces e métricas.</td><td>Um trace mostra onde a requisição gerada pelo agente travou em produção.</td></tr>
+<tr><td><strong>DDD (modelagem de domínio)</strong></td><td>Organizar o código em volta das regras do negócio, com a linguagem do negócio.</td><td>&quot;Fatura vencida&quot; é um conceito no código, não só um status solto numa tabela.</td></tr>
+<tr><td><strong>Dívida técnica</strong></td><td>Atalho de hoje que cobra juros amanhã em forma de lentidão e bug.</td><td>Sem teste no fluxo de cobrança, cada mudança nova fica mais arriscada.</td></tr>
+</tbody></table>
+<hr>
 <h2>Como funciona na prática</h2>
 <p><img src="../../diagramas-visuais/piloto-automatico-02-cercado-pt.svg" alt="O cercado em volta da geração"></p>
 <table><thead><tr><th>Etapa</th><th>Quem</th><th>Regra</th></tr></thead><tbody>

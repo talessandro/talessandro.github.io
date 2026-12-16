@@ -44,6 +44,25 @@ footer{border-top:1px solid #e6e6e6;margin-top:48px;padding-top:20px;font-family
 </tbody></table>
 <p>Notice the pattern: none of these concepts is a prompt trick. They are classic software design — domain modeling, contracts, recorded decisions — with a new consumer: the agent.</p>
 <hr>
+<h2>Glossary of concepts</h2>
+<p>The terms the talk uses, in plain language — with an example of each.</p>
+<table><thead><tr><th>Term</th><th>In plain language</th><th>Practical example</th></tr></thead><tbody>
+<tr><td><strong>Autopilot</strong></td><td>AI executing the task on its own, inside limits a human defined.</td><td>An agent writes the discount-rule code; a human defines the rule and approves the merge.</td></tr>
+<tr><td><strong>Brownfield / greenfield</strong></td><td>Brownfield is a legacy system already in production; greenfield is a new project, from scratch.</td><td>Adding AI to a years-old billing system is brownfield; a new prototype is greenfield.</td></tr>
+<tr><td><strong>AI readiness</strong></td><td>Being ready to use AI safely: tests, observability and an organized domain.</td><td>Before generating code in the legacy, the team adds contract tests to critical flows.</td></tr>
+<tr><td><strong>TDD</strong></td><td>Writing the test before the code, to define the expected behavior.</td><td>A test says &quot;the discount never exceeds X&quot; before the agent implements it.</td></tr>
+<tr><td><strong>Contract test</strong></td><td>A test ensuring consumers keep receiving the agreed output format.</td><td>If the agent changes an invoice field, the contract fails in CI, not at the customer.</td></tr>
+<tr><td><strong>Mutation testing</strong></td><td>Deliberately breaking the code to check whether the tests notice.</td><td>Flip &quot;greater than&quot; to &quot;less than&quot; and see if any test fails.</td></tr>
+<tr><td><strong>Fitness function</strong></td><td>An automated rule that protects an architecture decision.</td><td>CI fails if a module starts depending on another that should stay isolated.</td></tr>
+<tr><td><strong>ADR</strong></td><td>A short record of a decision: context, choice, alternatives and consequence.</td><td>&quot;We use a queue here because the peak is short; cost: eventual delivery.&quot;</td></tr>
+<tr><td><strong>Trade-off</strong></td><td>A conscious exchange: gaining one thing by giving up another.</td><td>A bigger model is more accurate, but costs more and takes longer per task.</td></tr>
+<tr><td><strong>Frontier model</strong></td><td>The most capable AI model of the current generation, used for reasoning.</td><td>The frontier model designs the change; a smaller one writes the mechanical part.</td></tr>
+<tr><td><strong>Eval</strong></td><td>A quality test for AI with known cases, to compare models with evidence.</td><td>Run the same cases on two models and compare accuracy, cost and latency.</td></tr>
+<tr><td><strong>Observability</strong></td><td>Being able to see what the system did inside: logs, traces and metrics.</td><td>A trace shows where the agent-generated request stalled in production.</td></tr>
+<tr><td><strong>DDD (domain modeling)</strong></td><td>Organizing code around business rules, in the business's own language.</td><td>&quot;Overdue invoice&quot; is a concept in the code, not just a loose status in a table.</td></tr>
+<tr><td><strong>Technical debt</strong></td><td>Today's shortcut charging interest tomorrow as slowness and bugs.</td><td>Without tests in the billing flow, every new change gets riskier.</td></tr>
+</tbody></table>
+<hr>
 <h2>How it works in practice</h2>
 <p><img src="../diagramas-visuais/piloto-automatico-02-cercado.svg" alt="The fence around generation"></p>
 <table><thead><tr><th>Stage</th><th>Who</th><th>Rule</th></tr></thead><tbody>
