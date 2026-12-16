@@ -19,7 +19,7 @@ footer{border-top:1px solid #e6e6e6;margin-top:48px;padding-top:20px;font-family
 <p><strong>AWS re:Invent</strong></p>
 <h1>Notas re:Invent 2024: prompt caching e o custo do contexto</h1>
 <p><em>A maioria dos prompts se repete. Cachear o prefixo estável para de pagar preço cheio por contexto que o modelo já leu.</em></p>
-<p><strong>Thiago Alessandro · <time datetime="2026-02-27">27 fev 2026</time> · 4 min de leitura</strong></p>
+<p><img src="../../img/thiago.svg" alt="Thiago Alessandro" style="width:36px;height:36px;border-radius:50%;object-fit:cover;vertical-align:middle;margin:0 8px 0 0"><strong>Thiago Alessandro · <time datetime="2026-02-27">27 fev 2026</time> · 4 min de leitura</strong></p>
 <p><img src="../../img/reinvent24-prompt-caching.svg" alt="Capa"></p>
 
 <blockquote><strong>TL;DR — Pyramid Principle</strong><br><strong>Conclusão:</strong> estruture o prompt para a parte estável vir primeiro e ser cacheada; a parte dinâmica fica pequena, por último e barata de processar.<br><strong>Por quê:</strong> 1) system prompt, definição de ferramenta e documento de referência se repetem em quase toda chamada; 2) reprocessar contexto idêntico é desperdício puro de custo e latência; 3) na prática, cachear o prefixo estável cortou o custo em -35%.</blockquote>

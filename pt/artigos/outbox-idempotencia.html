@@ -18,7 +18,7 @@ footer{border-top:1px solid #e6e6e6;margin-top:48px;padding-top:20px;font-family
 <div class="top"><a href="index.html">← Artigos</a><span><a href="../../artigos/outbox-idempotencia.html">EN</a> · <strong>PT-BR</strong></span></div>
 <h1>Outbox e idempotência: a dupla que salva o faturamento</h1>
 <p><em>Uma transação, uma chave de idempotência e retries que nunca cobram duas vezes.</em></p>
-<p><strong>Thiago Alessandro · <time datetime="2026-03-10">10 de mar de 2026</time> · 4 min de leitura</strong></p>
+<p><img src="../../img/thiago.svg" alt="Thiago Alessandro" style="width:36px;height:36px;border-radius:50%;object-fit:cover;vertical-align:middle;margin:0 8px 0 0"><strong>Thiago Alessandro · <time datetime="2026-03-10">10 de mar de 2026</time> · 4 min de leitura</strong></p>
 <p><img src="../../img/outbox-idempotencia.svg" alt="Capa"></p>
 
 <blockquote><strong>TL;DR — Princípio da Pirâmide</strong><br><strong>Conclusão:</strong> combine o outbox transacional com chaves de idempotência — juntos, eles tornam os retries do faturamento seguros em vez de assustadores<br><strong>Por quê:</strong> 1) escrever no banco e no broker separadamente vai divergir, mais cedo ou mais tarde; 2) o outbox faz de “salvo e publicado” uma decisão atômica só; 3) a chave de idempotência faz cada retry provar que não é uma segunda cobrança.</blockquote>

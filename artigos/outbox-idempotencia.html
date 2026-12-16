@@ -18,7 +18,7 @@ footer{border-top:1px solid #e6e6e6;margin-top:48px;padding-top:20px;font-family
 <div class="top"><a href="index.html">← Articles</a><span><strong>EN</strong> · <a href="../pt/artigos/outbox-idempotencia.html">PT-BR</a></span></div>
 <h1>Outbox and idempotency: the pair that saves billing</h1>
 <p><em>One transaction, an idempotency key, and retries that never charge twice.</em></p>
-<p><strong>Thiago Alessandro · <time datetime="2026-03-10">Mar 10, 2026</time> · 4 min read</strong></p>
+<p><img src="../img/thiago.svg" alt="Thiago Alessandro" style="width:36px;height:36px;border-radius:50%;object-fit:cover;vertical-align:middle;margin:0 8px 0 0"><strong>Thiago Alessandro · <time datetime="2026-03-10">Mar 10, 2026</time> · 4 min read</strong></p>
 <p><img src="../img/outbox-idempotencia.svg" alt="Cover"></p>
 
 <blockquote><strong>TL;DR — Pyramid Principle</strong><br><strong>Conclusion:</strong> pair the transactional outbox with idempotency keys — together they make billing retries safe instead of scary<br><strong>Why:</strong> 1) writing to the database and the broker separately will eventually disagree; 2) the outbox makes “saved and published” one atomic decision; 3) the idempotency key makes every retry prove it is not a second charge.</blockquote>

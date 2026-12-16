@@ -18,7 +18,7 @@ footer{border-top:1px solid #e6e6e6;margin-top:48px;padding-top:20px;font-family
 <div class="top"><a href="index.html">← Articles</a><span><strong>EN</strong> · <a href="../pt/artigos/reinvent-serverless-svs308.html">PT-BR</a></span></div>
 <h1>re:Invent notes: serverless, low latency, event-driven (SVS308)</h1>
 <p><em>Latency is a design decision: react to facts, keep the path short, make retries harmless.</em></p>
-<p><strong>Thiago Alessandro · <time datetime="2026-07-17">Jul 17, 2026</time> · 4 min read</strong></p>
+<p><img src="../img/thiago.svg" alt="Thiago Alessandro" style="width:36px;height:36px;border-radius:50%;object-fit:cover;vertical-align:middle;margin:0 8px 0 0"><strong>Thiago Alessandro · <time datetime="2026-07-17">Jul 17, 2026</time> · 4 min read</strong></p>
 <p><img src="../img/reinvent-serverless-svs308.svg" alt="Cover"></p>
 
 <blockquote><strong>TL;DR — Pyramid Principle</strong><br><strong>Conclusion:</strong> design for the event, not the request — short reactive paths, idempotent consumers and queues where waiting is acceptable.<br><strong>Why:</strong> 1) most latency is waiting, not computing; 2) events decouple producers from slow consumers; 3) in practice, automatic billing rose from ~45% to ~85%.</blockquote>
