@@ -1,0 +1,92 @@
+<!DOCTYPE html><html lang="en"><head><meta charset="utf-8"><meta http-equiv="Cache-Control" content="no-cache, no-store, must-revalidate"><meta name="viewport" content="width=device-width, initial-scale=1">
+<title>An AI quota per dev is the wrong metric — Thiago Alessandro</title>
+<meta name="description" content="Measure cost per result delivered, not tokens per person.">
+<meta property="og:type" content="article"><meta property="article:published_time" content="2026-12-08"><meta property="og:title" content="An AI quota per dev is the wrong metric"><meta property="og:image" content="https://talessandro.github.io/img/cota-ia-metrica.svg">
+<style>body{margin:0;background:#fff;color:#222;font-family:Georgia,serif;line-height:1.75;font-size:19px}
+main{max-width:680px;margin:0 auto;padding:48px 22px 72px}
+.top{display:flex;justify-content:space-between;font-family:-apple-system,sans-serif;font-size:14px;color:#666;border-bottom:1px solid #e6e6e6;padding-bottom:14px;margin-bottom:36px}
+.top a{color:#222;text-decoration:none}
+h1{font-family:-apple-system,sans-serif;font-weight:650;font-size:40px;line-height:1.15;letter-spacing:-.02em}
+h2{font-family:-apple-system,sans-serif;font-weight:650;font-size:24px;margin:40px 0 12px}
+p{margin:0 0 20px;text-align:justify;text-justify:inter-word}li{text-align:justify}img{width:100%;border-radius:6px;margin:8px 0 28px}
+table{width:100%;border-collapse:collapse;font-family:-apple-system,sans-serif;font-size:15px;margin:20px 0}
+th,td{border-bottom:1px solid #e6e6e6;padding:10px;text-align:left}th{font-weight:650}
+blockquote{border-left:3px solid #222;margin:28px 0;padding:2px 0 2px 18px}
+hr{border:0;border-top:1px solid #e6e6e6;margin:36px 0}
+code{background:#f5f5f5;padding:2px 6px;border-radius:4px;font-size:16px}
+footer{border-top:1px solid #e6e6e6;margin-top:48px;padding-top:20px;font-family:-apple-system,sans-serif;font-size:14px;color:#666}</style></head><body><main>
+<div class="top"><a href="index.html">← Articles</a><span><strong>EN</strong> · <a href="../pt/artigos/cota-ia-metrica.html">PT-BR</a></span></div>
+<h1>An AI quota per dev is the wrong metric</h1>
+<p><em>Measure cost per result delivered, not tokens per person.</em></p>
+<p><strong>Thiago Alessandro · <time datetime="2026-12-08">Dec 8, 2026</time> · 4 min read</strong></p>
+<p><img src="../img/cota-ia-metrica.svg" alt="Cover"></p>
+
+<blockquote><strong>TL;DR — Pyramid Principle</strong><br><strong>Conclusion:</strong> Capping AI spend per developer punishes exactly who delivers most — measure cost per outcome and let usage follow value.<br><strong>Why:</strong> 1) a quota is a proxy: it counts input, not result; 2) the dev who blows the quota may be automating the most expensive manual work; 3) in practice, measuring cost per extracted document brought extraction cost -35% with completeness ~90%.</blockquote>
+<hr>
+<p>The dashboard turns red.</p>
+<p>One developer used three times the team average.<br>Finance wants a cap, per person, starting Monday.</p>
+<p>Nobody asked what that usage <strong>delivered</strong>.</p>
+<hr>
+<h2>The common mistake</h2>
+<p>Companies ration the input because the input is easy to count.</p>
+<p>Tokens per dev. Requests per dev. Seats per dev.<br>Easy to measure, and almost useless to decide.</p>
+<blockquote>&quot;Who spent the most this month?&quot;</blockquote>
+<p><img src="../diagramas-visuais/cota-ia-metrica-01.svg" alt="Proxy versus outcome"></p>
+<p>The right question is not who spent.<br>It is what each unit of spend bought.</p>
+<hr>
+<h2>Why the quota misleads</h2>
+<p>A proxy becomes a target, and the target distorts behavior. Cap tokens and people stop exploring, stop automating, and go back to manual work that costs more and shows up nowhere.</p>
+<p>Meanwhile the expensive waste hides elsewhere: a frontier model doing a classification a small model would nail, retries without a budget, prompts re-reading the same document ten times.</p>
+<p>None of that appears in a per-person quota. All of it appears in cost per outcome.</p>
+<h2>How it works in practice</h2>
+<p><img src="../diagramas-visuais/cota-ia-metrica-02.svg" alt="Cost per outcome flow"></p>
+<table><thead><tr><th>Measure</th><th>Unit</th><th>Decision it enables</th></tr></thead><tbody>
+<tr><td>Cost per document</td><td>extraction, complete</td><td>which model, which prompt</td></tr>
+<tr><td>Cost per invoice</td><td>automated end to end</td><td>where automation pays</td></tr>
+<tr><td>Completeness</td><td>% fields correct</td><td>quality floor before saving</td></tr>
+<tr><td>Latency</td><td>seconds per result</td><td>whether the user waits</td></tr>
+<tr><td>Spend per person</td><td>tokens</td><td>almost none — context only</td></tr></tbody></table>
+<p>Three rules made the difference:</p>
+<ul><li><strong>Denominator first:</strong> every AI cost gets divided by a result a customer would recognize.</li><li><strong>Quality floor:</strong> cheaper only counts if completeness holds; saving by failing is not saving.</li><li><strong>Guardrail, not quota:</strong> alert on cost per outcome drifting, not on a person thinking with the tool.</li></ul>
+<hr>
+<h2>Practical situations</h2>
+<p><strong>Situation 1 — the dev who blew the quota.</strong> The highest usage in the team belonged to whoever was automating document extraction. Capping that person would have protected the budget and killed the automation that cut extraction cost by a third.</p>
+<p><strong>Situation 2 — cheap tokens, expensive outcome.</strong> A small model looked cheaper per call and failed completeness, so humans re-did the work by hand. Cost per call fell; cost per correct document rose. Only the denominator showed it.</p>
+<p><strong>Situation 3 — the silent retry loop.</strong> Spend spiked with no feature shipped. Per-person quota would have blamed a team; cost per outcome pointed at a retry without a limit, re-reading the same document. Fix the loop, not the people.</p>
+<hr>
+<h2>What it delivered</h2>
+<p><img src="../diagramas-visuais/cota-ia-metrica-03.svg" alt="Results in %"></p>
+<p><strong>-35%</strong> extraction cost · <strong>~90%</strong> completeness</p>
+<p>Same product, cheaper unit economics.<br>Quality held while cost fell.</p>
+<p>The quota would have hidden both numbers.</p>
+<hr>
+<h2>Trade-offs, honestly</h2>
+<table><thead><tr><th>Quota per dev</th><th>Cost per outcome</th></tr></thead><tbody>
+<tr><td>simple to announce</td><td>needs instrumentation per result</td></tr>
+<tr><td>punishes heavy, valuable use</td><td>rewards automation that pays</td></tr>
+<tr><td>risk: people stop exploring</td><td>risk: gaming the denominator</td></tr></tbody></table>
+<p>My split: no per-person cap for people building; hard budgets per automated flow, where cost per outcome is measured and alerted. Exploration is cheap. Unmeasured production loops are not.</p>
+<hr>
+<h2>Before you cap anyone</h2>
+<p><img src="../diagramas-visuais/cota-ia-metrica-04.svg" alt="Checklist"></p>
+<ul><li>☐ Does every AI cost have a result in the denominator?</li><li>☐ Is there a quality floor that cheaper must respect?</li><li>☐ Do alerts fire on cost per outcome, not on a person?</li><li>☐ Can you tell exploration spend from production loops?</li><li>☐ Would your heaviest user look like a problem or an asset?</li></ul>
+<hr>
+<h2>The rule I keep</h2>
+<blockquote>Do not ration thinking.<br>Measure what the thinking bought.</blockquote>
+<hr>
+<h2>Runbook: apply this in your team</h2>
+<p><strong>Prerequisites</strong></p>
+<ul><li>Usage logged per flow, not only per person</li><li>A result unit the customer recognizes (document, invoice, answer)</li><li>A quality metric beside every cost metric</li></ul>
+<p><strong>Steps</strong></p>
+<ol><li><strong>Pick the denominator:</strong> one outcome per flow, written down.</li><li><strong>Instrument:</strong> cost, completeness and latency per outcome, in one dashboard.</li><li><strong>Set the floor:</strong> minimum quality; below it, cheaper does not count.</li><li><strong>Alert on drift:</strong> cost per outcome moving, not a person using the tool.</li><li><strong>Review monthly:</strong> where did spend buy results, where did it buy loops?</li></ol>
+<p><strong>Verify it works</strong></p>
+<ul><li>You can state cost per outcome for each automated flow</li><li>Quality holds while unit cost falls or stays flat</li><li>Alerts point at flows, not at people</li></ul>
+<p><strong>If it goes wrong — rollback</strong></p>
+<ul><li>If cost per outcome spikes, pause the flow, not the team.</li><li>Revert model or prompt change; keep the measurement that caught it.</li><li>Re-enable with a budget per flow and an alert threshold.</li></ul>
+<hr>
+<h2>References</h2>
+<ul><li><a href="https://cutlefish.substack.com/">John Cutler — The Beautiful Mess, proxies and flow</a></li><li><a href="https://www.news.aakashg.com/">Aakash Gupta — Product Growth, AI costs in practice</a></li><li><a href="https://www.lennysnewsletter.com/">Lenny's Newsletter — AI adoption and evals</a></li><li><a href="https://bytebytego.com/">ByteByteGo — LLM cost at scale</a></li></ul>
+<p><em>Topic references — the experience and conclusions are mine.</em></p>
+
+<footer>Thiago Alessandro · thiago.alessandro@gmail.com · <a href="https://calendar.app.google/2dbU6kWQRWoRL78C8" target="_blank" rel="noopener">Schedule a chat</a></footer>
+</main></body></html>

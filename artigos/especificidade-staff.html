@@ -1,0 +1,84 @@
+<!DOCTYPE html><html lang="en"><head><meta charset="utf-8"><meta http-equiv="Cache-Control" content="no-cache, no-store, must-revalidate"><meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Specificity is a Staff superpower — Thiago Alessandro</title>
+<meta name="description" content="A specific story, a written decision, a precise question.">
+<meta property="og:type" content="article"><meta property="article:published_time" content="2026-07-14"><meta property="og:title" content="Specificity is a Staff superpower"><meta property="og:image" content="https://talessandro.github.io/img/especificidade-staff.svg">
+<style>body{margin:0;background:#fff;color:#222;font-family:Georgia,serif;line-height:1.75;font-size:19px}
+main{max-width:680px;margin:0 auto;padding:48px 22px 72px}
+.top{display:flex;justify-content:space-between;font-family:-apple-system,sans-serif;font-size:14px;color:#666;border-bottom:1px solid #e6e6e6;padding-bottom:14px;margin-bottom:36px}
+.top a{color:#222;text-decoration:none}
+h1{font-family:-apple-system,sans-serif;font-weight:650;font-size:40px;line-height:1.15;letter-spacing:-.02em}
+h2{font-family:-apple-system,sans-serif;font-weight:650;font-size:24px;margin:40px 0 12px}
+p{margin:0 0 20px;text-align:justify;text-justify:inter-word}li{text-align:justify}img{width:100%;border-radius:6px;margin:8px 0 28px}
+table{width:100%;border-collapse:collapse;font-family:-apple-system,sans-serif;font-size:15px;margin:20px 0}
+th,td{border-bottom:1px solid #e6e6e6;padding:10px;text-align:left}th{font-weight:650}
+blockquote{border-left:3px solid #222;margin:28px 0;padding:2px 0 2px 18px}
+hr{border:0;border-top:1px solid #e6e6e6;margin:36px 0}
+code{background:#f5f5f5;padding:2px 6px;border-radius:4px;font-size:16px}
+footer{border-top:1px solid #e6e6e6;margin-top:48px;padding-top:20px;font-family:-apple-system,sans-serif;font-size:14px;color:#666}</style></head><body><main>
+<div class="top"><a href="index.html">← Articles</a><span><strong>EN</strong> · <a href="../pt/artigos/especificidade-staff.html">PT-BR</a></span></div>
+<h1>Specificity is a Staff superpower</h1>
+<p><em>A specific story, a written decision, a precise question.</em></p>
+<p><strong>Thiago Alessandro · <time datetime="2026-07-14">Jul 14, 2026</time> · 4 min read</strong></p>
+<p><img src="../img/especificidade-staff.svg" alt="Cover"></p>
+<blockquote><strong>TL;DR — Pyramid Principle</strong><br><strong>Conclusion:</strong> Staff influence travels through specificity — a 90-second story with a number, a decision written with its trade-off, and a precise question instead of a generic opinion.<br><strong>Why:</strong> 1) generic opinions are easy to ignore; 2) specific examples give other squads something to copy; 3) in practice, decisions written this way became the standard across squads, in a period when throughput rose +80%+.</blockquote>
+<hr>
+<p>The architecture review is stuck.</p>
+<p>“We should improve quality.” “We need more alignment.” Everyone agrees. Nothing changes.</p>
+<p>Then someone tells a <strong>specific</strong> story.</p>
+<hr>
+<h2>The common mistake</h2>
+<p>Senior people speak in abstractions. Best practices, alignment, quality — all true, none actionable.</p>
+<p>Abstraction is where influence goes to die.</p>
+<blockquote>“In my experience, this usually works.”</blockquote>
+<p><img src="../diagramas-visuais/especificidade-staff-01.svg" alt="Generic versus specific"></p>
+<p>Which experience? What number? What trade-off?</p>
+<p>Specificity is what makes experience transferable.</p>
+<hr>
+<h2>Why specificity travels</h2>
+<p>A specific story carries context: the problem, the decision, the result in %. Another squad can copy it, adapt it, or argue with it precisely.</p>
+<p>A written decision with trade-offs survives the meeting. It becomes a standard because people can point to it.</p>
+<p>A precise question — which edge case, which customer, which cost — moves a room further than a generic opinion.</p>
+<h2>How it works in practice</h2>
+<p><img src="../diagramas-visuais/especificidade-staff-02.svg" alt="Forms of specificity"></p>
+<table><thead><tr><th>Form</th><th>Generic</th><th>Specific</th></tr></thead><tbody><tr><td>Story</td><td>We improved delivery</td><td>Throughput +80%+ after capping review queue</td></tr><tr><td>Decision</td><td>Use contracts</td><td>Contract at slice edge; cost is versioning</td></tr><tr><td>Question</td><td>Is this scalable?</td><td>What breaks at ten times today's volume?</td></tr><tr><td>Ask</td><td>More alignment</td><td>Owner named for this queue today</td></tr></tbody></table>
+<p>Three rules made the difference:</p>
+<ul><li><strong>Story in 90 seconds:</strong> problem, decision, result in %, trade-off — rehearsed until it fits.</li><li><strong>Decision written:</strong> context, options, choice, trade-off and what would change my mind.</li><li><strong>Question precise:</strong> name the edge, the customer or the cost you are worried about.</li></ul>
+<hr>
+<h2>Practical situations</h2>
+<p><strong>Situation 1 — the story that replaced a slide deck.</strong> Instead of presenting principles, I told one 90-second story: the queue, the cap we set, throughput +80%+. Another squad copied the cap the same week. The number and the mechanism traveled; the principles alone never had.</p>
+<p><strong>Situation 2 — the decision that became a standard.</strong> A written decision — context, options, trade-off — was linked in reviews across squads. New engineers read it instead of re-litigating it. Specificity turned one team's choice into everyone's default.</p>
+<p><strong>Situation 3 — the question that unblocked the room.</strong> “Is this safe?” stalled a review. “What happens to billing if this event arrives twice?” got an answer in minutes. Precise questions respect the room's time and expose the real risk.</p>
+<hr>
+<h2>What it delivered</h2>
+<p><img src="../diagramas-visuais/especificidade-staff-03.svg" alt="Results in %"></p>
+<p><strong>+80%+</strong> throughput in the period · decisions became the standard across squads</p>
+<p>No new title. No louder voice. Specific stories, written decisions, precise questions.</p>
+<p>Influence at Staff level is <strong>clarity that travels</strong>.</p>
+<hr>
+<h2>Trade-offs, honestly</h2>
+<table><thead><tr><th>Generic seniority</th><th>Specific seniority</th></tr></thead><tbody><tr><td>opinions everyone nods at</td><td>examples squads can copy</td></tr><tr><td>meetings repeat the debate</td><td>written decisions settle it</td></tr><tr><td>influence stays in the room</td><td>influence travels without you</td></tr></tbody></table>
+<p>My split: be specific about evidence and trade-offs, humble about certainty. Specificity is not pretending to know everything; it is showing exactly what you know.</p>
+<hr>
+<h2>Before your next review</h2>
+<p><img src="../diagramas-visuais/especificidade-staff-04.svg" alt="Checklist"></p>
+<ul><li>☐ Can you tell the story in 90 seconds, with a number?</li><li>☐ Is the decision written with its trade-off?</li><li>☐ Does your question name the edge, customer or cost?</li><li>☐ Could another squad copy this without you in the room?</li><li>☐ Did you say what would change your mind?</li></ul>
+<hr>
+<h2>The rule I keep</h2>
+<blockquote>Seniority is not volume.<br>It is specificity.</blockquote>
+<hr>
+<h2>Runbook: apply this in your team</h2>
+<p><strong>Prerequisites</strong></p>
+<ul><li>Your best stories, each with a result in %</li><li>A place to write decisions where squads actually read</li><li>One upcoming review to practice in</li></ul>
+<p><strong>Steps</strong></p>
+<ol><li><strong>Build the story bank:</strong> problem, decision, result in %, trade-off — 90 seconds each.</li><li><strong>Write the decision:</strong> context, options, choice, trade-off, revisit trigger.</li><li><strong>Sharpen the question:</strong> replace generic worry with a named edge or cost.</li><li><strong>Share to be copied:</strong> link the decision where other squads work.</li><li><strong>Update the story:</strong> when results change, change the number — never inflate it.</li></ol>
+<p><strong>Verify it works</strong></p>
+<ul><li>Another squad copies the practice without you present</li><li>Reviews link your decision instead of repeating the debate</li><li>Questions get answers in minutes, not meetings</li></ul>
+<p><strong>If it goes wrong — rollback</strong></p>
+<ul><li>If a story stops being true, retire it the same week.</li><li>Correct the written decision where everyone read it.</li><li>Never defend a number you cannot show.</li></ul>
+<hr>
+<h2>References</h2>
+<ul><li><a href="https://cutlefish.substack.com/p/tbm-455-specificity">John Cutler — The Beautiful Mess, specificity</a></li><li><a href="https://newsletter.pragmaticengineer.com/">The Pragmatic Engineer — seniority and leadership careers</a></li><li><a href="https://refactoring.fm/">Refactoring — engineering leadership in practice</a></li></ul>
+<p><em>Topic references — the experience and conclusions are mine.</em></p>
+
+<footer>Thiago Alessandro · thiago.alessandro@gmail.com · <a href="https://calendar.app.google/2dbU6kWQRWoRL78C8" target="_blank" rel="noopener">Schedule a chat</a></footer>
+</main></body></html>

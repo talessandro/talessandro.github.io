@@ -1,0 +1,82 @@
+<!DOCTYPE html><html lang="en"><head><meta charset="utf-8"><meta http-equiv="Cache-Control" content="no-cache, no-store, must-revalidate"><meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Migration with AI, without stopping operations — Thiago Alessandro</title>
+<meta name="description" content="AI accelerates the mechanical part. Humans decide the cut — wave by wave.">
+<meta property="og:type" content="article"><meta property="article:published_time" content="2026-08-11"><meta property="og:title" content="Migration with AI, without stopping operations"><meta property="og:image" content="https://talessandro.github.io/img/migracao-ia-operacao.svg">
+<style>body{margin:0;background:#fff;color:#222;font-family:Georgia,serif;line-height:1.75;font-size:19px}
+main{max-width:680px;margin:0 auto;padding:48px 22px 72px}
+.top{display:flex;justify-content:space-between;font-family:-apple-system,sans-serif;font-size:14px;color:#666;border-bottom:1px solid #e6e6e6;padding-bottom:14px;margin-bottom:36px}
+.top a{color:#222;text-decoration:none}
+h1{font-family:-apple-system,sans-serif;font-weight:650;font-size:40px;line-height:1.15;letter-spacing:-.02em}
+h2{font-family:-apple-system,sans-serif;font-weight:650;font-size:24px;margin:40px 0 12px}
+p{margin:0 0 20px;text-align:justify;text-justify:inter-word}li{text-align:justify}img{width:100%;border-radius:6px;margin:8px 0 28px}
+table{width:100%;border-collapse:collapse;font-family:-apple-system,sans-serif;font-size:15px;margin:20px 0}
+th,td{border-bottom:1px solid #e6e6e6;padding:10px;text-align:left}th{font-weight:650}
+blockquote{border-left:3px solid #222;margin:28px 0;padding:2px 0 2px 18px}
+hr{border:0;border-top:1px solid #e6e6e6;margin:36px 0}
+code{background:#f5f5f5;padding:2px 6px;border-radius:4px;font-size:16px}
+footer{border-top:1px solid #e6e6e6;margin-top:48px;padding-top:20px;font-family:-apple-system,sans-serif;font-size:14px;color:#666}</style></head><body><main>
+<div class="top"><a href="index.html">← Articles</a><span><strong>EN</strong> · <a href="../pt/artigos/migracao-ia-operacao.html">PT-BR</a></span></div>
+<h1>Migration with AI, without stopping operations</h1>
+<p><em>AI accelerates the mechanical part. Humans decide the cut — wave by wave.</em></p>
+<p><strong>Thiago Alessandro · <time datetime="2026-08-11">Aug 11, 2026</time> · 4 min read</strong></p>
+<p><img src="../img/migracao-ia-operacao.svg" alt="Cover"></p>
+
+<blockquote><strong>TL;DR — Pyramid Principle</strong><br><strong>Conclusion:</strong> migrate in waves with the new system in parallel — AI does the mechanical conversion, humans decide each cut, and operations never stop.<br><strong>Why:</strong> 1) big-bang migration bets the operation on one night; 2) parallel running turns risk into a sequence of small, reversible decisions; 3) in practice, that path came with legacy cost ~-80% and revenue +~10%.</blockquote>
+<hr>
+<p>Migration kickoff.</p>
+<p>"When do we turn the old system off?"<br>"Wave by wave. The operation does not stop for us."</p>
+<p>Someone asks about the big-bang weekend.<br>"There is no big bang. There are cuts, each one reversible."</p>
+<hr>
+<h2>The common mistake</h2>
+<p>Planning migration as a date instead of a sequence.</p>
+<p>One weekend, one switch, one prayer.</p>
+<p>AI makes conversion faster — it does not make a big bang safer.</p>
+<p><img src="../diagramas-visuais/migracao-ia-operacao-01.svg" alt="Waves, not a big bang"></p>
+<hr>
+<h2>Why parallel wins</h2>
+<p>The old system keeps serving while the new one proves itself.</p>
+<p>Each wave migrates a slice of the base and measures before the next.</p>
+<p>If a wave misbehaves, you stop the sequence — not the operation.</p>
+<h2>How it works in practice</h2>
+<p><img src="../diagramas-visuais/migracao-ia-operacao-02.svg" alt="Migrate in waves flow"></p>
+<table><thead><tr><th>Stage</th><th>Who</th><th>Rule</th></tr></thead><tbody><tr><td>Map</td><td>Humans</td><td>Slice by journey, not by table</td></tr><tr><td>Convert</td><td>AI + humans</td><td>Mechanical conversion with tests and contracts</td></tr><tr><td>Parallel</td><td>Both systems</td><td>Compare outputs before trusting the new one</td></tr><tr><td>Cut over</td><td>Human decision</td><td>One wave, reversible, margin watched</td></tr></tbody></table>
+<p>Three rules made the difference:</p>
+<ul><li><strong>Slice by journey:</strong> migrate what the customer does, not what the database stores.</li><li><strong>Compare before cut:</strong> parallel outputs must agree before a wave moves.</li><li><strong>Watch the margin:</strong> each wave proves it does not lose money before the next starts.</li></ul>
+<hr>
+<h2>Practical situations</h2>
+<p><strong>Situation 1 — the first wave is boring, on purpose.</strong> We migrated a small, low-risk slice first. Boring was the goal: prove conversion, comparison and rollback with almost nothing at stake. Every later wave reused that boring machinery.</p>
+<p><strong>Situation 2 — AI converted fast, tests decided.</strong> Agents converted screens and rules at a speed no team matches. Contract tests caught where the new behavior quietly diverged from the old. Speed came from AI; trust came from the comparison.</p>
+<p><strong>Situation 3 — the wave we paused.</strong> One wave showed margin pressure in parallel comparison. We paused the sequence, fixed the rule, and resumed. The operation never noticed — that is the entire point of migrating in waves.</p>
+<hr>
+<h2>What it delivered</h2>
+<p><img src="../diagramas-visuais/migracao-ia-operacao-03.svg" alt="Results in %"></p>
+<p><strong>~-80%</strong> legacy cost · <strong>+~10%</strong> revenue · operation never stopped</p>
+<p>The base migrated without losing margin.<br>The old system shrank wave by wave — then disappeared.</p>
+<hr>
+<h2>Trade-offs, honestly</h2>
+<table><thead><tr><th>Big bang</th><th>Waves in parallel</th></tr></thead><tbody><tr><td>one date, all the risk</td><td>sequence of small decisions</td></tr><tr><td>cheaper on paper</td><td>two systems for a while</td></tr><tr><td>rollback is a crisis</td><td>rollback is a pause</td></tr></tbody></table>
+<p>My split: pay the parallel-running cost to buy reversibility. AI lowers the conversion cost; it does not lower the cost of being wrong in production.</p>
+<hr>
+<h2>Before you schedule the big bang</h2>
+<p><img src="../diagramas-visuais/migracao-ia-operacao-04.svg" alt="Checklist"></p>
+<ul><li>☐ Is the migration sliced by customer journey?</li><li>☐ Do contract tests compare old and new behavior?</li><li>☐ Do parallel outputs agree before each cut?</li><li>☐ Is every wave reversible on its own?</li><li>☐ Is margin watched per wave, not at the end?</li></ul>
+<hr>
+<h2>The rule I keep</h2>
+<blockquote>AI accelerates the mechanical part.<br>Humans decide the cut.</blockquote>
+<hr>
+<h2>Runbook: apply this in your team</h2>
+<p><strong>Prerequisites</strong></p>
+<ul><li>Legacy mapped by customer journey, with owners per slice</li><li>Contract and integration tests comparing old and new behavior</li><li>Parallel running budgeted — two systems for a while</li></ul>
+<p><strong>Steps</strong></p>
+<ol><li><strong>Slice the base:</strong> waves by journey and risk, smallest first.</li><li><strong>Convert with AI:</strong> mechanical conversion in small, reviewed slices.</li><li><strong>Run in parallel:</strong> compare outputs and margin before trusting.</li><li><strong>Cut one wave:</strong> human decision, reversible, signals watched.</li><li><strong>Shrink the legacy:</strong> each wave turns off a piece of the old system.</li></ol>
+<p><strong>Verify it works</strong></p>
+<ul><li>Parallel outputs agree before every cut</li><li>Margin holds wave after wave</li><li>Legacy cost falls as waves complete, in %</li></ul>
+<p><strong>If it goes wrong — rollback</strong></p>
+<ul><li>Pause the sequence; the legacy keeps serving the base.</li><li>Roll back the last wave only — never the whole migration.</li><li>Fix the diverging rule, re-compare in parallel, then resume.</li></ul>
+<hr>
+<h2>References</h2>
+<ul><li><a href="https://newsletter.pragmaticengineer.com/">The Pragmatic Engineer — migrations with AI</a></li><li><a href="https://bytebytego.com/">ByteByteGo — migrations and system design at scale</a></li><li><a href="https://refactoring.fm/">Refactoring — legacy and technical strategy</a></li></ul>
+<p><em>Topic references — the experience and conclusions are mine.</em></p>
+
+<footer>Thiago Alessandro · thiago.alessandro@gmail.com · <a href="https://calendar.app.google/2dbU6kWQRWoRL78C8" target="_blank" rel="noopener">Schedule a chat</a></footer>
+</main></body></html>

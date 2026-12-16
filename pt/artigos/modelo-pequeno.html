@@ -1,0 +1,91 @@
+<!DOCTYPE html><html lang="pt-BR"><head><meta charset="utf-8"><meta http-equiv="Cache-Control" content="no-cache, no-store, must-revalidate"><meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Modelo pequeno, problema bem definido — Thiago Alessandro</title>
+<meta name="description" content="Frontier é para explorar. Produção pede o menor modelo que passa no eval.">
+<meta property="og:type" content="article"><meta property="article:published_time" content="2026-11-10"><meta property="og:title" content="Modelo pequeno, problema bem definido"><meta property="og:image" content="https://talessandro.github.io/img/modelo-pequeno.svg">
+<style>body{margin:0;background:#fff;color:#222;font-family:Georgia,serif;line-height:1.75;font-size:19px}
+main{max-width:680px;margin:0 auto;padding:48px 22px 72px}
+.top{display:flex;justify-content:space-between;font-family:-apple-system,sans-serif;font-size:14px;color:#666;border-bottom:1px solid #e6e6e6;padding-bottom:14px;margin-bottom:36px}
+.top a{color:#222;text-decoration:none}
+h1{font-family:-apple-system,sans-serif;font-weight:650;font-size:40px;line-height:1.15;letter-spacing:-.02em}
+h2{font-family:-apple-system,sans-serif;font-weight:650;font-size:24px;margin:40px 0 12px}
+p{margin:0 0 20px;text-align:justify;text-justify:inter-word}li{text-align:justify}img{width:100%;border-radius:6px;margin:8px 0 28px}
+table{width:100%;border-collapse:collapse;font-family:-apple-system,sans-serif;font-size:15px;margin:20px 0}
+th,td{border-bottom:1px solid #e6e6e6;padding:10px;text-align:left}th{font-weight:650}
+blockquote{border-left:3px solid #222;margin:28px 0;padding:2px 0 2px 18px}
+hr{border:0;border-top:1px solid #e6e6e6;margin:36px 0}
+code{background:#f5f5f5;padding:2px 6px;border-radius:4px;font-size:16px}
+footer{border-top:1px solid #e6e6e6;margin-top:48px;padding-top:20px;font-family:-apple-system,sans-serif;font-size:14px;color:#666}</style></head><body><main>
+<div class="top"><a href="index.html">← Artigos</a><span><a href="../../artigos/modelo-pequeno.html">EN</a> · <strong>PT-BR</strong></span></div>
+<h1>Modelo pequeno, problema bem definido</h1>
+<p><em>Frontier é para explorar. Produção pede o menor modelo que passa no eval.</em></p>
+<p><strong>Thiago Alessandro · <time datetime="2026-11-10">10 nov 2026</time> · 4 min de leitura</strong></p>
+<p><img src="../../img/modelo-pequeno.svg" alt="Capa"></p>
+
+<blockquote><strong>TL;DR — Pyramid Principle</strong><br><strong>Conclusão:</strong> Escolha o modelo pelo eval — custo, latência e acerto no seu problema — não pela fama; o menor modelo que passa costuma vencer em produção.<br><strong>Por quê:</strong> 1) problema bem definido raramente precisa do maior modelo; 2) sem eval, escolha de modelo é opinião com etiqueta de preço; 3) na prática, comparar três modelos no mesmo eval cortou o custo de extração em -35%.</blockquote>
+<hr>
+<p>A demo impressiona.</p>
+<p>O maior modelo lê o documento, raciocina, responde.<br>Todo mundo concorda. Alguém pergunta da conta.</p>
+<p>A demo provou capacidade.<br>Não provou nada sobre <strong>produção</strong>.</p>
+<hr>
+<h2>O erro comum</h2>
+<p>Times escolhem o modelo famoso primeiro e definem o problema depois.</p>
+<p>Aí toda chamada paga preço frontier por um trabalho que é quase só extração, classificação e formatação.</p>
+<blockquote>&quot;Usa o melhor modelo. Não podemos arriscar a qualidade.&quot;</blockquote>
+<p><img src="../../diagramas-visuais/modelo-pequeno-01-pt.svg" alt="Fama versus encaixe"></p>
+<p>Qualidade não é nome de modelo.<br>É nota nos seus documentos, seus campos, suas bordas.</p>
+<hr>
+<h2>Por que o pequeno vence quando o problema é definido</h2>
+<p>Extração não é raciocínio aberto. Os campos são conhecidos, o formato é conhecido, sucesso é checável campo a campo.</p>
+<p>É exatamente onde um modelo menor, mais barato e mais rápido brilha — se o eval disser isso. E onde ele falha, o eval mostra quais campos, então você roteia só os casos difíceis para cima.</p>
+<p>O modelo frontier continua importando: para explorar, rotular, julgar. Só não para pagar toda chamada para sempre.</p>
+<h2>Como funciona na prática</h2>
+<p><img src="../../diagramas-visuais/modelo-pequeno-02-pt.svg" alt="Eval decide o modelo"></p>
+<table><thead><tr><th>Candidato</th><th>Medir</th><th>Decidir</th></tr></thead><tbody>
+<tr><td>Modelo grande</td><td>acerto, custo, latência</td><td>teto de qualidade</td></tr>
+<tr><td>Modelo médio</td><td>mesmo eval, mesmos documentos</td><td>ponto de equilíbrio</td></tr>
+<tr><td>Modelo pequeno</td><td>mesmo eval, mesmos documentos</td><td>piso de custo</td></tr>
+<tr><td>Regra de roteamento</td><td>só casos difíceis</td><td>frontier só onde ele se paga</td></tr></tbody></table>
+<p>Três regras fizeram a diferença:</p>
+<ul><li><strong>Mesmo eval para todos:</strong> mesmos documentos, mesmos campos, configurável pelo usuário, sem escolher a dedo.</li><li><strong>Custo por resultado correto:</strong> não custo por chamada — resposta errada barata é a mais cara.</li><li><strong>Roteie, não escolha uma vez:</strong> pequeno por padrão, maior só onde o eval mostra falha.</li></ul>
+<hr>
+<h2>Situações práticas</h2>
+<p><strong>Situação 1 — o padrão famoso.</strong> A primeira versão usava o maior modelo porque era o mais seguro na demo. O eval mostrou um modelo menor empatando na completude, nos mesmos documentos, por uma fração do custo. Segurança era sensação; eval era evidência.</p>
+<p><strong>Situação 2 — o campo que sempre falha.</strong> Um campo derrubava o modelo pequeno. Em vez de subir toda chamada, roteamos só os documentos com aquele padrão para o modelo maior. Custo ficou baixo, completude segurou.</p>
+<p><strong>Situação 3 — o lançamento do modelo novo.</strong> Um lançamento promete melhor e mais barato. Sem eval, trocar é aposta e ficar é inércia. Com eval, é uma tarde: rode os mesmos documentos, compare custo, latência e acerto, decida com números.</p>
+<hr>
+<h2>O que entregou</h2>
+<p><img src="../../diagramas-visuais/modelo-pequeno-03-pt.svg" alt="Resultados em %"></p>
+<p><strong>-35%</strong> custo de extração · <strong>3</strong> modelos comparados num eval só</p>
+<p>Uma prova de conceito virou produto.<br>O eval tornou o modelo uma peça substituível.</p>
+<p>Fama não escala.<br>Encaixe escala.</p>
+<hr>
+<h2>Trade-offs, honestamente</h2>
+<table><thead><tr><th>Maior modelo em tudo</th><th>Menor que passa</th></tr></thead><tbody>
+<tr><td>melhor demo, escolha simples</td><td>exige eval em que você confia</td></tr>
+<tr><td>preço frontier em toda chamada</td><td>roteamento adiciona peça móvel</td></tr>
+<tr><td>risco: custo cresce com o sucesso</td><td>risco: borda escapa</td></tr></tbody></table>
+<p>Minha divisão: frontier para explorar e julgar, pequeno em produção onde o eval passa, roteamento para a cauda difícil. Rode o eval de novo sempre que um modelo mudar — inclusive quando o fornecedor mudar embaixo de você.</p>
+<hr>
+<h2>Antes de escolher um modelo</h2>
+<p><img src="../../diagramas-visuais/modelo-pequeno-04-pt.svg" alt="Checklist"></p>
+<ul><li>☐ O problema está definido campo a campo, com sucesso checável?</li><li>☐ Um eval só compara custo, latência e acerto com justiça?</li><li>☐ Custo é medido por resultado correto, não por chamada?</li><li>☐ Caso difícil roteia para cima em vez de subir tudo?</li><li>☐ Você troca de modelo numa tarde, com evidência?</li></ul>
+<hr>
+<h2>A regra que eu mantenho</h2>
+<blockquote>Explore com o maior modelo.<br>Produza com o menor que passa.</blockquote>
+<hr>
+<h2>Runbook: aplique no seu time</h2>
+<p><strong>Pré-requisitos</strong></p>
+<ul><li>Um conjunto fixo de documentos reais com campos esperados</li><li>Sucesso definido por campo, antes de qualquer modelo rodar</li><li>Custo e latência registrados por chamada</li></ul>
+<p><strong>Passos</strong></p>
+<ol><li><strong>Defina o problema:</strong> campos, formatos e o que correto significa.</li><li><strong>Monte o eval:</strong> mesmos documentos para todo candidato, configurável.</li><li><strong>Rode três tamanhos:</strong> grande, médio e pequeno em custo, latência e acerto.</li><li><strong>Escolha o menor que passa:</strong> piso de qualidade primeiro, depois custo.</li><li><strong>Roteie a cauda:</strong> padrão difícil sobe; rode o eval de novo a cada mudança.</li></ol>
+<p><strong>Verifique se funciona</strong></p>
+<ul><li>Você mostra a tabela do eval por trás da escolha</li><li>Custo por resultado correto cai e completude segura</li><li>Trocar de modelo é rodar de novo, não reescrever</li></ul>
+<p><strong>Se der errado — rollback</strong></p>
+<ul><li>Se a completude cair, roteie mais tráfego para o modelo maior.</li><li>Volte ao modelo anterior; mantenha a rodada de eval que pegou.</li><li>Aperte o piso de qualidade antes de tentar o modelo menor de novo.</li></ul>
+<hr>
+<h2>Referências</h2>
+<ul><li><a href="https://newsletter.systemdesign.one/">Neo Kim — System Design One, modelos pequenos verticais</a></li><li><a href="https://bytebytego.com/">ByteByteGo — sistemas com LLM e custo</a></li><li><a href="https://www.lennysnewsletter.com/">Lenny's Newsletter — evals avançados</a></li><li><a href="https://www.news.aakashg.com/">Aakash Gupta — cortar a conta de IA na prática</a></li></ul>
+<p><em>Referências do tema — a experiência e as conclusões são minhas.</em></p>
+
+<footer>Thiago Alessandro · thiago.alessandro@gmail.com · <a href="https://calendar.app.google/2dbU6kWQRWoRL78C8" target="_blank" rel="noopener">Agendar papo</a></footer>
+</main></body></html>

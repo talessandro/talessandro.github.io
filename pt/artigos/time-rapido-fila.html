@@ -1,0 +1,83 @@
+<!DOCTYPE html><html lang="pt-BR"><head><meta charset="utf-8"><meta http-equiv="Cache-Control" content="no-cache, no-store, must-revalidate"><meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Time mais rápido, entrega igual: onde está a fila? — Thiago Alessandro</title>
+<meta name="description" content="Velocidade local não é fluxo. A espera entre etapas é onde a entrega morre.">
+<meta property="og:type" content="article"><meta property="article:published_time" content="2026-10-06"><meta property="og:title" content="Time mais rápido, entrega igual: onde está a fila?"><meta property="og:image" content="https://talessandro.github.io/img/time-rapido-fila.svg">
+<style>body{margin:0;background:#fff;color:#222;font-family:Georgia,serif;line-height:1.75;font-size:19px}
+main{max-width:680px;margin:0 auto;padding:48px 22px 72px}
+.top{display:flex;justify-content:space-between;font-family:-apple-system,sans-serif;font-size:14px;color:#666;border-bottom:1px solid #e6e6e6;padding-bottom:14px;margin-bottom:36px}
+.top a{color:#222;text-decoration:none}
+h1{font-family:-apple-system,sans-serif;font-weight:650;font-size:40px;line-height:1.15;letter-spacing:-.02em}
+h2{font-family:-apple-system,sans-serif;font-weight:650;font-size:24px;margin:40px 0 12px}
+p{margin:0 0 20px;text-align:justify;text-justify:inter-word}li{text-align:justify}img{width:100%;border-radius:6px;margin:8px 0 28px}
+table{width:100%;border-collapse:collapse;font-family:-apple-system,sans-serif;font-size:15px;margin:20px 0}
+th,td{border-bottom:1px solid #e6e6e6;padding:10px;text-align:left}th{font-weight:650}
+blockquote{border-left:3px solid #222;margin:28px 0;padding:2px 0 2px 18px}
+hr{border:0;border-top:1px solid #e6e6e6;margin:36px 0}
+code{background:#f5f5f5;padding:2px 6px;border-radius:4px;font-size:16px}
+footer{border-top:1px solid #e6e6e6;margin-top:48px;padding-top:20px;font-family:-apple-system,sans-serif;font-size:14px;color:#666}</style></head><body><main>
+<div class="top"><a href="index.html">← Artigos</a><span><a href="../../artigos/time-rapido-fila.html">EN</a> · <strong>PT-BR</strong></span></div>
+<h1>Time mais rápido, entrega igual: onde está a fila?</h1>
+<p><em>Velocidade local não é fluxo. A espera entre etapas é onde a entrega morre.</em></p>
+<p><strong>Thiago Alessandro · <time datetime="2026-10-06">6 out 2026</time> · 4 min de leitura</strong></p>
+<p><img src="../../img/time-rapido-fila.svg" alt="Capa"></p>
+
+<blockquote><strong>TL;DR — Pyramid Principle</strong><br><strong>Conclusão:</strong> quando o time fica mais rápido e a entrega não, não pressione pessoas — encontre a fila entre etapas e ataque a espera.<br><strong>Por quê:</strong> 1) lead time é, na maior parte, espera, não trabalho; 2) velocidade local sem fluxo só muda a pilha de lugar; 3) na prática, atacar a espera veio com lead time ~-50% e throughput +80%+.</blockquote>
+<hr>
+<p>Retro, fim do trimestre.</p>
+<p>"Estamos codando duas vezes mais rápido com agentes."<br>"Então por que o cliente recebeu o mesmo de antes?"</p>
+<p>Silêncio. Aí alguém abre o board.<br>Cards em todo lugar. Quase nenhum andando.</p>
+<hr>
+<h2>O erro comum</h2>
+<p>Medir velocidade onde o trabalho acontece.</p>
+<p>Linhas, PRs, tokens, horas — tudo proxy local.</p>
+<p>Cliente não recebe proxy. Cliente recebe fluxo.</p>
+<p><img src="../../diagramas-visuais/time-rapido-fila-01-pt.svg" alt="A velocidade mudou, a fila ficou"></p>
+<hr>
+<h2>Por que mais rápido não entrega mais</h2>
+<p>Uma feature passa a maior parte da vida esperando: review, aprovação, decisão, janela.</p>
+<p>Cortar o tempo de código pela metade corta uma fatia pequena do total.</p>
+<p>A fila, intacta, come o ganho — em silêncio.</p>
+<h2>Como funciona na prática</h2>
+<p><img src="../../diagramas-visuais/time-rapido-fila-02-pt.svg" alt="Meça a espera etapa por etapa"></p>
+<table><thead><tr><th>Etapa</th><th>Medir</th><th>Atacar</th></tr></thead><tbody><tr><td>Esperando começar</td><td>dias na fila</td><td>limite WIP, menos apostas</td></tr><tr><td>Construindo</td><td>tamanho da fatia</td><td>fatias menores, testadas</td></tr><tr><td>Esperando review</td><td>espera de review</td><td>dono nomeado, regra do dia</td></tr><tr><td>Esperando release</td><td>espera de release</td><td>deploys frequentes, reversíveis</td></tr></tbody></table>
+<p>Três regras fizeram a diferença:</p>
+<ul><li><strong>Medir ponta a ponta:</strong> lead time da ideia ao cliente, não velocidade de etapa.</li><li><strong>Limitar trabalho em andamento:</strong> começar é barato; terminar é a restrição.</li><li><strong>Atacar a maior espera primeiro:</strong> uma fila por vez, com dono.</li></ul>
+<hr>
+<h2>Situações práticas</h2>
+<p><strong>Situação 1 — o dobro de PRs, mesmo release.</strong> Agentes dobraram os PRs draft; os releases não andaram. A espera estava no review e numa janela semanal de release. Limitamos PRs abertos e passamos a liberar mais vezes, em fatias menores. A entrega andou sem ninguém codar mais rápido.</p>
+<p><strong>Situação 2 — a fila de aprovação sem dono.</strong> Features esperavam dias por uma decisão de dez minutos. Nomeamos um dono da decisão e uma regra de mesmo dia. A fila desabou — nunca foi problema de capacidade, era de ownership.</p>
+<p><strong>Situação 3 — começar tudo, terminar nada.</strong> Dez iniciativas em paralelo, cada uma quase pronta. Congelamos novos começos até três terminarem. O throughput subiu porque o time parou de pagar imposto de troca de contexto em dez filas ao mesmo tempo.</p>
+<hr>
+<h2>O que entregou</h2>
+<p><img src="../../diagramas-visuais/time-rapido-fila-03-pt.svg" alt="Resultados em %"></p>
+<p><strong>~-50%</strong> lead time · <strong>+80%+</strong> throughput</p>
+<p>Ninguém trabalhou mais horas.<br>O trabalho esperou menos.</p>
+<p>Esse é o truque inteiro — e não é truque.</p>
+<hr>
+<h2>Trade-offs, honestamente</h2>
+<table><thead><tr><th>Pressionar velocidade local</th><th>Consertar o fluxo</th></tr></thead><tbody><tr><td>mais PRs, mais pilhas</td><td>menos começos, mais términos</td></tr><tr><td>proxies lindos</td><td>cliente sente o ganho</td></tr><tr><td>fila cresce em silêncio</td><td>fila fica visível</td></tr></tbody></table>
+<p>Minha divisão: agente pode acelerar a construção só enquanto a etapa seguinte absorve. Passou disso, velocidade é estoque — e estoque é risco vestido de produtividade.</p>
+<hr>
+<h2>Antes de pedir mais velocidade</h2>
+<p><img src="../../diagramas-visuais/time-rapido-fila-04-pt.svg" alt="Checklist"></p>
+<ul><li>☐ Você mede lead time ideia → cliente?</li><li>☐ Você sabe qual etapa espera mais?</li><li>☐ Existe limite WIP que para novos começos de verdade?</li><li>☐ Toda fila tem dono nomeado?</li><li>☐ Você celebra término, não começo?</li></ul>
+<hr>
+<h2>A regra que eu mantenho</h2>
+<blockquote>Velocidade local é proxy.<br>Fluxo é o que o cliente recebe.</blockquote>
+<hr>
+<h2>Runbook: aplique no seu time</h2>
+<p><strong>Pré-requisitos</strong></p>
+<ul><li>Um board onde etapas e tempo de espera são visíveis</li><li>Lead time medido ponta a ponta, mesmo que aproximado</li><li>Autoridade para parar novos começos quando o WIP bate no limite</li></ul>
+<p><strong>Passos</strong></p>
+<ol><li><strong>Mapeie as etapas:</strong> da ideia ao cliente, incluindo toda espera.</li><li><strong>Meça as esperas:</strong> uma semana de dado vence um trimestre de opinião.</li><li><strong>Limite o WIP:</strong> máximo de itens por etapa; no limite, ajude a terminar em vez de começar.</li><li><strong>Ataque a maior espera:</strong> dono, regra do dia, fatias menores.</li><li><strong>Remeça semanalmente:</strong> lead time e throughput, em %, em público.</li></ol>
+<p><strong>Verifique se funciona</strong></p>
+<ul><li>Lead time cai e throughput se mantém ou sobe</li><li>Cards andam todo dia; nada envelhece sem dono</li><li>Retro fala de filas, não de esforço</li></ul>
+<p><strong>Se der errado — rollback</strong></p>
+<ul><li>Se a qualidade cair, encolha fatias antes de subir o WIP de novo.</li><li>Se uma etapa ficar sem trabalho, suba o limite dela em um — não em dez.</li><li>Continue medindo; fila que você para de ver é fila que cresce.</li></ul>
+<hr>
+<h2>Referências</h2>
+<ul><li><a href="https://cutlefish.substack.com/">John Cutler — The Beautiful Mess, feature factory e fluxo</a></li><li><a href="https://refactoring.fm/">Refactoring — build trap e entrega</a></li><li><a href="https://newsletter.pragmaticengineer.com/">The Pragmatic Engineer — efetividade de engenharia</a></li></ul>
+<p><em>Referências do tema — a experiência e as conclusões são minhas.</em></p>
+
+<footer>Thiago Alessandro · thiago.alessandro@gmail.com · <a href="https://calendar.app.google/2dbU6kWQRWoRL78C8" target="_blank" rel="noopener">Agendar papo</a></footer>
+</main></body></html>

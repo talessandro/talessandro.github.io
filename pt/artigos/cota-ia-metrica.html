@@ -1,0 +1,92 @@
+<!DOCTYPE html><html lang="pt-BR"><head><meta charset="utf-8"><meta http-equiv="Cache-Control" content="no-cache, no-store, must-revalidate"><meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Cota de IA por dev é a métrica errada — Thiago Alessandro</title>
+<meta name="description" content="Meça custo por resultado entregue, não token por pessoa.">
+<meta property="og:type" content="article"><meta property="article:published_time" content="2026-12-08"><meta property="og:title" content="Cota de IA por dev é a métrica errada"><meta property="og:image" content="https://talessandro.github.io/img/cota-ia-metrica.svg">
+<style>body{margin:0;background:#fff;color:#222;font-family:Georgia,serif;line-height:1.75;font-size:19px}
+main{max-width:680px;margin:0 auto;padding:48px 22px 72px}
+.top{display:flex;justify-content:space-between;font-family:-apple-system,sans-serif;font-size:14px;color:#666;border-bottom:1px solid #e6e6e6;padding-bottom:14px;margin-bottom:36px}
+.top a{color:#222;text-decoration:none}
+h1{font-family:-apple-system,sans-serif;font-weight:650;font-size:40px;line-height:1.15;letter-spacing:-.02em}
+h2{font-family:-apple-system,sans-serif;font-weight:650;font-size:24px;margin:40px 0 12px}
+p{margin:0 0 20px;text-align:justify;text-justify:inter-word}li{text-align:justify}img{width:100%;border-radius:6px;margin:8px 0 28px}
+table{width:100%;border-collapse:collapse;font-family:-apple-system,sans-serif;font-size:15px;margin:20px 0}
+th,td{border-bottom:1px solid #e6e6e6;padding:10px;text-align:left}th{font-weight:650}
+blockquote{border-left:3px solid #222;margin:28px 0;padding:2px 0 2px 18px}
+hr{border:0;border-top:1px solid #e6e6e6;margin:36px 0}
+code{background:#f5f5f5;padding:2px 6px;border-radius:4px;font-size:16px}
+footer{border-top:1px solid #e6e6e6;margin-top:48px;padding-top:20px;font-family:-apple-system,sans-serif;font-size:14px;color:#666}</style></head><body><main>
+<div class="top"><a href="index.html">← Artigos</a><span><a href="../../artigos/cota-ia-metrica.html">EN</a> · <strong>PT-BR</strong></span></div>
+<h1>Cota de IA por dev é a métrica errada</h1>
+<p><em>Meça custo por resultado entregue, não token por pessoa.</em></p>
+<p><strong>Thiago Alessandro · <time datetime="2026-12-08">8 dez 2026</time> · 4 min de leitura</strong></p>
+<p><img src="../../img/cota-ia-metrica.svg" alt="Capa"></p>
+
+<blockquote><strong>TL;DR — Pyramid Principle</strong><br><strong>Conclusão:</strong> Limitar gasto de IA por desenvolvedor pune exatamente quem mais entrega — meça custo por resultado e deixe o uso seguir o valor.<br><strong>Por quê:</strong> 1) cota é proxy: conta entrada, não resultado; 2) quem estoura a cota pode estar automatizando o trabalho manual mais caro; 3) na prática, medir custo por documento extraído trouxe custo de extração -35% com completude ~90%.</blockquote>
+<hr>
+<p>O dashboard fica vermelho.</p>
+<p>Um desenvolvedor usou três vezes a média do time.<br>Financeiro quer um teto, por pessoa, a partir de segunda.</p>
+<p>Ninguém perguntou o que esse uso <strong>entregou</strong>.</p>
+<hr>
+<h2>O erro comum</h2>
+<p>Empresas racionam a entrada porque a entrada é fácil de contar.</p>
+<p>Tokens por dev. Requisições por dev. Assentos por dev.<br>Fácil de medir, e quase inútil para decidir.</p>
+<blockquote>&quot;Quem gastou mais este mês?&quot;</blockquote>
+<p><img src="../../diagramas-visuais/cota-ia-metrica-01-pt.svg" alt="Proxy versus resultado"></p>
+<p>A pergunta certa não é quem gastou.<br>É o que cada unidade de gasto comprou.</p>
+<hr>
+<h2>Por que a cota engana</h2>
+<p>Proxy vira meta, e a meta distorce o comportamento. Limite tokens e as pessoas param de explorar, param de automatizar, e voltam ao trabalho manual que custa mais e não aparece em lugar nenhum.</p>
+<p>Enquanto isso, o desperdício caro se esconde em outro lugar: modelo frontier fazendo classificação que modelo pequeno acertaria, retry sem limite, prompt relendo o mesmo documento dez vezes.</p>
+<p>Nada disso aparece numa cota por pessoa. Tudo aparece no custo por resultado.</p>
+<h2>Como funciona na prática</h2>
+<p><img src="../../diagramas-visuais/cota-ia-metrica-02-pt.svg" alt="Fluxo de custo por resultado"></p>
+<table><thead><tr><th>Medida</th><th>Unidade</th><th>Decisão que habilita</th></tr></thead><tbody>
+<tr><td>Custo por documento</td><td>extração completa</td><td>qual modelo, qual prompt</td></tr>
+<tr><td>Custo por fatura</td><td>automatizada ponta a ponta</td><td>onde automação se paga</td></tr>
+<tr><td>Completude</td><td>% de campos corretos</td><td>piso de qualidade antes de economizar</td></tr>
+<tr><td>Latência</td><td>segundos por resultado</td><td>se o usuário espera</td></tr>
+<tr><td>Gasto por pessoa</td><td>tokens</td><td>quase nenhuma — só contexto</td></tr></tbody></table>
+<p>Três regras fizeram a diferença:</p>
+<ul><li><strong>Denominador primeiro:</strong> todo custo de IA é dividido por um resultado que o cliente reconheceria.</li><li><strong>Piso de qualidade:</strong> mais barato só conta se a completude segurar; economizar falhando não é economizar.</li><li><strong>Guardrail, não cota:</strong> alerta quando custo por resultado desvia, não quando uma pessoa pensa com a ferramenta.</li></ul>
+<hr>
+<h2>Situações práticas</h2>
+<p><strong>Situação 1 — quem estourou a cota.</strong> O maior uso do time era de quem automatizava a extração de documentos. Limitar essa pessoa protegeria o orçamento e mataria a automação que cortou o custo de extração em um terço.</p>
+<p><strong>Situação 2 — token barato, resultado caro.</strong> Um modelo pequeno parecia mais barato por chamada e falhava na completude, então humanos refaziam o trabalho na mão. Custo por chamada caiu; custo por documento correto subiu. Só o denominador mostrou.</p>
+<p><strong>Situação 3 — o loop de retry silencioso.</strong> O gasto disparou sem feature entregue. Cota por pessoa culparia um time; custo por resultado apontou um retry sem limite, relendo o mesmo documento. Corrija o loop, não as pessoas.</p>
+<hr>
+<h2>O que entregou</h2>
+<p><img src="../../diagramas-visuais/cota-ia-metrica-03-pt.svg" alt="Resultados em %"></p>
+<p><strong>-35%</strong> custo de extração · <strong>~90%</strong> completude</p>
+<p>Mesmo produto, economia unitária mais barata.<br>Qualidade segurou enquanto o custo caiu.</p>
+<p>A cota teria escondido os dois números.</p>
+<hr>
+<h2>Trade-offs, honestamente</h2>
+<table><thead><tr><th>Cota por dev</th><th>Custo por resultado</th></tr></thead><tbody>
+<tr><td>simples de anunciar</td><td>exige instrumentação por resultado</td></tr>
+<tr><td>pune uso pesado e valioso</td><td>recompensa automação que se paga</td></tr>
+<tr><td>risco: gente para de explorar</td><td>risco: maquiar o denominador</td></tr></tbody></table>
+<p>Minha divisão: sem teto por pessoa para quem constrói; orçamento duro por fluxo automatizado, onde custo por resultado é medido e alertado. Explorar é barato. Loop de produção sem medida, não.</p>
+<hr>
+<h2>Antes de limitar alguém</h2>
+<p><img src="../../diagramas-visuais/cota-ia-metrica-04-pt.svg" alt="Checklist"></p>
+<ul><li>☐ Todo custo de IA tem um resultado no denominador?</li><li>☐ Existe piso de qualidade que o mais barato precisa respeitar?</li><li>☐ Alerta dispara em custo por resultado, não numa pessoa?</li><li>☐ Você separa gasto de exploração de loop de produção?</li><li>☐ Seu maior usuário pareceria problema ou ativo?</li></ul>
+<hr>
+<h2>A regra que eu mantenho</h2>
+<blockquote>Não racione o pensar.<br>Meça o que o pensar comprou.</blockquote>
+<hr>
+<h2>Runbook: aplique no seu time</h2>
+<p><strong>Pré-requisitos</strong></p>
+<ul><li>Uso registrado por fluxo, não só por pessoa</li><li>Uma unidade de resultado que o cliente reconhece (documento, fatura, resposta)</li><li>Uma métrica de qualidade ao lado de cada métrica de custo</li></ul>
+<p><strong>Passos</strong></p>
+<ol><li><strong>Escolha o denominador:</strong> um resultado por fluxo, escrito.</li><li><strong>Instrumente:</strong> custo, completude e latência por resultado, num dashboard só.</li><li><strong>Defina o piso:</strong> qualidade mínima; abaixo dela, mais barato não conta.</li><li><strong>Alerte no desvio:</strong> custo por resultado mexendo, não pessoa usando a ferramenta.</li><li><strong>Revise mensal:</strong> onde o gasto comprou resultado, onde comprou loop?</li></ol>
+<p><strong>Verifique se funciona</strong></p>
+<ul><li>Você sabe dizer o custo por resultado de cada fluxo automatizado</li><li>Qualidade segura enquanto custo unitário cai ou fica estável</li><li>Alertas apontam para fluxos, não para pessoas</li></ul>
+<p><strong>Se der errado — rollback</strong></p>
+<ul><li>Se custo por resultado disparar, pause o fluxo, não o time.</li><li>Reverta a troca de modelo ou prompt; mantenha a medida que pegou.</li><li>Reative com orçamento por fluxo e limite de alerta.</li></ul>
+<hr>
+<h2>Referências</h2>
+<ul><li><a href="https://cutlefish.substack.com/">John Cutler — The Beautiful Mess, proxies e fluxo</a></li><li><a href="https://www.news.aakashg.com/">Aakash Gupta — Product Growth, custo de IA na prática</a></li><li><a href="https://www.lennysnewsletter.com/">Lenny's Newsletter — adoção de IA e evals</a></li><li><a href="https://bytebytego.com/">ByteByteGo — custo de LLM em escala</a></li></ul>
+<p><em>Referências do tema — a experiência e as conclusões são minhas.</em></p>
+
+<footer>Thiago Alessandro · thiago.alessandro@gmail.com · <a href="https://calendar.app.google/2dbU6kWQRWoRL78C8" target="_blank" rel="noopener">Agendar papo</a></footer>
+</main></body></html>

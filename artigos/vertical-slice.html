@@ -1,0 +1,85 @@
+<!DOCTYPE html><html lang="en"><head><meta charset="utf-8"><meta http-equiv="Cache-Control" content="no-cache, no-store, must-revalidate"><meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Vertical slices: architecture that fits in your head — Thiago Alessandro</title>
+<meta name="description" content="Slice by customer journey, not by technical layer.">
+<meta property="og:type" content="article"><meta property="article:published_time" content="2026-07-28"><meta property="og:title" content="Vertical slices: architecture that fits in your head"><meta property="og:image" content="https://talessandro.github.io/img/vertical-slice.svg">
+<style>body{margin:0;background:#fff;color:#222;font-family:Georgia,serif;line-height:1.75;font-size:19px}
+main{max-width:680px;margin:0 auto;padding:48px 22px 72px}
+.top{display:flex;justify-content:space-between;font-family:-apple-system,sans-serif;font-size:14px;color:#666;border-bottom:1px solid #e6e6e6;padding-bottom:14px;margin-bottom:36px}
+.top a{color:#222;text-decoration:none}
+h1{font-family:-apple-system,sans-serif;font-weight:650;font-size:40px;line-height:1.15;letter-spacing:-.02em}
+h2{font-family:-apple-system,sans-serif;font-weight:650;font-size:24px;margin:40px 0 12px}
+p{margin:0 0 20px;text-align:justify;text-justify:inter-word}li{text-align:justify}img{width:100%;border-radius:6px;margin:8px 0 28px}
+table{width:100%;border-collapse:collapse;font-family:-apple-system,sans-serif;font-size:15px;margin:20px 0}
+th,td{border-bottom:1px solid #e6e6e6;padding:10px;text-align:left}th{font-weight:650}
+blockquote{border-left:3px solid #222;margin:28px 0;padding:2px 0 2px 18px}
+hr{border:0;border-top:1px solid #e6e6e6;margin:36px 0}
+code{background:#f5f5f5;padding:2px 6px;border-radius:4px;font-size:16px}
+footer{border-top:1px solid #e6e6e6;margin-top:48px;padding-top:20px;font-family:-apple-system,sans-serif;font-size:14px;color:#666}</style></head><body><main>
+<div class="top"><a href="index.html">← Articles</a><span><strong>EN</strong> · <a href="../pt/artigos/vertical-slice.html">PT-BR</a></span></div>
+<h1>Vertical slices: architecture that fits in your head</h1>
+<p><em>Slice by customer journey, not by technical layer.</em></p>
+<p><strong>Thiago Alessandro · <time datetime="2026-07-28">Jul 28, 2026</time> · 4 min read</strong></p>
+<p><img src="../img/vertical-slice.svg" alt="Cover"></p>
+<blockquote><strong>TL;DR — Pyramid Principle</strong><br><strong>Conclusion:</strong> slice the system by customer journey — bill, charge, connect a partner — with one owner end to end, and the architecture fits in one head again.<br><strong>Why:</strong> 1) layers scatter one change across many places; 2) a slice keeps what changes together, together; 3) in practice, automatic billing grew to almost 2x when the journey had one owner.</blockquote>
+<hr>
+<p>A simple change request lands.</p>
+<p>“When billing fails, retry once and tell the customer.”</p>
+<p>Three teams. Four repositories. Two weeks of alignment.</p>
+<p>Nobody is slow.<br>The architecture is <strong>scattered</strong>.</p>
+<hr>
+<h2>The common mistake</h2>
+<p>Teams organize by technical layer. Interface here, service there, data somewhere else.</p>
+<p>Every journey crosses every layer. So every change needs everybody.</p>
+<blockquote>“Our layers are clean.”</blockquote>
+<p><img src="../diagramas-visuais/vertical-slice-01.svg" alt="Layers scatter, slices gather"></p>
+<p>Clean layers. Expensive journeys.</p>
+<p>The customer does not experience layers.<br>The customer experiences <strong>billing</strong>.</p>
+<hr>
+<h2>Why layers overload the head</h2>
+<p>To change one rule, you hold the whole map in mind. Which service owns it? Which contract breaks? Who approves?</p>
+<p>That is cognitive load, not engineering.</p>
+<p>A vertical slice cuts through the layers for one journey. Interface, rule, data and event live close. One owner can explain it on one screen.</p>
+<h2>How it works in practice</h2>
+<p><img src="../diagramas-visuais/vertical-slice-02.svg" alt="Vertical slice flow"></p>
+<table><thead><tr><th>Slice</th><th>Owner</th><th>Rule</th></tr></thead><tbody><tr><td>Bill</td><td>One squad</td><td>Journey end to end</td></tr><tr><td>Charge</td><td>One squad</td><td>Failure and retry inside</td></tr><tr><td>Connect partner</td><td>One squad</td><td>Contract at the edge</td></tr><tr><td>Shared</td><td>Named owner</td><td>Only what truly repeats</td></tr></tbody></table>
+<p>Three rules made the difference:</p>
+<ul><li><strong>Slice by journey:</strong> name slices with verbs the customer recognizes, not nouns from the stack.</li><li><strong>Keep change together:</strong> what changes together lives together, even if it duplicates a little code.</li><li><strong>Contract at the edge:</strong> slices talk through explicit contracts and events, never through each other's tables.</li></ul>
+<hr>
+<h2>Practical situations</h2>
+<p><strong>Situation 1 — the retry that needed three teams.</strong> A billing retry touched interface, service and data, each with a different owner. We moved the whole journey into one slice with one owner. The next retry change shipped in one review, because the person changing it could see the whole path.</p>
+<p><strong>Situation 2 — the partner integration queue.</strong> Every new partner waited on a shared integration layer. Slicing by partner journey, with a contract at the edge, let each connection move at its own pace. Partner connections kept rising without a central bottleneck.</p>
+<p><strong>Situation 3 — the shared code trap.</strong> Two slices needed the same validation. Extracting it immediately created a shared library nobody owned. We duplicated it first, and only extracted when a third slice proved the pattern. Duplication was cheaper than a wrong abstraction.</p>
+<hr>
+<h2>What it delivered</h2>
+<p><img src="../diagramas-visuais/vertical-slice-03.svg" alt="Results in %"></p>
+<p><strong>almost 2x</strong> automatic billing · partner connections rising</p>
+<p>One journey. One owner. Billing stopped waiting on alignment.</p>
+<p>The architecture did not get smarter.<br>It got <strong>smaller in the head</strong>.</p>
+<hr>
+<h2>Trade-offs, honestly</h2>
+<table><thead><tr><th>Slice by journey</th><th>Slice by layer</th></tr></thead><tbody><tr><td>change stays in one place</td><td>change crosses many places</td></tr><tr><td>some duplication</td><td>shared code, shared queue</td></tr><tr><td>owner explains end to end</td><td>nobody owns the journey</td></tr></tbody></table>
+<p>My split: slices by journey by default. Shared code only after the third real repetition, with a named owner. Purity is not worth a queue.</p>
+<hr>
+<h2>Before you redraw the boxes</h2>
+<p><img src="../diagramas-visuais/vertical-slice-04.svg" alt="Checklist"></p>
+<ul><li>☐ Can one owner explain the journey on one screen?</li><li>☐ Does a typical change stay inside one slice?</li><li>☐ Are slice names verbs the customer recognizes?</li><li>☐ Do slices meet only through contracts and events?</li><li>☐ Is shared code owned by a named person?</li></ul>
+<hr>
+<h2>The rule I keep</h2>
+<blockquote>Architecture is what fits in a head.<br>The rest is a diagram.</blockquote>
+<hr>
+<h2>Runbook: apply this in your team</h2>
+<p><strong>Prerequisites</strong></p>
+<ul><li>A list of customer journeys, in the customer's words</li><li>One named owner per journey</li><li>Contracts or events between slices, written down</li></ul>
+<p><strong>Steps</strong></p>
+<ol><li><strong>Map journeys:</strong> list the five journeys customers actually feel.</li><li><strong>Pick one slice:</strong> start where change hurts most, not where it is cleanest.</li><li><strong>Move the path:</strong> interface, rule, data and event for that journey, together.</li><li><strong>Cut the edges:</strong> replace table access with a contract or an event.</li><li><strong>Measure change:</strong> count teams touched per change, before and after.</li></ol>
+<p><strong>Verify it works</strong></p>
+<ul><li>A typical change touches one slice and one owner</li><li>A new person explains the journey after one reading</li><li>Partner or billing changes stop waiting on alignment</li></ul>
+<p><strong>If it goes wrong — rollback</strong></p>
+<ul><li>Keep the old path behind a flag until the slice proves itself.</li><li>Route traffic back if the contract breaks; fix the contract, not the customer.</li><li>Do not extract shared code during rollback — stabilize first.</li></ul>
+<hr>
+<h2>References</h2>
+<ul><li><a href="https://www.architecture-weekly.com/p/fractal-architecture-cognitive-load">Oskar Dudycz — Architecture Weekly, vertical slices and cognitive load</a></li><li><a href="https://newsletter.pragmaticengineer.com/">The Pragmatic Engineer — migrations and architecture in practice</a></li><li><a href="https://blog.bytebytego.com/">ByteByteGo — system design and scale</a></li></ul>
+<p><em>Topic references — the experience and conclusions are mine.</em></p>
+
+<footer>Thiago Alessandro · thiago.alessandro@gmail.com · <a href="https://calendar.app.google/2dbU6kWQRWoRL78C8" target="_blank" rel="noopener">Schedule a chat</a></footer>
+</main></body></html>

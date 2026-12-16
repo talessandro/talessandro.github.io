@@ -1,0 +1,82 @@
+<!DOCTYPE html><html lang="pt-BR"><head><meta charset="utf-8"><meta http-equiv="Cache-Control" content="no-cache, no-store, must-revalidate"><meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Migração com IA, sem parar a operação — Thiago Alessandro</title>
+<meta name="description" content="IA acelera a parte mecânica. Humano decide o corte — onda por onda.">
+<meta property="og:type" content="article"><meta property="article:published_time" content="2026-08-11"><meta property="og:title" content="Migração com IA, sem parar a operação"><meta property="og:image" content="https://talessandro.github.io/img/migracao-ia-operacao.svg">
+<style>body{margin:0;background:#fff;color:#222;font-family:Georgia,serif;line-height:1.75;font-size:19px}
+main{max-width:680px;margin:0 auto;padding:48px 22px 72px}
+.top{display:flex;justify-content:space-between;font-family:-apple-system,sans-serif;font-size:14px;color:#666;border-bottom:1px solid #e6e6e6;padding-bottom:14px;margin-bottom:36px}
+.top a{color:#222;text-decoration:none}
+h1{font-family:-apple-system,sans-serif;font-weight:650;font-size:40px;line-height:1.15;letter-spacing:-.02em}
+h2{font-family:-apple-system,sans-serif;font-weight:650;font-size:24px;margin:40px 0 12px}
+p{margin:0 0 20px;text-align:justify;text-justify:inter-word}li{text-align:justify}img{width:100%;border-radius:6px;margin:8px 0 28px}
+table{width:100%;border-collapse:collapse;font-family:-apple-system,sans-serif;font-size:15px;margin:20px 0}
+th,td{border-bottom:1px solid #e6e6e6;padding:10px;text-align:left}th{font-weight:650}
+blockquote{border-left:3px solid #222;margin:28px 0;padding:2px 0 2px 18px}
+hr{border:0;border-top:1px solid #e6e6e6;margin:36px 0}
+code{background:#f5f5f5;padding:2px 6px;border-radius:4px;font-size:16px}
+footer{border-top:1px solid #e6e6e6;margin-top:48px;padding-top:20px;font-family:-apple-system,sans-serif;font-size:14px;color:#666}</style></head><body><main>
+<div class="top"><a href="index.html">← Artigos</a><span><a href="../../artigos/migracao-ia-operacao.html">EN</a> · <strong>PT-BR</strong></span></div>
+<h1>Migração com IA, sem parar a operação</h1>
+<p><em>IA acelera a parte mecânica. Humano decide o corte — onda por onda.</em></p>
+<p><strong>Thiago Alessandro · <time datetime="2026-08-11">11 ago 2026</time> · 4 min de leitura</strong></p>
+<p><img src="../../img/migracao-ia-operacao.svg" alt="Capa"></p>
+
+<blockquote><strong>TL;DR — Pyramid Principle</strong><br><strong>Conclusão:</strong> migre em ondas com o sistema novo em paralelo — IA faz a conversão mecânica, humano decide cada corte e a operação nunca para.<br><strong>Por quê:</strong> 1) migração big-bang aposta a operação numa noite só; 2) rodar em paralelo transforma risco numa sequência de decisões pequenas e reversíveis; 3) na prática, esse caminho veio com custo de legado ~-80% e receita +~10%.</blockquote>
+<hr>
+<p>Kickoff da migração.</p>
+<p>"Quando desligamos o sistema antigo?"<br>"Onda por onda. A operação não para por nós."</p>
+<p>Alguém pergunta pelo fim de semana do big bang.<br>"Não há big bang. Há cortes, cada um reversível."</p>
+<hr>
+<h2>O erro comum</h2>
+<p>Planejar migração como data em vez de sequência.</p>
+<p>Um fim de semana, uma chave, uma oração.</p>
+<p>IA deixa a conversão mais rápida — não deixa big bang mais seguro.</p>
+<p><img src="../../diagramas-visuais/migracao-ia-operacao-01-pt.svg" alt="Ondas, não big bang"></p>
+<hr>
+<h2>Por que paralelo vence</h2>
+<p>O sistema antigo segue atendendo enquanto o novo se prova.</p>
+<p>Cada onda migra uma fatia da base e mede antes da próxima.</p>
+<p>Se uma onda se comporta mal, você para a sequência — não a operação.</p>
+<h2>Como funciona na prática</h2>
+<p><img src="../../diagramas-visuais/migracao-ia-operacao-02-pt.svg" alt="Fluxo de migração em ondas"></p>
+<table><thead><tr><th>Etapa</th><th>Quem</th><th>Regra</th></tr></thead><tbody><tr><td>Mapear</td><td>Humanos</td><td>Fatiar por jornada, não por tabela</td></tr><tr><td>Converter</td><td>IA + humanos</td><td>Conversão mecânica com testes e contratos</td></tr><tr><td>Paralelo</td><td>Dois sistemas</td><td>Comparar saídas antes de confiar no novo</td></tr><tr><td>Cortar</td><td>Decisão humana</td><td>Uma onda, reversível, margem observada</td></tr></tbody></table>
+<p>Três regras fizeram a diferença:</p>
+<ul><li><strong>Fatiar por jornada:</strong> migrar o que o cliente faz, não o que o banco guarda.</li><li><strong>Comparar antes do corte:</strong> saídas em paralelo precisam concordar antes de a onda andar.</li><li><strong>Observar a margem:</strong> cada onda prova que não perde dinheiro antes de a próxima começar.</li></ul>
+<hr>
+<h2>Situações práticas</h2>
+<p><strong>Situação 1 — a primeira onda é chata, de propósito.</strong> Migramos primeiro uma fatia pequena e de baixo risco. Chato era o objetivo: provar conversão, comparação e rollback com quase nada em jogo. Toda onda seguinte reusou essa maquinaria chata.</p>
+<p><strong>Situação 2 — IA converteu rápido, teste decidiu.</strong> Agentes converteram telas e regras numa velocidade que nenhum time acompanha. Testes de contrato pegaram onde o comportamento novo divergia em silêncio do antigo. Velocidade veio da IA; confiança veio da comparação.</p>
+<p><strong>Situação 3 — a onda que pausamos.</strong> Uma onda mostrou pressão de margem na comparação em paralelo. Pausamos a sequência, corrigimos a regra e retomamos. A operação nem percebeu — esse é o ponto inteiro de migrar em ondas.</p>
+<hr>
+<h2>O que entregou</h2>
+<p><img src="../../diagramas-visuais/migracao-ia-operacao-03-pt.svg" alt="Resultados em %"></p>
+<p><strong>~-80%</strong> custo de legado · <strong>+~10%</strong> receita · operação nunca parou</p>
+<p>A base migrou sem perder margem.<br>O sistema antigo encolheu onda por onda — depois sumiu.</p>
+<hr>
+<h2>Trade-offs, honestamente</h2>
+<table><thead><tr><th>Big bang</th><th>Ondas em paralelo</th></tr></thead><tbody><tr><td>uma data, todo o risco</td><td>sequência de decisões pequenas</td></tr><tr><td>mais barato no papel</td><td>dois sistemas por um tempo</td></tr><tr><td>rollback é crise</td><td>rollback é pausa</td></tr></tbody></table>
+<p>Minha divisão: pagar o custo de rodar em paralelo para comprar reversibilidade. IA baixa o custo de conversão; não baixa o custo de estar errado em produção.</p>
+<hr>
+<h2>Antes de agendar o big bang</h2>
+<p><img src="../../diagramas-visuais/migracao-ia-operacao-04-pt.svg" alt="Checklist"></p>
+<ul><li>☐ A migração está fatiada por jornada do cliente?</li><li>☐ Testes de contrato comparam comportamento antigo e novo?</li><li>☐ Saídas em paralelo concordam antes de cada corte?</li><li>☐ Cada onda é reversível sozinha?</li><li>☐ A margem é observada por onda, não no fim?</li></ul>
+<hr>
+<h2>A regra que eu mantenho</h2>
+<blockquote>IA acelera a parte mecânica.<br>Humano decide o corte.</blockquote>
+<hr>
+<h2>Runbook: aplique no seu time</h2>
+<p><strong>Pré-requisitos</strong></p>
+<ul><li>Legado mapeado por jornada do cliente, com donos por fatia</li><li>Testes de contrato e integração comparando comportamento antigo e novo</li><li>Paralelo orçado — dois sistemas por um tempo</li></ul>
+<p><strong>Passos</strong></p>
+<ol><li><strong>Fatie a base:</strong> ondas por jornada e risco, menor primeiro.</li><li><strong>Converta com IA:</strong> conversão mecânica em fatias pequenas e revisadas.</li><li><strong>Rode em paralelo:</strong> compare saídas e margem antes de confiar.</li><li><strong>Corte uma onda:</strong> decisão humana, reversível, sinais observados.</li><li><strong>Encolha o legado:</strong> cada onda desliga um pedaço do sistema antigo.</li></ol>
+<p><strong>Verifique se funciona</strong></p>
+<ul><li>Saídas em paralelo concordam antes de cada corte</li><li>Margem se mantém onda após onda</li><li>Custo de legado cai conforme as ondas completam, em %</li></ul>
+<p><strong>Se der errado — rollback</strong></p>
+<ul><li>Pausar a sequência; o legado segue atendendo a base.</li><li>Reverter só a última onda — nunca a migração inteira.</li><li>Corrigir a regra divergente, recomparar em paralelo e retomar.</li></ul>
+<hr>
+<h2>Referências</h2>
+<ul><li><a href="https://newsletter.pragmaticengineer.com/">The Pragmatic Engineer — migrações com IA</a></li><li><a href="https://bytebytego.com/">ByteByteGo — migrações e system design em escala</a></li><li><a href="https://refactoring.fm/">Refactoring — legado e estratégia técnica</a></li></ul>
+<p><em>Referências do tema — a experiência e as conclusões são minhas.</em></p>
+
+<footer>Thiago Alessandro · thiago.alessandro@gmail.com · <a href="https://calendar.app.google/2dbU6kWQRWoRL78C8" target="_blank" rel="noopener">Agendar papo</a></footer>
+</main></body></html>

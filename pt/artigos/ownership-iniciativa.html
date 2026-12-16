@@ -1,0 +1,82 @@
+<!DOCTYPE html><html lang="pt-BR"><head><meta charset="utf-8"><meta http-equiv="Cache-Control" content="no-cache, no-store, must-revalidate"><meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Ownership sem punir iniciativa — Thiago Alessandro</title>
+<meta name="description" content="Autonomia com accountability: erro dentro do guardrail é aprendizado, fora é processo.">
+<meta property="og:type" content="article"><meta property="article:published_time" content="2026-09-22"><meta property="og:title" content="Ownership sem punir iniciativa"><meta property="og:image" content="https://talessandro.github.io/img/ownership-iniciativa.svg">
+<style>body{margin:0;background:#fff;color:#222;font-family:Georgia,serif;line-height:1.75;font-size:19px}
+main{max-width:680px;margin:0 auto;padding:48px 22px 72px}
+.top{display:flex;justify-content:space-between;font-family:-apple-system,sans-serif;font-size:14px;color:#666;border-bottom:1px solid #e6e6e6;padding-bottom:14px;margin-bottom:36px}
+.top a{color:#222;text-decoration:none}
+h1{font-family:-apple-system,sans-serif;font-weight:650;font-size:40px;line-height:1.15;letter-spacing:-.02em}
+h2{font-family:-apple-system,sans-serif;font-weight:650;font-size:24px;margin:40px 0 12px}
+p{margin:0 0 20px;text-align:justify;text-justify:inter-word}li{text-align:justify}img{width:100%;border-radius:6px;margin:8px 0 28px}
+table{width:100%;border-collapse:collapse;font-family:-apple-system,sans-serif;font-size:15px;margin:20px 0}
+th,td{border-bottom:1px solid #e6e6e6;padding:10px;text-align:left}th{font-weight:650}
+blockquote{border-left:3px solid #222;margin:28px 0;padding:2px 0 2px 18px}
+hr{border:0;border-top:1px solid #e6e6e6;margin:36px 0}
+code{background:#f5f5f5;padding:2px 6px;border-radius:4px;font-size:16px}
+footer{border-top:1px solid #e6e6e6;margin-top:48px;padding-top:20px;font-family:-apple-system,sans-serif;font-size:14px;color:#666}</style></head><body><main>
+<div class="top"><a href="index.html">← Artigos</a><span><a href="../../artigos/ownership-iniciativa.html">EN</a> · <strong>PT-BR</strong></span></div>
+<h1>Ownership sem punir iniciativa</h1>
+<p><em>Autonomia com accountability: erro dentro do guardrail é aprendizado, fora é processo.</em></p>
+<p><strong>Thiago Alessandro · <time datetime="2026-09-22">22 set 2026</time> · 4 min de leitura</strong></p>
+<p><img src="../../img/ownership-iniciativa.svg" alt="Capa"></p>
+
+<blockquote><strong>TL;DR — Pyramid Principle</strong><br><strong>Conclusão:</strong> entregue o desenho e a execução ao time, mantenha o gestor consultivo e nunca puna iniciativa dentro do guardrail — ownership então entrega qualidade, não só velocidade.<br><strong>Por quê:</strong> 1) pessoas protegem o que desenharam; 2) punir iniciativa ensina a esperar ordens; 3) na prática, um rollout conduzido pelo time veio com bugs e incidentes ~-90%.</blockquote>
+<hr>
+<p>Planejamento de rollout, mudança arriscada à frente.</p>
+<p>"Quem desenha o plano?"<br>"O time. Eu reviso, não dito."</p>
+<p>Alguém pergunta o que acontece se der errado.<br>"Aí a gente aprende — dentro dos guardrails que combinamos."</p>
+<hr>
+<h2>O erro comum</h2>
+<p>Pedir ownership e punir a primeira iniciativa que falha.</p>
+<p>O time aprende rápido: ownership é armadilha, esperar é seguro.</p>
+<p>Você recebe exatamente o comportamento que recompensou.</p>
+<p><img src="../../diagramas-visuais/ownership-iniciativa-01-pt.svg" alt="Ownership precisa de bordas seguras"></p>
+<hr>
+<h2>Por que ownership muda a qualidade</h2>
+<p>Quem desenha o rollout sabe onde ele pode quebrar.</p>
+<p>Quem executa o próprio plano observa os sinais que escolheu.</p>
+<p>Accountability deixa de ser inspeção e vira orgulho.</p>
+<h2>Como funciona na prática</h2>
+<p><img src="../../diagramas-visuais/ownership-iniciativa-02-pt.svg" alt="Time desenha, gestor consulta"></p>
+<table><thead><tr><th>Elemento</th><th>Quem</th><th>Regra</th></tr></thead><tbody><tr><td>Problema</td><td>Gestor + time</td><td>Escrito, com critérios de sucesso</td></tr><tr><td>Plano</td><td>Time</td><td>Desenha e defende os trade-offs</td></tr><tr><td>Guardrails</td><td>Combinados juntos</td><td>Reversível, observável, raio de impacto</td></tr><tr><td>Execução</td><td>Time</td><td>Gestor consultivo, sem aprovar cada passo</td></tr></tbody></table>
+<p>Três regras fizeram a diferença:</p>
+<ul><li><strong>Guardrails antes da autonomia:</strong> bordas escritas antes de alguém precisar delas.</li><li><strong>Erro dentro é aprendizado:</strong> postmortem sem culpa, conserta o sistema.</li><li><strong>Erro fora é processo:</strong> cruzar borda combinada tem consequência — previsível.</li></ul>
+<hr>
+<h2>Situações práticas</h2>
+<p><strong>Situação 1 — o rollout que o time desenhou.</strong> O time desenhou as ondas, as checagens e o rollback. A execução foi mais calma que qualquer plano top-down que eu já tinha conduzido, porque cada risco do plano tinha um dono que o tinha escolhido. Bugs e incidentes caíram ~-90% contra o padrão anterior.</p>
+<p><strong>Situação 2 — a iniciativa que falhou bem.</strong> Um time tentou uma sequência diferente dentro dos guardrails; uma métrica caiu, eles fizeram rollback por decisão própria e trouxeram o aprendizado para a retro. Elogiamos o rollback em público. No mês seguinte, mais dois times apresentaram planos por iniciativa própria.</p>
+<p><strong>Situação 3 — a borda que foi cruzada.</strong> Uma mudança subiu sem a observabilidade combinada. Essa teve consequência: o guardrail virou gate no pipeline. Não punição de pessoa — endurecimento do sistema, para a iniciativa continuar segura.</p>
+<hr>
+<h2>O que entregou</h2>
+<p><img src="../../diagramas-visuais/ownership-iniciativa-03-pt.svg" alt="Resultados em %"></p>
+<p><strong>~-90%</strong> de bugs e incidentes no rollout conduzido pelo time</p>
+<p>O time não ficou cuidadoso porque eu inspecionei mais.<br>Ficou cuidadoso porque o plano era dele.</p>
+<hr>
+<h2>Trade-offs, honestamente</h2>
+<table><thead><tr><th>Gestor decide</th><th>Time é dono</th></tr></thead><tbody><tr><td>decisão rápida, execução lenta</td><td>desenho mais lento, execução rápida</td></tr><tr><td>iniciativa espera ordens</td><td>iniciativa dentro dos guardrails</td></tr><tr><td>qualidade por inspeção</td><td>qualidade por ownership</td></tr></tbody></table>
+<p>Minha divisão: eu sou dono do problema, dos guardrails e do marco de consequências. O time é dono do plano e da execução. Se eu dito o plano, não posso cobrar ownership do resultado.</p>
+<hr>
+<h2>Antes de pedir ownership</h2>
+<p><img src="../../diagramas-visuais/ownership-iniciativa-04-pt.svg" alt="Checklist"></p>
+<ul><li>☐ O problema está escrito, com critérios de sucesso?</li><li>☐ Os guardrails estão combinados antes da execução?</li><li>☐ Erro dentro do guardrail é tratado como aprendizado?</li><li>☐ Consequências por cruzar bordas são previsíveis, não pessoais?</li><li>☐ O gestor é consultivo em vez de aprovador de passos?</li></ul>
+<hr>
+<h2>A regra que eu mantenho</h2>
+<blockquote>Erro dentro do guardrail é aprendizado.<br>Erro fora é processo.</blockquote>
+<hr>
+<h2>Runbook: aplique no seu time</h2>
+<p><strong>Pré-requisitos</strong></p>
+<ul><li>Um problema que vale ownership, escrito com critérios de sucesso</li><li>Guardrails: reversibilidade, observabilidade, raio de impacto</li><li>Um gestor disposto a ser consultivo, em público</li></ul>
+<p><strong>Passos</strong></p>
+<ol><li><strong>Escreva o problema:</strong> resultado e critérios, não a solução.</li><li><strong>Combine os guardrails:</strong> bordas, rollback e sinais, antes do plano.</li><li><strong>Deixe o time desenhar:</strong> eles defendem trade-offs; você faz perguntas.</li><li><strong>Execute com visibilidade:</strong> métricas e rollback prontos, dono nomeado.</li><li><strong>Feche o ciclo:</strong> elogie rollbacks bons; endureça o sistema após quebras.</li></ol>
+<p><strong>Verifique se funciona</strong></p>
+<ul><li>Times apresentam planos em vez de esperar ordens</li><li>Rollbacks acontecem cedo, por decisão do próprio time</li><li>Bugs e incidentes caem enquanto a autonomia cresce</li></ul>
+<p><strong>Se der errado — rollback</strong></p>
+<ul><li>Se as bordas seguirem sendo cruzadas, transforme o guardrail em gate automático.</li><li>Encolha raio de impacto e fatias até a execução voltar a ser calma.</li><li>Nunca puna falha dentro do guardrail — isso mata o sistema.</li></ul>
+<hr>
+<h2>Referências</h2>
+<ul><li><a href="https://www.seattledataguy.com/">SeattleDataGuy — ownership e iniciativa</a></li><li><a href="https://www.eng-leadership.com/">Engineering Leadership — cultura e multiplicadores</a></li><li><a href="https://refactoring.fm/">Refactoring — autonomia e accountability em times</a></li></ul>
+<p><em>Referências do tema — a experiência e as conclusões são minhas.</em></p>
+
+<footer>Thiago Alessandro · thiago.alessandro@gmail.com · <a href="https://calendar.app.google/2dbU6kWQRWoRL78C8" target="_blank" rel="noopener">Agendar papo</a></footer>
+</main></body></html>

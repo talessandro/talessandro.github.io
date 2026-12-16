@@ -1,0 +1,93 @@
+<!DOCTYPE html><html lang="pt-BR"><head><meta charset="utf-8"><meta http-equiv="Cache-Control" content="no-cache, no-store, must-revalidate"><meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Com agentes, teste unitário não basta — Thiago Alessandro</title>
+<meta name="description" content="Código que você não escreveu precisa de prova em cada fronteira, não só dentro da função.">
+<meta property="og:type" content="article"><meta property="article:published_time" content="2026-11-24"><meta property="og:title" content="Com agentes, teste unitário não basta"><meta property="og:image" content="https://talessandro.github.io/img/testes-agentes.svg">
+<style>body{margin:0;background:#fff;color:#222;font-family:Georgia,serif;line-height:1.75;font-size:19px}
+main{max-width:680px;margin:0 auto;padding:48px 22px 72px}
+.top{display:flex;justify-content:space-between;font-family:-apple-system,sans-serif;font-size:14px;color:#666;border-bottom:1px solid #e6e6e6;padding-bottom:14px;margin-bottom:36px}
+.top a{color:#222;text-decoration:none}
+h1{font-family:-apple-system,sans-serif;font-weight:650;font-size:40px;line-height:1.15;letter-spacing:-.02em}
+h2{font-family:-apple-system,sans-serif;font-weight:650;font-size:24px;margin:40px 0 12px}
+p{margin:0 0 20px;text-align:justify;text-justify:inter-word}li{text-align:justify}img{width:100%;border-radius:6px;margin:8px 0 28px}
+table{width:100%;border-collapse:collapse;font-family:-apple-system,sans-serif;font-size:15px;margin:20px 0}
+th,td{border-bottom:1px solid #e6e6e6;padding:10px;text-align:left}th{font-weight:650}
+blockquote{border-left:3px solid #222;margin:28px 0;padding:2px 0 2px 18px}
+hr{border:0;border-top:1px solid #e6e6e6;margin:36px 0}
+code{background:#f5f5f5;padding:2px 6px;border-radius:4px;font-size:16px}
+footer{border-top:1px solid #e6e6e6;margin-top:48px;padding-top:20px;font-family:-apple-system,sans-serif;font-size:14px;color:#666}</style></head><body><main>
+<div class="top"><a href="index.html">← Artigos</a><span><a href="../../artigos/testes-agentes.html">EN</a> · <strong>PT-BR</strong></span></div>
+<h1>Com agentes, teste unitário não basta</h1>
+<p><em>Código que você não escreveu precisa de prova em cada fronteira, não só dentro da função.</em></p>
+<p><strong>Thiago Alessandro · <time datetime="2026-11-24">24 nov 2026</time> · 4 min de leitura</strong></p>
+<p><img src="../../img/testes-agentes.svg" alt="Capa"></p>
+
+<blockquote><strong>TL;DR — Pyramid Principle</strong><br><strong>Conclusão:</strong> Quando agentes escrevem o código, teste unitário sozinho não protege produção — empilhe testes de comportamento, integração e contrato antes de escalar a geração.<br><strong>Por quê:</strong> 1) teste unitário prova a função, não a jornada que o cliente sente; 2) agente otimiza para o verde, então a suíte define o que verde significa; 3) na prática, automação de testes em ~90% dos repositórios veio com incidentes ~-95%.</blockquote>
+<hr>
+<p>O PR está verde.</p>
+<p>Cobertura alta. Descrição perfeita.<br>O agente até escreveu os testes.</p>
+<p>Aí produção quebra num campo que ninguém mockou do mesmo jeito duas vezes.</p>
+<p>O código foi testado.<br>O <strong>sistema</strong>, não.</p>
+<hr>
+<h2>O erro comum</h2>
+<p>Times pedem mais testes para o agente.</p>
+<p>Mais do mesmo teste não é mais segurança.<br>Mil testes unitários podem concordar todos com uma premissa errada.</p>
+<blockquote>&quot;A cobertura subiu. Agora estamos seguros.&quot;</blockquote>
+<p><img src="../../diagramas-visuais/testes-agentes-01-pt.svg" alt="Camadas de prova, não mais do mesmo"></p>
+<p>Segurança não é um percentual.<br>É prova em cada fronteira onde as coisas realmente quebram.</p>
+<hr>
+<h2>Por que o teste unitário deixa de bastar</h2>
+<p>Quem escreve o código carrega contexto: esta API mente, aquela fila tenta de novo, este campo às vezes vem vazio.</p>
+<p>O agente carrega a spec e os padrões que ele enxerga. O que não está escrito, ele inventa — educadamente, e com testes que confirmam a invenção.</p>
+<p>Então a suíte precisa codificar o contexto que o autor não carrega mais.</p>
+<h2>Como funciona na prática</h2>
+<p><img src="../../diagramas-visuais/testes-agentes-02-pt.svg" alt="Camadas de teste no fluxo"></p>
+<table><thead><tr><th>Camada</th><th>Pergunta que responde</th><th>Regra</th></tr></thead><tbody>
+<tr><td>Unitário</td><td>A lógica está certa?</td><td>Rápido, muitos, sem rede</td></tr>
+<tr><td>Comportamento (BDD)</td><td>É isso que o cliente pediu?</td><td>Escrito do aceite, antes do código</td></tr>
+<tr><td>Integração</td><td>As partes funcionam juntas?</td><td>Banco e fila reais, no CI</td></tr>
+<tr><td>Contrato</td><td>O outro lado mudou?</td><td>Falha quando o parceiro quebra o acordo</td></tr>
+<tr><td>Review</td><td>É o problema certo?</td><td>Humano, PR pequeno, no dia</td></tr></tbody></table>
+<p>Três regras fizeram a diferença:</p>
+<ul><li><strong>Aceite primeiro:</strong> teste de comportamento nasce da spec, não do código gerado.</li><li><strong>Contrato nas fronteiras:</strong> toda dependência externa tem um contrato que a máquina checa sozinha.</li><li><strong>Cobertura como piso, não meta:</strong> régua mínima do time, nunca métrica de vaidade para maquiar.</li></ul>
+<hr>
+<h2>Situações práticas</h2>
+<p><strong>Situação 1 — o mock que mentiu.</strong> Os testes unitários passavam contra uma resposta mockada que o serviço real nunca envia. O teste de integração, rodando contra o serviço de verdade no CI, pegou antes do merge. O mock não estava errado de propósito; estava errado porque ninguém era dono da fronteira.</p>
+<p><strong>Situação 2 — o agente corrige a própria prova.</strong> Pedido para adicionar testes depois do código, o agente escreve testes que espelham a implementação, bug incluído. Escrever o teste de comportamento a partir do aceite inverte: o teste é a spec, o código precisa merecer o verde.</p>
+<p><strong>Situação 3 — o parceiro mudou um campo.</strong> Nada no nosso código mudou, e a cobrança quebrou mesmo assim. Teste de contrato transforma essa surpresa em build vermelho no dia em que o acordo quebra, não em reclamação de cliente uma semana depois.</p>
+<hr>
+<h2>O que entregou</h2>
+<p><img src="../../diagramas-visuais/testes-agentes-03-pt.svg" alt="Resultados em %"></p>
+<p><strong>~90%</strong> dos repositórios com automação de testes · <strong>~-95%</strong> incidentes</p>
+<p>Entregas semanais de uma squad de agentes.<br>Todo merge atrás de testes em camadas e review humano.</p>
+<p>Teste unitário era o piso.<br>Nunca foi o teto.</p>
+<hr>
+<h2>Trade-offs, honestamente</h2>
+<table><thead><tr><th>Só teste unitário</th><th>Testes em camadas</th></tr></thead><tbody>
+<tr><td>rápido de escrever e de rodar</td><td>mais lento de montar, flakiness para domar</td></tr>
+<tr><td>prova funções isoladas</td><td>prova jornadas e fronteiras</td></tr>
+<tr><td>risco: suíte verde, sistema quebrado</td><td>risco: a suíte virar o gargalo</td></tr></tbody></table>
+<p>Minha divisão: unitário onde mora lógica, comportamento em toda jornada do cliente, integração e contrato em toda fronteira que pode acordar alguém. Se uma camada não consegue falhar por um motivo real, apague ela.</p>
+<hr>
+<h2>Antes de confiar no verde</h2>
+<p><img src="../../diagramas-visuais/testes-agentes-04-pt.svg" alt="Checklist"></p>
+<ul><li>☐ Teste de comportamento nasce do aceite, não do código?</li><li>☐ Toda fronteira externa tem teste de contrato?</li><li>☐ Integração roda sozinha no CI, em todo PR?</li><li>☐ Cobertura é piso que o time defende, não meta para maquiar?</li><li>☐ Um build vermelho se explica sem humano traduzindo?</li></ul>
+<hr>
+<h2>A regra que eu mantenho</h2>
+<blockquote>Você não escreveu o código.<br>Então os testes precisam provar o que você antes sabia.</blockquote>
+<hr>
+<h2>Runbook: aplique no seu time</h2>
+<p><strong>Pré-requisitos</strong></p>
+<ul><li>CI que roda a suíte inteira em todo PR, sozinho</li><li>Critérios de aceite escritos antes da geração começar</li><li>Agentes limitados a PR draft, nunca merge</li></ul>
+<p><strong>Passos</strong></p>
+<ol><li><strong>Mapeie as fronteiras:</strong> liste toda dependência externa e jornada do cliente que pode quebrar.</li><li><strong>Escreva comportamento primeiro:</strong> transforme o aceite em cenários BDD antes de pedir código.</li><li><strong>Adicione contratos:</strong> um teste de contrato por fronteira, com dono do seu lado.</li><li><strong>Defina o piso:</strong> cobertura mínima por repositório, cobrada pelo build.</li><li><strong>Meça escapes:</strong> acompanhe incidentes que chegaram a produção, semanal, em %.</li></ol>
+<p><strong>Verifique se funciona</strong></p>
+<ul><li>Contrato quebrado derruba o build no mesmo dia</li><li>Teste de comportamento falha quando o aceite muda, não quando o código muda</li><li>Incidentes que escapam da suíte caem ao longo do tempo</li></ul>
+<p><strong>Se der errado — rollback</strong></p>
+<ul><li>Pausar a geração na fronteira afetada; reproduzir primeiro com teste falhando.</li><li>Reverter o merge; manter o teste falhando como prova de regressão.</li><li>Reduzir a autonomia do agente até a nova camada estar verde e estável.</li></ul>
+<hr>
+<h2>Referências</h2>
+<ul><li><a href="https://mauricioaniche.com/conteudo">Maurício Aniche — Agente Zero, testes além do unitário</a></li><li><a href="https://tidyfirst.substack.com/">Kent Beck — Tidy First, design e fluxo</a></li><li><a href="https://newsletter.pragmaticengineer.com/">The Pragmatic Engineer — ferramentas de IA em times reais</a></li><li><a href="https://refactoring.fm/">Refactoring — agentes no time</a></li></ul>
+<p><em>Referências do tema — a experiência e as conclusões são minhas.</em></p>
+
+<footer>Thiago Alessandro · thiago.alessandro@gmail.com · <a href="https://calendar.app.google/2dbU6kWQRWoRL78C8" target="_blank" rel="noopener">Agendar papo</a></footer>
+</main></body></html>
