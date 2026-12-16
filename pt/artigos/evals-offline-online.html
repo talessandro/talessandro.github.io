@@ -48,10 +48,16 @@ footer{border-top:1px solid #e6e6e6;margin-top:48px;padding-top:20px;font-family
 <p><strong>A métrica que melhorou enquanto a qualidade caía (exemplo ilustrativo).</strong> Score do juiz offline sobe após mudança de prompt; online, correção de usuário também sobe. Ler as discordâncias mostra o juiz premiando resposta confiante e longa que o usuário precisa consertar. A regressão era a rubrica, não o modelo.</p>
 <p><strong>Amostragem com intenção (exemplo ilustrativo).</strong> Avaliar 100% da produção com juiz é caro e majoritariamente redundante. Amostra estratificada — por tipo de documento, segmento, faixa de confiança, mais todo caso escalado — entrega o sinal por uma fração do custo. Amostragem só aleatória afoga falha rara e severa.</p>
 <p><strong>Do eval de extração ao loop de produção.</strong> Comparar modelos offline por custo, latência e acurácia escolheu uma configuração com completude ~90% e custo ~35% menor. O loop online é o que protege esse ganho: documentos reais amostrados, avaliados campo a campo, vigiando layouts e bordas que o dataset de ouro ainda não conheceu.</p>
-<hr><h2>O que entregou</h2>
-<p>Juntos, entregam duas confianças diferentes: confiança de release (“esta mudança é melhor em tudo que conhecemos”) e confiança de realidade (“o que conhecemos ainda se parece com o que o usuário manda”).</p>
-<p>O loop também entrega dataset que envelhece bem. Todo mês a suíte absorve as falhas mais novas da produção, e o check verde continua significando alguma coisa.</p>
-<hr><h2>Trade-offs, com honestidade</h2>
+<hr><h2>Como medir impacto</h2>
+<p><strong>Exemplo hipotético:</strong> isto é um conceito para aplicar, não um resultado que estou alegando aqui. Meça a base por algumas semanas, aplique num escopo delimitado e compare as mesmas medidas depois. As metas são suas; o ponto é medir resultado, não atividade.</p>
+<ul>
+<li><strong>Resultado:</strong> decisões de release apoiadas em evidência offline.</li>
+<li><strong>Qualidade / risco:</strong> distância entre nota offline e sinais de qualidade online.</li>
+<li><strong>Custo / esforço:</strong> tempo de uma falha online virar caso offline.</li>
+</ul>
+<p>Se só a atividade sobe e isso não se move, o impacto ainda não está provado.</p>
+<hr>
+<h2>Trade-offs, com honestidade</h2>
 <table><thead><tr><th>Só offline</th><th>Loop offline + online</th></tr></thead><tbody><tr><td>suíte verde, realidade desviando</td><td>suíte auditada pela produção</td></tr><tr><td>falha encontrada pelo usuário</td><td>falha encontrada por amostragem</td></tr><tr><td>dataset envelhece em silêncio</td><td>dataset alimentado por falha real</td></tr><tr><td>barato, e cada vez mais fictício</td><td>custo de amostragem, sinal aterrado</td></tr></tbody></table>
 <hr><h2>Antes de copiar isso</h2>
 <ul><li>☐ A suíte offline barra todo release que muda comportamento?</li><li>☐ Uma fatia estratificada da produção é avaliada continuamente?</li><li>☐ Humano lê amostra de saídas reais toda semana?</li><li>☐ Todo tipo de falha online vira caso offline?</li><li>☐ Você compara score offline vs. online e explica a diferença?</li></ul>

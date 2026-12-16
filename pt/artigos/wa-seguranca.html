@@ -47,11 +47,14 @@ footer{border-top:1px solid #e6e6e6;margin-top:48px;padding-top:20px;font-family
 <p><strong>Situação 2 — o pedido de exclusão.</strong> Uma pessoa pediu o apagamento dos seus dados. Com finalidade e localização mapeadas, a exclusão foi procedimento com trilha — não expedição entre sistemas.</p>
 <p><strong>Situação 3 — a integração com parceiro.</strong> O parceiro precisava conciliar registros, não guardar valores sensíveis. A tokenização deu referência estável e manteve o dado bruto do nosso lado.</p>
 <hr>
-<h2>O que entregou</h2>
-<p><img src="../../diagramas-visuais/wa-seguranca-03-pt.svg" alt="Resultados em %"></p>
-<p><strong>~85%</strong> das vulnerabilidades críticas mitigadas</p>
-<p>Achado crítico virou trabalho com dono, ordenado por exposição.</p>
-<p>A conversa de segurança mudou: menos opinião, mais evidência — quem acessou o quê, o que foi excluído e quando.</p>
+<h2>Como medir impacto</h2>
+<p><strong>Exemplo hipotético:</strong> isto é um conceito para aplicar, não um resultado que estou alegando aqui. Meça a base por algumas semanas, aplique num escopo delimitado e compare as mesmas medidas depois. As metas são suas; o ponto é medir resultado, não atividade.</p>
+<ul>
+<li><strong>Resultado:</strong> achados críticos fechados por ordem de exposição.</li>
+<li><strong>Qualidade / risco:</strong> achados reabertos ou aceitos sem dono.</li>
+<li><strong>Custo / esforço:</strong> tempo do achado à mitigação.</li>
+</ul>
+<p>Se só a atividade sobe e isso não se move, o impacto ainda não está provado.</p>
 <hr>
 <h2>Trade-offs, honestamente</h2>
 <table><thead><tr><th>Mais proteção</th><th>Mais atrito</th></tr></thead><tbody><tr><td>acesso estreito, impacto menor</td><td>destravar fica mais lento, no início</td></tr><tr><td>gates pegam problema cedo</td><td>gate mal ajustado também bloqueia trabalho bom</td></tr><tr><td>evidência pronta para auditoria</td><td>evidência também precisa ser guardada e protegida</td></tr></tbody></table>

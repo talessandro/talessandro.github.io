@@ -45,11 +45,14 @@ footer{border-top:1px solid #e6e6e6;margin-top:48px;padding-top:20px;font-family
 <p><strong>Situation 2 — the approver on vacation.</strong> When one person approved everything, a week away froze releases. We replaced approval with guardrails and risk-based review. Flow continued, quality held.</p>
 <p><strong>Situation 3 — the risky change that did need a gate.</strong> A billing change carried real money risk. There, a focused QA pass before release was right. The point is choosing the gate by risk, not by habit.</p>
 <hr>
-<h2>What it delivered</h2>
-<p><img src="../diagramas-visuais/shift-left-sem-gargalo-03.svg" alt="Results checklist"></p>
-<p><strong>~-50%</strong> bugs · <strong>~-50%</strong> lead time</p>
-<p>Bugs fell because ambiguity was removed early, when fixing it cost a conversation instead of a rewrite.</p>
-<p>Lead time fell for the same reason.<br>Less waiting, less rework, fewer late surprises.</p>
+<h2>How to measure impact</h2>
+<p><strong>Hypothetical example:</strong> this is a concept to apply, not a result I am claiming here. Baseline for a few weeks, apply it to one bounded scope, and compare the same measures afterwards. The targets are yours to set; the point is measuring outcome, not activity.</p>
+<ul>
+<li><strong>Outcome:</strong> ambiguity removed before code is written.</li>
+<li><strong>Quality / risk:</strong> defects found late that a question would have prevented.</li>
+<li><strong>Cost / effort:</strong> waiting time added by early QA involvement.</li>
+</ul>
+<p>If only activity rises and these do not move, impact is not proven yet.</p>
 <hr>
 <h2>Trade-offs, honestly</h2>
 <table><thead><tr><th>QA approves everything</th><th>Guardrails for the team</th></tr></thead><tbody><tr><td>feels controlled</td><td>feels shared</td></tr><tr><td>queue at one person</td><td>checks run in parallel</td></tr><tr><td>risk: slow, then rubber stamp</td><td>risk: rails too loose at first</td></tr></tbody></table>

@@ -38,9 +38,16 @@ footer{border-top:1px solid #e6e6e6;margin-top:48px;padding-top:20px;font-family
 <hr><h2>How it works in practice</h2><p>Use RAG when answers depend on private, recent or frequently changing information, and when you must show sources or respect access control. Use fine-tuning when the output format, tone or a narrow repeatable task must be consistent, and you have many good examples. Use prompts and examples first — they are the cheapest adaptation of all.</p>
 <table><thead><tr><th>Need</th><th>RAG</th><th>Fine-tuning</th><th>Prompt/examples</th></tr></thead><tbody><tr><td>Current facts</td><td>strong</td><td>weak, goes stale</td><td>only what fits</td></tr><tr><td>Citations</td><td>natural</td><td>not reliable</td><td>manual</td></tr><tr><td>Style/format</td><td>helps a little</td><td>strong</td><td>often enough</td></tr><tr><td>Permissions per user</td><td>enforceable</td><td>baked in for everyone</td><td>per call</td></tr><tr><td>Update speed</td><td>re-index documents</td><td>retrain and re-evaluate</td><td>edit text</td></tr></tbody></table>
 <hr><h2>Practical situations</h2><p><strong>The policy assistant.</strong> Policies change monthly and answers need citations. RAG over the policy base, filtered by the user's permissions, solved it; fine-tuning would have frozen last quarter's rules.</p><p><strong>The invoice extractor.</strong> Output had to be strict structured data, thousands of times a day. Examples plus validation got most of the way; fine-tuning a smaller model became attractive for cost and consistency.</p><p><strong>The tone problem.</strong> Replies were correct but sounded wrong for the brand. That is behaviour: examples first, fine-tuning if volume justified it — RAG would not fix tone.</p>
-<hr><h2>What it delivered</h2>
-<p>Choosing correctly saves a training pipeline you did not need and gives answers you can audit. Most production systems I see are RAG plus good prompts, with fine-tuning added later for a measured reason.</p>
-<hr><h2>Trade-offs, honestly</h2><table><thead><tr><th>Fine-tune first</th><th>Retrieve first</th></tr></thead><tbody><tr><td>knowledge frozen in weights</td><td>knowledge updated by re-indexing</td></tr><tr><td>no citations, weak permissions</td><td>citations and access control</td></tr><tr><td>retrain to fix a fact</td><td>fix the document, done</td></tr></tbody></table>
+<hr><h2>How to measure impact</h2>
+<p><strong>Hypothetical example:</strong> this is a concept to apply, not a result I am claiming here. Baseline for a few weeks, apply it to one bounded scope, and compare the same measures afterwards. The targets are yours to set; the point is measuring outcome, not activity.</p>
+<ul>
+<li><strong>Outcome:</strong> correct, citable answers on your own questions.</li>
+<li><strong>Quality / risk:</strong> stale or unsupported answers by approach.</li>
+<li><strong>Cost / effort:</strong> update cost when the underlying facts change.</li>
+</ul>
+<p>If only activity rises and these do not move, impact is not proven yet.</p>
+<hr>
+<h2>Trade-offs, honestly</h2><table><thead><tr><th>Fine-tune first</th><th>Retrieve first</th></tr></thead><tbody><tr><td>knowledge frozen in weights</td><td>knowledge updated by re-indexing</td></tr><tr><td>no citations, weak permissions</td><td>citations and access control</td></tr><tr><td>retrain to fix a fact</td><td>fix the document, done</td></tr></tbody></table>
 <hr><h2>Before copying this</h2><ul><li>☐ Do answers need current or private facts?</li><li>☐ Must answers cite sources?</li><li>☐ Do permissions differ per user?</li><li>☐ Is the problem knowledge or behaviour?</li><li>☐ Have prompts and examples been tried and measured?</li></ul>
 <hr><h2>The rule I keep</h2><blockquote>Facts live in documents.<br>Behaviour lives in the model.</blockquote>
 <hr><h2>Runbook: apply it in your team</h2>

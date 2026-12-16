@@ -48,10 +48,16 @@ footer{border-top:1px solid #e6e6e6;margin-top:48px;padding-top:20px;font-family
 <p><strong>O limiar que gritava lobo (exemplo ilustrativo).</strong> Um portão exige score do juiz ≥ baseline, exatamente. Variância normal reprova metade dos PRs. O time re-roda até ficar verde, sem aprender nada. Margem baseada em variância medida — bloquear só queda além do ruído — restaura a autoridade do portão.</p>
 <p><strong>Custo como restrição de desenho do CI (exemplo ilustrativo).</strong> Grading completo por juiz em todo PR custa mais do que a feature economiza. Camadas resolvem: checks determinísticos e casos núcleo por PR, suíte completa com juiz à noite e em mudança de modelo/prompt. Mesma proteção, conta sã.</p>
 <p><strong>Suíte de regressão vs. suíte de capacidade.</strong> Caso que o sistema já passa pertence ao portão de regressão, perto de 100%, difícil de quebrar. Caso que ele ainda não passa pertence a uma suíte de capacidade que acompanha progresso sem bloquear merge. Misturar os dois torna o portão ou sem dentes ou impossível.</p>
-<hr><h2>O que entregou</h2>
-<p>Eval de CI bem calibrado entrega o que o time realmente quer: mudar prompt ou trocar modelo deixa de ser salto de fé. O próprio PR carrega a evidência — deltas por fatia, custo e latência incluídos.</p>
-<p>Também entrega confiança no vermelho. Quando o portão bloqueia, o dev investiga em vez de re-rolar, porque vermelho historicamente significou alguma coisa.</p>
-<hr><h2>Trade-offs, com honestidade</h2>
+<hr><h2>Como medir impacto</h2>
+<p><strong>Exemplo hipotético:</strong> isto é um conceito para aplicar, não um resultado que estou alegando aqui. Meça a base por algumas semanas, aplique num escopo delimitado e compare as mesmas medidas depois. As metas são suas; o ponto é medir resultado, não atividade.</p>
+<ul>
+<li><strong>Resultado:</strong> regressões bloqueadas no pull request.</li>
+<li><strong>Qualidade / risco:</strong> bloqueios falsos e overrides justificados.</li>
+<li><strong>Custo / esforço:</strong> tempo de eval adicionado ao CI.</li>
+</ul>
+<p>Se só a atividade sobe e isso não se move, o impacto ainda não está provado.</p>
+<hr>
+<h2>Trade-offs, com honestidade</h2>
 <table><thead><tr><th>Portão duro por caso em tudo</th><th>Limiar agregado + lista dura</th></tr></thead><tbody><tr><td>vermelho aleatório, cultura do re-run</td><td>vermelho significa regressão</td></tr><tr><td>lento, caro, contornado</td><td>núcleo rápido, suíte completa assíncrona</td></tr><tr><td>flake escondido por retry</td><td>flake em quarentena com dono</td></tr><tr><td>lacuna de capacidade bloqueia merge</td><td>capacidade acompanhada, regressão barrada</td></tr></tbody></table>
 <hr><h2>Antes de copiar isso</h2>
 <ul><li>☐ Existe suíte rápida de PR separada da suíte completa?</li><li>☐ Limiares são agregados, com margem da variância medida?</li><li>☐ Existe lista nomeada de falha dura para regressão severa?</li><li>☐ Caso instável entra em quarentena com dono e prazo?</li><li>☐ Portão vermelho bloqueia, ou todo mundo só re-roda?</li></ul>

@@ -49,11 +49,14 @@ footer{border-top:1px solid #e6e6e6;margin-top:48px;padding-top:20px;font-family
 <p><strong>Situation 2 — the retry storm.</strong> A downstream timeout triggered retries across the payment flow. Every attempt carried the same idempotency key, so the first success won and the rest returned the original result. No double charge, no manual reconciliation.</p>
 <p><strong>Situation 3 — the manual queue that shrank.</strong> Cases that used to wait for a human “just in case” started flowing automatically, because “just in case” now had a technical answer. The manual queue kept only genuinely ambiguous cases.</p>
 <hr>
-<h2>What it delivered</h2>
-<p><img src="../diagramas-visuais/outbox-idempotencia-03.svg" alt="Checklist and results"></p>
-<p><strong>Retries stopped being scary</strong></p>
-<p>Automation could grow because safety stopped depending on nothing failing. The two classic failure modes — lost event, duplicated charge — were designed out, not monitored for.</p>
-
+<h2>How to measure impact</h2>
+<p><strong>Hypothetical example:</strong> this is a concept to apply, not a result I am claiming here. Baseline for a few weeks, apply it to one bounded scope, and compare the same measures afterwards. The targets are yours to set; the point is measuring outcome, not activity.</p>
+<ul>
+<li><strong>Outcome:</strong> retries completed without duplicated effects.</li>
+<li><strong>Quality / risk:</strong> lost events and duplicated charges in reconciliation.</li>
+<li><strong>Cost / effort:</strong> reconciliation time per period.</li>
+</ul>
+<p>If only activity rises and these do not move, impact is not proven yet.</p>
 <hr>
 <h2>Trade-offs, honestly</h2>
 <table><thead><tr><th>Dual write + careful retries</th><th>Outbox + idempotency</th></tr></thead><tbody><tr><td>two writes, hope between them</td><td>one transaction, relay after</td></tr><tr><td>retry is a risk to manage</td><td>retry is a tool to use</td></tr><tr><td>reconciliation finds the damage</td><td>keys prevent the damage</td></tr></tbody></table>

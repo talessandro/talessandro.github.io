@@ -53,11 +53,14 @@ footer{border-top:1px solid #e6e6e6;margin-top:48px;padding-top:20px;font-family
 <p><strong>Situation 2 — the flaky suite.</strong> Tests failed randomly and the team learned to re-run. We quarantined flaky tests with an owner and a deadline. A suite people ignore is worse than no suite.</p>
 <p><strong>Situation 3 — mutation survives.</strong> Coverage looked high, but mutated code still passed. The tests executed lines without checking behavior. Adding assertions where mutation survived made coverage mean something again.</p>
 <hr>
-<h2>What it delivered</h2>
-<p><img src="../diagramas-visuais/ia-testa-o-teste-03.svg" alt="Results in %"></p>
-<p>Automation in <strong>~90%</strong> of repos · <strong>80%</strong> minimum coverage · incidents <strong>~-95%</strong></p>
-<p>Agents drafting tests in every layer.<br>Humans judging risk on every merge.</p>
-<p>A suite that catches, not just covers.</p>
+<h2>How to measure impact</h2>
+<p><strong>Hypothetical example:</strong> this is a concept to apply, not a result I am claiming here. Baseline for a few weeks, apply it to one bounded scope, and compare the same measures afterwards. The targets are yours to set; the point is measuring outcome, not activity.</p>
+<ul>
+<li><strong>Outcome:</strong> generated tests that catch a seeded or real fault.</li>
+<li><strong>Quality / risk:</strong> false-positive tests and tests deleted as low value.</li>
+<li><strong>Cost / effort:</strong> maintenance time per useful generated test.</li>
+</ul>
+<p>If only activity rises and these do not move, impact is not proven yet.</p>
 <hr>
 <h2>Trade-offs, honestly</h2>
 <table><thead><tr><th>More generated tests</th><th>Evaluated tests</th></tr></thead><tbody>

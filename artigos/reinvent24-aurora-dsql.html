@@ -39,9 +39,15 @@ footer{border-top:1px solid #e6e6e6;margin-top:48px;padding-top:20px;font-family
 <hr>
 <h2>Practical situations</h2>
 <p><strong>Situation 1 — checkout during regional trouble.</strong> Orders keep writing in another Region instead of queuing apologies on a status page. The win is not elegance; it is revenue that does not wait for an incident bridge.</p><p><strong>Situation 2 — the spiky campaign.</strong> A launch multiplies writes for one weekend, then silence returns. Scaling with demand, including downward, beats provisioning for the peak and paying for idle capacity all year.</p><p><strong>Situation 3 — the small internal tool.</strong> Twenty users, business hours only, tolerant of a restore window. Distributed SQL there would be resume architecture; a managed single-Region database with tested restore is the honest engineering choice.</p><hr>
-<h2>What it delivered</h2>
-<p><img src="../diagramas-visuais/reinvent24-aurora-dsql-03.svg" alt="What it delivered"></p><p><strong>99%+ availability</strong></p>
-<p>Availability held at <strong>99%+</strong> where failure was designed for before it designed somebody's weekend. Users never learn the name of the database, but they feel its absence instantly, which is exactly why availability belongs in product conversations, not only in infrastructure reviews.</p><p>The number is a consequence, not a purchase.</p><hr>
+<h2>How to measure impact</h2>
+<p><strong>Hypothetical example:</strong> this is a concept to apply, not a result I am claiming here. Baseline for a few weeks, apply it to one bounded scope, and compare the same measures afterwards. The targets are yours to set; the point is measuring outcome, not activity.</p>
+<ul>
+<li><strong>Outcome:</strong> failure absorbed without user-visible downtime.</li>
+<li><strong>Quality / risk:</strong> consistency surprises under load.</li>
+<li><strong>Cost / effort:</strong> operating cost per transaction.</li>
+</ul>
+<p>If only activity rises and these do not move, impact is not proven yet.</p>
+<hr>
 <h2>Trade-offs, honestly</h2>
 <table><thead><tr><th>Distributed SQL</th><th>Single-Region database</th></tr></thead><tbody>
 <tr><td>survives regional failure</td><td>simpler mental model</td></tr><tr><td>conflict and latency design</td><td>cheaper to reason about</td></tr><tr><td>less infrastructure to babysit</td><td>restore drills still mandatory</td></tr><tr><td>cost follows the design</td><td>cost follows the instance</td></tr></tbody></table>

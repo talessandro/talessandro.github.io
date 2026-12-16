@@ -38,9 +38,16 @@ footer{border-top:1px solid #e6e6e6;margin-top:48px;padding-top:20px;font-family
 <hr><h2>How it works in practice</h2><p>In practice I split three layers: stable instructions that rarely change, working memory written to files the agent can re-read, and tools — including MCP servers — that fetch fresh data on demand. The model sees identifiers and summaries first, details only when the task asks.</p>
 <table><thead><tr><th>Layer</th><th>Holds</th><th>Rule</th></tr></thead><tbody><tr><td>Instructions</td><td>role, limits, format</td><td>short, stable, versioned</td></tr><tr><td>Memory</td><td>decisions, progress, facts</td><td>written down, re-read on demand</td></tr><tr><td>Tools / MCP</td><td>search, read, act</td><td>few, named by intent</td></tr><tr><td>History</td><td>this conversation</td><td>compacted, not worshipped</td></tr></tbody></table>
 <hr><h2>Practical situations</h2><p><strong>The agent that forgot the decision.</strong> The decision lived only in chat history and got compacted away. Written to a memory file, it survived every new session.</p><p><strong>Fifty tools, none chosen well.</strong> Wrapping every API endpoint created a menu the model could not read. A few intent-shaped tools — search, get context, schedule — got chosen correctly.</p><p><strong>The giant tool response.</strong> A tool returned an entire payload and drowned the next steps. Returning a summary plus a reference kept the agent oriented.</p>
-<hr><h2>What it delivered</h2>
-<p>What it delivered was focus: shorter runs, fewer wrong-file edits, and failures I could attribute — bad instruction, stale memory or bad tool description — instead of blaming the model in general.</p>
-<hr><h2>Trade-offs, honestly</h2><table><thead><tr><th>Dump everything</th><th>Curate the budget</th></tr></thead><tbody><tr><td>context as warehouse</td><td>context as briefing</td></tr><tr><td>tools mirror the API</td><td>tools mirror the intent</td></tr><tr><td>history grows forever</td><td>memory is written and compacted</td></tr></tbody></table>
+<hr><h2>How to measure impact</h2>
+<p><strong>Hypothetical example:</strong> this is a concept to apply, not a result I am claiming here. Baseline for a few weeks, apply it to one bounded scope, and compare the same measures afterwards. The targets are yours to set; the point is measuring outcome, not activity.</p>
+<ul>
+<li><strong>Outcome:</strong> correct files and tools chosen on the first attempt.</li>
+<li><strong>Quality / risk:</strong> stale-memory or wrong-tool failures.</li>
+<li><strong>Cost / effort:</strong> context tokens per successful run.</li>
+</ul>
+<p>If only activity rises and these do not move, impact is not proven yet.</p>
+<hr>
+<h2>Trade-offs, honestly</h2><table><thead><tr><th>Dump everything</th><th>Curate the budget</th></tr></thead><tbody><tr><td>context as warehouse</td><td>context as briefing</td></tr><tr><td>tools mirror the API</td><td>tools mirror the intent</td></tr><tr><td>history grows forever</td><td>memory is written and compacted</td></tr></tbody></table>
 <hr><h2>Before copying this</h2><ul><li>☐ Can you say what enters the window each turn, and why?</li><li>☐ Are stable rules separate from task data?</li><li>☐ Is memory written outside the conversation?</li><li>☐ Do tool names describe intent, not endpoints?</li><li>☐ Do tool responses return summaries before payloads?</li></ul>
 <hr><h2>The rule I keep</h2><blockquote>Context is a budget.<br>Spend it on signal, not on archive.</blockquote>
 <hr><h2>Runbook: apply it in your team</h2>

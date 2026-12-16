@@ -38,9 +38,16 @@ footer{border-top:1px solid #e6e6e6;margin-top:48px;padding-top:20px;font-family
 <hr><h2>Como funciona na prática</h2><p>Comece com um plano que dá para ler em um minuto. Fatie a tarefa até o resultado ser checável: um teste, um diff, um modelo preenchido. Deixe o agente rodar com ferramentas estreitas, revise a evidência e, quando ele surpreender, pergunte qual peça do harness falhou antes de pedir para refazer.</p>
 <table><thead><tr><th>Hábito</th><th>Em vez de</th><th>Você ganha</th></tr></thead><tbody><tr><td>Planejar primeiro</td><td>um pedido gigante</td><td>escopo visível e ponto de parada</td></tr><tr><td>Fatias pequenas</td><td>funcionalidade inteira de uma vez</td><td>falha que dá para localizar</td></tr><tr><td>Verificar com evidência</td><td>confiar no resumo</td><td>testes, diffs, fontes checadas</td></tr><tr><td>Registrar decisões</td><td>correção só no chat</td><td>memória que a próxima execução herda</td></tr><tr><td>Corrigir o harness</td><td>refazer o mesmo prompt</td><td>instrução, skill ou ferramenta melhorada</td></tr></tbody></table>
 <hr><h2>Situações práticas</h2><p><strong>O pedido vago de funcionalidade.</strong> “Construa o relatório” virou plano, três fatias e um teste de contrato. O agente parou de inventar escopo porque o escopo estava escrito.</p><p><strong>O resumo confiante.</strong> O agente disse pronto; os testes disseram outra coisa. A evidência encerrou a discussão em segundos e apontou a fatia exata.</p><p><strong>A correção repetida.</strong> Depois de explicar a mesma regra pela terceira vez, ela virou skill. A correção deixou de ser trabalho diário.</p>
-<hr><h2>O que entregou</h2>
-<p>O que entregou foi calma: menos surpresa, revisão focada em decisão em vez de formatação e um harness que melhorava visivelmente semana a semana porque toda falha deixava uma correção para trás.</p>
-<hr><h2>Trade-offs, com honestidade</h2><table><thead><tr><th>Prompt de caça-níquel</th><th>Hábitos diários de harness</th></tr></thead><tbody><tr><td>torcer, refazer, torcer</td><td>planejar, fatiar, verificar, registrar</td></tr><tr><td>correções evaporam</td><td>correções se acumulam</td></tr><tr><td>agente como oráculo</td><td>agente como júnior com um bom sistema</td></tr></tbody></table>
+<hr><h2>Como medir impacto</h2>
+<p><strong>Exemplo hipotético:</strong> isto é um conceito para aplicar, não um resultado que estou alegando aqui. Meça a base por algumas semanas, aplique num escopo delimitado e compare as mesmas medidas depois. As metas são suas; o ponto é medir resultado, não atividade.</p>
+<ul>
+<li><strong>Resultado:</strong> surpresas por semana: retrabalho, arquivo errado, saída confusa.</li>
+<li><strong>Qualidade / risco:</strong> reviews focados em decisão vs formatação.</li>
+<li><strong>Custo / esforço:</strong> minutos economizados ou gastos por hábito adotado.</li>
+</ul>
+<p>Se só a atividade sobe e isso não se move, o impacto ainda não está provado.</p>
+<hr>
+<h2>Trade-offs, com honestidade</h2><table><thead><tr><th>Prompt de caça-níquel</th><th>Hábitos diários de harness</th></tr></thead><tbody><tr><td>torcer, refazer, torcer</td><td>planejar, fatiar, verificar, registrar</td></tr><tr><td>correções evaporam</td><td>correções se acumulam</td></tr><tr><td>agente como oráculo</td><td>agente como júnior com um bom sistema</td></tr></tbody></table>
 <hr><h2>Antes de copiar isso</h2><ul><li>☐ Existe plano legível antes da execução?</li><li>☐ A fatia é pequena o bastante para verificar?</li><li>☐ Você vai ver evidência, não só resumo?</li><li>☐ Surpresas viraram correção de harness?</li><li>☐ A decisão está registrada onde a próxima execução lê?</li></ul>
 <hr><h2>A regra que eu mantenho</h2><blockquote>Corrija a saída uma vez.<br>Corrija o harness para sempre.</blockquote>
 <hr><h2>Runbook: aplique no seu time</h2>

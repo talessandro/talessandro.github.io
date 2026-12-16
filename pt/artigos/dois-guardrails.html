@@ -51,10 +51,14 @@ footer{border-top:1px solid #e6e6e6;margin-top:48px;padding-top:20px;font-family
 <p><strong>Situação 2 — caro não é melhor.</strong> O eval mostrou um modelo mais barato, com validação determinística, empatando com o caro nos campos que importavam — e vencendo no custo por operação. O modelo caro manteve um papel estreito: fallback para casos ambíguos e de alto valor.</p>
 <p><strong>Situação 3 — deriva pega cedo, duas vezes.</strong> Um tipo novo de documento chegou e a acurácia caiu: o guardrail técnico viu antes de a operação sentir. Depois, o volume de exceções subiu e ameaçou a economia: o guardrail de negócio mostrou enquanto ainda era problema de ajuste, não de orçamento.</p>
 <hr>
-<h2>O que os dois guardrails produziram</h2>
-<p><img src="../../diagramas-visuais/dois-guardrails-03-resultados.svg" alt="Results in %"></p>
-<p><strong>92,5%</strong> completude de extração · <strong>-35%</strong> custo por documento · <strong>45% → 85%</strong> faturamento automático</p>
-<p>Nenhum guardrail sozinho pegaria as duas derivas.<br>Esse é o ponto inteiro.</p>
+<h2>Como medir impacto</h2>
+<p><strong>Exemplo hipotético:</strong> isto é um conceito para aplicar, não um resultado que estou alegando aqui. Meça a base por algumas semanas, aplique num escopo delimitado e compare as mesmas medidas depois. As metas são suas; o ponto é medir resultado, não atividade.</p>
+<ul>
+<li><strong>Resultado:</strong> mudanças que passam de primeira nos gates de qualidade e política.</li>
+<li><strong>Qualidade / risco:</strong> regressões pegas pelo eval vs incidentes pegos pelas regras em runtime.</li>
+<li><strong>Custo / esforço:</strong> custo por mudança aceita, incluindo retries.</li>
+</ul>
+<p>Se só a atividade sobe e isso não se move, o impacto ainda não está provado.</p>
 <hr>
 <h2>Antes de lançar uma feature de IA</h2>
 <p><img src="../../diagramas-visuais/dois-guardrails-04-checklist.svg" alt="Checklist"></p>

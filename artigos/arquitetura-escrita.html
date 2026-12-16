@@ -34,9 +34,15 @@ footer{border-top:1px solid #e6e6e6;margin-top:48px;padding-top:20px;font-family
 <p><strong>Situation 1 — the duplicate callbacks.</strong> A partner integration fails intermittently and duplicates appear. The instinct: bigger timeout, more retries. Written debug thinking — symptom, evidence, two hypotheses, cheapest test — shows our retry creates the duplicates. The ADR records idempotency keys and persist-before-processing, plus why timeouts were rejected.</p>
 <p><strong>Situation 2 — the new engineer, week one.</strong> She finds an odd constraint in billing code and, in minutes, the ADR behind it: context, rejected options, revisit trigger. She improves inside the constraint instead of “fixing” it and reopening an old incident.</p>
 <p><strong>Situation 3 — the agent PR.</strong> An agent proposes a change that respects our constraints because the ADRs are in its context. Without them, it would propose plausible code that quietly violates a decision nobody wrote down.</p><hr>
-<h2>Did writing slow us down?</h2><p>No. The opposite.</p><p><img src="../diagramas-visuais/arquitetura-escrita-03.svg" alt="Results, in %"></p>
-<p><strong>-95%</strong> incidents · <strong>-94%</strong> MTTR P1 · <strong>+85%</strong> throughput</p>
-<p>Weekly deliveries with an agent squad.<br>The written model later spread across the product and engineering team — because it worked without me in the room.</p><p>That is the test.</p><hr>
+<h2>How to measure impact</h2>
+<p><strong>Hypothetical example:</strong> this is a concept to apply, not a result I am claiming here. Baseline for a few weeks, apply it to one bounded scope, and compare the same measures afterwards. The targets are yours to set; the point is measuring outcome, not activity.</p>
+<ul>
+<li><strong>Outcome:</strong> decisions recorded with alternatives and trade-offs.</li>
+<li><strong>Quality / risk:</strong> decisions reopened for lack of context.</li>
+<li><strong>Cost / effort:</strong> time to onboard someone into a past decision.</li>
+</ul>
+<p>If only activity rises and these do not move, impact is not proven yet.</p>
+<hr>
 <h2>Checklist</h2><p><img src="../diagramas-visuais/arquitetura-escrita-04.svg" alt="Before calling it architecture"></p>
 <ul><li>☐ Can a new engineer find <strong>why</strong> in under five minutes?</li><li>☐ Are rejected options written, with reasons?</li><li>☐ Named owner and date — or did “the team” decide?</li><li>☐ What breaks first if the assumption is wrong?</li><li>☐ Does it live in the repo, linked from the code?</li></ul><hr>
 <h2>Trade-offs, honestly</h2>

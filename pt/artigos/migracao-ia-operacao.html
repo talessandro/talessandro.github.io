@@ -48,10 +48,14 @@ footer{border-top:1px solid #e6e6e6;margin-top:48px;padding-top:20px;font-family
 <p><strong>Situação 2 — IA converteu rápido, teste decidiu.</strong> Agentes converteram telas e regras numa velocidade que nenhum time acompanha. Testes de contrato pegaram onde o comportamento novo divergia em silêncio do antigo. Velocidade veio da IA; confiança veio da comparação.</p>
 <p><strong>Situação 3 — a onda que pausamos.</strong> Uma onda mostrou pressão de margem na comparação em paralelo. Pausamos a sequência, corrigimos a regra e retomamos. A operação nem percebeu — esse é o ponto inteiro de migrar em ondas.</p>
 <hr>
-<h2>O que entregou</h2>
-<p><img src="../../diagramas-visuais/migracao-ia-operacao-03-pt.svg" alt="Resultados em %"></p>
-<p><strong>~-80%</strong> custo de legado · <strong>+~10%</strong> receita · operação nunca parou</p>
-<p>A base migrou sem perder margem.<br>O sistema antigo encolheu onda por onda — depois sumiu.</p>
+<h2>Como medir impacto</h2>
+<p><strong>Exemplo hipotético:</strong> isto é um conceito para aplicar, não um resultado que estou alegando aqui. Meça a base por algumas semanas, aplique num escopo delimitado e compare as mesmas medidas depois. As metas são suas; o ponto é medir resultado, não atividade.</p>
+<ul>
+<li><strong>Resultado:</strong> cargas migradas onda a onda sem parar a operação.</li>
+<li><strong>Qualidade / risco:</strong> rollback exercitado antes de ser necessário.</li>
+<li><strong>Custo / esforço:</strong> custo de migração por componente aposentado.</li>
+</ul>
+<p>Se só a atividade sobe e isso não se move, o impacto ainda não está provado.</p>
 <hr>
 <h2>Trade-offs, honestamente</h2>
 <table><thead><tr><th>Big bang</th><th>Ondas em paralelo</th></tr></thead><tbody><tr><td>uma data, todo o risco</td><td>sequência de decisões pequenas</td></tr><tr><td>mais barato no papel</td><td>dois sistemas por um tempo</td></tr><tr><td>rollback é crise</td><td>rollback é pausa</td></tr></tbody></table>

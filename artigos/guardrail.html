@@ -52,12 +52,14 @@ footer{border-top:1px solid #e6e6e6;margin-top:48px;padding-top:20px;font-family
 <p><strong>Situation 2 — the green PR with a surprise.</strong> An agent fixes a rounding bug and quietly changes a discount rule. Tests pass. Review catches it because review compares the diff against the spec, not just against the tests. The extra change is split out. Two minutes, not an incident.</p>
 <p><strong>Situation 3 — the incident leaves a test.</strong> Something breaks in production. The fix is not done until a test exists that would have caught it. The agent can write that test. A human decides it is the right test. Every incident makes the guardrail stronger.</p>
 <hr>
-<h2>Did it slow us down?</h2>
-<p>No. The opposite.</p>
-<p><img src="../diagramas-visuais/guardrail-03-resultados.svg" alt="Results in %"></p>
-<p><strong>-95%</strong> incidents · <strong>-94%</strong> MTTR P1 · <strong>+85%</strong> throughput · <strong>-48%</strong> lead time</p>
-<p>Weekly deliveries from a squad of agents.<br>Human review on every merge.</p>
-<p>Speed with a guardrail.<br>Not speed despite it.</p>
+<h2>How to measure impact</h2>
+<p><strong>Hypothetical example:</strong> this is a concept to apply, not a result I am claiming here. Baseline for a few weeks, apply it to one bounded scope, and compare the same measures afterwards. The targets are yours to set; the point is measuring outcome, not activity.</p>
+<ul>
+<li><strong>Outcome:</strong> requests completed inside the allowed boundary.</li>
+<li><strong>Quality / risk:</strong> policy violations blocked before execution; false blocks.</li>
+<li><strong>Cost / effort:</strong> latency and human-review rate added by the guardrail.</li>
+</ul>
+<p>If only activity rises and these do not move, impact is not proven yet.</p>
 <hr>
 <h2>Before an agent writes production code</h2>
 <p><img src="../diagramas-visuais/guardrail-04-checklist.svg" alt="Checklist"></p>

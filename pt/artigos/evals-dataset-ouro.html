@@ -48,10 +48,16 @@ footer{border-top:1px solid #e6e6e6;margin-top:48px;padding-top:20px;font-family
 <p><strong>O caso que ninguém conseguia avaliar (exemplo ilustrativo).</strong> Um caso diz “resuma este contrato bem”. Dois revisores discordam de toda saída. A correção não é um juiz melhor; é um caso melhor: liste os cinco fatos que o resumo precisa conter e os dois que ele nunca pode inventar. Caso vago produz score vago.</p>
 <p><strong>A armadilha sintética (exemplo ilustrativo).</strong> Um time gera 1.000 perguntas sintéticas de suporte com a mesma família de modelo que está avaliando. O score fica lindo; a linguagem de produção é outra e a primeira semana real discorda. Dado sintético amplia cobertura, mas o núcleo de ouro precisa vir de tráfego real, rotulado por gente.</p>
 <p><strong>O erro congelado (exemplo ilustrativo).</strong> Casos são minerados das saídas de produção sem revisão humana, e a resposta errada de ontem vira a resposta esperada de hoje. O eval passa a proteger o bug. Dado de produção é a melhor fonte de entradas — e uma fonte perigosa de rótulos.</p>
-<hr><h2>O que entregou</h2>
-<p>O que o dataset entrega não é um score; é a capacidade de discutir com evidência. “O prompt novo é melhor” vira “ele passa em 4 casos de borda a mais, não perde nenhum caso de regressão e custa menos por documento”.</p>
-<p>Ele também entrega alinhamento. Produto, engenharia e suporte param de debater gosto e passam a debater casos — e caso dá para adicionar, rotular e encerrar de um jeito que gosto nunca dá.</p>
-<hr><h2>Trade-offs, com honestidade</h2>
+<hr><h2>Como medir impacto</h2>
+<p><strong>Exemplo hipotético:</strong> isto é um conceito para aplicar, não um resultado que estou alegando aqui. Meça a base por algumas semanas, aplique num escopo delimitado e compare as mesmas medidas depois. As metas são suas; o ponto é medir resultado, não atividade.</p>
+<ul>
+<li><strong>Resultado:</strong> decisões mudadas pela evidência do dataset antes do release.</li>
+<li><strong>Qualidade / risco:</strong> cobertura das fatias críticas e casos extremos conhecidos.</li>
+<li><strong>Custo / esforço:</strong> tempo para transformar uma falha de produção em novo caso.</li>
+</ul>
+<p>Se só a atividade sobe e isso não se move, o impacto ainda não está provado.</p>
+<hr>
+<h2>Trade-offs, com honestidade</h2>
 <table><thead><tr><th>Julgar pelo playground</th><th>Julgar pelo dataset de ouro</th></tr></thead><tbody><tr><td>três exemplos, escolhidos pela esperança</td><td>casos fixos, escolhidos pelo histórico de falhas</td></tr><tr><td>rápido hoje, cego amanhã</td><td>lento para começar, composto depois</td></tr><tr><td>cada mudança é uma opinião nova</td><td>cada mudança é uma comparação</td></tr><tr><td>regressão encontrada pelo usuário</td><td>regressão encontrada pela suíte</td></tr></tbody></table>
 <hr><h2>Antes de copiar isso</h2>
 <ul><li>☐ Os casos vêm de uso real e falhas reais, não só da imaginação?</li><li>☐ Cada caso tem saída esperada ou critérios explícitos que um revisor aplica?</li><li>☐ Casos típicos, de borda, adversariais e de regressão estão representados?</li><li>☐ O dataset é versionado, com mudança revisada como código?</li><li>☐ Toda falha de produção vira caso antes de virar correção?</li></ul>

@@ -48,10 +48,16 @@ footer{border-top:1px solid #e6e6e6;margin-top:48px;padding-top:20px;font-family
 <p><strong>The retry illusion (illustrative example).</strong> A small model looks 5× cheaper per token, but fails validation often enough that retries and human fixes erase the gap. Cost per successful task exposes it in one number; cost per token hides it forever.</p>
 <p><strong>Routing by difficulty (illustrative example).</strong> Most documents are clean; a minority are scans, rotations and edge layouts. Routing clean cases to the small model and escalating low-confidence or hard layouts to the frontier model buys frontier quality only where it is needed. Confidence thresholds come from the eval, not from hope.</p>
 <p><strong>Latency is a quality dimension (illustrative example).</strong> The most accurate candidate answers too slowly for the interactive flow, so users abandon and re-upload — creating duplicates downstream. On the curve, latency is a constraint line, not a footnote.</p>
-<hr><h2>What it delivered</h2>
-<p>The curve delivers a defensible decision: finance sees cost per success, product sees the quality bar held, engineering sees latency and failure slices. Nobody has to trust a leaderboard.</p>
-<p>It also delivers a renegotiation habit. Every model launch, price change or prompt improvement re-enters the same measurement, and the configuration keeps sliding toward cheaper-above-the-bar.</p>
-<hr><h2>Trade-offs, honestly</h2>
+<hr><h2>How to measure impact</h2>
+<p><strong>Hypothetical example:</strong> this is a concept to apply, not a result I am claiming here. Baseline for a few weeks, apply it to one bounded scope, and compare the same measures afterwards. The targets are yours to set; the point is measuring outcome, not activity.</p>
+<ul>
+<li><strong>Outcome:</strong> quality held at each cost tier.</li>
+<li><strong>Quality / risk:</strong> critical-slice failures hidden by the average.</li>
+<li><strong>Cost / effort:</strong> cost per successful outcome, with latency.</li>
+</ul>
+<p>If only activity rises and these do not move, impact is not proven yet.</p>
+<hr>
+<h2>Trade-offs, honestly</h2>
 <table><thead><tr><th>Leaderboard + price table</th><th>Cost × quality curve on your cases</th></tr></thead><tbody><tr><td>other people’s tasks</td><td>your golden dataset</td></tr><tr><td>cost per token</td><td>cost per successful task</td></tr><tr><td>biggest model by default</td><td>cheapest above the bar</td></tr><tr><td>launch-day panic</td><td>scheduled re-comparison</td></tr></tbody></table>
 <hr><h2>Before copying this</h2>
 <ul><li>☐ Is the quality bar written in product terms before testing?</li><li>☐ Are candidates compared on the same dataset and graders?</li><li>☐ Is cost measured per successful task, retries and review included?</li><li>☐ Is latency treated as a constraint, not a footnote?</li><li>☐ Is production sampled so the curve stays honest after launch?</li></ul>

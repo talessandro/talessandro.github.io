@@ -48,11 +48,14 @@ footer{border-top:1px solid #e6e6e6;margin-top:48px;padding-top:20px;font-family
 <p><strong>Situação 2 — a fila de aprovação sem dono.</strong> Features esperavam dias por uma decisão de dez minutos. Nomeamos um dono da decisão e uma regra de mesmo dia. A fila desabou — nunca foi problema de capacidade, era de ownership.</p>
 <p><strong>Situação 3 — começar tudo, terminar nada.</strong> Dez iniciativas em paralelo, cada uma quase pronta. Congelamos novos começos até três terminarem. O throughput subiu porque o time parou de pagar imposto de troca de contexto em dez filas ao mesmo tempo.</p>
 <hr>
-<h2>O que entregou</h2>
-<p><img src="../../diagramas-visuais/time-rapido-fila-03-pt.svg" alt="Resultados em %"></p>
-<p><strong>~-50%</strong> lead time · <strong>+80%+</strong> throughput</p>
-<p>Ninguém trabalhou mais horas.<br>O trabalho esperou menos.</p>
-<p>Esse é o truque inteiro — e não é truque.</p>
+<h2>Como medir impacto</h2>
+<p><strong>Exemplo hipotético:</strong> isto é um conceito para aplicar, não um resultado que estou alegando aqui. Meça a base por algumas semanas, aplique num escopo delimitado e compare as mesmas medidas depois. As metas são suas; o ponto é medir resultado, não atividade.</p>
+<ul>
+<li><strong>Resultado:</strong> lead time de entrega ponta a ponta, não velocidade local.</li>
+<li><strong>Qualidade / risco:</strong> tempo de espera por fila.</li>
+<li><strong>Custo / esforço:</strong> throughput de trabalho terminado e aceito.</li>
+</ul>
+<p>Se só a atividade sobe e isso não se move, o impacto ainda não está provado.</p>
 <hr>
 <h2>Trade-offs, honestamente</h2>
 <table><thead><tr><th>Pressionar velocidade local</th><th>Consertar o fluxo</th></tr></thead><tbody><tr><td>mais PRs, mais pilhas</td><td>menos começos, mais términos</td></tr><tr><td>proxies lindos</td><td>cliente sente o ganho</td></tr><tr><td>fila cresce em silêncio</td><td>fila fica visível</td></tr></tbody></table>

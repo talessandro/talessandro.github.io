@@ -39,9 +39,15 @@ footer{border-top:1px solid #e6e6e6;margin-top:48px;padding-top:20px;font-family
 <hr>
 <h2>Situações práticas</h2>
 <p><strong>Situação 1 — a resposta de elegibilidade.</strong> Cliente pergunta se um benefício se aplica e o modelo soa confiante trocando uma condição. A checagem captura a contradição antes do envio.</p><p><strong>Situação 2 — a política mudou ontem.</strong> O prompt ainda carrega a regra do mês passado porque ninguém lembra qual frase a codifica. Política versionada à parte torna atualizar uma regra e rodar seus.</p><p><strong>Situação 3 — a pergunta ambígua.</strong> A resposta honesta é &#x27;depende&#x27;, mas o modelo prefere um sim limpo. Um bom guardrail marca ambiguidade e faz pergunta de esclarecimento.</p><hr>
-<h2>O que entregou</h2>
-<p><img src="../../diagramas-visuais/reinvent24-automated-reasoning-03-pt.svg" alt="O que entregou"></p><p><strong>resposta errada bloqueada com motivo · trilha de auditoria de cada bloqueio</strong></p>
-<p>Onde guardrails, testes e review humano ficam entre geração e produção, menos coisa errada deveria chegar ao usuário, e cada resposta bloqueada carrega um motivo que o dono do domínio pode inspecionar. A métrica a acompanhar não é o modelo ter ficado mais inteligente; é quantas respostas erradas foram barradas, e por quê.</p><p>Essa trilha de auditoria muda a conversa depois do erro.</p><hr>
+<h2>Como medir impacto</h2>
+<p><strong>Exemplo hipotético:</strong> isto é um conceito para aplicar, não um resultado que estou alegando aqui. Meça a base por algumas semanas, aplique num escopo delimitado e compare as mesmas medidas depois. As metas são suas; o ponto é medir resultado, não atividade.</p>
+<ul>
+<li><strong>Resultado:</strong> respostas erradas bloqueadas com motivo declarado.</li>
+<li><strong>Qualidade / risco:</strong> respostas corretas bloqueadas por engano.</li>
+<li><strong>Custo / esforço:</strong> tempo de auditoria por resposta bloqueada.</li>
+</ul>
+<p>Se só a atividade sobe e isso não se move, o impacto ainda não está provado.</p>
+<hr>
 <h2>Trade-offs, honestamente</h2>
 <table><thead><tr><th>Mais checagens</th><th>Menos checagens</th></tr></thead><tbody>
 <tr><td>respostas de regra mais seguras</td><td>fluxo mais rápido e simples</td></tr><tr><td>custo de manter política</td><td>risco escondido dentro de prompts</td></tr><tr><td>trilha de auditoria clara</td><td>debug por anedota</td></tr><tr><td>latência nos caminhos checados</td><td>velocidade em tudo, prova em nada</td></tr></tbody></table>

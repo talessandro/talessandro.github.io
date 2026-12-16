@@ -39,10 +39,16 @@ footer{border-top:1px solid #e6e6e6;margin-top:48px;padding-top:20px;font-family
 <table><thead><tr><th>Camada</th><th>Regra</th><th>Quem verifica</th></tr></thead><tbody><tr><td>Tokens</td><td>só papel, nunca valor solto</td><td>lint visual</td></tr><tr><td>Componentes</td><td>só catálogo publicado</td><td>CI</td></tr><tr><td>Padrões</td><td>formulário/erro/vazio do sistema</td><td>review humano</td></tr><tr><td>Acessibilidade</td><td>contraste, foco, rótulo</td><td>checagem automática</td></tr></tbody></table>
 <p><img src="../../diagramas-visuais/ia-ui-sem-quebrar-padrao-02-pt.svg" alt="IA gerando UI sem quebrar o padrão"></p>
 <hr><h2>Situações práticas</h2><p><strong>A tela gerada em minutos.</strong> Com catálogo fechado, a tela nasceu consistente; o review discutiu regra de negócio, não espaçamento.</p><p><strong>O azul inventado.</strong> Lint apontou valor fora de token antes do merge — correção foi trocar pelo papel certo, não redesenhar.</p><p><strong>O formulário sem estado de erro.</strong> Padrão de formulário no vocabulário fez a IA incluir erro, ajuda e foco sem ninguém pedir.</p>
-<hr><h2>O que entregou</h2>
-<p><img src="../../diagramas-visuais/ia-ui-sem-quebrar-padrao-03-pt.svg" alt="Checklist"></p>
-<p>Velocidade de geração sem pagar com inconsistência: o sistema vira a gramática, a IA vira quem escreve frases novas com ela.</p>
-<hr><h2>Trade-offs, com honestidade</h2><table><thead><tr><th>IA livre + review</th><th>IA com catálogo + CI</th></tr></thead><tbody><tr><td>consistência depende de olho humano</td><td>consistência é regra verificável</td></tr><tr><td>cada tela, uma variação</td><td>cada tela, o mesmo sistema</td></tr><tr><td>review vira gargalo</td><td>review discute produto</td></tr></tbody></table>
+<hr><h2>Como medir impacto</h2>
+<p><strong>Exemplo hipotético:</strong> isto é um conceito para aplicar, não um resultado que estou alegando aqui. Meça a base por algumas semanas, aplique num escopo delimitado e compare as mesmas medidas depois. As metas são suas; o ponto é medir resultado, não atividade.</p>
+<ul>
+<li><strong>Resultado:</strong> telas geradas que passam no lint visual e de acessibilidade.</li>
+<li><strong>Qualidade / risco:</strong> componentes fora do sistema inventados pela geração.</li>
+<li><strong>Custo / esforço:</strong> tempo de review por tela gerada.</li>
+</ul>
+<p>Se só a atividade sobe e isso não se move, o impacto ainda não está provado.</p>
+<hr>
+<h2>Trade-offs, com honestidade</h2><table><thead><tr><th>IA livre + review</th><th>IA com catálogo + CI</th></tr></thead><tbody><tr><td>consistência depende de olho humano</td><td>consistência é regra verificável</td></tr><tr><td>cada tela, uma variação</td><td>cada tela, o mesmo sistema</td></tr><tr><td>review vira gargalo</td><td>review discute produto</td></tr></tbody></table>
 <hr><h2>Antes de copiar isso</h2><ul><li>☐ IA conhece tokens e catálogo atualizados?</li><li>☐ Lint reprova valor fora de token?</li><li>☐ Padrões de erro/vazio estão no vocabulário?</li><li>☐ Acessibilidade é checada automaticamente?</li><li>☐ Humano revisa produto, não pixel?</li></ul>
 <hr><h2>A regra que eu mantenho</h2><blockquote>IA compõe com o sistema.<br>Quem desenha peça nova é o sistema.</blockquote>
 <hr><h2>Runbook: aplique no seu time</h2>

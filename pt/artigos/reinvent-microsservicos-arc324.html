@@ -48,10 +48,14 @@ footer{border-top:1px solid #e6e6e6;margin-top:48px;padding-top:20px;font-family
 <p><strong>Situação 2 — a separação que se pagou.</strong> Uma peça escalava e mudava num ritmo completamente diferente do resto. Separá-la, com contrato estável, deixou os dois lados se moverem sem negociar.</p>
 <p><strong>Situação 3 — legado deletado, não reescrito.</strong> Em vez de reescrever o núcleo antigo, estrangulamos rota a rota. Cada migração encolhia o legado; deletar, não heroísmo, era o marco.</p>
 <hr>
-<h2>O que entregou</h2>
-<p><img src="../../diagramas-visuais/reinvent-microsservicos-arc324-03-pt.svg" alt="Resultado de redução de legado em percentual"></p>
-<p><strong>~-80% de legado</strong></p>
-<p>O legado encolheu porque as fronteiras combinavam com o jeito que o sistema realmente mudava. Serviços em menor número e honestos tornaram cada deleção pequena, segura e definitiva.</p>
+<h2>Como medir impacto</h2>
+<p><strong>Exemplo hipotético:</strong> isto é um conceito para aplicar, não um resultado que estou alegando aqui. Meça a base por algumas semanas, aplique num escopo delimitado e compare as mesmas medidas depois. As metas são suas; o ponto é medir resultado, não atividade.</p>
+<ul>
+<li><strong>Resultado:</strong> serviços deletados com segurança, uma fronteira por vez.</li>
+<li><strong>Qualidade / risco:</strong> acoplamento de monolito distribuído achado em review.</li>
+<li><strong>Custo / esforço:</strong> lead time de mudança por serviço.</li>
+</ul>
+<p>Se só a atividade sobe e isso não se move, o impacto ainda não está provado.</p>
 <hr>
 <h2>Trade-offs, honestamente</h2>
 <table><thead><tr><th>Muitos serviços pequenos</th><th>Serviços no tamanho certo</th></tr></thead><tbody><tr><td>imposto de fronteira em toda mudança</td><td>imposto só onde a independência é real</td></tr><tr><td>deploys coordenados, chamadas tagarelas</td><td>mudança independente dentro da fronteira</td></tr><tr><td>granularidade de escala que ninguém precisa</td><td>escala onde o perfil difere</td></tr></tbody></table>

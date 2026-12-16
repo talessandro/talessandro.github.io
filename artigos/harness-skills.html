@@ -38,9 +38,16 @@ footer{border-top:1px solid #e6e6e6;margin-top:48px;padding-top:20px;font-family
 <hr><h2>How it works in practice</h2><p>My own examples: a skill that evaluates a job vacancy requirement by requirement against evidence, one that analyzes saved posts and routes vacancies and learnings, one that drafts application answers. Each carries its rules — never invent evidence, official link only, conclusion first — so the agent starts from my method, not from zero.</p>
 <table><thead><tr><th>Piece</th><th>Job</th><th>Example</th></tr></thead><tbody><tr><td>Description</td><td>when to load</td><td>evaluate a vacancy against my evidence</td></tr><tr><td>Steps</td><td>the procedure</td><td>match, classify gaps, verdict</td></tr><tr><td>Examples</td><td>what good looks like</td><td>a filled evaluation</td></tr><tr><td>Scripts / refs</td><td>heavy detail</td><td>templates loaded only if needed</td></tr><tr><td>Checks</td><td>proof it worked</td><td>no invented metric, link verified</td></tr></tbody></table>
 <hr><h2>Practical situations</h2><p><strong>The vacancy evaluation.</strong> Instead of re-explaining fit, gaps and verdict format each time, the skill carries the method and the agent spends its effort on the actual vacancy.</p><p><strong>The saved-posts triage.</strong> A skill classifies each saved post as vacancy, learning or other, and routes it to the right panel — a procedure that was pure manual sorting before.</p><p><strong>The new teammate, human or agent.</strong> A written skill doubles as onboarding: the procedure is readable, reviewable in a pull request, and improvable by anyone.</p>
-<hr><h2>What it delivered</h2>
-<p>What it delivered was consistency without rigidity: same method every run, improvements made once in the skill instead of in every prompt, and a clear place to fix when the output drifted.</p>
-<hr><h2>Trade-offs, honestly</h2><table><thead><tr><th>Prompt pasted each time</th><th>Skill in the harness</th></tr></thead><tbody><tr><td>know-how in one head</td><td>know-how versioned in a folder</td></tr><tr><td>always loaded, always costing</td><td>loaded only when relevant</td></tr><tr><td>fix everywhere</td><td>fix once, benefit everywhere</td></tr></tbody></table>
+<hr><h2>How to measure impact</h2>
+<p><strong>Hypothetical example:</strong> this is a concept to apply, not a result I am claiming here. Baseline for a few weeks, apply it to one bounded scope, and compare the same measures afterwards. The targets are yours to set; the point is measuring outcome, not activity.</p>
+<ul>
+<li><strong>Outcome:</strong> tasks completed by reusing a skill instead of a new prompt.</li>
+<li><strong>Quality / risk:</strong> skill failures fixed once and not repeated.</li>
+<li><strong>Cost / effort:</strong> time to update a skill vs rewriting prompts.</li>
+</ul>
+<p>If only activity rises and these do not move, impact is not proven yet.</p>
+<hr>
+<h2>Trade-offs, honestly</h2><table><thead><tr><th>Prompt pasted each time</th><th>Skill in the harness</th></tr></thead><tbody><tr><td>know-how in one head</td><td>know-how versioned in a folder</td></tr><tr><td>always loaded, always costing</td><td>loaded only when relevant</td></tr><tr><td>fix everywhere</td><td>fix once, benefit everywhere</td></tr></tbody></table>
 <hr><h2>Before copying this</h2><ul><li>☐ Have you pasted this procedure more than twice?</li><li>☐ Does the description say what it does and when to use it?</li><li>☐ Are steps, examples and checks inside?</li><li>☐ Is heavy detail in referenced files, not the body?</li><li>☐ Would you trust this skill from a stranger? If not, review it like code</li></ul>
 <hr><h2>The rule I keep</h2><blockquote>If you explained it twice,<br>write the skill the third time.</blockquote>
 <hr><h2>Runbook: apply it in your team</h2>

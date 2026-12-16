@@ -54,11 +54,14 @@ footer{border-top:1px solid #e6e6e6;margin-top:48px;padding-top:20px;font-family
 <p><strong>Situação 2 — token barato, resultado caro.</strong> Um modelo pequeno parecia mais barato por chamada e falhava na completude, então humanos refaziam o trabalho na mão. Custo por chamada caiu; custo por documento correto subiu. Só o denominador mostrou.</p>
 <p><strong>Situação 3 — o loop de retry silencioso.</strong> O gasto disparou sem feature entregue. Cota por pessoa culparia um time; custo por resultado apontou um retry sem limite, relendo o mesmo documento. Corrija o loop, não as pessoas.</p>
 <hr>
-<h2>O que entregou</h2>
-<p><img src="../../diagramas-visuais/cota-ia-metrica-03-pt.svg" alt="Resultados em %"></p>
-<p><strong>-35%</strong> custo de extração · <strong>~90%</strong> completude</p>
-<p>Mesmo produto, economia unitária mais barata.<br>Qualidade segurou enquanto o custo caiu.</p>
-<p>A cota teria escondido os dois números.</p>
+<h2>Como medir impacto</h2>
+<p><strong>Exemplo hipotético:</strong> isto é um conceito para aplicar, não um resultado que estou alegando aqui. Meça a base por algumas semanas, aplique num escopo delimitado e compare as mesmas medidas depois. As metas são suas; o ponto é medir resultado, não atividade.</p>
+<ul>
+<li><strong>Resultado:</strong> resultados úteis por time, não tokens consumidos.</li>
+<li><strong>Qualidade / risco:</strong> qualidade mantida por resultado conforme o uso cresce.</li>
+<li><strong>Custo / esforço:</strong> custo por resultado bem-sucedido, por caso de uso.</li>
+</ul>
+<p>Se só a atividade sobe e isso não se move, o impacto ainda não está provado.</p>
 <hr>
 <h2>Trade-offs, honestamente</h2>
 <table><thead><tr><th>Cota por dev</th><th>Custo por resultado</th></tr></thead><tbody>

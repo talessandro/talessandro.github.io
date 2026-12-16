@@ -39,9 +39,15 @@ footer{border-top:1px solid #e6e6e6;margin-top:48px;padding-top:20px;font-family
 <hr>
 <h2>Practical situations</h2>
 <p><strong>Situation 1 — legacy module, zero tests.</strong> Nobody dares refactor the module everyone fears. The assistant drafts characterization tests; humans review which behaviors are promises to customers and which are accidents.</p><p><strong>Situation 2 — documentation archaeology.</strong> A new hire asks how a service works and receives three stale wikis. Documentation generated from the codebase and reviewed by its owner beats confident folklore.</p><p><strong>Situation 3 — the review queue at midnight.</strong> First-pass automated review catches duplication and obvious vulnerabilities before humans spend scarce attention. Human review gets shorter and sharper, focused on intent.</p><hr>
-<h2>What it delivered</h2>
-<p><img src="../diagramas-visuais/reinvent24-q-developer-03.svg" alt="What it delivered"></p><p><strong>tests and docs drafted by the assistant · merge decided by humans</strong></p>
-<p>Used this way, the assistant multiplies drafting; discipline is what multiplies delivery. Without the second half, the first half is just a faster way to fill a review queue. Measure merged, reviewed work — not generated lines — before claiming throughput moved.</p><p>Note what did not change: a human still decided what entered production.</p><hr>
+<h2>How to measure impact</h2>
+<p><strong>Hypothetical example:</strong> this is a concept to apply, not a result I am claiming here. Baseline for a few weeks, apply it to one bounded scope, and compare the same measures afterwards. The targets are yours to set; the point is measuring outcome, not activity.</p>
+<ul>
+<li><strong>Outcome:</strong> tests and docs drafted and accepted after review.</li>
+<li><strong>Quality / risk:</strong> generated code reverted or heavily rewritten.</li>
+<li><strong>Cost / effort:</strong> review time per assisted change.</li>
+</ul>
+<p>If only activity rises and these do not move, impact is not proven yet.</p>
+<hr>
 <h2>Trade-offs, honestly</h2>
 <table><thead><tr><th>More assistant autonomy</th><th>More human control</th></tr></thead><tbody>
 <tr><td>faster drafts and chores</td><td>slower, surer merges</td></tr><tr><td>risk: plausible wrong code</td><td>risk: bottleneck on reviewers</td></tr><tr><td>needs strong tests</td><td>needs strong patience</td></tr><tr><td>scales generation</td><td>scales accountability</td></tr></tbody></table>

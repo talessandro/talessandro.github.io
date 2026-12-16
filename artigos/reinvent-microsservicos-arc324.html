@@ -48,10 +48,14 @@ footer{border-top:1px solid #e6e6e6;margin-top:48px;padding-top:20px;font-family
 <p><strong>Situation 2 — the split that earned its keep.</strong> One piece scaled and changed on a completely different rhythm from the rest. Splitting it, with a stable contract, let both sides move without negotiating.</p>
 <p><strong>Situation 3 — legacy deleted, not rewritten.</strong> Instead of rewriting the old core, we strangled it route by route. Each migration shrank the legacy; deletion, not heroics, was the milestone.</p>
 <hr>
-<h2>What it delivered</h2>
-<p><img src="../diagramas-visuais/reinvent-microsservicos-arc324-03.svg" alt="Legacy reduction result in percent"></p>
-<p><strong>~-80% legacy</strong></p>
-<p>Legacy shrank because boundaries matched how the system actually changed. Fewer, honest services meant each deletion was small, safe and final.</p>
+<h2>How to measure impact</h2>
+<p><strong>Hypothetical example:</strong> this is a concept to apply, not a result I am claiming here. Baseline for a few weeks, apply it to one bounded scope, and compare the same measures afterwards. The targets are yours to set; the point is measuring outcome, not activity.</p>
+<ul>
+<li><strong>Outcome:</strong> services deleted safely, one boundary at a time.</li>
+<li><strong>Quality / risk:</strong> distributed-monolith coupling found in review.</li>
+<li><strong>Cost / effort:</strong> change lead time per service.</li>
+</ul>
+<p>If only activity rises and these do not move, impact is not proven yet.</p>
 <hr>
 <h2>Trade-offs, honestly</h2>
 <table><thead><tr><th>Many small services</th><th>Right-sized services</th></tr></thead><tbody><tr><td>boundary tax on every change</td><td>tax only where independence is real</td></tr><tr><td>coordinated deploys, chatty calls</td><td>independent change inside boundaries</td></tr><tr><td>scaling granularity nobody needs</td><td>scaling where the profile differs</td></tr></tbody></table>

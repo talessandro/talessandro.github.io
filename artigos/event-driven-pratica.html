@@ -49,11 +49,14 @@ footer{border-top:1px solid #e6e6e6;margin-top:48px;padding-top:20px;font-family
 <p><strong>Situation 2 — the duplicate that did nothing.</strong> A retry delivered the same event twice during an incident. The consumer recognized the processed id and skipped it. The incident review was one line long, which is exactly how it should be.</p>
 <p><strong>Situation 3 — the field we added on a Friday.</strong> We added an optional field to an event on a Friday afternoon. Old consumers ignored it, new consumers used it, nobody deployed in lockstep. Additive evolution is boring, and boring is the goal.</p>
 <hr>
-<h2>What it delivered</h2>
-<p><img src="../diagramas-visuais/event-driven-pratica-03.svg" alt="Checklist and results"></p>
-<p><strong>Integration stopped being a project</strong></p>
-<p>Integration got easier because the surface became facts anyone could consume, instead of bespoke flows someone had to operate. The remaining manual cases were genuinely exceptional — and now visible as exceptions, not as the norm.</p>
-
+<h2>How to measure impact</h2>
+<p><strong>Hypothetical example:</strong> this is a concept to apply, not a result I am claiming here. Baseline for a few weeks, apply it to one bounded scope, and compare the same measures afterwards. The targets are yours to set; the point is measuring outcome, not activity.</p>
+<ul>
+<li><strong>Outcome:</strong> consumers added without touching the producer.</li>
+<li><strong>Quality / risk:</strong> duplicate or out-of-order events handled safely.</li>
+<li><strong>Cost / effort:</strong> operating cost per integrated flow.</li>
+</ul>
+<p>If only activity rises and these do not move, impact is not proven yet.</p>
 <hr>
 <h2>Trade-offs, honestly</h2>
 <table><thead><tr><th>Commands over queues</th><th>Events as facts</th></tr></thead><tbody><tr><td>producer knows every consumer</td><td>producer publishes, consumers choose</td></tr><tr><td>retry risks double effects</td><td>idempotent consumer absorbs retries</td></tr><tr><td>schema change is a negotiation</td><td>additive change is a deploy</td></tr></tbody></table>

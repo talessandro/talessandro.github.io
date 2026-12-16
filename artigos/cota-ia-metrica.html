@@ -54,11 +54,14 @@ footer{border-top:1px solid #e6e6e6;margin-top:48px;padding-top:20px;font-family
 <p><strong>Situation 2 — cheap tokens, expensive outcome.</strong> A small model looked cheaper per call and failed completeness, so humans re-did the work by hand. Cost per call fell; cost per correct document rose. Only the denominator showed it.</p>
 <p><strong>Situation 3 — the silent retry loop.</strong> Spend spiked with no feature shipped. Per-person quota would have blamed a team; cost per outcome pointed at a retry without a limit, re-reading the same document. Fix the loop, not the people.</p>
 <hr>
-<h2>What it delivered</h2>
-<p><img src="../diagramas-visuais/cota-ia-metrica-03.svg" alt="Results in %"></p>
-<p><strong>-35%</strong> extraction cost · <strong>~90%</strong> completeness</p>
-<p>Same product, cheaper unit economics.<br>Quality held while cost fell.</p>
-<p>The quota would have hidden both numbers.</p>
+<h2>How to measure impact</h2>
+<p><strong>Hypothetical example:</strong> this is a concept to apply, not a result I am claiming here. Baseline for a few weeks, apply it to one bounded scope, and compare the same measures afterwards. The targets are yours to set; the point is measuring outcome, not activity.</p>
+<ul>
+<li><strong>Outcome:</strong> useful outcomes per team, not tokens consumed.</li>
+<li><strong>Quality / risk:</strong> quality held per outcome as usage grows.</li>
+<li><strong>Cost / effort:</strong> cost per successful outcome by use case.</li>
+</ul>
+<p>If only activity rises and these do not move, impact is not proven yet.</p>
 <hr>
 <h2>Trade-offs, honestly</h2>
 <table><thead><tr><th>Quota per dev</th><th>Cost per outcome</th></tr></thead><tbody>

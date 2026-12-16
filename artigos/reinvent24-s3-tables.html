@@ -39,9 +39,15 @@ footer{border-top:1px solid #e6e6e6;margin-top:48px;padding-top:20px;font-family
 <hr>
 <h2>Practical situations</h2>
 <p><strong>Situation 1 — the dashboard nobody trusts.</strong> Three pipelines produce three numbers for the same metric and meetings become archaeology. One governed table with snapshots lets the team answer &#x27;what changed.</p><p><strong>Situation 2 — small files, big bills.</strong> Streaming writes thousands of tiny files and every query crawls through metadata. Managed compaction fixes the physics of the table without a homegrown janitor job that nobody wants to own.</p><p><strong>Situation 3 — audit asks about last quarter.</strong> Time travel to a snapshot turns a week of forensic reconstruction into a query. Retention rules decide how far back that promise reaches.</p><hr>
-<h2>What it delivered</h2>
-<p><img src="../diagramas-visuais/reinvent24-s3-tables-03.svg" alt="What it delivered"></p><p><strong>~-20% cloud cost</strong></p>
-<p>Cloud cost fell <strong>~-20%</strong> where data architecture got tidier: less scan waste, fewer private copies, fewer janitor jobs running at night. Data that behaves is cheaper data, because nobody pays to re-clean, re-copy and re-argue it every morning.</p><p>The saving is not a storage discount.</p><hr>
+<h2>How to measure impact</h2>
+<p><strong>Hypothetical example:</strong> this is a concept to apply, not a result I am claiming here. Baseline for a few weeks, apply it to one bounded scope, and compare the same measures afterwards. The targets are yours to set; the point is measuring outcome, not activity.</p>
+<ul>
+<li><strong>Outcome:</strong> queries answered without private data copies.</li>
+<li><strong>Quality / risk:</strong> scan waste per analytical question.</li>
+<li><strong>Cost / effort:</strong> storage and janitor-job cost.</li>
+</ul>
+<p>If only activity rises and these do not move, impact is not proven yet.</p>
+<hr>
 <h2>Trade-offs, honestly</h2>
 <table><thead><tr><th>Managed tables</th><th>Raw files in buckets</th></tr></thead><tbody>
 <tr><td>maintenance as a service</td><td>total control, total chores</td></tr><tr><td>schema discipline required</td><td>dump now, regret later</td></tr><tr><td>open table format</td><td>engine lock-in by accident</td></tr><tr><td>snapshots and time travel</td><td>archaeology on demand</td></tr></tbody></table>

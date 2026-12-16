@@ -38,9 +38,16 @@ footer{border-top:1px solid #e6e6e6;margin-top:48px;padding-top:20px;font-family
 <hr><h2>How it works in practice</h2><p>In my agent squad, agents could read, write code, run tests and open pull requests on their own. The merge stayed human. That single gate kept weekly delivery fast and made every change reviewable before it touched the main branch.</p>
 <table><thead><tr><th>Layer</th><th>Controls</th><th>Example</th></tr></thead><tbody><tr><td>Sandbox</td><td>where code runs</td><td>disposable environment, no prod data</td></tr><tr><td>Tool permissions</td><td>what can be called</td><td>read freely, write narrowly</td></tr><tr><td>Guardrails</td><td>input, tool, output checks</td><td>block secrets, validate arguments</td></tr><tr><td>Approval</td><td>who says yes</td><td>human before send, merge, deploy</td></tr><tr><td>Trace</td><td>what happened</td><td>every call recorded and reviewable</td></tr></tbody></table>
 <hr><h2>Practical situations</h2><p><strong>The helpful deletion.</strong> An agent cleaning up files is one ambiguous instruction away from removing the wrong folder. In a sandbox with version control, that mistake is a diff, not a disaster.</p><p><strong>The email that should not send itself.</strong> Drafting is reversible; sending is not. The harness drafts freely and stops at the send button for a human yes.</p><p><strong>The approval queue nobody reads.</strong> When everything needs approval, people approve blindly. Fewer, meaningful gates get real attention.</p>
-<hr><h2>What it delivered</h2>
-<p>What it delivered was trust with evidence: the team let agents do more because the dangerous steps were visibly gated, and every action left a trace that could be audited after the fact.</p>
-<hr><h2>Trade-offs, honestly</h2><table><thead><tr><th>Full autonomy</th><th>Autonomy with brakes</th></tr></thead><tbody><tr><td>fast until the incident</td><td>fast where undo is cheap</td></tr><tr><td>trust by hope</td><td>trust by design and trace</td></tr><tr><td>human as bottleneck</td><td>human as gatekeeper of the irreversible</td></tr></tbody></table>
+<hr><h2>How to measure impact</h2>
+<p><strong>Hypothetical example:</strong> this is a concept to apply, not a result I am claiming here. Baseline for a few weeks, apply it to one bounded scope, and compare the same measures afterwards. The targets are yours to set; the point is measuring outcome, not activity.</p>
+<ul>
+<li><strong>Outcome:</strong> dangerous actions gated before execution.</li>
+<li><strong>Quality / risk:</strong> false blocks on legitimate work.</li>
+<li><strong>Cost / effort:</strong> audit time to reconstruct what the agent did.</li>
+</ul>
+<p>If only activity rises and these do not move, impact is not proven yet.</p>
+<hr>
+<h2>Trade-offs, honestly</h2><table><thead><tr><th>Full autonomy</th><th>Autonomy with brakes</th></tr></thead><tbody><tr><td>fast until the incident</td><td>fast where undo is cheap</td></tr><tr><td>trust by hope</td><td>trust by design and trace</td></tr><tr><td>human as bottleneck</td><td>human as gatekeeper of the irreversible</td></tr></tbody></table>
 <hr><h2>Before copying this</h2><ul><li>☐ Which actions are irreversible here?</li><li>☐ Does code run in a sandbox without production data?</li><li>☐ Are tool arguments validated before execution?</li><li>☐ Is approval bound to the exact action shown?</li><li>☐ Can you reconstruct what the agent did, step by step?</li></ul>
 <hr><h2>The rule I keep</h2><blockquote>Free where undo is cheap.<br>Human where it is not.</blockquote>
 <hr><h2>Runbook: apply it in your team</h2>

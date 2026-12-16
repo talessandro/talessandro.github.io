@@ -38,9 +38,16 @@ footer{border-top:1px solid #e6e6e6;margin-top:48px;padding-top:20px;font-family
 <hr><h2>Como funciona na prática</h2><p>Meus exemplos: uma skill que avalia vaga requisito a requisito contra evidências, uma que analisa posts salvos e roteia vagas e aprendizados, uma que escreve respostas de candidatura. Cada uma carrega suas regras — nunca inventar evidência, só link oficial, conclusão primeiro — para o agente partir do meu método, não do zero.</p>
 <table><thead><tr><th>Peça</th><th>Função</th><th>Exemplo</th></tr></thead><tbody><tr><td>Descrição</td><td>quando carregar</td><td>avaliar vaga contra minhas evidências</td></tr><tr><td>Passos</td><td>o procedimento</td><td>casar requisitos, classificar lacunas, veredito</td></tr><tr><td>Exemplos</td><td>como é o bom</td><td>uma avaliação preenchida</td></tr><tr><td>Scripts / refs</td><td>detalhe pesado</td><td>modelos carregados só se precisar</td></tr><tr><td>Verificações</td><td>prova de que funcionou</td><td>sem métrica inventada, link verificado</td></tr></tbody></table>
 <hr><h2>Situações práticas</h2><p><strong>A avaliação de vaga.</strong> Em vez de reexplicar fit, lacunas e formato do veredito toda vez, a skill carrega o método e o agente gasta o esforço na vaga de verdade.</p><p><strong>A triagem de posts salvos.</strong> Uma skill classifica cada post salvo como vaga, aprendizado ou outro, e roteia para o painel certo — procedimento que antes era triagem manual pura.</p><p><strong>O colega novo, humano ou agente.</strong> Skill escrita serve também de integração: o procedimento é legível, revisável em pull request e melhorável por qualquer pessoa.</p>
-<hr><h2>O que entregou</h2>
-<p>O que entregou foi consistência sem rigidez: mesmo método em toda execução, melhoria feita uma vez na skill em vez de em todo prompt, e um lugar claro para corrigir quando a saída desviava.</p>
-<hr><h2>Trade-offs, com honestidade</h2><table><thead><tr><th>Prompt colado toda vez</th><th>Skill no harness</th></tr></thead><tbody><tr><td>conhecimento numa cabeça</td><td>conhecimento versionado numa pasta</td></tr><tr><td>sempre carregado, sempre custando</td><td>carregado só quando relevante</td></tr><tr><td>corrigir em todo lugar</td><td>corrigir uma vez, beneficiar todo lugar</td></tr></tbody></table>
+<hr><h2>Como medir impacto</h2>
+<p><strong>Exemplo hipotético:</strong> isto é um conceito para aplicar, não um resultado que estou alegando aqui. Meça a base por algumas semanas, aplique num escopo delimitado e compare as mesmas medidas depois. As metas são suas; o ponto é medir resultado, não atividade.</p>
+<ul>
+<li><strong>Resultado:</strong> tarefas concluídas reusando uma skill em vez de prompt novo.</li>
+<li><strong>Qualidade / risco:</strong> falhas da skill corrigidas uma vez e não repetidas.</li>
+<li><strong>Custo / esforço:</strong> tempo de atualizar a skill vs reescrever prompts.</li>
+</ul>
+<p>Se só a atividade sobe e isso não se move, o impacto ainda não está provado.</p>
+<hr>
+<h2>Trade-offs, com honestidade</h2><table><thead><tr><th>Prompt colado toda vez</th><th>Skill no harness</th></tr></thead><tbody><tr><td>conhecimento numa cabeça</td><td>conhecimento versionado numa pasta</td></tr><tr><td>sempre carregado, sempre custando</td><td>carregado só quando relevante</td></tr><tr><td>corrigir em todo lugar</td><td>corrigir uma vez, beneficiar todo lugar</td></tr></tbody></table>
 <hr><h2>Antes de copiar isso</h2><ul><li>☐ Você já colou esse procedimento mais de duas vezes?</li><li>☐ A descrição diz o que faz e quando usar?</li><li>☐ Passos, exemplos e verificações estão dentro?</li><li>☐ Detalhe pesado está em arquivos referenciados, não no corpo?</li><li>☐ Você confiaria nessa skill vinda de um estranho? Se não, revise como código</li></ul>
 <hr><h2>A regra que eu mantenho</h2><blockquote>Se você explicou duas vezes,<br>escreva a skill na terceira.</blockquote>
 <hr><h2>Runbook: aplique no seu time</h2>

@@ -48,10 +48,16 @@ footer{border-top:1px solid #e6e6e6;margin-top:48px;padding-top:20px;font-family
 <p><strong>A ilusão do retry (exemplo ilustrativo).</strong> Um modelo pequeno parece 5× mais barato por token, mas falha na validação o bastante para retries e correções humanas apagarem a diferença. Custo por tarefa com sucesso expõe isso num número; custo por token esconde para sempre.</p>
 <p><strong>Roteamento por dificuldade (exemplo ilustrativo).</strong> A maioria dos documentos é limpa; uma minoria é scan, rotação e layout de borda. Rotear caso limpo para o modelo pequeno e escalar baixa confiança ou layout difícil para o frontier compra qualidade frontier só onde precisa. Limiar de confiança vem do eval, não da esperança.</p>
 <p><strong>Latência é dimensão de qualidade (exemplo ilustrativo).</strong> O candidato mais acurado responde devagar demais para o fluxo interativo, o usuário abandona e reenvia — criando duplicidade rio abaixo. Na curva, latência é linha de restrição, não nota de rodapé.</p>
-<hr><h2>O que entregou</h2>
-<p>A curva entrega decisão defensável: financeiro vê custo por sucesso, produto vê a régua segurada, engenharia vê latência e fatias de falha. Ninguém precisa confiar em leaderboard.</p>
-<p>Também entrega hábito de renegociação. Todo lançamento de modelo, mudança de preço ou melhora de prompt reentra na mesma medição, e a configuração segue deslizando para o mais barato acima da régua.</p>
-<hr><h2>Trade-offs, com honestidade</h2>
+<hr><h2>Como medir impacto</h2>
+<p><strong>Exemplo hipotético:</strong> isto é um conceito para aplicar, não um resultado que estou alegando aqui. Meça a base por algumas semanas, aplique num escopo delimitado e compare as mesmas medidas depois. As metas são suas; o ponto é medir resultado, não atividade.</p>
+<ul>
+<li><strong>Resultado:</strong> qualidade mantida em cada faixa de custo.</li>
+<li><strong>Qualidade / risco:</strong> falhas nas fatias críticas escondidas pela média.</li>
+<li><strong>Custo / esforço:</strong> custo por resultado bem-sucedido, com latência.</li>
+</ul>
+<p>Se só a atividade sobe e isso não se move, o impacto ainda não está provado.</p>
+<hr>
+<h2>Trade-offs, com honestidade</h2>
 <table><thead><tr><th>Leaderboard + tabela de preço</th><th>Curva custo × qualidade nos seus casos</th></tr></thead><tbody><tr><td>tarefa dos outros</td><td>seu dataset de ouro</td></tr><tr><td>custo por token</td><td>custo por tarefa com sucesso</td></tr><tr><td>maior modelo por padrão</td><td>mais barato acima da régua</td></tr><tr><td>pânico em dia de lançamento</td><td>recomparação agendada</td></tr></tbody></table>
 <hr><h2>Antes de copiar isso</h2>
 <ul><li>☐ A régua de qualidade está escrita em termos de produto antes do teste?</li><li>☐ Candidatos são comparados no mesmo dataset e graders?</li><li>☐ Custo é medido por tarefa com sucesso, retries e revisão incluídos?</li><li>☐ Latência é tratada como restrição, não nota de rodapé?</li><li>☐ Produção é amostrada para a curva continuar honesta após o lançamento?</li></ul>

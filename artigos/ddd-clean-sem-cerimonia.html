@@ -49,11 +49,14 @@ footer{border-top:1px solid #e6e6e6;margin-top:48px;padding-top:20px;font-family
 <p><strong>Situation 2 — the CRUD that shed its layers.</strong> A record-keeping service dropped its ceremonial layers and became a clear, tested, simple service. Changes that took days of plumbing took hours. Nobody missed the folders.</p>
 <p><strong>Situation 3 — the core that earned its boundary.</strong> The pricing rules, full of states and exceptions, kept a strict domain boundary. When a new channel arrived, the rules did not move; only a new adapter appeared. That is a boundary paying rent.</p>
 <hr>
-<h2>What it delivered</h2>
-<p><img src="../diagramas-visuais/ddd-clean-sem-cerimonia-03.svg" alt="Checklist and results"></p>
-<p><strong>~90%</strong> standards adherence in new services</p>
-<p>Adherence reached ~90% not by enforcement, but because the standard finally matched the work: modeled where rules are rich, simple where they are not. Reviews argued about boundaries and language, not about folder names.</p>
-
+<h2>How to measure impact</h2>
+<p><strong>Hypothetical example:</strong> this is a concept to apply, not a result I am claiming here. Baseline for a few weeks, apply it to one bounded scope, and compare the same measures afterwards. The targets are yours to set; the point is measuring outcome, not activity.</p>
+<ul>
+<li><strong>Outcome:</strong> changes contained inside one bounded context.</li>
+<li><strong>Quality / risk:</strong> ceremony added where rules are simple.</li>
+<li><strong>Cost / effort:</strong> time to change a rich rule safely.</li>
+</ul>
+<p>If only activity rises and these do not move, impact is not proven yet.</p>
 <hr>
 <h2>Trade-offs, honestly</h2>
 <table><thead><tr><th>Template everywhere</th><th>Boundaries where they pay</th></tr></thead><tbody><tr><td>identical folders, different problems</td><td>structure follows the rules</td></tr><tr><td>CRUD pays ceremony tax</td><td>simple stays simple</td></tr><tr><td>teams route around the standard</td><td>teams defend the standard</td></tr></tbody></table>

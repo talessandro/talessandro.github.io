@@ -38,9 +38,16 @@ footer{border-top:1px solid #e6e6e6;margin-top:48px;padding-top:20px;font-family
 <hr><h2>How it works in practice</h2><p>In the agent squad I ran, the model wrote code, but the harness carried the discipline: TDD, BDD, integration and contract tests, code review by another agent, and a human merge. The operating model worked because each step had an owner, an input and a check — and it was later adopted by the wider product-tech team.</p>
 <table><thead><tr><th>Part</th><th>Decides</th><th>Example</th></tr></thead><tbody><tr><td>Loop</td><td>when to continue or stop</td><td>retry, hand off, give up</td></tr><tr><td>Context</td><td>what the model sees</td><td>instructions, files, history</td></tr><tr><td>Tools</td><td>what it can touch</td><td>read, edit, run tests, open PR</td></tr><tr><td>Permissions</td><td>what needs a human</td><td>merge, deploy, external send</td></tr><tr><td>Verification</td><td>whether it worked</td><td>tests, evals, review</td></tr></tbody></table>
 <hr><h2>Practical situations</h2><p><strong>The brilliant answer that changed nothing.</strong> Without tools, the model describes the fix perfectly and the code stays broken. The harness is what turns description into action.</p><p><strong>The same model, two reputations.</strong> With narrow tools and tests as feedback, the agent looks senior. With broad shell access and no checks, the same model looks reckless.</p><p><strong>The failure nobody could explain.</strong> When there is no trace of context, tool calls and decisions, every failure becomes an opinion contest. The harness records; the team learns.</p>
-<hr><h2>What it delivered</h2>
-<p>The gain is not magic autonomy: it is repeatability. A designed harness makes good behavior the default path and bad behavior visible early — in a failing test or a blocked tool call, not in production.</p>
-<hr><h2>Trade-offs, honestly</h2><table><thead><tr><th>Model only</th><th>Model + harness</th></tr></thead><tbody><tr><td>produces text</td><td>produces verified change</td></tr><tr><td>failure is a surprise</td><td>failure is a signal</td></tr><tr><td>prompt tweaks forever</td><td>loop, tools and checks improve</td></tr></tbody></table>
+<hr><h2>How to measure impact</h2>
+<p><strong>Hypothetical example:</strong> this is a concept to apply, not a result I am claiming here. Baseline for a few weeks, apply it to one bounded scope, and compare the same measures afterwards. The targets are yours to set; the point is measuring outcome, not activity.</p>
+<ul>
+<li><strong>Outcome:</strong> runs that finish with the same method and evidence.</li>
+<li><strong>Quality / risk:</strong> failures visible in tests or blocked tools, not production.</li>
+<li><strong>Cost / effort:</strong> human interventions per completed run.</li>
+</ul>
+<p>If only activity rises and these do not move, impact is not proven yet.</p>
+<hr>
+<h2>Trade-offs, honestly</h2><table><thead><tr><th>Model only</th><th>Model + harness</th></tr></thead><tbody><tr><td>produces text</td><td>produces verified change</td></tr><tr><td>failure is a surprise</td><td>failure is a signal</td></tr><tr><td>prompt tweaks forever</td><td>loop, tools and checks improve</td></tr></tbody></table>
 <hr><h2>Before copying this</h2><ul><li>☐ Is the loop explicit: continue, retry, hand off, stop?</li><li>☐ Does the model see only the context it needs?</li><li>☐ Are tools narrow and named by intent?</li><li>☐ Does anything irreversible need human approval?</li><li>☐ Is there a check that proves the result?</li></ul>
 <hr><h2>The rule I keep</h2><blockquote>The model proposes.<br>The harness decides what happens.</blockquote>
 <hr><h2>Runbook: apply it in your team</h2>

@@ -48,10 +48,16 @@ footer{border-top:1px solid #e6e6e6;margin-top:48px;padding-top:20px;font-family
 <p><strong>O loop de retry (exemplo ilustrativo).</strong> Uma ferramenta retorna erro; o agente repete a chamada idêntica onze vezes e acerta por sorte. Resultado passa, custo e latência explodem. Orçamento de passos e check de “sem retry idêntico” transformam isso em modo de falha visível e corrigível.</p>
 <p><strong>Argumento tirado do ar (exemplo ilustrativo).</strong> O agente chama a ferramenta certa com um id plausível, mas inventado. Check determinístico de argumento — id precisa vir da conversa ou de resultado anterior de ferramenta — captura o que um juiz de texto deixaria passar.</p>
 <p><strong>Recuperação bem feita (exemplo ilustrativo).</strong> A ferramenta de busca retorna nada; o agente reformula, acha o documento, cita. A rubrica de trajetória premia recuperação em vez de exigir primeiro passo perfeito — avalia resiliência, não coreografia.</p>
-<hr><h2>O que entregou</h2>
-<p>Grading de trajetória entrega depurabilidade. Falha chega classificada — escolha de ferramenta, extração de argumento, planejamento, recuperação — cada uma com transcrição anexada, em vez de uma taxa de sucesso e um mistério.</p>
-<p>Também entrega evidência de segurança: prova de que ação irreversível passa pela ferramenta certa, com argumento certo, dentro da política, em muitos trials — a afirmação que você realmente precisa antes de dar mais autonomia ao agente.</p>
-<hr><h2>Trade-offs, com honestidade</h2>
+<hr><h2>Como medir impacto</h2>
+<p><strong>Exemplo hipotético:</strong> isto é um conceito para aplicar, não um resultado que estou alegando aqui. Meça a base por algumas semanas, aplique num escopo delimitado e compare as mesmas medidas depois. As metas são suas; o ponto é medir resultado, não atividade.</p>
+<ul>
+<li><strong>Resultado:</strong> falhas classificadas por passo: ferramenta, argumento, plano ou recuperação.</li>
+<li><strong>Qualidade / risco:</strong> conclusão da tarefa, não só nota da resposta final.</li>
+<li><strong>Custo / esforço:</strong> tokens e chamadas de ferramenta por trajetória bem-sucedida.</li>
+</ul>
+<p>Se só a atividade sobe e isso não se move, o impacto ainda não está provado.</p>
+<hr>
+<h2>Trade-offs, com honestidade</h2>
 <table><thead><tr><th>Grading de resposta final</th><th>Grading de resultado + trajetória</th></tr></thead><tbody><tr><td>texto fluente esconde caminho errado</td><td>risco de caminho visível e contado</td></tr><tr><td>uma rodada, um veredito</td><td>vários trials, confiabilidade medida</td></tr><tr><td>falha é mistério</td><td>falha classificada por modo</td></tr><tr><td>autonomia pela esperança</td><td>autonomia por evidência</td></tr></tbody></table>
 <hr><h2>Antes de copiar isso</h2>
 <ul><li>☐ Sucesso é definido sobre estado final do ambiente, não só texto?</li><li>☐ Chamada irreversível tem check duro de ferramenta e argumentos?</li><li>☐ Orçamento de passos, retries e custo existe como grader?</li><li>☐ Transcrição de todo trial é guardada e lida na falha?</li><li>☐ Você roda vários trials e reporta confiabilidade, não uma rodada?</li></ul>

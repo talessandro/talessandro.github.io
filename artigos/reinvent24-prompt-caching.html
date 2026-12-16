@@ -43,9 +43,15 @@ footer{border-top:1px solid #e6e6e6;margin-top:48px;padding-top:20px;font-family
 <hr>
 <h2>Practical situations</h2>
 <p><strong>Situation 1 — the agent that re-read its manual.</strong> an agent sent the same long instructions and tool definitions on every call. Moving them into a cached prefix changed nothing about behavior — and removed a repeated tax from every single request.</p><p><strong>Situation 2 — the timestamp that killed the cache.</strong> a prompt starting with the current time looked harmless and silently prevented every hit. Moving dynamic fields after the checkpoint turned a permanently cold cache into a working one.</p><p><strong>Situation 3 — the document everyone asks about.</strong> repeated questions over the same reference material reprocessed the document each time. Caching the stable document prefix made follow-up questions cheaper without touching answer quality.</p><hr>
-<h2>What it delivered</h2>
-<p><img src="../diagramas-visuais/reinvent24-prompt-caching-03.svg" alt="What it delivered"></p><p><strong>repeated context paid once · same prompts, same answers</strong></p>
-<p>Caching the stable prefix should cut the cost of repeated-context workloads, with the same prompts and the same answers — measure cache-hit rate and cost per call before quoting a saving. No model change, no quality trade — just refusing to pay again for context already read.</p><p>Prompt structure became an economic decision. Where a token sits in the prompt now matters as much as what it says.</p><hr>
+<h2>How to measure impact</h2>
+<p><strong>Hypothetical example:</strong> this is a concept to apply, not a result I am claiming here. Baseline for a few weeks, apply it to one bounded scope, and compare the same measures afterwards. The targets are yours to set; the point is measuring outcome, not activity.</p>
+<ul>
+<li><strong>Outcome:</strong> repeated context served from cache.</li>
+<li><strong>Quality / risk:</strong> answers changed by caching, which should be none.</li>
+<li><strong>Cost / effort:</strong> cost and latency per repeated-context request.</li>
+</ul>
+<p>If only activity rises and these do not move, impact is not proven yet.</p>
+<hr>
 <h2>Trade-offs, honestly</h2>
 <table><thead><tr><th>Cache aggressively</th><th>Cache selectively</th></tr></thead><tbody>
 <tr><td>maximum reuse of prefixes</td><td>only proven-repeated context</td></tr>

@@ -40,10 +40,14 @@ footer{border-top:1px solid #e6e6e6;margin-top:48px;padding-top:20px;font-family
 <h2>Situações práticas</h2>
 <p><strong>Situação 1 — a fila da noite.</strong> Bugs e pequenas features se acumulam enquanto o time dorme. Um agente de código limitado rascunha tudo em PRs pequenos; a manhã começa com decisões, não com um editor em branco.</p><p><strong>Situação 2 — a vulnerabilidade sem dono.</strong> Um achado crítico fica parado num relatório porque corrigir cruza repositórios. Um agente de segurança que entende a aplicação propõe a correção em contexto; um humano ainda julga explorabilidade, prioridade e merge.</p><p><strong>Situação 3 — o incidente das 3h.</strong> O recurso mais escasso de quem está de plantão é a primeira hipótese. Um agente de operações correlacionando logs, métricas e mudanças recentes encurta essa busca — mas a mitigação que toca produção continua aprovada por uma pessoa.</p>
 <hr>
-<h2>O que entregou</h2>
-<p><img src="../../diagramas-visuais/reinvent25-frontier-agents-03-pt.svg" alt="O que entregou"></p>
-<p><strong>~-95%</strong> de incidentes · <strong>~85%</strong> das vulnerabilidades críticas mitigadas</p>
-<p>Isso veio de squads de agentes entregando semanalmente com testes, guardrails e review humano em todo merge — o mesmo modelo operacional que esses frontier agents agora transformam em produto. Os agentes fizeram o trabalho persistente; as pessoas ficaram com as decisões que carregam risco.</p>
+<h2>Como medir impacto</h2>
+<p><strong>Exemplo hipotético:</strong> isto é um conceito para aplicar, não um resultado que estou alegando aqui. Meça a base por algumas semanas, aplique num escopo delimitado e compare as mesmas medidas depois. As metas são suas; o ponto é medir resultado, não atividade.</p>
+<ul>
+<li><strong>Resultado:</strong> tarefas longas concluídas sob supervisão.</li>
+<li><strong>Qualidade / risco:</strong> intervenções necessárias por tarefa longa.</li>
+<li><strong>Custo / esforço:</strong> custo por tarefa longa concluída.</li>
+</ul>
+<p>Se só a atividade sobe e isso não se move, o impacto ainda não está provado.</p>
 <hr>
 <h2>Trade-offs, com honestidade</h2>
 <table><thead><tr><th>Mais autonomia</th><th>Mais controle</th></tr></thead><tbody><tr><td>a fila encolhe durante a noite</td><td>decisões continuam inspecionáveis</td></tr><tr><td>risco: escopo cresce pelo agente</td><td>risco: review vira a fila</td></tr><tr><td>exige testes fortes</td><td>exige capacidade de review</td></tr></tbody></table>

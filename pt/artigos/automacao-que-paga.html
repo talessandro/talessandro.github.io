@@ -45,11 +45,14 @@ footer{border-top:1px solid #e6e6e6;margin-top:48px;padding-top:20px;font-family
 <p><strong>Situação 2 — o fluxo novo que ninguém entendia ainda.</strong> Automatizar uma jornada novinha teria congelado chutes em código. Sessões exploratórias acharam os problemas reais primeiro; só as partes estáveis viraram automação.</p>
 <p><strong>Situação 3 — o teste instável que todo mundo rerodava.</strong> Um teste falhava aleatoriamente e bloqueava o pipeline. Demos uma janela curta de correção, depois apagamos. A confiança na suíte voltou na hora.</p>
 <hr>
-<h2>O que entregou</h2>
-<p><img src="../../diagramas-visuais/automacao-que-paga-03-pt.svg" alt="Checklist de resultados"></p>
-<p><strong>~90%</strong> dos repositórios com automação · <strong>80%</strong> de cobertura mínima · <strong>~-50%</strong> bugs</p>
-<p>A automação se espalhou, mas continuou confiável, porque testes instáveis e de baixo valor eram tratados como dívida com prazo.</p>
-<p>Bugs caíram enquanto a suíte continuou crível.<br>Verde significava verde. Vermelho significava parar.</p>
+<h2>Como medir impacto</h2>
+<p><strong>Exemplo hipotético:</strong> isto é um conceito para aplicar, não um resultado que estou alegando aqui. Meça a base por algumas semanas, aplique num escopo delimitado e compare as mesmas medidas depois. As metas são suas; o ponto é medir resultado, não atividade.</p>
+<ul>
+<li><strong>Resultado:</strong> regressões pegas pela automação antes do release.</li>
+<li><strong>Qualidade / risco:</strong> testes flaky ou de baixo valor tratados como dívida.</li>
+<li><strong>Custo / esforço:</strong> horas de manutenção por teste automatizado útil.</li>
+</ul>
+<p>Se só a atividade sobe e isso não se move, o impacto ainda não está provado.</p>
 <hr>
 <h2>Trade-offs, honestamente</h2>
 <table><thead><tr><th>Automatizar tudo</th><th>Automatizar o que paga</th></tr></thead><tbody><tr><td>cobertura parece impressionante</td><td>cobertura parece seletiva</td></tr><tr><td>manutenção cresce em silêncio</td><td>manutenção fica visível</td></tr><tr><td>risco: suíte instável e ignorada</td><td>risco: lacunas manuais se o julgamento falhar</td></tr></tbody></table>

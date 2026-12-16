@@ -48,10 +48,14 @@ footer{border-top:1px solid #e6e6e6;margin-top:48px;padding-top:20px;font-family
 <p><strong>Situação 2 — o duplicado que não mudou nada.</strong> Um retry entregou o mesmo evento duas vezes. O consumidor reconheceu o id processado e pulou. A idempotência transformou incidente em linha de log.</p>
 <p><strong>Situação 3 — a etapa lenta que isolamos.</strong> Uma validação dependia de resposta externa. Movê-la para trás de uma fila manteve o resto do fluxo rápido e tornou a espera visível, em vez de contagiosa.</p>
 <hr>
-<h2>O que entregou</h2>
-<p><img src="../../diagramas-visuais/reinvent-serverless-svs308-03-pt.svg" alt="A espera foi para as filas"></p>
-<p><strong>A espera foi para as filas</strong></p>
-<p>O fluxo acelerou porque a espera foi para as filas e o retry ficou seguro. As exceções restantes eram genuínas — e visíveis.</p>
+<h2>Como medir impacto</h2>
+<p><strong>Exemplo hipotético:</strong> isto é um conceito para aplicar, não um resultado que estou alegando aqui. Meça a base por algumas semanas, aplique num escopo delimitado e compare as mesmas medidas depois. As metas são suas; o ponto é medir resultado, não atividade.</p>
+<ul>
+<li><strong>Resultado:</strong> espera movida para filas com retries seguros.</li>
+<li><strong>Qualidade / risco:</strong> falhas de cold start ou timeout que o usuário sente.</li>
+<li><strong>Custo / esforço:</strong> custo por fluxo concluído.</li>
+</ul>
+<p>Se só a atividade sobe e isso não se move, o impacto ainda não está provado.</p>
 <hr>
 <h2>Trade-offs, honestamente</h2>
 <table><thead><tr><th>Cadeia síncrona</th><th>Caminho orientado a eventos</th></tr></thead><tbody><tr><td>usuário espera o salto mais lento</td><td>espera absorvida pelas filas</td></tr><tr><td>retry arrisca efeito duplicado</td><td>consumidor idempotente absorve retry</td></tr><tr><td>simples de rastrear, frágil para crescer</td><td>mais difícil de rastrear, fácil de escalar</td></tr></tbody></table>

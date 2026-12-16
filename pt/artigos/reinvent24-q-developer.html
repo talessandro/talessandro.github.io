@@ -39,9 +39,15 @@ footer{border-top:1px solid #e6e6e6;margin-top:48px;padding-top:20px;font-family
 <hr>
 <h2>Situações práticas</h2>
 <p><strong>Situação 1 — módulo legado, zero testes.</strong> Ninguém ousa refatorar o módulo que todo mundo teme. O assistente rascunha testes de caracterização; humanos revisam quais comportamentos são promessa para cliente e quais são acidente.</p><p><strong>Situação 2 — arqueologia de documentação.</strong> Pessoa nova pergunta como um serviço funciona e recebe três wikis velhas. Documentação gerada do código e revisada pelo dono vence folclore confiante.</p><p><strong>Situação 3 — a fila de review à meia-noite.</strong> Review automatizado de primeira passada captura duplicação e vulnerabilidades óbvias antes de humanos gastarem atenção escassa. Review humano fica mais curto e afiado, focado em intenção.</p><hr>
-<h2>O que entregou</h2>
-<p><img src="../../diagramas-visuais/reinvent24-q-developer-03-pt.svg" alt="O que entregou"></p><p><strong>testes e docs rascunhados pelo assistente · merge decidido por humanos</strong></p>
-<p>Usado assim, o assistente multiplica o rascunho; a disciplina é o que multiplica a entrega. Sem a segunda metade, a primeira é só um jeito mais rápido de encher a fila de review. Meça trabalho mergeado e revisado — não linhas geradas — antes de afirmar que o throughput se moveu.</p><p>Note o que não mudou: um humano ainda decidiu o que entrava em produção.</p><hr>
+<h2>Como medir impacto</h2>
+<p><strong>Exemplo hipotético:</strong> isto é um conceito para aplicar, não um resultado que estou alegando aqui. Meça a base por algumas semanas, aplique num escopo delimitado e compare as mesmas medidas depois. As metas são suas; o ponto é medir resultado, não atividade.</p>
+<ul>
+<li><strong>Resultado:</strong> testes e docs rascunhados e aceitos após review.</li>
+<li><strong>Qualidade / risco:</strong> código gerado revertido ou muito reescrito.</li>
+<li><strong>Custo / esforço:</strong> tempo de review por mudança assistida.</li>
+</ul>
+<p>Se só a atividade sobe e isso não se move, o impacto ainda não está provado.</p>
+<hr>
 <h2>Trade-offs, honestamente</h2>
 <table><thead><tr><th>Mais autonomia do assistente</th><th>Mais controle humano</th></tr></thead><tbody>
 <tr><td>rascunhos e tarefas mais rápidos</td><td>merges mais lentos e seguros</td></tr><tr><td>risco: código errado plausível</td><td>risco: gargalo nos revisores</td></tr><tr><td>precisa de testes fortes</td><td>precisa de paciência forte</td></tr><tr><td>escala geração</td><td>escala responsabilidade</td></tr></tbody></table>

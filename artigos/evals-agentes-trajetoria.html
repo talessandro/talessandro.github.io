@@ -48,10 +48,16 @@ footer{border-top:1px solid #e6e6e6;margin-top:48px;padding-top:20px;font-family
 <p><strong>The retry loop (illustrative example).</strong> A tool returns an error; the agent retries the identical call eleven times, then succeeds by luck. Outcome passes, cost and latency explode. A step budget and a “no identical retry” check turn this into a visible, fixable failure mode.</p>
 <p><strong>Arguments from thin air (illustrative example).</strong> The agent calls the correct tool with a plausible but invented id. Deterministic argument checks — ids must come from the conversation or a prior tool result — catch what a text judge would wave through.</p>
 <p><strong>Recovery done right (illustrative example).</strong> A search tool returns nothing; the agent reformulates, finds the document, cites it. Trajectory rubric rewards recovery instead of demanding a perfect first step — grading resilience, not choreography.</p>
-<hr><h2>What it delivered</h2>
-<p>Trajectory grading delivers debuggability. Failures arrive classified — tool selection, argument extraction, planning, recovery — each with transcripts attached, instead of a single pass rate and a mystery.</p>
-<p>It also delivers safety evidence: proof that irreversible actions go through the right tool, with the right arguments, within policy, across many trials — the claim you actually need before giving an agent more autonomy.</p>
-<hr><h2>Trade-offs, honestly</h2>
+<hr><h2>How to measure impact</h2>
+<p><strong>Hypothetical example:</strong> this is a concept to apply, not a result I am claiming here. Baseline for a few weeks, apply it to one bounded scope, and compare the same measures afterwards. The targets are yours to set; the point is measuring outcome, not activity.</p>
+<ul>
+<li><strong>Outcome:</strong> failures classified by step: tool, argument, plan or recovery.</li>
+<li><strong>Quality / risk:</strong> successful task completion, not only final-answer score.</li>
+<li><strong>Cost / effort:</strong> tokens and tool calls per successful trajectory.</li>
+</ul>
+<p>If only activity rises and these do not move, impact is not proven yet.</p>
+<hr>
+<h2>Trade-offs, honestly</h2>
 <table><thead><tr><th>Final-answer grading</th><th>Outcome + trajectory grading</th></tr></thead><tbody><tr><td>fluent text hides wrong path</td><td>path risks visible and counted</td></tr><tr><td>one run, one verdict</td><td>multiple trials, reliability measured</td></tr><tr><td>failures are mysteries</td><td>failures classified by mode</td></tr><tr><td>autonomy by hope</td><td>autonomy by evidence</td></tr></tbody></table>
 <hr><h2>Before copying this</h2>
 <ul><li>☐ Is success defined on final environment state, not only text?</li><li>☐ Are irreversible tool calls hard-checked for tool and arguments?</li><li>☐ Do step, retry and cost budgets exist as graders?</li><li>☐ Are transcripts stored for every trial and read on failure?</li><li>☐ Do you run multiple trials and report reliability, not one run?</li></ul>

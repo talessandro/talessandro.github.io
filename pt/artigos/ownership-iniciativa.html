@@ -48,10 +48,14 @@ footer{border-top:1px solid #e6e6e6;margin-top:48px;padding-top:20px;font-family
 <p><strong>Situação 2 — a iniciativa que falhou bem.</strong> Um time tentou uma sequência diferente dentro dos guardrails; uma métrica caiu, eles fizeram rollback por decisão própria e trouxeram o aprendizado para a retro. Elogiamos o rollback em público. No mês seguinte, mais dois times apresentaram planos por iniciativa própria.</p>
 <p><strong>Situação 3 — a borda que foi cruzada.</strong> Uma mudança subiu sem a observabilidade combinada. Essa teve consequência: o guardrail virou gate no pipeline. Não punição de pessoa — endurecimento do sistema, para a iniciativa continuar segura.</p>
 <hr>
-<h2>O que entregou</h2>
-<p><img src="../../diagramas-visuais/ownership-iniciativa-03-pt.svg" alt="Resultados em %"></p>
-<p><strong>~-90%</strong> de bugs e incidentes no rollout conduzido pelo time</p>
-<p>O time não ficou cuidadoso porque eu inspecionei mais.<br>Ficou cuidadoso porque o plano era dele.</p>
+<h2>Como medir impacto</h2>
+<p><strong>Exemplo hipotético:</strong> isto é um conceito para aplicar, não um resultado que estou alegando aqui. Meça a base por algumas semanas, aplique num escopo delimitado e compare as mesmas medidas depois. As metas são suas; o ponto é medir resultado, não atividade.</p>
+<ul>
+<li><strong>Resultado:</strong> iniciativas lideradas pelo time com dono nomeado.</li>
+<li><strong>Qualidade / risco:</strong> iniciativa punida depois de uma falha bem delimitada.</li>
+<li><strong>Custo / esforço:</strong> escalonamentos que voltam ao gestor.</li>
+</ul>
+<p>Se só a atividade sobe e isso não se move, o impacto ainda não está provado.</p>
 <hr>
 <h2>Trade-offs, honestamente</h2>
 <table><thead><tr><th>Gestor decide</th><th>Time é dono</th></tr></thead><tbody><tr><td>decisão rápida, execução lenta</td><td>desenho mais lento, execução rápida</td></tr><tr><td>iniciativa espera ordens</td><td>iniciativa dentro dos guardrails</td></tr><tr><td>qualidade por inspeção</td><td>qualidade por ownership</td></tr></tbody></table>

@@ -38,9 +38,16 @@ footer{border-top:1px solid #e6e6e6;margin-top:48px;padding-top:20px;font-family
 <hr><h2>How it works in practice</h2><p>In the agent squad, the test pyramid did part of this work: TDD and BDD for behavior, integration and contract tests for the seams, human review at merge. For the agent layer itself, I add eval cases: task, expected outcome, and a grader — deterministic when possible, model-graded when the output is open-ended.</p>
 <table><thead><tr><th>Layer</th><th>Tests</th><th>Example</th></tr></thead><tbody><tr><td>Unit / contract</td><td>tools and seams</td><td>tool schema, API contract</td></tr><tr><td>Behavior</td><td>the feature</td><td>BDD scenario, integration test</td></tr><tr><td>Eval cases</td><td>the agent end to end</td><td>task in, graded outcome out</td></tr><tr><td>Regression</td><td>yesterday still works</td><td>full case set on every change</td></tr><tr><td>Trace review</td><td>how it decided</td><td>tool calls, approvals, cost</td></tr></tbody></table>
 <hr><h2>Practical situations</h2><p><strong>The renamed tool.</strong> A clearer tool name improved one flow and broke another that relied on the old description. The regression set caught it before users did.</p><p><strong>The smaller model question.</strong> Swapping to a cheaper model is a harness decision: run the same cases, compare grades and cost, then decide with evidence.</p><p><strong>The failure that became a case.</strong> An agent invented a metric in a summary. That exact task entered the case set with a grader checking for invented numbers.</p>
-<hr><h2>What it delivered</h2>
-<p>What it delivered was permission to change: instructions, tools and models could evolve weekly because regressions surfaced in the eval run, not in the weekly delivery.</p>
-<hr><h2>Trade-offs, honestly</h2><table><thead><tr><th>Demo-driven</th><th>Eval-driven</th></tr></thead><tbody><tr><td>works in the presentation</td><td>works on the case set</td></tr><tr><td>change is a gamble</td><td>change is an experiment</td></tr><tr><td>failures are anecdotes</td><td>failures become cases</td></tr></tbody></table>
+<hr><h2>How to measure impact</h2>
+<p><strong>Hypothetical example:</strong> this is a concept to apply, not a result I am claiming here. Baseline for a few weeks, apply it to one bounded scope, and compare the same measures afterwards. The targets are yours to set; the point is measuring outcome, not activity.</p>
+<ul>
+<li><strong>Outcome:</strong> harness changes shipped with regression evidence.</li>
+<li><strong>Quality / risk:</strong> behaviour regressions caught before weekly delivery.</li>
+<li><strong>Cost / effort:</strong> eval runtime per harness change.</li>
+</ul>
+<p>If only activity rises and these do not move, impact is not proven yet.</p>
+<hr>
+<h2>Trade-offs, honestly</h2><table><thead><tr><th>Demo-driven</th><th>Eval-driven</th></tr></thead><tbody><tr><td>works in the presentation</td><td>works on the case set</td></tr><tr><td>change is a gamble</td><td>change is an experiment</td></tr><tr><td>failures are anecdotes</td><td>failures become cases</td></tr></tbody></table>
 <hr><h2>Before copying this</h2><ul><li>☐ Is there a versioned set of representative tasks?</li><li>☐ Does each case have an expected outcome and grader?</li><li>☐ Do harness changes trigger a regression run?</li><li>☐ Are real failures added as new cases?</li><li>☐ Can you compare grades before and after a change?</li></ul>
 <hr><h2>The rule I keep</h2><blockquote>No case, no claim.<br>The eval decides if it improved.</blockquote>
 <hr><h2>Runbook: apply it in your team</h2>

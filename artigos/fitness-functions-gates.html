@@ -39,9 +39,8 @@ footer{border-top:1px solid #e6e6e6;margin-top:48px;padding-top:20px;font-family
 <p><strong>Situation 1 — the critical dependency.</strong> A scanner flagged a critical vulnerability in a shared library. Instead of a company-wide panic, the gate blocked new releases of affected services, exceptions covered the rest with dates, and mitigation reached ~85% of critical findings in the cycle.</p><p><strong>Situation 2 — the boundary that kept leaking.</strong> Services kept reaching into each other's databases. A fitness function checking import and connection rules caught it in CI, in minutes, with the owning team named — the architecture review list finally shrank.</p><p><strong>Situation 3 — the exception that expired.</strong> A team shipped with a dated exception, then forgot it. The deadline did the follow-up that meetings never did.</p>
 <hr>
 <h2>What it delivered</h2>
-<p><img src="../diagramas-visuais/fitness-functions-gates-03.svg" alt="Results, in %"></p>
-<p><strong>~85%</strong> of critical vulnerabilities mitigated · <strong>~90%</strong> gate adherence</p>
-<p>Mitigating ~85% of critical vulnerabilities mattered; doing it with ~90% adherence mattered more, because it meant the system, not heroics, produced the result. The remaining findings were known, owned and dated — a risk register, not a surprise.</p><p>Architecture reviews changed character: less policing, more deciding which new characteristic deserved a fitness function next.</p>
+<p><strong>~85%</strong> of critical vulnerabilities mitigated</p>
+<p>Mitigating ~85% of critical vulnerabilities mattered; doing it through gates mattered more, because it meant the system, not heroics, produced the result. The remaining findings were known, owned and dated — a risk register, not a surprise.</p><p>Architecture reviews changed character: less policing, more deciding which new characteristic deserved a fitness function next.</p>
 <hr>
 <h2>Trade-offs, honestly</h2>
 <table><thead><tr><th>Gates with exceptions</th><th>Walls or dashboards</th></tr></thead><tbody><tr><td>fast feedback in CI</td><td>late feedback in review</td></tr><tr><td>exception with deadline</td><td>override without trace</td></tr><tr><td>metric becomes decision</td><td>metric becomes wallpaper</td></tr><tr><td>risk: gate noise if poorly tuned</td><td>risk: bypass and disbelief</td></tr></tbody></table>

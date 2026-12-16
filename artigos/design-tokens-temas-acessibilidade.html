@@ -39,10 +39,16 @@ footer{border-top:1px solid #e6e6e6;margin-top:48px;padding-top:20px;font-family
 <table><thead><tr><th>Layer</th><th>Names</th><th>Example</th></tr></thead><tbody><tr><td>Primitive</td><td>the value</td><td>blue-600</td></tr><tr><td>Semantic</td><td>the role</td><td>color.action.primary</td></tr><tr><td>Component</td><td>the use</td><td>button.background</td></tr></tbody></table>
 <p><img src="../diagramas-visuais/design-tokens-temas-acessibilidade-02.svg" alt="Tokens, themes and accessibility"></p>
 <hr><h2>Practical situations</h2><p><strong>Dark theme without a task force.</strong> With named roles, the dark theme is a second contrast-reviewed map — not a hex hunt.</p><p><strong>The invisible focus.</strong> A focus ring as a token with guaranteed minimum contrast fixes keyboard use on every screen at once.</p><p><strong>The brand that changed its blue.</strong> One primitive value changes; every role pointing at it follows, with focused visual review.</p>
-<hr><h2>What it delivered</h2>
-<p><img src="../diagramas-visuais/design-tokens-temas-acessibilidade-03.svg" alt="Checklist"></p>
-<p>Theme stops being a project and becomes configuration. Accessibility stops being a late audit and becomes a property of the source.</p>
-<hr><h2>Trade-offs, honestly</h2><table><thead><tr><th>Hardcoded value</th><th>Semantic token</th></tr></thead><tbody><tr><td>theme is a migration</td><td>theme is a map</td></tr><tr><td>contrast screen by screen</td><td>contrast at the source</td></tr><tr><td>rebrand is scary</td><td>rebrand is a review</td></tr></tbody></table>
+<hr><h2>How to measure impact</h2>
+<p><strong>Hypothetical example:</strong> this is a concept to apply, not a result I am claiming here. Baseline for a few weeks, apply it to one bounded scope, and compare the same measures afterwards. The targets are yours to set; the point is measuring outcome, not activity.</p>
+<ul>
+<li><strong>Outcome:</strong> themes shipped as configuration, not as projects.</li>
+<li><strong>Quality / risk:</strong> contrast and focus failures caught at the source.</li>
+<li><strong>Cost / effort:</strong> time to change a token everywhere it applies.</li>
+</ul>
+<p>If only activity rises and these do not move, impact is not proven yet.</p>
+<hr>
+<h2>Trade-offs, honestly</h2><table><thead><tr><th>Hardcoded value</th><th>Semantic token</th></tr></thead><tbody><tr><td>theme is a migration</td><td>theme is a map</td></tr><tr><td>contrast screen by screen</td><td>contrast at the source</td></tr><tr><td>rebrand is scary</td><td>rebrand is a review</td></tr></tbody></table>
 <hr><h2>Before copying this</h2><ul><li>☐ Do components consume roles, not raw values?</li><li>☐ Do text/background pairs pass AA contrast?</li><li>☐ Is visible focus a token, not improvisation?</li><li>☐ Is a new theme just a new map?</li><li>☐ Are dead tokens removed, not forgotten?</li></ul>
 <hr><h2>The rule I keep</h2><blockquote>Name the role.<br>Test contrast at the source.</blockquote>
 <hr><h2>Runbook: apply it in your team</h2>

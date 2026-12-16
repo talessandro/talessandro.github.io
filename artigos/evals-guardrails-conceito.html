@@ -38,9 +38,16 @@ footer{border-top:1px solid #e6e6e6;margin-top:48px;padding-top:20px;font-family
 <hr><h2>How it works in practice</h2><p>An eval set is real inputs with criteria for a good output: exact checks where possible, rubrics graded by humans or a judge model where not. Run it on every prompt, model or retrieval change. Guardrails are the runtime counterpart: input validation, output schema checks, permission filters, spend and rate limits, and human approval for irreversible actions.</p>
 <table><thead><tr><th>Piece</th><th>Question it answers</th><th>Example</th><th>Failure it prevents</th></tr></thead><tbody><tr><td>Golden dataset</td><td>better or worse than before?</td><td>real cases with expected behaviour</td><td>silent regressions</td></tr><tr><td>Grader</td><td>how good is this output?</td><td>exact match, rubric, judge model</td><td>arguing from anecdotes</td></tr><tr><td>Input guardrail</td><td>may this enter?</td><td>injection and PII checks</td><td>abuse, data leakage</td></tr><tr><td>Output guardrail</td><td>may this leave/act?</td><td>schema, policy, approval</td><td>bad actions, broken format</td></tr></tbody></table>
 <hr><h2>Practical situations</h2><p><strong>The prompt tweak that broke billing answers.</strong> A wording change improved tone and quietly degraded refund answers. The eval set caught it before release; the demo would not have.</p><p><strong>The agent with a delete tool.</strong> The model could propose deletions, but deterministic code required scope checks and human approval. Autonomy stayed, blast radius did not.</p><p><strong>The judge that needed judging.</strong> A judge model graded fluency well and factuality poorly. Splitting criteria — exact checks for facts, judge for style — made scores trustworthy.</p>
-<hr><h2>What it delivered</h2>
-<p>Evals make improvement cumulative instead of accidental, and guardrails make autonomy safe enough to grant. Together they are the difference between a demo and a product.</p>
-<hr><h2>Trade-offs, honestly</h2><table><thead><tr><th>Prompt-only safety</th><th>Evals + guardrails in code</th></tr></thead><tbody><tr><td>rules the model may ignore</td><td>rules the system enforces</td></tr><tr><td>quality argued from examples</td><td>quality measured over a set</td></tr><tr><td>incidents teach you</td><td>regressions caught pre-release</td></tr></tbody></table>
+<hr><h2>How to measure impact</h2>
+<p><strong>Hypothetical example:</strong> this is a concept to apply, not a result I am claiming here. Baseline for a few weeks, apply it to one bounded scope, and compare the same measures afterwards. The targets are yours to set; the point is measuring outcome, not activity.</p>
+<ul>
+<li><strong>Outcome:</strong> improvements that survive the next model or prompt change.</li>
+<li><strong>Quality / risk:</strong> unsafe or out-of-policy outputs blocked.</li>
+<li><strong>Cost / effort:</strong> eval and guardrail cost per request.</li>
+</ul>
+<p>If only activity rises and these do not move, impact is not proven yet.</p>
+<hr>
+<h2>Trade-offs, honestly</h2><table><thead><tr><th>Prompt-only safety</th><th>Evals + guardrails in code</th></tr></thead><tbody><tr><td>rules the model may ignore</td><td>rules the system enforces</td></tr><tr><td>quality argued from examples</td><td>quality measured over a set</td></tr><tr><td>incidents teach you</td><td>regressions caught pre-release</td></tr></tbody></table>
 <hr><h2>Before copying this</h2><ul><li>☐ Is there a golden dataset from real cases?</li><li>☐ Does every change run the evals?</li><li>☐ Are hard rules enforced in code, not prompt?</li><li>☐ Do irreversible actions need approval?</li><li>☐ Are failures logged back into the eval set?</li></ul>
 <hr><h2>The rule I keep</h2><blockquote>The model proposes.<br>Deterministic code disposes.</blockquote>
 <hr><h2>Runbook: apply it in your team</h2>

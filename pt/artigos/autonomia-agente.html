@@ -63,12 +63,14 @@ footer{border-top:1px solid #e6e6e6;margin-top:48px;padding-top:20px;font-family
 <p><strong>Situação 2 — o alerta das 2h da manhã.</strong> A taxa de erro sobe depois que um parceiro muda o formato de um campo. O agente de incidentes lê os logs, anexa evidências e propõe um diagnóstico, mas não toma nenhuma ação. Um humano confirma, o agente rascunha a correção com teste de contrato e o humano mergeia. Diagnóstico em minutos, decisão ainda humana.</p>
 <p><strong>Situação 3 — o gate prestativo que não escreve nada.</strong> Um gate de qualidade sinaliza um serviço fora do padrão e reporta. Ele não &quot;corrige&quot; o código sozinho. O time decide se o padrão ou o serviço está errado — esse julgamento é o trabalho.</p>
 <hr>
-<h2>Isso nos atrasou?</h2>
-<p>Não. O contrário.</p>
-<p><img src="../../diagramas-visuais/05-resultados.svg" alt="Results in %"></p>
-<p><strong>-95%</strong> incidentes · <strong>-94%</strong> MTTR P1 · <strong>+85%</strong> throughput</p>
-<p>Entregas semanais.<br>Revisão humana em todo merge.</p>
-<p>Velocidade com guardrail.<br>Não velocidade apesar dele.</p>
+<h2>Como medir impacto</h2>
+<p><strong>Exemplo hipotético:</strong> isto é um conceito para aplicar, não um resultado que estou alegando aqui. Meça a base por algumas semanas, aplique num escopo delimitado e compare as mesmas medidas depois. As metas são suas; o ponto é medir resultado, não atividade.</p>
+<ul>
+<li><strong>Resultado:</strong> tarefas concluídas sem resgate humano, por nível de autonomia.</li>
+<li><strong>Qualidade / risco:</strong> ações do agente bloqueadas ou revertidas; defeitos escapados por release.</li>
+<li><strong>Custo / esforço:</strong> minutos de review por mudança aceita.</li>
+</ul>
+<p>Se só a atividade sobe e isso não se move, o impacto ainda não está provado.</p>
 <hr>
 <h2>Antes de lançar um agente</h2>
 <p><img src="../../diagramas-visuais/04-checklist.svg" alt="Checklist"></p>

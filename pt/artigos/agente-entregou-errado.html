@@ -49,11 +49,14 @@ footer{border-top:1px solid #e6e6e6;margin-top:48px;padding-top:20px;font-family
 <p><strong>Situação 2 — a atualização prestativa do modelo.</strong> Um modelo mais novo responde com mais fluência e pontua pior nos casos que importam. Sem o conjunto de avaliação, a fluência ganha a reunião. Com ele, os números decidem, e a atualização espera até ajudar de verdade.</p>
 <p><strong>Situação 3 — deriva depois de um ajuste de prompt.</strong> Uma mudancinha de redação melhora o tom e derruba em silêncio um passo de validação. A rodada de avaliação captura a regressão antes da produção. A correção é uma linha, não uma revisão de incidente.</p>
 <hr>
-<h2>O que entregou</h2>
-<p><img src="../../diagramas-visuais/agente-entregou-errado-03-pt.svg" alt="Lista da avaliação"></p>
-<p><strong>~90%</strong> de completude de campos críticos · <strong>~-35%</strong> de custo</p>
-<p>Conhecer a qualidade por campo permitiu rotear o trabalho: modelos mais baratos onde eram bons o bastante, mais fortes onde o erro era caro. O custo caiu porque paramos de pagar preço premium por caso fácil.</p>
-<p>O erro silencioso não sumiu. Ficou visível, medido e precificado — que é a diferença entre risco e surpresa.</p>
+<h2>Como medir impacto</h2>
+<p><strong>Exemplo hipotético:</strong> isto é um conceito para aplicar, não um resultado que estou alegando aqui. Meça a base por algumas semanas, aplique num escopo delimitado e compare as mesmas medidas depois. As metas são suas; o ponto é medir resultado, não atividade.</p>
+<ul>
+<li><strong>Resultado:</strong> saídas erradas pegas antes do merge ou release.</li>
+<li><strong>Qualidade / risco:</strong> alarmes falsos que devolvem trabalho bom para retrabalho.</li>
+<li><strong>Custo / esforço:</strong> tempo do revisor por entrega verificada.</li>
+</ul>
+<p>Se só a atividade sobe e isso não se move, o impacto ainda não está provado.</p>
 <hr>
 <h2>Trade-offs, honestamente</h2>
 <table><thead><tr><th>Confiar no agente</th><th>Verificar continuamente</th></tr></thead><tbody>

@@ -39,10 +39,16 @@ footer{border-top:1px solid #e6e6e6;margin-top:48px;padding-top:20px;font-family
 <table><thead><tr><th>Layer</th><th>Rule</th><th>Who verifies</th></tr></thead><tbody><tr><td>Tokens</td><td>roles only, never loose values</td><td>visual lint</td></tr><tr><td>Components</td><td>published catalog only</td><td>CI</td></tr><tr><td>Patterns</td><td>system form/error/empty</td><td>human review</td></tr><tr><td>Accessibility</td><td>contrast, focus, labels</td><td>automated check</td></tr></tbody></table>
 <p><img src="../diagramas-visuais/ia-ui-sem-quebrar-padrao-02.svg" alt="AI generating UI without breaking the pattern"></p>
 <hr><h2>Practical situations</h2><p><strong>The screen generated in minutes.</strong> With a closed catalog, the screen was born consistent; review discussed business rules, not spacing.</p><p><strong>The invented blue.</strong> Lint flagged an off-token value before merge — the fix was swapping in the right role, not redesigning.</p><p><strong>The form without an error state.</strong> The form pattern in the vocabulary made AI include error, help and focus without anyone asking.</p>
-<hr><h2>What it delivered</h2>
-<p><img src="../diagramas-visuais/ia-ui-sem-quebrar-padrao-03.svg" alt="Checklist"></p>
-<p>Generation speed without paying in inconsistency: the system becomes the grammar, AI writes new sentences with it.</p>
-<hr><h2>Trade-offs, honestly</h2><table><thead><tr><th>Free AI + review</th><th>AI with catalog + CI</th></tr></thead><tbody><tr><td>consistency depends on human eyes</td><td>consistency is a verifiable rule</td></tr><tr><td>every screen, a variation</td><td>every screen, the same system</td></tr><tr><td>review becomes the bottleneck</td><td>review discusses product</td></tr></tbody></table>
+<hr><h2>How to measure impact</h2>
+<p><strong>Hypothetical example:</strong> this is a concept to apply, not a result I am claiming here. Baseline for a few weeks, apply it to one bounded scope, and compare the same measures afterwards. The targets are yours to set; the point is measuring outcome, not activity.</p>
+<ul>
+<li><strong>Outcome:</strong> generated screens that pass visual and accessibility lint.</li>
+<li><strong>Quality / risk:</strong> off-system components invented by generation.</li>
+<li><strong>Cost / effort:</strong> review time per generated screen.</li>
+</ul>
+<p>If only activity rises and these do not move, impact is not proven yet.</p>
+<hr>
+<h2>Trade-offs, honestly</h2><table><thead><tr><th>Free AI + review</th><th>AI with catalog + CI</th></tr></thead><tbody><tr><td>consistency depends on human eyes</td><td>consistency is a verifiable rule</td></tr><tr><td>every screen, a variation</td><td>every screen, the same system</td></tr><tr><td>review becomes the bottleneck</td><td>review discusses product</td></tr></tbody></table>
 <hr><h2>Before copying this</h2><ul><li>☐ Does AI know current tokens and catalog?</li><li>☐ Does lint reject off-token values?</li><li>☐ Are error/empty patterns in the vocabulary?</li><li>☐ Is accessibility checked automatically?</li><li>☐ Do humans review product, not pixels?</li></ul>
 <hr><h2>The rule I keep</h2><blockquote>AI composes with the system.<br>New pieces are designed by the system.</blockquote>
 <hr><h2>Runbook: apply it in your team</h2>

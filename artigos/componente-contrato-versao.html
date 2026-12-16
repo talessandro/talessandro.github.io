@@ -39,10 +39,16 @@ footer{border-top:1px solid #e6e6e6;margin-top:48px;padding-top:20px;font-family
 <table><thead><tr><th>Change</th><th>Version</th><th>Example</th></tr></thead><tbody><tr><td>Fix without contract change</td><td>patch</td><td>internal spacing tweak</td></tr><tr><td>Compatible new capability</td><td>minor</td><td>new optional variant</td></tr><tr><td>Contract break</td><td>major</td><td>removed prop, renamed state</td></tr></tbody></table>
 <p><img src="../diagramas-visuais/componente-contrato-versao-02.svg" alt="A component is a contract, with a version"></p>
 <hr><h2>Practical situations</h2><p><strong>The loading state every screen invented.</strong> Loading in the contract ended five different spinners for the same action.</p><p><strong>The prop nobody should use.</strong> Deprecating with warning, deadline and replacement migrated consumers without a task force.</p><p><strong>The fearless upgrade.</strong> A per-version changelog let each team update when it could, knowing what changed.</p>
-<hr><h2>What it delivered</h2>
-<p><img src="../diagramas-visuais/componente-contrato-versao-03.svg" alt="Checklist"></p>
-<p>Trust becomes a property of the system: teams consume without reading source code, and upgrade without praying.</p>
-<hr><h2>Trade-offs, honestly</h2><table><thead><tr><th>Loose component</th><th>Contract component</th></tr></thead><tbody><tr><td>improvised states</td><td>designed states</td></tr><tr><td>upgrade is a scare</td><td>upgrade is a decision</td></tr><tr><td>silent breakage</td><td>announced major version</td></tr></tbody></table>
+<hr><h2>How to measure impact</h2>
+<p><strong>Hypothetical example:</strong> this is a concept to apply, not a result I am claiming here. Baseline for a few weeks, apply it to one bounded scope, and compare the same measures afterwards. The targets are yours to set; the point is measuring outcome, not activity.</p>
+<ul>
+<li><strong>Outcome:</strong> teams consuming without reading source code.</li>
+<li><strong>Quality / risk:</strong> breaking changes shipped without a major version.</li>
+<li><strong>Cost / effort:</strong> upgrade time per consuming team.</li>
+</ul>
+<p>If only activity rises and these do not move, impact is not proven yet.</p>
+<hr>
+<h2>Trade-offs, honestly</h2><table><thead><tr><th>Loose component</th><th>Contract component</th></tr></thead><tbody><tr><td>improvised states</td><td>designed states</td></tr><tr><td>upgrade is a scare</td><td>upgrade is a decision</td></tr><tr><td>silent breakage</td><td>announced major version</td></tr></tbody></table>
 <hr><h2>Before copying this</h2><ul><li>☐ Are all states designed and tested?</li><li>☐ Are keyboard and screen reader part of the contract?</li><li>☐ Does the changelog say what breaks, in plain language?</li><li>☐ Does deprecation have a deadline and replacement?</li><li>☐ Is non-usage documented with examples?</li></ul>
 <hr><h2>The rule I keep</h2><blockquote>A published component is a promise.<br>Breaking a promise requires a major version.</blockquote>
 <hr><h2>Runbook: apply it in your team</h2>

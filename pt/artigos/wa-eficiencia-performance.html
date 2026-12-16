@@ -39,10 +39,14 @@ footer{border-top:1px solid #e6e6e6;margin-top:48px;padding-top:20px;font-family
 <p><strong>Situação 2 — cache que mereceu o lugar.</strong> Um conjunto pequeno de leituras dominava o tráfego e tolerava breve desatualização. Cachear só essas tirou pressão da origem sem criar um quebra-cabeça de invalidação no sistema inteiro. Cache em tudo esconderia bugs; cache aqui pagou.</p>
 <p><strong>Situação 3 — o pico ensaiado.</strong> Um teste de carga reproduziu o formato do pico antes do evento real e expôs o primeiro componente a saturar. Corrigir no ensaio é trabalho calmo; descobrir ao vivo, com usuário assistindo, é incidente.</p>
 <hr>
-<h2>O que entregou</h2>
-<p><img src="../../diagramas-visuais/wa-eficiencia-performance-03-pt.svg" alt="Resultados, simplificado"></p>
-<p><strong>4x</strong> capacidade em pico · <strong>~-50%</strong> lead time</p>
-<p>Mais folga onde importava, menos capacidade onde não importava. O trabalho de performance também encurtou a entrega, porque teste de carga e gargalo claro tiraram o chute de toda release que tocava o caminho quente.</p>
+<h2>Como medir impacto</h2>
+<p><strong>Exemplo hipotético:</strong> isto é um conceito para aplicar, não um resultado que estou alegando aqui. Meça a base por algumas semanas, aplique num escopo delimitado e compare as mesmas medidas depois. As metas são suas; o ponto é medir resultado, não atividade.</p>
+<ul>
+<li><strong>Resultado:</strong> folga no pico sem capacidade ociosa fora dele.</li>
+<li><strong>Qualidade / risco:</strong> latência no percentil que o usuário sente.</li>
+<li><strong>Custo / esforço:</strong> custo por transação no pico.</li>
+</ul>
+<p>Se só a atividade sobe e isso não se move, o impacto ainda não está provado.</p>
 <hr>
 <h2>Trade-offs, honestamente</h2>
 <table><thead><tr><th>Mais capacidade</th><th>Mais medição</th></tr></thead><tbody><tr><td>rápido de comprar, lento de aprender</td><td>começo lento, correção precisa</td></tr><tr><td>conta cresce em silêncio</td><td>orçamento segue a evidência</td></tr><tr><td>gargalo fica escondido</td><td>gargalo ganha nome</td></tr></tbody></table>

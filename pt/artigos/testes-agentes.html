@@ -55,11 +55,14 @@ footer{border-top:1px solid #e6e6e6;margin-top:48px;padding-top:20px;font-family
 <p><strong>Situação 2 — o agente corrige a própria prova.</strong> Pedido para adicionar testes depois do código, o agente escreve testes que espelham a implementação, bug incluído. Escrever o teste de comportamento a partir do aceite inverte: o teste é a spec, o código precisa merecer o verde.</p>
 <p><strong>Situação 3 — o parceiro mudou um campo.</strong> Nada no nosso código mudou, e a cobrança quebrou mesmo assim. Teste de contrato transforma essa surpresa em build vermelho no dia em que o acordo quebra, não em reclamação de cliente uma semana depois.</p>
 <hr>
-<h2>O que entregou</h2>
-<p><img src="../../diagramas-visuais/testes-agentes-03-pt.svg" alt="Resultados em %"></p>
-<p><strong>~90%</strong> dos repositórios com automação de testes · <strong>~-95%</strong> incidentes</p>
-<p>Entregas semanais de uma squad de agentes.<br>Todo merge atrás de testes em camadas e review humano.</p>
-<p>Teste unitário era o piso.<br>Nunca foi o teto.</p>
+<h2>Como medir impacto</h2>
+<p><strong>Exemplo hipotético:</strong> isto é um conceito para aplicar, não um resultado que estou alegando aqui. Meça a base por algumas semanas, aplique num escopo delimitado e compare as mesmas medidas depois. As metas são suas; o ponto é medir resultado, não atividade.</p>
+<ul>
+<li><strong>Resultado:</strong> mudanças de agentes mergeadas com evidência de testes em camadas.</li>
+<li><strong>Qualidade / risco:</strong> defeitos escapados pela camada que deveria ter pego.</li>
+<li><strong>Custo / esforço:</strong> tempo da suíte e taxa de testes flaky.</li>
+</ul>
+<p>Se só a atividade sobe e isso não se move, o impacto ainda não está provado.</p>
 <hr>
 <h2>Trade-offs, honestamente</h2>
 <table><thead><tr><th>Só teste unitário</th><th>Testes em camadas</th></tr></thead><tbody>

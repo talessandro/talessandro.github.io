@@ -45,11 +45,14 @@ footer{border-top:1px solid #e6e6e6;margin-top:48px;padding-top:20px;font-family
 <p><strong>Situação 2 — o aprovador de férias.</strong> Quando uma pessoa aprovava tudo, uma semana fora congelava releases. Trocamos aprovação por guardrails e revisão por risco. O fluxo continuou, a qualidade se manteve.</p>
 <p><strong>Situação 3 — a mudança arriscada que precisava de portão.</strong> Uma mudança de cobrança carregava risco real de dinheiro. Ali, passada focada de QA antes do release era certa. O ponto é escolher o portão pelo risco, não pelo hábito.</p>
 <hr>
-<h2>O que entregou</h2>
-<p><img src="../../diagramas-visuais/shift-left-sem-gargalo-03-pt.svg" alt="Checklist de resultados"></p>
-<p><strong>~-50%</strong> bugs · <strong>~-50%</strong> lead time</p>
-<p>Bugs caíram porque a ambiguidade foi removida cedo, quando corrigir custava uma conversa em vez de uma reescrita.</p>
-<p>Lead time caiu pelo mesmo motivo.<br>Menos espera, menos retrabalho, menos surpresa tardia.</p>
+<h2>Como medir impacto</h2>
+<p><strong>Exemplo hipotético:</strong> isto é um conceito para aplicar, não um resultado que estou alegando aqui. Meça a base por algumas semanas, aplique num escopo delimitado e compare as mesmas medidas depois. As metas são suas; o ponto é medir resultado, não atividade.</p>
+<ul>
+<li><strong>Resultado:</strong> ambiguidade removida antes de escrever código.</li>
+<li><strong>Qualidade / risco:</strong> defeitos tardios que uma pergunta teria evitado.</li>
+<li><strong>Custo / esforço:</strong> espera adicionada pelo envolvimento cedo de QA.</li>
+</ul>
+<p>Se só a atividade sobe e isso não se move, o impacto ainda não está provado.</p>
 <hr>
 <h2>Trade-offs, honestamente</h2>
 <table><thead><tr><th>QA aprova tudo</th><th>Guardrails para o time</th></tr></thead><tbody><tr><td>parece controlado</td><td>parece compartilhado</td></tr><tr><td>fila numa pessoa</td><td>checagens em paralelo</td></tr><tr><td>risco: lento, depois carimbo</td><td>risco: trilhos frouxos no começo</td></tr></tbody></table>

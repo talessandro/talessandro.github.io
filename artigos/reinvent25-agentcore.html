@@ -39,10 +39,14 @@ footer{border-top:1px solid #e6e6e6;margin-top:48px;padding-top:20px;font-family
 <h2>Practical situations</h2>
 <p><strong>Situation 1 — two users, one agent.</strong> Without session isolation, context leaks between conversations and one user’s data shapes another’s answer. A runtime that isolates each session turns a privacy incident into an architecture property.</p><p><strong>Situation 2 — the helpful destructive tool.</strong> The agent finds a delete or refund tool and a persuasive reason to use it. Policy at the gateway denies the call deterministically, whatever the model reasoned.</p><p><strong>Situation 3 — memory that helps, not haunts.</strong> Preferences remembered across sessions make the agent useful; everything remembered forever makes it unpredictable. Deliberate memory — what is kept, for whom, for how long — is a product decision, not a default.</p>
 <hr>
-<h2>What it delivered</h2>
-<p><img src="../diagramas-visuais/reinvent25-agentcore-03.svg" alt="What it delivered"></p>
-<p><strong>+80%+</strong> throughput</p>
-<p>That came from running agents as a real squad — isolated work, tests and contracts as gates, human merge — instead of as chat sessions with tools attached. AgentCore productizes exactly that missing layer: the runtime discipline that lets the loop scale without scaling the blast radius.</p>
+<h2>How to measure impact</h2>
+<p><strong>Hypothetical example:</strong> this is a concept to apply, not a result I am claiming here. Baseline for a few weeks, apply it to one bounded scope, and compare the same measures afterwards. The targets are yours to set; the point is measuring outcome, not activity.</p>
+<ul>
+<li><strong>Outcome:</strong> agents running with policy, memory and eval attached.</li>
+<li><strong>Quality / risk:</strong> agent actions blocked by policy.</li>
+<li><strong>Cost / effort:</strong> operating cost per agent task.</li>
+</ul>
+<p>If only activity rises and these do not move, impact is not proven yet.</p>
 <hr>
 <h2>Trade-offs, honestly</h2>
 <table><thead><tr><th>Build your own runtime</th><th>Adopt the platform</th></tr></thead><tbody><tr><td>full control, full maintenance</td><td>isolation and policy included</td></tr><tr><td>risk: reinventing security badly</td><td>risk: platform lock-in</td></tr><tr><td>fits exotic requirements</td><td>fits most production agents</td></tr></tbody></table>

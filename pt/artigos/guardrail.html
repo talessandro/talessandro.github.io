@@ -52,12 +52,14 @@ footer{border-top:1px solid #e6e6e6;margin-top:48px;padding-top:20px;font-family
 <p><strong>Situação 2 — o PR verde com surpresa.</strong> Um agente corrige um bug de arredondamento e muda em silêncio uma regra de desconto. Os testes passam. A revisão pega porque compara o diff com a spec, não só com os testes. A mudança extra é separada. Dois minutos, não um incidente.</p>
 <p><strong>Situação 3 — o incidente deixa um teste.</strong> Algo quebra em produção. A correção só termina quando existe um teste que teria pegado o problema. O agente pode escrever esse teste. Um humano decide se é o teste certo. Cada incidente deixa o guardrail mais forte.</p>
 <hr>
-<h2>Isso nos atrasou?</h2>
-<p>Não. O contrário.</p>
-<p><img src="../../diagramas-visuais/guardrail-03-resultados.svg" alt="Results in %"></p>
-<p><strong>-95%</strong> incidentes · <strong>-94%</strong> MTTR P1 · <strong>+85%</strong> throughput · <strong>-48%</strong> lead time</p>
-<p>Entregas semanais de uma squad de agentes.<br>Revisão humana em todo merge.</p>
-<p>Velocidade com guardrail.<br>Não velocidade apesar dele.</p>
+<h2>Como medir impacto</h2>
+<p><strong>Exemplo hipotético:</strong> isto é um conceito para aplicar, não um resultado que estou alegando aqui. Meça a base por algumas semanas, aplique num escopo delimitado e compare as mesmas medidas depois. As metas são suas; o ponto é medir resultado, não atividade.</p>
+<ul>
+<li><strong>Resultado:</strong> pedidos concluídos dentro do limite permitido.</li>
+<li><strong>Qualidade / risco:</strong> violações de política bloqueadas antes da execução; bloqueios falsos.</li>
+<li><strong>Custo / esforço:</strong> latência e taxa de revisão humana adicionadas pelo guardrail.</li>
+</ul>
+<p>Se só a atividade sobe e isso não se move, o impacto ainda não está provado.</p>
 <hr>
 <h2>Antes de um agente escrever código de produção</h2>
 <p><img src="../../diagramas-visuais/guardrail-04-checklist.svg" alt="Checklist"></p>

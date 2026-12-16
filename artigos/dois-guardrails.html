@@ -51,10 +51,14 @@ footer{border-top:1px solid #e6e6e6;margin-top:48px;padding-top:20px;font-family
 <p><strong>Situation 2 — expensive is not better.</strong> The eval showed a cheaper model plus deterministic validation matching the expensive one on the fields that mattered — and beating it on cost per operation. The expensive model kept a narrow role: fallback for ambiguous, high-value cases.</p>
 <p><strong>Situation 3 — drift caught early, twice.</strong> A new document type arrived and accuracy dipped: the technical guardrail saw it before the operation felt it. Later, exception volume crept up and threatened the saving: the business guardrail showed it while it was still a tuning problem, not a budget problem.</p>
 <hr>
-<h2>What both guardrails produced</h2>
-<p><img src="../diagramas-visuais/dois-guardrails-03-resultados.svg" alt="Results in %"></p>
-<p><strong>92.5%</strong> extraction completeness · <strong>-35%</strong> cost per document · <strong>45% → 85%</strong> automatic billing</p>
-<p>Neither guardrail alone would have caught both drifts.<br>That is the whole point.</p>
+<h2>How to measure impact</h2>
+<p><strong>Hypothetical example:</strong> this is a concept to apply, not a result I am claiming here. Baseline for a few weeks, apply it to one bounded scope, and compare the same measures afterwards. The targets are yours to set; the point is measuring outcome, not activity.</p>
+<ul>
+<li><strong>Outcome:</strong> changes that pass both quality and policy gates first time.</li>
+<li><strong>Quality / risk:</strong> regressions caught by eval vs incidents caught by runtime rules.</li>
+<li><strong>Cost / effort:</strong> cost per accepted change, including retries.</li>
+</ul>
+<p>If only activity rises and these do not move, impact is not proven yet.</p>
 <hr>
 <h2>Before you ship an AI feature</h2>
 <p><img src="../diagramas-visuais/dois-guardrails-04-checklist.svg" alt="Checklist"></p>

@@ -39,9 +39,15 @@ footer{border-top:1px solid #e6e6e6;margin-top:48px;padding-top:20px;font-family
 <hr>
 <h2>Practical situations</h2>
 <p><strong>Situation 1 — the assistant nobody opens.</strong> The chat tool answers questions, but delivery speed does not move, because typing was never the constraint. The fix is delegating a whole bounded slice.</p><p><strong>Situation 2 — the confident wrong action.</strong> An agent completes a task fluently and changes a rule nobody asked for. Tests pass; intent fails.</p><p><strong>Situation 3 — policy arrives late.</strong> Agents get broad permissions for convenience, and security review becomes a blocker at the end. The 2025 framing is the correction: policy.</p><hr>
-<h2>What it delivered</h2>
-<p><img src="../diagramas-visuais/reinvent-keynotes-agentes-03.svg" alt="What it delivered"></p><p><strong>+80%+ throughput · ~-50% lead time</strong></p>
-<p>Running delivery as bounded delegation delivered <strong>+80%+</strong> throughput and <strong>~-50%</strong> lead time, with weekly deliveries and human review on every merge. The gain came from parallel drafting plus fast deciding — not from removing the human.</p><p>That is the keynote arc translated to a team: assistants help a person work; agents let a person supervise work.</p><hr>
+<h2>How to measure impact</h2>
+<p><strong>Hypothetical example:</strong> this is a concept to apply, not a result I am claiming here. Baseline for a few weeks, apply it to one bounded scope, and compare the same measures afterwards. The targets are yours to set; the point is measuring outcome, not activity.</p>
+<ul>
+<li><strong>Outcome:</strong> assistant use that became bounded agent delegation.</li>
+<li><strong>Quality / risk:</strong> agent actions needing human rescue.</li>
+<li><strong>Cost / effort:</strong> review time per delegated delivery.</li>
+</ul>
+<p>If only activity rises and these do not move, impact is not proven yet.</p>
+<hr>
 <h2>Trade-offs, honestly</h2>
 <table><thead><tr><th>More autonomy</th><th>More boundary</th></tr></thead><tbody>
 <tr><td>tasks complete end to end</td><td>drafts wait for human review</td></tr><tr><td>fewer handoffs, faster cycles</td><td>more specs and evals to maintain</td></tr><tr><td>risk: wrong action at speed</td><td>risk: review queue becomes the bottleneck</td></tr><tr><td>needs policy and identity design</td><td>needs reviewer capacity, daily</td></tr></tbody></table>

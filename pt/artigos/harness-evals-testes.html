@@ -38,9 +38,16 @@ footer{border-top:1px solid #e6e6e6;margin-top:48px;padding-top:20px;font-family
 <hr><h2>Como funciona na prática</h2><p>Na squad de agentes, a pirâmide de testes fazia parte desse trabalho: TDD e BDD para comportamento, testes de integração e de contrato para as costuras, revisão humana no merge. Para a camada do agente em si, adiciono casos de eval: tarefa, resultado esperado e um avaliador — determinístico quando possível, modelo juiz quando a saída é aberta.</p>
 <table><thead><tr><th>Camada</th><th>Testa</th><th>Exemplo</th></tr></thead><tbody><tr><td>Unitário / contrato</td><td>ferramentas e costuras</td><td>schema da ferramenta, contrato da API</td></tr><tr><td>Comportamento</td><td>a funcionalidade</td><td>cenário BDD, teste de integração</td></tr><tr><td>Casos de eval</td><td>o agente de ponta a ponta</td><td>tarefa entra, resultado avaliado sai</td></tr><tr><td>Regressão</td><td>o ontem continua funcionando</td><td>conjunto completo a cada mudança</td></tr><tr><td>Revisão de rastro</td><td>como ele decidiu</td><td>chamadas, aprovações, custo</td></tr></tbody></table>
 <hr><h2>Situações práticas</h2><p><strong>A ferramenta renomeada.</strong> Um nome mais claro melhorou um fluxo e quebrou outro que dependia da descrição antiga. O conjunto de regressão pegou antes dos usuários.</p><p><strong>A pergunta do modelo menor.</strong> Trocar para um modelo mais barato é decisão de harness: rode os mesmos casos, compare notas e custo, decida com evidência.</p><p><strong>A falha que virou caso.</strong> Um agente inventou uma métrica num resumo. Aquela tarefa exata entrou no conjunto com avaliador checando número inventado.</p>
-<hr><h2>O que entregou</h2>
-<p>O que entregou foi permissão para mudar: instruções, ferramentas e modelos podiam evoluir toda semana porque a regressão aparecia na execução do eval, não na entrega semanal.</p>
-<hr><h2>Trade-offs, com honestidade</h2><table><thead><tr><th>Guiado por demo</th><th>Guiado por eval</th></tr></thead><tbody><tr><td>funciona na apresentação</td><td>funciona no conjunto de casos</td></tr><tr><td>mudança é aposta</td><td>mudança é experimento</td></tr><tr><td>falha é anedota</td><td>falha vira caso</td></tr></tbody></table>
+<hr><h2>Como medir impacto</h2>
+<p><strong>Exemplo hipotético:</strong> isto é um conceito para aplicar, não um resultado que estou alegando aqui. Meça a base por algumas semanas, aplique num escopo delimitado e compare as mesmas medidas depois. As metas são suas; o ponto é medir resultado, não atividade.</p>
+<ul>
+<li><strong>Resultado:</strong> mudanças no harness entregues com evidência de regressão.</li>
+<li><strong>Qualidade / risco:</strong> regressões de comportamento pegas antes da entrega semanal.</li>
+<li><strong>Custo / esforço:</strong> tempo de eval por mudança no harness.</li>
+</ul>
+<p>Se só a atividade sobe e isso não se move, o impacto ainda não está provado.</p>
+<hr>
+<h2>Trade-offs, com honestidade</h2><table><thead><tr><th>Guiado por demo</th><th>Guiado por eval</th></tr></thead><tbody><tr><td>funciona na apresentação</td><td>funciona no conjunto de casos</td></tr><tr><td>mudança é aposta</td><td>mudança é experimento</td></tr><tr><td>falha é anedota</td><td>falha vira caso</td></tr></tbody></table>
 <hr><h2>Antes de copiar isso</h2><ul><li>☐ Existe um conjunto versionado de tarefas representativas?</li><li>☐ Cada caso tem resultado esperado e avaliador?</li><li>☐ Mudança de harness dispara execução de regressão?</li><li>☐ Falhas reais entram como casos novos?</li><li>☐ Você consegue comparar notas antes e depois da mudança?</li></ul>
 <hr><h2>A regra que eu mantenho</h2><blockquote>Sem caso, sem afirmação.<br>Quem decide se melhorou é o eval.</blockquote>
 <hr><h2>Runbook: aplique no seu time</h2>

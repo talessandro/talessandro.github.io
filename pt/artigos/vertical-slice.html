@@ -50,11 +50,14 @@ footer{border-top:1px solid #e6e6e6;margin-top:48px;padding-top:20px;font-family
 <p><strong>Situação 2 — a fila de integração compartilhada.</strong> Todo canal novo esperava uma camada de integração compartilhada. Fatiar pela jornada do canal, com contrato na borda, deixou cada canal andar no seu ritmo, sem gargalo central.</p>
 <p><strong>Situação 3 — a armadilha do código compartilhado.</strong> Duas fatias precisavam da mesma validação. Extrair na hora criou uma biblioteca compartilhada sem dono. Duplicamos primeiro, e só extraímos quando uma terceira fatia provou o padrão. Duplicar foi mais barato que abstrair errado.</p>
 <hr>
-<h2>O que entregou</h2>
-<p><img src="../../diagramas-visuais/vertical-slice-03-pt.svg" alt="Resultados em %"></p>
-<p><strong>+24%</strong> ativações · um dono por jornada</p>
-<p>Uma jornada. Um dono. O checkout parou de esperar alinhamento.</p>
-<p>A arquitetura não ficou mais inteligente.<br>Ficou <strong>menor na cabeça</strong>.</p>
+<h2>Como medir impacto</h2>
+<p><strong>Exemplo hipotético:</strong> isto é um conceito para aplicar, não um resultado que estou alegando aqui. Meça a base por algumas semanas, aplique num escopo delimitado e compare as mesmas medidas depois. As metas são suas; o ponto é medir resultado, não atividade.</p>
+<ul>
+<li><strong>Resultado:</strong> jornadas entregues ponta a ponta por um dono.</li>
+<li><strong>Qualidade / risco:</strong> handoffs e esperas entre camadas.</li>
+<li><strong>Custo / esforço:</strong> lead time por mudança na jornada.</li>
+</ul>
+<p>Se só a atividade sobe e isso não se move, o impacto ainda não está provado.</p>
 <hr>
 <h2>Trade-offs, honestamente</h2>
 <table><thead><tr><th>Fatiar por jornada</th><th>Fatiar por camada</th></tr></thead><tbody><tr><td>mudança fica num lugar só</td><td>mudança atravessa muitos lugares</td></tr><tr><td>alguma duplicação</td><td>código compartilhado, fila compartilhada</td></tr><tr><td>dono explica ponta a ponta</td><td>ninguém é dono da jornada</td></tr></tbody></table>

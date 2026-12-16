@@ -38,9 +38,16 @@ footer{border-top:1px solid #e6e6e6;margin-top:48px;padding-top:20px;font-family
 <hr><h2>Como funciona na prática</h2><p>Na squad de agentes que eu rodei, o modelo escrevia código, mas quem carregava a disciplina era o harness: TDD, BDD, testes de integração e de contrato, revisão de código por outro agente e merge humano. O modelo de operação funcionou porque cada passo tinha dono, entrada e verificação — e depois foi adotado pelo time de produto e tecnologia como um todo.</p>
 <table><thead><tr><th>Parte</th><th>Decide</th><th>Exemplo</th></tr></thead><tbody><tr><td>Loop</td><td>quando continuar ou parar</td><td>tentar de novo, passar, desistir</td></tr><tr><td>Contexto</td><td>o que o modelo vê</td><td>instruções, arquivos, histórico</td></tr><tr><td>Ferramentas</td><td>o que ele pode tocar</td><td>ler, editar, rodar teste, abrir PR</td></tr><tr><td>Permissões</td><td>o que precisa de humano</td><td>merge, deploy, envio externo</td></tr><tr><td>Verificação</td><td>se funcionou</td><td>testes, evals, revisão</td></tr></tbody></table>
 <hr><h2>Situações práticas</h2><p><strong>A resposta brilhante que não mudou nada.</strong> Sem ferramentas, o modelo descreve a correção perfeitamente e o código continua quebrado. É o harness que transforma descrição em ação.</p><p><strong>O mesmo modelo, duas reputações.</strong> Com ferramentas estreitas e testes como retorno, o agente parece sênior. Com acesso amplo ao terminal e nenhuma verificação, o mesmo modelo parece imprudente.</p><p><strong>A falha que ninguém explicava.</strong> Sem registro de contexto, chamadas de ferramenta e decisões, toda falha vira concurso de opinião. O harness registra; o time aprende.</p>
-<hr><h2>O que entregou</h2>
-<p>O ganho não é autonomia mágica: é repetibilidade. Um harness desenhado faz o bom comportamento ser o caminho padrão e o mau comportamento aparecer cedo — num teste falhando ou numa chamada bloqueada, não em produção.</p>
-<hr><h2>Trade-offs, com honestidade</h2><table><thead><tr><th>Só o modelo</th><th>Modelo + harness</th></tr></thead><tbody><tr><td>produz texto</td><td>produz mudança verificada</td></tr><tr><td>falha é surpresa</td><td>falha é sinal</td></tr><tr><td>ajuste de prompt para sempre</td><td>loop, ferramentas e verificações melhoram</td></tr></tbody></table>
+<hr><h2>Como medir impacto</h2>
+<p><strong>Exemplo hipotético:</strong> isto é um conceito para aplicar, não um resultado que estou alegando aqui. Meça a base por algumas semanas, aplique num escopo delimitado e compare as mesmas medidas depois. As metas são suas; o ponto é medir resultado, não atividade.</p>
+<ul>
+<li><strong>Resultado:</strong> execuções que terminam com o mesmo método e evidência.</li>
+<li><strong>Qualidade / risco:</strong> falhas visíveis em testes ou ferramentas bloqueadas, não em produção.</li>
+<li><strong>Custo / esforço:</strong> intervenções humanas por execução concluída.</li>
+</ul>
+<p>Se só a atividade sobe e isso não se move, o impacto ainda não está provado.</p>
+<hr>
+<h2>Trade-offs, com honestidade</h2><table><thead><tr><th>Só o modelo</th><th>Modelo + harness</th></tr></thead><tbody><tr><td>produz texto</td><td>produz mudança verificada</td></tr><tr><td>falha é surpresa</td><td>falha é sinal</td></tr><tr><td>ajuste de prompt para sempre</td><td>loop, ferramentas e verificações melhoram</td></tr></tbody></table>
 <hr><h2>Antes de copiar isso</h2><ul><li>☐ O loop é explícito: continuar, tentar de novo, passar, parar?</li><li>☐ O modelo vê só o contexto de que precisa?</li><li>☐ As ferramentas são estreitas e nomeadas pela intenção?</li><li>☐ Algo irreversível precisa de aprovação humana?</li><li>☐ Existe uma verificação que prova o resultado?</li></ul>
 <hr><h2>A regra que eu mantenho</h2><blockquote>O modelo propõe.<br>O harness decide o que acontece.</blockquote>
 <hr><h2>Runbook: aplique no seu time</h2>

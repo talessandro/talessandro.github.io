@@ -45,11 +45,14 @@ footer{border-top:1px solid #e6e6e6;margin-top:48px;padding-top:20px;font-family
 <p><strong>Situation 2 — the new flow nobody understood yet.</strong> Automating a brand-new journey would have frozen guesses into code. Exploratory sessions found the real problems first; only the stable parts became automated.</p>
 <p><strong>Situation 3 — the flaky test everyone reran.</strong> One test failed randomly and blocked the pipeline. We gave it a short fix window, then deleted it. Trust in the suite came back immediately.</p>
 <hr>
-<h2>What it delivered</h2>
-<p><img src="../diagramas-visuais/automacao-que-paga-03.svg" alt="Results checklist"></p>
-<p><strong>~90%</strong> of repositories with automation · <strong>80%</strong> minimum coverage · <strong>~-50%</strong> bugs</p>
-<p>Automation spread wide, but stayed trusted, because flaky and low-value tests were treated as debt with a deadline.</p>
-<p>Bugs fell while the suite stayed believable.<br>Green meant green. Red meant stop.</p>
+<h2>How to measure impact</h2>
+<p><strong>Hypothetical example:</strong> this is a concept to apply, not a result I am claiming here. Baseline for a few weeks, apply it to one bounded scope, and compare the same measures afterwards. The targets are yours to set; the point is measuring outcome, not activity.</p>
+<ul>
+<li><strong>Outcome:</strong> regressions caught by automation before release.</li>
+<li><strong>Quality / risk:</strong> flaky or low-value tests treated as debt.</li>
+<li><strong>Cost / effort:</strong> maintenance hours per useful automated test.</li>
+</ul>
+<p>If only activity rises and these do not move, impact is not proven yet.</p>
 <hr>
 <h2>Trade-offs, honestly</h2>
 <table><thead><tr><th>Automate everything</th><th>Automate what pays</th></tr></thead><tbody><tr><td>coverage looks impressive</td><td>coverage looks selective</td></tr><tr><td>maintenance grows silently</td><td>maintenance stays visible</td></tr><tr><td>risk: flaky, ignored suite</td><td>risk: manual gaps if judgment fails</td></tr></tbody></table>

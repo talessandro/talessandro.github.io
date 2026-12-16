@@ -63,12 +63,14 @@ footer{border-top:1px solid #e6e6e6;margin-top:48px;padding-top:20px;font-family
 <p><strong>Situation 2 — the 2 a.m. alert.</strong> Error rate climbs after a partner changes a field format. The incident agent reads logs, attaches evidence and proposes a diagnosis, but takes no action. A human confirms, the agent drafts the fix with a contract test, and the human merges. Diagnosis in minutes, decision still human.</p>
 <p><strong>Situation 3 — the helpful gate that writes nothing.</strong> A quality gate flags a service drifting from the standard and reports it. It does not &quot;fix&quot; code on its own. The team decides whether the standard or the service is wrong — that judgment is the work.</p>
 <hr>
-<h2>Did it slow us down?</h2>
-<p>No. The opposite.</p>
-<p><img src="../diagramas-visuais/05-resultados.svg" alt="Results in %"></p>
-<p><strong>-95%</strong> incidents · <strong>-94%</strong> MTTR P1 · <strong>+85%</strong> throughput</p>
-<p>Weekly deliveries.<br>Human review on every merge.</p>
-<p>Speed with a guardrail.<br>Not speed despite it.</p>
+<h2>How to measure impact</h2>
+<p><strong>Hypothetical example:</strong> this is a concept to apply, not a result I am claiming here. Baseline for a few weeks, apply it to one bounded scope, and compare the same measures afterwards. The targets are yours to set; the point is measuring outcome, not activity.</p>
+<ul>
+<li><strong>Outcome:</strong> tasks completed without human rescue, by autonomy level.</li>
+<li><strong>Quality / risk:</strong> blocked or reverted agent actions; escaped defects per release.</li>
+<li><strong>Cost / effort:</strong> review minutes per accepted change.</li>
+</ul>
+<p>If only activity rises and these do not move, impact is not proven yet.</p>
 <hr>
 <h2>Before you ship an agent</h2>
 <p><img src="../diagramas-visuais/04-checklist.svg" alt="Checklist"></p>

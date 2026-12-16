@@ -47,11 +47,14 @@ footer{border-top:1px solid #e6e6e6;margin-top:48px;padding-top:20px;font-family
 <p><strong>Situação 2 — a dependência que ficou fora.</strong> Em vez de errar a jornada inteira, o sistema serviu o fluxo crítico e estacionou as partes opcionais para depois. O usuário viu experiência reduzida, não quebrada.</p>
 <p><strong>Situação 3 — a restauração que ninguém tentou.</strong> O backup existia; a restauração nunca tinha rodado. Ensaiar expôs passos faltantes enquanto ainda havia tempo de corrigir com calma.</p>
 <hr>
-<h2>O que entregou</h2>
-<p><img src="../../diagramas-visuais/wa-confiabilidade-03-pt.svg" alt="Resultados em %"></p>
-<p><strong>99,7%</strong> de disponibilidade · falha parcial continuou parcial</p>
-<p>A disponibilidade se manteve porque falha parcial continuou parcial.</p>
-<p>Os incidentes caíram porque as falhas comuns tinham resposta desenhada, não improvisada.</p>
+<h2>Como medir impacto</h2>
+<p><strong>Exemplo hipotético:</strong> isto é um conceito para aplicar, não um resultado que estou alegando aqui. Meça a base por algumas semanas, aplique num escopo delimitado e compare as mesmas medidas depois. As metas são suas; o ponto é medir resultado, não atividade.</p>
+<ul>
+<li><strong>Resultado:</strong> falhas parciais que continuam parciais.</li>
+<li><strong>Qualidade / risco:</strong> indisponibilidade visível ao usuário por período.</li>
+<li><strong>Custo / esforço:</strong> tempo de recuperação em game days vs incidentes reais.</li>
+</ul>
+<p>Se só a atividade sobe e isso não se move, o impacto ainda não está provado.</p>
 <hr>
 <h2>Trade-offs, honestamente</h2>
 <table><thead><tr><th>Mais redundância</th><th>Mais simplicidade</th></tr></thead><tbody><tr><td>sobrevive à falha de componente</td><td>menos peças móveis para falhar</td></tr><tr><td>custo e complexidade sobem</td><td>pontos únicos permanecem</td></tr><tr><td>risco: a complexidade vira a falha</td><td>risco: uma falha leva tudo</td></tr></tbody></table>

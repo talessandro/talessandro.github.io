@@ -34,9 +34,15 @@ footer{border-top:1px solid #e6e6e6;margin-top:48px;padding-top:20px;font-family
 <p><strong>Situação 1 — os callbacks duplicados.</strong> Uma integração com parceiro falha de forma intermitente e surgem duplicidades. O instinto: timeout maior, mais retries. O pensamento de debug escrito — sintoma, evidências, duas hipóteses, teste mais barato — mostra que o nosso retry cria as duplicidades. O ADR registra chaves de idempotência e persistir antes de processar, e por que timeouts foram rejeitados.</p>
 <p><strong>Situação 2 — a engenheira nova, primeira semana.</strong> Ela encontra uma restrição estranha no código de faturamento e, em minutos, o ADR por trás dela: contexto, opções rejeitadas, gatilho de revisão. Ela melhora dentro da restrição em vez de “corrigi-la” e reabrir um incidente antigo.</p>
 <p><strong>Situação 3 — o PR do agente.</strong> Um agente propõe uma mudança que respeita nossas restrições porque os ADRs estão no contexto dele. Sem eles, proporia código plausível que viola silenciosamente uma decisão que ninguém escreveu.</p><hr>
-<h2>Escrever nos atrasou?</h2><p>Não. O contrário.</p><p><img src="../../diagramas-visuais/arquitetura-escrita-03-pt.svg" alt="Resultados, em %"></p>
-<p><strong>-95%</strong> incidentes · <strong>-94%</strong> MTTR P1 · <strong>+85%</strong> throughput</p>
-<p>Entregas semanais com um squad de agentes.<br>O modelo escrito depois se espalhou pelo time de produto e engenharia — porque funcionava sem mim na sala.</p><p>Esse é o teste.</p><hr>
+<h2>Como medir impacto</h2>
+<p><strong>Exemplo hipotético:</strong> isto é um conceito para aplicar, não um resultado que estou alegando aqui. Meça a base por algumas semanas, aplique num escopo delimitado e compare as mesmas medidas depois. As metas são suas; o ponto é medir resultado, não atividade.</p>
+<ul>
+<li><strong>Resultado:</strong> decisões registradas com alternativas e trade-offs.</li>
+<li><strong>Qualidade / risco:</strong> decisões reabertas por falta de contexto.</li>
+<li><strong>Custo / esforço:</strong> tempo para contextualizar alguém numa decisão passada.</li>
+</ul>
+<p>Se só a atividade sobe e isso não se move, o impacto ainda não está provado.</p>
+<hr>
 <h2>Checklist</h2><p><img src="../../diagramas-visuais/arquitetura-escrita-04-pt.svg" alt="Antes de chamar de arquitetura"></p>
 <ul><li>☐ Uma pessoa nova acha o <strong>porquê</strong> em menos de cinco minutos?</li><li>☐ As opções rejeitadas estão escritas, com motivos?</li><li>☐ Responsável e data — ou “o time” decidiu?</li><li>☐ O que quebra primeiro se a premissa estiver errada?</li><li>☐ Mora no repo, linkado do código?</li></ul><hr>
 <h2>Trade-offs, honestamente</h2>

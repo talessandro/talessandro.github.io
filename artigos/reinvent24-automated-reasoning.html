@@ -39,9 +39,15 @@ footer{border-top:1px solid #e6e6e6;margin-top:48px;padding-top:20px;font-family
 <hr>
 <h2>Practical situations</h2>
 <p><strong>Situation 1 — the eligibility answer.</strong> A customer asks whether a benefit applies and the model sounds confident while swapping one condition. The reasoning check catches the contradiction before sending.</p><p><strong>Situation 2 — the policy changed yesterday.</strong> The prompt still carries last month&#x27;s rule because nobody remembers which sentence encodes it. A separately versioned policy makes updating one rule and rerunning its tests faster and safer than.</p><p><strong>Situation 3 — the ambiguous question.</strong> The honest answer is &#x27;it depends&#x27;, but the model prefers a clean yes. A good guardrail marks ambiguity and asks a clarifying question.</p><hr>
-<h2>What it delivered</h2>
-<p><img src="../diagramas-visuais/reinvent24-automated-reasoning-03.svg" alt="What it delivered"></p><p><strong>wrong answers blocked with a reason · audit trail for every block</strong></p>
-<p>Where guardrails, tests and human review stand between generation and production, fewer wrong things should reach users, and every blocked answer carries a reason a domain owner can inspect. The metric to watch is not that the model got smarter; it is how many wrong answers were stopped, and why.</p><p>That audit trail changes the conversation after an error.</p><hr>
+<h2>How to measure impact</h2>
+<p><strong>Hypothetical example:</strong> this is a concept to apply, not a result I am claiming here. Baseline for a few weeks, apply it to one bounded scope, and compare the same measures afterwards. The targets are yours to set; the point is measuring outcome, not activity.</p>
+<ul>
+<li><strong>Outcome:</strong> wrong answers blocked with a stated reason.</li>
+<li><strong>Quality / risk:</strong> correct answers blocked by mistake.</li>
+<li><strong>Cost / effort:</strong> audit time per blocked answer.</li>
+</ul>
+<p>If only activity rises and these do not move, impact is not proven yet.</p>
+<hr>
 <h2>Trade-offs, honestly</h2>
 <table><thead><tr><th>More checks</th><th>Fewer checks</th></tr></thead><tbody>
 <tr><td>safer rule-bound answers</td><td>faster, simpler flow</td></tr><tr><td>policy maintenance cost</td><td>risk hidden inside prompts</td></tr><tr><td>clear audit trail</td><td>debugging by anecdote</td></tr><tr><td>latency on checked paths</td><td>speed everywhere, proof nowhere</td></tr></tbody></table>

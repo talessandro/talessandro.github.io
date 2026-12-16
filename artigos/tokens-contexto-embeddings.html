@@ -38,9 +38,16 @@ footer{border-top:1px solid #e6e6e6;margin-top:48px;padding-top:20px;font-family
 <hr><h2>How it works in practice</h2><p>Tokenisation splits text into pieces the model knows; in English a token is roughly three quarters of a word, and other languages and code often use more tokens per word. The context window caps how many tokens one call can hold, input and output together. Embeddings are separate: another model converts text into a vector, so “refund policy” and “money back rules” land close even with no word in common.</p>
 <table><thead><tr><th>Concept</th><th>What it is</th><th>What it decides</th><th>Watch out</th></tr></thead><tbody><tr><td>Token</td><td>chunk of text</td><td>cost, limits, speed</td><td>Portuguese and code tokenise denser</td></tr><tr><td>Context window</td><td>tokens per call</td><td>what the model can see</td><td>more context can mean more noise</td></tr><tr><td>Embedding</td><td>vector of meaning</td><td>search by similarity</td><td>similar is not the same as correct</td></tr><tr><td>Vector store</td><td>index of embeddings</td><td>fast nearest neighbours</td><td>stale index, stale answers</td></tr></tbody></table>
 <hr><h2>Practical situations</h2><p><strong>The history that ate the budget.</strong> A chat resending the whole conversation every turn grows cost quadratically in practice. Summarising old turns and keeping recent ones verbatim fixes both bill and focus.</p><p><strong>The document that “was in the prompt”.</strong> Pasting a long manual into context does not guarantee use: relevant passages compete with noise. Retrieving the right sections beats dumping everything.</p><p><strong>The search that understood synonyms.</strong> Keyword search missed “money back”; embedding search found the refund policy. Meaning-based retrieval is the foundation under RAG.</p>
-<hr><h2>What it delivered</h2>
-<p>Once the team sees tokens, context and embeddings clearly, cost conversations become engineering: trim the window, retrieve instead of dump, cache what repeats, and measure quality per token spent.</p>
-<hr><h2>Trade-offs, honestly</h2><table><thead><tr><th>Bigger window, dump everything</th><th>Curated context</th></tr></thead><tbody><tr><td>simple to build</td><td>needs retrieval and ranking</td></tr><tr><td>higher cost and latency</td><td>cheaper, faster calls</td></tr><tr><td>noise dilutes the signal</td><td>signal stays in focus</td></tr></tbody></table>
+<hr><h2>How to measure impact</h2>
+<p><strong>Hypothetical example:</strong> this is a concept to apply, not a result I am claiming here. Baseline for a few weeks, apply it to one bounded scope, and compare the same measures afterwards. The targets are yours to set; the point is measuring outcome, not activity.</p>
+<ul>
+<li><strong>Outcome:</strong> answer quality per context size.</li>
+<li><strong>Quality / risk:</strong> retrieval precision: useful chunks among those sent.</li>
+<li><strong>Cost / effort:</strong> tokens and cost per successful answer.</li>
+</ul>
+<p>If only activity rises and these do not move, impact is not proven yet.</p>
+<hr>
+<h2>Trade-offs, honestly</h2><table><thead><tr><th>Bigger window, dump everything</th><th>Curated context</th></tr></thead><tbody><tr><td>simple to build</td><td>needs retrieval and ranking</td></tr><tr><td>higher cost and latency</td><td>cheaper, faster calls</td></tr><tr><td>noise dilutes the signal</td><td>signal stays in focus</td></tr></tbody></table>
 <hr><h2>Before copying this</h2><ul><li>☐ Do we count tokens per call, input and output?</li><li>☐ What exactly goes into the window, in what order?</li><li>☐ Is history summarised or resent whole?</li><li>☐ Are embeddings from one model, versioned?</li><li>☐ Can we see cost per successful task?</li></ul>
 <hr><h2>The rule I keep</h2><blockquote>Context is a budget.<br>Spend it on signal, not on history.</blockquote>
 <hr><h2>Runbook: apply it in your team</h2>

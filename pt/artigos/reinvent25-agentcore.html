@@ -39,10 +39,14 @@ footer{border-top:1px solid #e6e6e6;margin-top:48px;padding-top:20px;font-family
 <h2>Situações práticas</h2>
 <p><strong>Situação 1 — dois usuários, um agente.</strong> Sem isolamento de sessão, contexto vaza entre conversas e os dados de um usuário moldam a resposta de outro. Um runtime que isola cada sessão transforma um incidente de privacidade em propriedade da arquitetura.</p><p><strong>Situação 2 — a tool destrutiva prestativa.</strong> O agente encontra uma tool de excluir ou reembolsar e um motivo persuasivo para usá-la. A política no gateway nega a chamada de forma determinística, tenha o modelo raciocinado o que for.</p><p><strong>Situação 3 — memória que ajuda, não assombra.</strong> Preferências lembradas entre sessões tornam o agente útil; tudo lembrado para sempre o torna imprevisível. Memória deliberada — o que é guardado, para quem, por quanto tempo — é decisão de produto, não padrão.</p>
 <hr>
-<h2>O que entregou</h2>
-<p><img src="../../diagramas-visuais/reinvent25-agentcore-03-pt.svg" alt="O que entregou"></p>
-<p><strong>+80%+</strong> de throughput</p>
-<p>Isso veio de rodar agentes como um squad de verdade — trabalho isolado, testes e contratos como gates, merge humano — em vez de sessões de chat com tools anexadas. O AgentCore transforma em produto exatamente essa camada que faltava: a disciplina de runtime que deixa o loop escalar sem escalar o raio de impacto.</p>
+<h2>Como medir impacto</h2>
+<p><strong>Exemplo hipotético:</strong> isto é um conceito para aplicar, não um resultado que estou alegando aqui. Meça a base por algumas semanas, aplique num escopo delimitado e compare as mesmas medidas depois. As metas são suas; o ponto é medir resultado, não atividade.</p>
+<ul>
+<li><strong>Resultado:</strong> agentes rodando com política, memória e eval acoplados.</li>
+<li><strong>Qualidade / risco:</strong> ações do agente bloqueadas por política.</li>
+<li><strong>Custo / esforço:</strong> custo de operação por tarefa do agente.</li>
+</ul>
+<p>Se só a atividade sobe e isso não se move, o impacto ainda não está provado.</p>
 <hr>
 <h2>Trade-offs, com honestidade</h2>
 <table><thead><tr><th>Construir seu runtime</th><th>Adotar a plataforma</th></tr></thead><tbody><tr><td>controle total, manutenção total</td><td>isolamento e política inclusos</td></tr><tr><td>risco: reinventar segurança mal</td><td>risco: lock-in de plataforma</td></tr><tr><td>serve a requisitos exóticos</td><td>serve à maioria dos agentes em produção</td></tr></tbody></table>

@@ -48,10 +48,16 @@ footer{border-top:1px solid #e6e6e6;margin-top:48px;padding-top:20px;font-family
 <p><strong>The case nobody could grade (illustrative example).</strong> A case says “summarize this contract well”. Two reviewers disagree on every output. The fix is not a better judge; it is a better case: list the five facts the summary must contain and the two it must never invent. Vague cases produce vague scores.</p>
 <p><strong>The synthetic trap (illustrative example).</strong> A team generates 1,000 synthetic support questions with the same model family they are evaluating. Scores look great; production phrasing is different and the first real week disagrees. Synthetic data can widen coverage, but the golden core must come from real traffic, labeled by people.</p>
 <p><strong>The frozen error (illustrative example).</strong> Cases are mined from production outputs without human review, so yesterday’s wrong answer becomes today’s expected answer. The eval now protects the bug. Production data is the best source of inputs — and a dangerous source of labels.</p>
-<hr><h2>What it delivered</h2>
-<p>What the dataset delivers is not a score; it is the ability to argue with evidence. “The new prompt is better” becomes “it passes 4 more edge cases, loses none of the regression cases, and costs less per document”.</p>
-<p>It also delivers alignment. Product, engineering and support stop debating taste and start debating cases — and a case can be added, labeled and settled in a way taste never can.</p>
-<hr><h2>Trade-offs, honestly</h2>
+<hr><h2>How to measure impact</h2>
+<p><strong>Hypothetical example:</strong> this is a concept to apply, not a result I am claiming here. Baseline for a few weeks, apply it to one bounded scope, and compare the same measures afterwards. The targets are yours to set; the point is measuring outcome, not activity.</p>
+<ul>
+<li><strong>Outcome:</strong> decisions changed by dataset evidence before release.</li>
+<li><strong>Quality / risk:</strong> coverage of critical slices and known edge cases.</li>
+<li><strong>Cost / effort:</strong> time to add a production failure as a new case.</li>
+</ul>
+<p>If only activity rises and these do not move, impact is not proven yet.</p>
+<hr>
+<h2>Trade-offs, honestly</h2>
 <table><thead><tr><th>Judging by playground</th><th>Judging by golden dataset</th></tr></thead><tbody><tr><td>three examples, chosen by hope</td><td>fixed cases, chosen by failure history</td></tr><tr><td>fast today, blind tomorrow</td><td>slower to start, compounding after</td></tr><tr><td>every change is a new opinion</td><td>every change is a comparison</td></tr><tr><td>regressions found by users</td><td>regressions found by the suite</td></tr></tbody></table>
 <hr><h2>Before copying this</h2>
 <ul><li>☐ Do cases come from real usage and real failures, not only imagination?</li><li>☐ Does each case have an expected output or explicit criteria a reviewer could apply?</li><li>☐ Are typical, edge, adversarial and regression cases all represented?</li><li>☐ Is the dataset versioned, with changes reviewed like code?</li><li>☐ Does every production failure become a case before it becomes a fix?</li></ul>

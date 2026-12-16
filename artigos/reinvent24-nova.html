@@ -43,9 +43,15 @@ footer{border-top:1px solid #e6e6e6;margin-top:48px;padding-top:20px;font-family
 <hr>
 <h2>Practical situations</h2>
 <p><strong>Situation 1 — the invoice extractor (illustrative).</strong> imagine an extraction proof of concept: it should only become a product after an eval compares models on cost, latency and accuracy. The demo convinces nobody; the table should.</p><p><strong>Situation 2 — the easy majority (illustrative).</strong> if most documents are clean and repetitive, a smaller tier may match the big one — reserve the expensive model for the messy minority.</p><p><strong>Situation 3 — the format that changed (illustrative).</strong> a new layout can quietly drop completeness. The eval should catch it in the score before complaints do; tighten routing until the prompt catches up.</p><hr>
-<h2>What it delivered</h2>
-<p><img src="../diagramas-visuais/reinvent24-nova-03.svg" alt="What it delivered"></p><p><strong>cheaper tier where quality holds · escalation where it does not</strong></p>
-<p>Done well, eval-driven tiering should lower AI cost per document while completeness holds above the bar you set — measure both on your own documents before quoting a number. The saving would not come from a cheaper model alone; it would come from knowing, per task, where quality actually breaks.</p><p>That knowledge is the asset: an eval that speaks your documents lets you adopt each new model with evidence, not enthusiasm.</p><hr>
+<h2>How to measure impact</h2>
+<p><strong>Hypothetical example:</strong> this is a concept to apply, not a result I am claiming here. Baseline for a few weeks, apply it to one bounded scope, and compare the same measures afterwards. The targets are yours to set; the point is measuring outcome, not activity.</p>
+<ul>
+<li><strong>Outcome:</strong> tasks served by the cheaper tier that passes.</li>
+<li><strong>Quality / risk:</strong> quality loss where the tier was too small.</li>
+<li><strong>Cost / effort:</strong> cost per successful task.</li>
+</ul>
+<p>If only activity rises and these do not move, impact is not proven yet.</p>
+<hr>
 <h2>Trade-offs, honestly</h2>
 <table><thead><tr><th>Biggest tier everywhere</th><th>Tier by eval</th></tr></thead><tbody>
 <tr><td>simplest mental model</td><td>routing and gates to maintain</td></tr>

@@ -39,10 +39,16 @@ footer{border-top:1px solid #e6e6e6;margin-top:48px;padding-top:20px;font-family
 <table><thead><tr><th>Mudança</th><th>Versão</th><th>Exemplo</th></tr></thead><tbody><tr><td>Correção sem mudar contrato</td><td>patch</td><td>ajuste de espaçamento interno</td></tr><tr><td>Capacidade nova compatível</td><td>minor</td><td>nova variante opcional</td></tr><tr><td>Quebra de contrato</td><td>major</td><td>prop removida, estado renomeado</td></tr></tbody></table>
 <p><img src="../../diagramas-visuais/componente-contrato-versao-02-pt.svg" alt="Componente é contrato, com versão"></p>
 <hr><h2>Situações práticas</h2><p><strong>O loading que cada tela inventava.</strong> Estado de loading no contrato acabou com cinco spinners diferentes para a mesma ação.</p><p><strong>A prop que ninguém devia usar.</strong> Depreciar com aviso, prazo e substituto migrou os consumidores sem mutirão.</p><p><strong>O upgrade sem medo.</strong> Changelog por versão deixou cada time atualizar quando podia, sabendo o que mudava.</p>
-<hr><h2>O que entregou</h2>
-<p><img src="../../diagramas-visuais/componente-contrato-versao-03-pt.svg" alt="Checklist"></p>
-<p>Confiança vira propriedade do sistema: time consome sem ler o código-fonte, e atualiza sem rezar.</p>
-<hr><h2>Trade-offs, com honestidade</h2><table><thead><tr><th>Componente solto</th><th>Componente contrato</th></tr></thead><tbody><tr><td>estado improvisado</td><td>estado desenhado</td></tr><tr><td>atualização é susto</td><td>atualização é decisão</td></tr><tr><td>quebra silenciosa</td><td>major version anunciada</td></tr></tbody></table>
+<hr><h2>Como medir impacto</h2>
+<p><strong>Exemplo hipotético:</strong> isto é um conceito para aplicar, não um resultado que estou alegando aqui. Meça a base por algumas semanas, aplique num escopo delimitado e compare as mesmas medidas depois. As metas são suas; o ponto é medir resultado, não atividade.</p>
+<ul>
+<li><strong>Resultado:</strong> times consumindo sem ler código-fonte.</li>
+<li><strong>Qualidade / risco:</strong> mudanças quebrantes entregues sem versão major.</li>
+<li><strong>Custo / esforço:</strong> tempo de upgrade por time consumidor.</li>
+</ul>
+<p>Se só a atividade sobe e isso não se move, o impacto ainda não está provado.</p>
+<hr>
+<h2>Trade-offs, com honestidade</h2><table><thead><tr><th>Componente solto</th><th>Componente contrato</th></tr></thead><tbody><tr><td>estado improvisado</td><td>estado desenhado</td></tr><tr><td>atualização é susto</td><td>atualização é decisão</td></tr><tr><td>quebra silenciosa</td><td>major version anunciada</td></tr></tbody></table>
 <hr><h2>Antes de copiar isso</h2><ul><li>☐ Estados completos estão desenhados e testados?</li><li>☐ Teclado e leitor de tela fazem parte do contrato?</li><li>☐ Changelog diz o que quebra, em linguagem simples?</li><li>☐ Depreciação tem prazo e substituto?</li><li>☐ Exemplo de não-uso está documentado?</li></ul>
 <hr><h2>A regra que eu mantenho</h2><blockquote>Componente publicado é promessa.<br>Quebrar promessa pede major version.</blockquote>
 <hr><h2>Runbook: aplique no seu time</h2>

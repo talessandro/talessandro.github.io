@@ -48,10 +48,16 @@ footer{border-top:1px solid #e6e6e6;margin-top:48px;padding-top:20px;font-family
 <p><strong>The threshold that cried wolf (illustrative example).</strong> A gate demands judge score ≥ baseline, exactly. Normal variance fails half of all PRs. The team re-runs until green, learning nothing. A margin based on measured variance — block only drops beyond noise — restores the gate’s authority.</p>
 <p><strong>Cost as a CI design constraint (illustrative example).</strong> Full judge grading on every PR costs more than the feature saves. Layering fixes it: deterministic checks and core cases per PR, full judge suite nightly and on model/prompt changes. Same protection, sane bill.</p>
 <p><strong>Regression suite vs. capability suite.</strong> Cases the system already passes belong in the regression gate, near 100%, hard to break. Cases it cannot pass yet belong in a capability suite that tracks progress without blocking merges. Mixing them makes the gate either toothless or impossible.</p>
-<hr><h2>What it delivered</h2>
-<p>A well-tuned CI eval delivers the thing teams actually want: changing a prompt or swapping a model stops being a leap of faith. The PR itself carries the evidence — per-slice deltas, cost and latency included.</p>
-<p>It also delivers trust in red. When the gate blocks, developers investigate instead of re-rolling, because red has historically meant something.</p>
-<hr><h2>Trade-offs, honestly</h2>
+<hr><h2>How to measure impact</h2>
+<p><strong>Hypothetical example:</strong> this is a concept to apply, not a result I am claiming here. Baseline for a few weeks, apply it to one bounded scope, and compare the same measures afterwards. The targets are yours to set; the point is measuring outcome, not activity.</p>
+<ul>
+<li><strong>Outcome:</strong> regressions blocked in the pull request.</li>
+<li><strong>Quality / risk:</strong> false blocks and overrides with justification.</li>
+<li><strong>Cost / effort:</strong> eval runtime added to CI.</li>
+</ul>
+<p>If only activity rises and these do not move, impact is not proven yet.</p>
+<hr>
+<h2>Trade-offs, honestly</h2>
 <table><thead><tr><th>Per-case hard gate on everything</th><th>Aggregate thresholds + hard list</th></tr></thead><tbody><tr><td>random red, re-run culture</td><td>red means regression</td></tr><tr><td>slow, expensive, bypassed</td><td>fast core, full suite async</td></tr><tr><td>flakes hidden by retries</td><td>flakes quarantined with owners</td></tr><tr><td>capability gaps block merges</td><td>capability tracked, regression gated</td></tr></tbody></table>
 <hr><h2>Before copying this</h2>
 <ul><li>☐ Is there a fast PR suite separate from the full suite?</li><li>☐ Are thresholds aggregate, with margins from measured variance?</li><li>☐ Is there a named hard-fail list for severe regressions?</li><li>☐ Do flaky cases get quarantined with owner and deadline?</li><li>☐ Does a red gate block, or does everyone just re-run?</li></ul>

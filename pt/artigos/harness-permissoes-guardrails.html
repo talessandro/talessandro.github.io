@@ -38,9 +38,16 @@ footer{border-top:1px solid #e6e6e6;margin-top:48px;padding-top:20px;font-family
 <hr><h2>Como funciona na prática</h2><p>Na minha squad de agentes, os agentes podiam ler, escrever código, rodar testes e abrir pull requests sozinhos. O merge continuou humano. Esse portão único manteve a entrega semanal rápida e deixou toda mudança revisável antes de tocar a branch principal.</p>
 <table><thead><tr><th>Camada</th><th>Controla</th><th>Exemplo</th></tr></thead><tbody><tr><td>Sandbox</td><td>onde o código roda</td><td>ambiente descartável, sem dado de produção</td></tr><tr><td>Permissões de ferramenta</td><td>o que pode ser chamado</td><td>ler livremente, escrever estreito</td></tr><tr><td>Guardrails</td><td>checagem de entrada, ferramenta e saída</td><td>bloquear segredo, validar argumento</td></tr><tr><td>Aprovação</td><td>quem diz sim</td><td>humano antes de enviar, mergear, deployar</td></tr><tr><td>Rastro</td><td>o que aconteceu</td><td>toda chamada registrada e revisável</td></tr></tbody></table>
 <hr><h2>Situações práticas</h2><p><strong>A deleção prestativa.</strong> Agente limpando arquivos está a uma instrução ambígua de remover a pasta errada. Em sandbox com controle de versão, esse erro é um diff, não um desastre.</p><p><strong>O e-mail que não deve se enviar sozinho.</strong> Rascunhar é reversível; enviar não é. O harness rascunha livremente e para no botão de enviar esperando o sim humano.</p><p><strong>A fila de aprovação que ninguém lê.</strong> Quando tudo precisa de aprovação, as pessoas aprovam no automático. Portões menos numerosos e significativos recebem atenção de verdade.</p>
-<hr><h2>O que entregou</h2>
-<p>O que entregou foi confiança com evidência: o time deixou os agentes fazerem mais porque os passos perigosos estavam visivelmente com portão, e toda ação deixava rastro auditável depois do fato.</p>
-<hr><h2>Trade-offs, com honestidade</h2><table><thead><tr><th>Autonomia total</th><th>Autonomia com freio</th></tr></thead><tbody><tr><td>rápido até o incidente</td><td>rápido onde desfazer é barato</td></tr><tr><td>confiança por esperança</td><td>confiança por desenho e rastro</td></tr><tr><td>humano como gargalo</td><td>humano como guardião do irreversível</td></tr></tbody></table>
+<hr><h2>Como medir impacto</h2>
+<p><strong>Exemplo hipotético:</strong> isto é um conceito para aplicar, não um resultado que estou alegando aqui. Meça a base por algumas semanas, aplique num escopo delimitado e compare as mesmas medidas depois. As metas são suas; o ponto é medir resultado, não atividade.</p>
+<ul>
+<li><strong>Resultado:</strong> ações perigosas barradas antes da execução.</li>
+<li><strong>Qualidade / risco:</strong> bloqueios falsos em trabalho legítimo.</li>
+<li><strong>Custo / esforço:</strong> tempo de auditoria para reconstruir o que o agente fez.</li>
+</ul>
+<p>Se só a atividade sobe e isso não se move, o impacto ainda não está provado.</p>
+<hr>
+<h2>Trade-offs, com honestidade</h2><table><thead><tr><th>Autonomia total</th><th>Autonomia com freio</th></tr></thead><tbody><tr><td>rápido até o incidente</td><td>rápido onde desfazer é barato</td></tr><tr><td>confiança por esperança</td><td>confiança por desenho e rastro</td></tr><tr><td>humano como gargalo</td><td>humano como guardião do irreversível</td></tr></tbody></table>
 <hr><h2>Antes de copiar isso</h2><ul><li>☐ Quais ações são irreversíveis aqui?</li><li>☐ O código roda em sandbox sem dado de produção?</li><li>☐ Argumentos de ferramenta são validados antes de executar?</li><li>☐ A aprovação está ligada à ação exata mostrada?</li><li>☐ Você consegue reconstruir o que o agente fez, passo a passo?</li></ul>
 <hr><h2>A regra que eu mantenho</h2><blockquote>Livre onde desfazer é barato.<br>Humano onde não é.</blockquote>
 <hr><h2>Runbook: aplique no seu time</h2>

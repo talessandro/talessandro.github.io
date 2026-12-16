@@ -40,10 +40,14 @@ footer{border-top:1px solid #e6e6e6;margin-top:48px;padding-top:20px;font-family
 <hr>
 <h2>Situações práticas</h2>
 <p><strong>Situação 1 — o fluxo de faturas.</strong> O volume de extração cresce todo mês e o preço por chamada vira, em silêncio, uma linha do orçamento.</p><p><strong>Situação 2 — a armadilha do benchmark.</strong> Um gráfico de vendor mostra um ganho espetacular num modelo que você não roda, com um batch que você nunca usa.</p><p><strong>Situação 3 — latência também é custo.</strong> A pilha mais barata responde devagar, o usuário tenta de novo e os tickets sobem.</p><hr>
-<h2>O que entregou</h2>
-<p><img src="../../diagramas-visuais/reinvent25-trainium3-03-pt.svg" alt="O que entregou"></p>
-<p><strong>~-35% custo de IA</strong></p>
-<p>Tratar a escolha de modelo como eval — comparando opções por custo, latência e precisão nos mesmos casos reais — entregou custo de IA ~-35% sem abrir mão da barra de qualidade.</p>
+<h2>Como medir impacto</h2>
+<p><strong>Exemplo hipotético:</strong> isto é um conceito para aplicar, não um resultado que estou alegando aqui. Meça a base por algumas semanas, aplique num escopo delimitado e compare as mesmas medidas depois. As metas são suas; o ponto é medir resultado, não atividade.</p>
+<ul>
+<li><strong>Resultado:</strong> custo de treino ou inferência por execução bem-sucedida.</li>
+<li><strong>Qualidade / risco:</strong> qualidade mantida ao trocar o silício.</li>
+<li><strong>Custo / esforço:</strong> utilização da capacidade que você paga.</li>
+</ul>
+<p>Se só a atividade sobe e isso não se move, o impacto ainda não está provado.</p>
 <hr>
 <h2>Trade-offs, sem romantizar</h2>
 <table><thead><tr><th>Alugar o padrão</th><th>Ser dono de mais da pilha</th></tr></thead><tbody><tr><td>começo rápido, zero pensar em hardware</td><td>mais controle sobre a curva de custo</td></tr><tr><td>mudanças de preço chegam como surpresa</td><td>capacidade e preço pedem planejamento</td></tr><tr><td>portátil entre provedores</td><td>a camada de software vira dependência</td></tr><tr><td>melhor enquanto o volume é pequeno</td><td>melhor quando o volume é fato</td></tr></tbody></table>

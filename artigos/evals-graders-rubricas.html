@@ -48,10 +48,16 @@ footer{border-top:1px solid #e6e6e6;margin-top:48px;padding-top:20px;font-family
 <p><strong>The rubric that finally worked (illustrative example).</strong> “Score summary quality 1–10” produced noise. Splitting it into three binary criteria — contains all five required facts; invents no fact; under the length limit — produced scores two reviewers and the judge mostly agreed on. Binary beats scale when the decision is binary.</p>
 <p><strong>The flattering judge (illustrative example).</strong> Outputs got longer after a prompt change and judge scores rose, while human reviewers saw padding. Verbosity bias: the judge rewards length. The fix was a rubric line penalizing unsupported claims plus a human calibration sample in every run.</p>
 <p><strong>Humans where they matter (illustrative example).</strong> In a model-comparison eval for document extraction, deterministic field checks can carry the accuracy and completeness numbers, while human review concentrates on the disagreements and the ambiguous documents — the places where the definition of correct is genuinely contested.</p>
-<hr><h2>What it delivered</h2>
-<p>Layered grading delivers a score you can decompose. When the number drops, you know whether format broke, faithfulness slipped or the judge drifted — three different fixes, three different owners.</p>
-<p>It also delivers cost control: the free grader handles the bulk, the paid judge sees a fraction, and human time goes to calibration instead of clerical labeling.</p>
-<hr><h2>Trade-offs, honestly</h2>
+<hr><h2>How to measure impact</h2>
+<p><strong>Hypothetical example:</strong> this is a concept to apply, not a result I am claiming here. Baseline for a few weeks, apply it to one bounded scope, and compare the same measures afterwards. The targets are yours to set; the point is measuring outcome, not activity.</p>
+<ul>
+<li><strong>Outcome:</strong> agreement between graders and human judgement on a sample.</li>
+<li><strong>Quality / risk:</strong> score drift by rubric version.</li>
+<li><strong>Cost / effort:</strong> grading cost and latency per evaluated case.</li>
+</ul>
+<p>If only activity rises and these do not move, impact is not proven yet.</p>
+<hr>
+<h2>Trade-offs, honestly</h2>
 <table><thead><tr><th>Judge for everything</th><th>Layered graders</th></tr></thead><tbody><tr><td>one number, no diagnosis</td><td>score decomposed by dimension</td></tr><tr><td>bias invisible</td><td>bias measured against humans</td></tr><tr><td>pays judge cost on every case</td><td>pays only where judgment lives</td></tr><tr><td>rubric stays vague</td><td>rubric sharpened by disagreements</td></tr></tbody></table>
 <hr><h2>Before copying this</h2>
 <ul><li>☐ Is everything checkable graded by code, not by a model?</li><li>☐ Is each rubric criterion binary or narrow, with a fail example?</li><li>☐ Has the judge been calibrated against human labels recently?</li><li>☐ Do you read judge–human disagreements, or only the average?</li><li>☐ Is the judge model pinned and versioned like production code?</li></ul>

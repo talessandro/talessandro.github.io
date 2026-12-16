@@ -50,11 +50,14 @@ footer{border-top:1px solid #e6e6e6;margin-top:48px;padding-top:20px;font-family
 <p><strong>Situation 2 — the shared integration queue.</strong> Every new channel waited on a shared integration layer. Slicing by channel journey, with a contract at the edge, let each channel move at its own pace, without a central bottleneck.</p>
 <p><strong>Situation 3 — the shared code trap.</strong> Two slices needed the same validation. Extracting it immediately created a shared library nobody owned. We duplicated it first, and only extracted when a third slice proved the pattern. Duplication was cheaper than a wrong abstraction.</p>
 <hr>
-<h2>What it delivered</h2>
-<p><img src="../diagramas-visuais/vertical-slice-03.svg" alt="Results in %"></p>
-<p><strong>+24%</strong> activations · one owner per journey</p>
-<p>One journey. One owner. Checkout stopped waiting on alignment.</p>
-<p>The architecture did not get smarter.<br>It got <strong>smaller in the head</strong>.</p>
+<h2>How to measure impact</h2>
+<p><strong>Hypothetical example:</strong> this is a concept to apply, not a result I am claiming here. Baseline for a few weeks, apply it to one bounded scope, and compare the same measures afterwards. The targets are yours to set; the point is measuring outcome, not activity.</p>
+<ul>
+<li><strong>Outcome:</strong> journeys shipped end to end by one owner.</li>
+<li><strong>Quality / risk:</strong> handoffs and waiting between layers.</li>
+<li><strong>Cost / effort:</strong> lead time per journey change.</li>
+</ul>
+<p>If only activity rises and these do not move, impact is not proven yet.</p>
 <hr>
 <h2>Trade-offs, honestly</h2>
 <table><thead><tr><th>Slice by journey</th><th>Slice by layer</th></tr></thead><tbody><tr><td>change stays in one place</td><td>change crosses many places</td></tr><tr><td>some duplication</td><td>shared code, shared queue</td></tr><tr><td>owner explains end to end</td><td>nobody owns the journey</td></tr></tbody></table>

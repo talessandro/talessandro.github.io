@@ -48,10 +48,16 @@ footer{border-top:1px solid #e6e6e6;margin-top:48px;padding-top:20px;font-family
 <p><strong>The metric that improved while quality fell (illustrative example).</strong> Offline judge scores rise after a prompt change; online, user corrections rise too. Reading the disagreements shows the judge rewarding confident, longer answers that users then have to fix. The rubric, not the model, was the regression.</p>
 <p><strong>Sampling with intent (illustrative example).</strong> Grading 100% of production with a judge is expensive and mostly redundant. A stratified sample — by document type, customer segment, confidence band, plus every escalated case — gives the signal at a fraction of the cost. Random sampling alone drowns rare-but-severe failures.</p>
 <p><strong>From extraction eval to production loop.</strong> Comparing models offline on cost, latency and accuracy picked a configuration with ~90% completeness at ~35% lower cost. The online loop is what protects that win: sampled production documents, graded field by field, watching for the layouts and edge cases the golden set has not met yet.</p>
-<hr><h2>What it delivered</h2>
-<p>Together they deliver two different confidences: release confidence (“this change is better on everything we know”) and reality confidence (“what we know still resembles what users send”).</p>
-<p>The loop also delivers a dataset that ages well. Every month the suite absorbs production’s newest failures, so its green checkmark keeps meaning something.</p>
-<hr><h2>Trade-offs, honestly</h2>
+<hr><h2>How to measure impact</h2>
+<p><strong>Hypothetical example:</strong> this is a concept to apply, not a result I am claiming here. Baseline for a few weeks, apply it to one bounded scope, and compare the same measures afterwards. The targets are yours to set; the point is measuring outcome, not activity.</p>
+<ul>
+<li><strong>Outcome:</strong> release decisions supported by offline evidence.</li>
+<li><strong>Quality / risk:</strong> gap between offline score and online quality signals.</li>
+<li><strong>Cost / effort:</strong> time from online failure to a new offline case.</li>
+</ul>
+<p>If only activity rises and these do not move, impact is not proven yet.</p>
+<hr>
+<h2>Trade-offs, honestly</h2>
 <table><thead><tr><th>Offline only</th><th>Offline + online loop</th></tr></thead><tbody><tr><td>green suite, drifting reality</td><td>suite audited by production</td></tr><tr><td>failures found by users</td><td>failures found by sampling</td></tr><tr><td>dataset ages in silence</td><td>dataset fed by real failures</td></tr><tr><td>cheap, and increasingly fictional</td><td>sampling cost, grounded signal</td></tr></tbody></table>
 <hr><h2>Before copying this</h2>
 <ul><li>☐ Does the offline suite gate every behavior-changing release?</li><li>☐ Is a stratified slice of production graded continuously?</li><li>☐ Do humans read a sample of real outputs every week?</li><li>☐ Does every online failure type become an offline case?</li><li>☐ Can you compare offline score vs. online score and explain the gap?</li></ul>

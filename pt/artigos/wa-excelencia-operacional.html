@@ -47,11 +47,14 @@ footer{border-top:1px solid #e6e6e6;margin-top:48px;padding-top:20px;font-family
 <p><strong>Situação 2 — a rotina manual.</strong> Uma tarefa operacional recorrente vivia numa lista e no hábito de uma pessoa. Virando código, rodou igual toda vez, deixou registro e parou de depender de quem estava disponível.</p>
 <p><strong>Situação 3 — o incidente repetido.</strong> A mesma falha voltou com outra roupa. O postmortem ligou as duas a uma causa só, e a correção foi na causa — não em outra camada de vigilância.</p>
 <hr>
-<h2>O que entregou</h2>
-<p><img src="../../diagramas-visuais/wa-excelencia-operacional-03-pt.svg" alt="Resultados em %"></p>
-<p><strong>-90%</strong> de bugs em rollout · resolução por procedimento escrito</p>
-<p>Os bugs de rollout caíram -90%, e os incidentes que restaram foram resolvidos por procedimento escrito, não por improviso.</p>
-<p>Operação deixou de ser o imposto depois da entrega. Virou parte da entrega.</p>
+<h2>Como medir impacto</h2>
+<p><strong>Exemplo hipotético:</strong> isto é um conceito para aplicar, não um resultado que estou alegando aqui. Meça a base por algumas semanas, aplique num escopo delimitado e compare as mesmas medidas depois. As metas são suas; o ponto é medir resultado, não atividade.</p>
+<ul>
+<li><strong>Resultado:</strong> incidentes resolvidos a partir de procedimento escrito.</li>
+<li><strong>Qualidade / risco:</strong> incidentes repetidos com a mesma causa.</li>
+<li><strong>Custo / esforço:</strong> tempo de restauração, por severidade.</li>
+</ul>
+<p>Se só a atividade sobe e isso não se move, o impacto ainda não está provado.</p>
 <hr>
 <h2>Trade-offs, honestamente</h2>
 <table><thead><tr><th>Mais automação</th><th>Mais controle manual</th></tr></thead><tbody><tr><td>mesma ação, toda vez</td><td>julgamento no momento</td></tr><tr><td>registro e trilha de auditoria</td><td>conhecimento na cabeça</td></tr><tr><td>risco: automatizar a coisa errada</td><td>risco: depender de uma pessoa</td></tr></tbody></table>

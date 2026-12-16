@@ -48,10 +48,16 @@ footer{border-top:1px solid #e6e6e6;margin-top:48px;padding-top:20px;font-family
 <p><strong>A rubrica que finalmente funcionou (exemplo ilustrativo).</strong> “Nota de 1 a 10 para o resumo” produzia ruído. Quebrar em três critérios binários — contém os cinco fatos obrigatórios; não inventa fato; dentro do limite de tamanho — produziu scores com os quais dois revisores e o juiz concordavam na maioria. Binário vence escala quando a decisão é binária.</p>
 <p><strong>O juiz bajulador (exemplo ilustrativo).</strong> As saídas ficaram mais longas após uma mudança de prompt e o score do juiz subiu, enquanto revisores humanos viam enchimento. Viés de verbosidade: o juiz premia tamanho. O conserto foi uma linha na rubrica penalizando afirmação sem suporte, mais amostra humana de calibração em toda rodada.</p>
 <p><strong>Humano onde importa (exemplo ilustrativo).</strong> Num eval de comparação de modelos para extração de documentos, os checks determinísticos por campo podem carregar os números de acurácia e completude, enquanto a revisão humana se concentra nas discordâncias e nos documentos ambíguos — onde a definição de correto é genuinamente disputada.</p>
-<hr><h2>O que entregou</h2>
-<p>Grading em camadas entrega score decomponível. Quando o número cai, você sabe se quebrou formato, se escorregou fidelidade ou se o juiz desviou — três consertos diferentes, três donos diferentes.</p>
-<p>Também entrega controle de custo: o grader gratuito cuida do volume, o juiz pago vê uma fração e o tempo humano vai para calibração, não para rotulagem burocrática.</p>
-<hr><h2>Trade-offs, com honestidade</h2>
+<hr><h2>Como medir impacto</h2>
+<p><strong>Exemplo hipotético:</strong> isto é um conceito para aplicar, não um resultado que estou alegando aqui. Meça a base por algumas semanas, aplique num escopo delimitado e compare as mesmas medidas depois. As metas são suas; o ponto é medir resultado, não atividade.</p>
+<ul>
+<li><strong>Resultado:</strong> concordância entre graders e julgamento humano numa amostra.</li>
+<li><strong>Qualidade / risco:</strong> deriva da nota por versão da rubrica.</li>
+<li><strong>Custo / esforço:</strong> custo e latência de avaliação por caso.</li>
+</ul>
+<p>Se só a atividade sobe e isso não se move, o impacto ainda não está provado.</p>
+<hr>
+<h2>Trade-offs, com honestidade</h2>
 <table><thead><tr><th>Juiz para tudo</th><th>Graders em camadas</th></tr></thead><tbody><tr><td>um número, nenhum diagnóstico</td><td>score decomposto por dimensão</td></tr><tr><td>viés invisível</td><td>viés medido contra humano</td></tr><tr><td>paga custo de juiz em todo caso</td><td>paga só onde mora o julgamento</td></tr><tr><td>rubrica continua vaga</td><td>rubrica afiada pelas discordâncias</td></tr></tbody></table>
 <hr><h2>Antes de copiar isso</h2>
 <ul><li>☐ Tudo que é verificável é avaliado por código, não por modelo?</li><li>☐ Cada critério da rubrica é binário ou estreito, com exemplo de falha?</li><li>☐ O juiz foi calibrado contra rótulos humanos recentemente?</li><li>☐ Você lê as discordâncias juiz–humano ou só a média?</li><li>☐ O modelo juiz está fixado e versionado como código de produção?</li></ul>

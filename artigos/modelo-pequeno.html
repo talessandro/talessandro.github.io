@@ -53,11 +53,14 @@ footer{border-top:1px solid #e6e6e6;margin-top:48px;padding-top:20px;font-family
 <p><strong>Situation 2 — the field that always fails.</strong> One field dragged the small model down. Instead of upgrading every call, we routed only documents with that pattern to the larger model. Cost stayed low, completeness held.</p>
 <p><strong>Situation 3 — the new model launch.</strong> A new release promises better and cheaper. Without an eval, switching is a gamble and staying is inertia. With one, it is an afternoon: run the same documents, compare cost, latency and accuracy, decide with numbers.</p>
 <hr>
-<h2>What it delivered</h2>
-<p><img src="../diagramas-visuais/modelo-pequeno-03.svg" alt="Results in %"></p>
-<p><strong>-35%</strong> extraction cost · <strong>3</strong> models compared on one eval</p>
-<p>A proof of concept became a product.<br>The eval made the model a replaceable part.</p>
-<p>Fame does not scale.<br>Fit does.</p>
+<h2>How to measure impact</h2>
+<p><strong>Hypothetical example:</strong> this is a concept to apply, not a result I am claiming here. Baseline for a few weeks, apply it to one bounded scope, and compare the same measures afterwards. The targets are yours to set; the point is measuring outcome, not activity.</p>
+<ul>
+<li><strong>Outcome:</strong> tasks routed to the smallest model that passes the eval.</li>
+<li><strong>Quality / risk:</strong> accuracy on critical fields by model tier.</li>
+<li><strong>Cost / effort:</strong> cost and latency per successful task.</li>
+</ul>
+<p>If only activity rises and these do not move, impact is not proven yet.</p>
 <hr>
 <h2>Trade-offs, honestly</h2>
 <table><thead><tr><th>Biggest model everywhere</th><th>Smallest that passes</th></tr></thead><tbody>

@@ -53,11 +53,14 @@ footer{border-top:1px solid #e6e6e6;margin-top:48px;padding-top:20px;font-family
 <p><strong>Situação 2 — evidência que ninguém reproduzia.</strong> Um teste tinha passado, mas com massa que escondia o bug. Passamos a exigir massa realista no registro de evidência. Passar parou de significar &quot;passou uma vez, de algum jeito&quot;.</p>
 <p><strong>Situação 3 — a auditoria regulada.</strong> Um auditor pediu prova, não promessa. A cadeia de rastreabilidade respondeu em minutos: requisito, cenário, evidência, defeito, causa. Em ambiente regulado, evidência é funcionalidade.</p>
 <hr>
-<h2>O que entregou</h2>
-<p><img src="../../diagramas-visuais/defeito-falha-processo-03-pt.svg" alt="Resultados em %"></p>
-<p><strong>~-50%</strong> bugs</p>
-<p>Metade dos bugs. E os escapes pararam de se repetir como classe.</p>
-<p>E uma cadeia de evidência que responde ao auditor<br>antes de ele terminar a pergunta.</p>
+<h2>Como medir impacto</h2>
+<p><strong>Exemplo hipotético:</strong> isto é um conceito para aplicar, não um resultado que estou alegando aqui. Meça a base por algumas semanas, aplique num escopo delimitado e compare as mesmas medidas depois. As metas são suas; o ponto é medir resultado, não atividade.</p>
+<ul>
+<li><strong>Resultado:</strong> classes de defeito que param de se repetir.</li>
+<li><strong>Qualidade / risco:</strong> escapes rastreados ao passo do processo que falhou.</li>
+<li><strong>Custo / esforço:</strong> tempo do escape à correção do processo.</li>
+</ul>
+<p>Se só a atividade sobe e isso não se move, o impacto ainda não está provado.</p>
 <hr>
 <h2>Trade-offs, honestamente</h2>
 <table><thead><tr><th>Fechar rápido</th><th>Rastrear e corrigir o processo</th></tr></thead><tbody>
