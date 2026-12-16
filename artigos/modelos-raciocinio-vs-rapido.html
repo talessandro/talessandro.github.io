@@ -1,0 +1,60 @@
+<!DOCTYPE html><html lang="en"><head><meta charset="utf-8"><meta http-equiv="Cache-Control" content="no-cache, no-store, must-revalidate"><meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Reasoning is a budget, not a personality — Thiago Alessandro</title>
+<meta name="description" content="Reasoning effort is a dial for cost, latency and quality. Turn it by failure cost, not by habit.">
+<meta name="category" content="models"><meta property="article:section" content="Models">
+<meta property="og:type" content="article"><meta property="article:published_time" content="2026-07-05"><meta property="og:title" content="Reasoning is a budget, not a personality"><meta property="og:image" content="https://talessandro.github.io/img/modelos-raciocinio-vs-rapido.svg">
+<style>body{margin:0;background:#fff;color:#222;font-family:Georgia,serif;line-height:1.75;font-size:19px}
+main{max-width:680px;margin:0 auto;padding:48px 22px 72px}
+.top{display:flex;justify-content:space-between;font-family:-apple-system,sans-serif;font-size:14px;color:#666;border-bottom:1px solid #e6e6e6;padding-bottom:14px;margin-bottom:36px}
+.top a{color:#222;text-decoration:none}
+h1{font-family:-apple-system,sans-serif;font-weight:650;font-size:40px;line-height:1.15;letter-spacing:-.02em}
+h2{font-family:-apple-system,sans-serif;font-weight:650;font-size:24px;margin:40px 0 12px}
+p{margin:0 0 20px;text-align:justify;text-justify:inter-word}li{text-align:justify}img{width:100%;border-radius:6px;margin:8px 0 28px}
+table{width:100%;border-collapse:collapse;font-family:-apple-system,sans-serif;font-size:15px;margin:20px 0}
+th,td{border-bottom:1px solid #e6e6e6;padding:10px;text-align:left}th{font-weight:650}
+blockquote{border-left:3px solid #222;margin:28px 0;padding:2px 0 2px 18px}
+hr{border:0;border-top:1px solid #e6e6e6;margin:36px 0}
+code{background:#f5f5f5;padding:2px 6px;border-radius:4px;font-size:16px}
+footer{border-top:1px solid #e6e6e6;margin-top:48px;padding-top:20px;font-family:-apple-system,sans-serif;font-size:14px;color:#666}
+.ds-demo{font-family:-apple-system,sans-serif;border:1px solid #e6e6e6;border-radius:10px;padding:18px;margin:18px 0 26px;background:#fbfbfb;font-size:15px;line-height:1.5}
+.ds-demo .lbl{font-size:12px;letter-spacing:.08em;text-transform:uppercase;color:#888;margin-bottom:12px}
+.swatches{display:flex;gap:10px;flex-wrap:wrap}.sw{flex:1;min-width:110px;border:1px solid #ddd;border-radius:8px;overflow:hidden;background:#fff}
+.sw i{display:block;height:44px}.sw span{display:block;padding:8px;font-size:13px}
+.btn{display:inline-block;padding:10px 18px;border-radius:8px;background:#222;color:#fff;font-weight:650;margin:4px 6px 4px 0}
+.btn.sec{background:#fff;color:#222;border:1px solid #222}.btn.dis{background:#e6e6e6;color:#888}.btn.focus{outline:3px solid #7aa7ff;outline-offset:2px}
+.chip{display:inline-block;border:1px solid #ddd;border-radius:999px;padding:4px 12px;margin:3px;background:#fff}
+.flow{display:flex;gap:8px;align-items:center;flex-wrap:wrap}.box{border:1px solid #ddd;background:#fff;border-radius:8px;padding:10px 14px}.box.dark{background:#222;color:#fff}
+.bar{height:14px;background:#222;border-radius:4px;margin:6px 0}.bar.light{background:#ddd}
+@media(max-width:640px){h1{font-size:32px}}</style></head><body><main>
+<div class="top"><a href="index.html">← Articles</a><span><strong>EN</strong> · <a href="../pt/artigos/modelos-raciocinio-vs-rapido.html">PT-BR</a></span></div>
+<h1>Reasoning is a budget, not a personality</h1>
+<p><em>Thinking longer is a purchase. Buy it where failure is expensive.</em></p>
+<p><img src="../img/thiago.svg" alt="Thiago Alessandro" style="width:36px;height:36px;border-radius:50%;object-fit:cover;vertical-align:middle;margin:0 8px 0 0"><strong>Thiago Alessandro · <time datetime="2026-07-05">Jul 5, 2026</time> · 5 min read</strong></p>
+<p><img src="../img/modelos-raciocinio-vs-rapido.svg" alt="Capa"></p>
+<blockquote><strong>TL;DR — Pyramid Principle</strong><br><strong>Conclusion:</strong> treat reasoning effort as a budget you allocate per task, not as a trait of the model you picked<br><strong>Why:</strong> 1) more thinking helps ambiguous, multi-step problems and mostly taxes defined ones; 2) the same model at different effort levels is effectively several products; 3) a fast answer plus a verifier often beats a slow answer nobody checks.</blockquote>
+<hr>
+<p>The most useful change in recent model families is not a new name. It is a dial. Nova 2 Lite supports extended thinking with three-level intensity control. Google updated Gemini 3 Deep Think in February 2026 for science, research and engineering challenges. Mistral Small 4 unified reasoning with chat and coding in one model, with reasoning engaged when needed. DeepSeek&#x27;s V4 family ships thinking and non-thinking modes. Different vendors, same idea: how long the model thinks is now your decision.</p><p>That decision is economic. Reasoning tokens cost money and time, exactly like any other compute. Spending them on a defined task — classification, extraction with a schema, a summary with a template — buys latency, not quality. Spending too few on an ambiguous task — a migration plan, a debugging session, a contract review — buys confident errors.</p>
+<hr><h2>The common mistake</h2><p>The mistake is setting effort once, globally, by temperament: the cautious team runs maximum thinking everywhere and complains about latency; the impatient team runs minimum everywhere and complains about quality. Both are refusing to price the decision per task.</p>
+<hr><h2>How it works in practice</h2><p>Classify tasks by failure cost and ambiguity, then assign effort. Defined and verifiable: fast mode, with a validator. Ambiguous but cheap to retry: medium effort, with examples. Ambiguous and expensive to get wrong: high effort, plus an independent check — a second model, a test suite, a human. And measure: effort levels are hypotheses until your eval shows where quality actually moves.</p>
+<table><thead><tr><th>Task shape</th><th>Effort</th><th>Safety net</th></tr></thead><tbody><tr><td>defined, verifiable</td><td>fast / low</td><td>schema, validator, tests</td></tr><tr><td>defined, high volume</td><td>fast, small model</td><td>sampling review</td></tr><tr><td>ambiguous, retryable</td><td>medium</td><td>examples, second attempt</td></tr><tr><td>ambiguous, expensive failure</td><td>high / deep think</td><td>verifier, human approval</td></tr><tr><td>interactive, user waiting</td><td>low, streamed</td><td>escalate in background</td></tr></tbody></table>
+<hr><h2>Practical situations</h2><p><strong>The support reply that waited.</strong> A customer-facing assistant with maximum thinking feels broken even when it is right: the pause reads as failure. Fast mode with good retrieval answers most turns; the hard turn escalates to deeper reasoning while the user sees progress, not silence.</p><p><strong>The migration plan that needed depth.</strong> Planning a data migration is multi-step, full of constraints and expensive to reverse. This is where deep reasoning earns its price — especially when its output is a checklist a human can challenge, not a paragraph to trust.</p><p><strong>The extraction that thought too much.</strong> Extracting fields into a schema does not improve with deliberation; it improves with examples and validation. Turning thinking down made the pipeline faster and the errors easier to catch, because the validator — not the monologue — became the quality mechanism.</p>
+<hr><h2>What it delivered</h2>
+<p>What effort budgeting delivers is a system that is fast where users feel it and deep where errors hurt. Latency stops being an accident of a global setting and becomes a design choice per task, with the eval as evidence.</p>
+<hr><h2>Trade-offs, honestly</h2><table><thead><tr><th>One effort for everything</th><th>Effort per task</th></tr></thead><tbody><tr><td>simple configuration</td><td>needs task classification</td></tr><tr><td>latency or quality complaints</td><td>both measured per task</td></tr><tr><td>reasoning spent by habit</td><td>reasoning spent by failure cost</td></tr><tr><td>errors are surprises</td><td>errors route to verification</td></tr><tr><td>dial nobody touches</td><td>dial tuned by eval</td></tr></tbody></table>
+<hr><h2>Before copying this</h2><ul><li>☐ Do I know the failure cost of this task?</li><li>☐ Is the output verifiable by schema, test or human?</li><li>☐ Did the eval show quality moving with effort?</li><li>☐ Is a user waiting on this response?</li><li>☐ Is there an escalation path when fast mode is unsure?</li></ul>
+<hr><h2>The rule I keep</h2><blockquote>Thinking is compute.<br>Spend it where failure is expensive.</blockquote>
+<hr><h2>Runbook: apply it in your team</h2>
+<p><strong>Prerequisites</strong></p><ul><li>Tasks classified by ambiguity and failure cost</li><li>Eval set per task class</li><li>Latency budget per surface</li></ul>
+<p><strong>Steps</strong></p><ol><li>Measure quality at low, medium and high effort on the eval</li><li>Pick the lowest effort that passes with margin</li><li>Add a verifier where failure is expensive</li><li>Escalate low-confidence fast answers to deeper reasoning</li><li>Re-tune when the model or task changes</li></ol>
+<p><strong>Verify it works</strong></p><ul><li>Quality holds at the chosen effort on failure cases</li><li>Latency stays inside the surface budget</li></ul>
+<p><strong>If it goes wrong — rollback</strong></p><ul><li>Return to the previous effort setting per task</li><li>Keep the cases where effort changed the outcome</li></ul>
+<hr><h2>Concepts</h2>
+<div class="ds-demo"><div class="lbl">Visual example — effort routing</div><div class="flow"><span class="box">Task<br><small>ambiguity × failure cost</small></span>→<span class="box">Fast<br><small>defined work</small></span>→<span class="box">Think<br><small>ambiguous work</small></span>→<span class="box dark">Verify<br><small>schema · tests · human</small></span></div><p style="margin:14px 0 0">The verifier is what makes fast mode safe and deep mode honest.</p></div>
+<p><strong>Effort is a product dimension.</strong> The same model at low and high effort differs in price, latency and quality enough to be treated as separate products in your architecture and your budget.</p><p><strong>Verification beats deliberation.</strong> A fast answer checked by tests, schema or a second model is usually more trustworthy than a slow answer checked by nobody. Spend on checking before spending on thinking.</p>
+<hr><h2>Lessons learned</h2>
+<p><strong>Good practices</strong></p><ul><li>Price reasoning per task class</li><li>Measure where quality actually moves with effort</li><li>Pair fast mode with a verifier</li><li>Stream or escalate instead of making users wait</li></ul>
+<p><strong>Common mistakes when applying</strong></p><ul><li>Maximum thinking as a personality trait</li><li>Minimum thinking to save money blindly</li><li>No eval separating effort levels</li><li>Deep reasoning with no independent check</li></ul>
+<hr><h2>References</h2><ul><li><a href="https://docs.aws.amazon.com/nova/latest/nova2-userguide/whats-new.html">AWS — What&#x27;s new in Amazon Nova 2</a></li><li><a href="https://www.cognativ.com/blog/google-gemini-3/">Gemini 3: capabilities, benchmarks and what changed</a></li><li><a href="https://mistral.ai/news/mistral-small-4/">Mistral AI — Introducing Mistral Small 4</a></li><li><a href="https://api-docs.deepseek.com/news/news260424">DeepSeek — V4 preview release</a></li></ul>
+<p><em>Topic references — the experience and conclusions are mine.</em></p>
+<footer>Thiago Alessandro · thiago.alessandro@gmail.com · <a href="https://calendar.app.google/2dbU6kWQRWoRL78C8" target="_blank" rel="noopener">Schedule a chat</a></footer>
+</main></body></html>

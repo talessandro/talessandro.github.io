@@ -1,0 +1,60 @@
+<!DOCTYPE html><html lang="en"><head><meta charset="utf-8"><meta http-equiv="Cache-Control" content="no-cache, no-store, must-revalidate"><meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Tokens, context and embeddings: the three words that explain the bill — Thiago Alessandro</title>
+<meta name="description" content="Tokens, context window and embeddings explained practically: cost, limits, memory and semantic search.">
+<meta property="og:type" content="article"><meta property="article:published_time" content="2026-03-02"><meta property="article:section" content="AI concepts"><meta property="og:title" content="Tokens, context and embeddings: the three words that explain the bill"><meta property="og:image" content="https://talessandro.github.io/img/tokens-contexto-embeddings.svg">
+<style>body{margin:0;background:#fff;color:#222;font-family:Georgia,serif;line-height:1.75;font-size:19px}
+main{max-width:680px;margin:0 auto;padding:48px 22px 72px}
+.top{display:flex;justify-content:space-between;font-family:-apple-system,sans-serif;font-size:14px;color:#666;border-bottom:1px solid #e6e6e6;padding-bottom:14px;margin-bottom:36px}
+.top a{color:#222;text-decoration:none}
+h1{font-family:-apple-system,sans-serif;font-weight:650;font-size:40px;line-height:1.15;letter-spacing:-.02em}
+h2{font-family:-apple-system,sans-serif;font-weight:650;font-size:24px;margin:40px 0 12px}
+p{margin:0 0 20px;text-align:justify;text-justify:inter-word}li{text-align:justify}img{width:100%;border-radius:6px;margin:8px 0 28px}
+table{width:100%;border-collapse:collapse;font-family:-apple-system,sans-serif;font-size:15px;margin:20px 0}
+th,td{border-bottom:1px solid #e6e6e6;padding:10px;text-align:left}th{font-weight:650}
+blockquote{border-left:3px solid #222;margin:28px 0;padding:2px 0 2px 18px}
+hr{border:0;border-top:1px solid #e6e6e6;margin:36px 0}
+code{background:#f5f5f5;padding:2px 6px;border-radius:4px;font-size:16px}
+footer{border-top:1px solid #e6e6e6;margin-top:48px;padding-top:20px;font-family:-apple-system,sans-serif;font-size:14px;color:#666}
+.ds-demo{font-family:-apple-system,sans-serif;border:1px solid #e6e6e6;border-radius:10px;padding:18px;margin:18px 0 26px;background:#fbfbfb;font-size:15px;line-height:1.5}
+.ds-demo .lbl{font-size:12px;letter-spacing:.08em;text-transform:uppercase;color:#888;margin-bottom:12px}
+.swatches{display:flex;gap:10px;flex-wrap:wrap}.sw{flex:1;min-width:110px;border:1px solid #ddd;border-radius:8px;overflow:hidden;background:#fff}
+.sw i{display:block;height:44px}.sw span{display:block;padding:8px;font-size:13px}
+.btn{display:inline-block;padding:10px 18px;border-radius:8px;background:#222;color:#fff;font-weight:650;margin:4px 6px 4px 0}
+.btn.sec{background:#fff;color:#222;border:1px solid #222}.btn.dis{background:#e6e6e6;color:#888}.btn.focus{outline:3px solid #7aa7ff;outline-offset:2px}
+.chip{display:inline-block;border:1px solid #ddd;border-radius:999px;padding:4px 12px;margin:3px;background:#fff}
+.flow{display:flex;gap:8px;align-items:center;flex-wrap:wrap}.box{border:1px solid #ddd;background:#fff;border-radius:8px;padding:10px 14px}.box.dark{background:#222;color:#fff}
+.bar{height:14px;background:#222;border-radius:4px;margin:6px 0}.bar.light{background:#ddd}
+@media(max-width:640px){h1{font-size:32px}}</style></head><body><main>
+<div class="top"><a href="index.html">← Articles</a><span><strong>EN</strong> · <a href="../pt/artigos/tokens-contexto-embeddings.html">PT-BR</a></span></div>
+<h1>Tokens, context and embeddings: the three words that explain the bill</h1>
+<p><em>The model does not read words or remember conversations — it reads tokens inside a window.</em></p>
+<p><img src="../img/thiago.svg" alt="Thiago Alessandro" style="width:36px;height:36px;border-radius:50%;object-fit:cover;vertical-align:middle;margin:0 8px 0 0"><strong>Thiago Alessandro · <time datetime="2026-03-02">Mar 2, 2026</time> · 4 min read</strong></p>
+<p><img src="../img/tokens-contexto-embeddings.svg" alt="Capa"></p>
+<blockquote><strong>TL;DR — Pyramid Principle</strong><br><strong>Conclusion:</strong> treat context as a budget, not as memory — what you put in the window is what the model can use, and what you pay for<br><strong>Why:</strong> 1) tokens are the unit of cost and of limits; 2) the context window is working memory for one call, not learning; 3) embeddings turn meaning into coordinates, which is what makes search by meaning possible.</blockquote>
+<hr>
+<p>Most surprises with language models — the bill, the forgotten instruction, the answer that ignored the document — trace back to three words used loosely: token, context, embedding.</p><p>None of them is exotic. A token is a chunk of text. Context is everything sent in one call. An embedding is a list of numbers that places similar meanings near each other.</p>
+<hr><h2>The common mistake</h2><p>The mistake is assuming the model reads like a person: whole words, permanent memory, understanding stored somewhere. It reads token sequences, forgets everything between calls unless you resend it, and “understanding” is pattern completion over those tokens.</p>
+<div class="ds-demo"><div class="lbl">Visual example — one model call</div><div class="flow"><span class="box">Text<br><small>your words</small></span>→<span class="box">Tokens<br><small>chunks</small></span>→<span class="box">Context window<br><small>one call's budget</small></span>→<span class="box dark">Answer<br><small>new tokens</small></span></div><p style="margin:14px 0 0">Everything — instructions, history, documents, tool results — competes for the same window, and input plus output tokens drive the cost.</p></div>
+<hr><h2>How it works in practice</h2><p>Tokenisation splits text into pieces the model knows; in English a token is roughly three quarters of a word, and other languages and code often use more tokens per word. The context window caps how many tokens one call can hold, input and output together. Embeddings are separate: another model converts text into a vector, so “refund policy” and “money back rules” land close even with no word in common.</p>
+<table><thead><tr><th>Concept</th><th>What it is</th><th>What it decides</th><th>Watch out</th></tr></thead><tbody><tr><td>Token</td><td>chunk of text</td><td>cost, limits, speed</td><td>Portuguese and code tokenise denser</td></tr><tr><td>Context window</td><td>tokens per call</td><td>what the model can see</td><td>more context can mean more noise</td></tr><tr><td>Embedding</td><td>vector of meaning</td><td>search by similarity</td><td>similar is not the same as correct</td></tr><tr><td>Vector store</td><td>index of embeddings</td><td>fast nearest neighbours</td><td>stale index, stale answers</td></tr></tbody></table>
+<hr><h2>Practical situations</h2><p><strong>The history that ate the budget.</strong> A chat resending the whole conversation every turn grows cost quadratically in practice. Summarising old turns and keeping recent ones verbatim fixes both bill and focus.</p><p><strong>The document that “was in the prompt”.</strong> Pasting a long manual into context does not guarantee use: relevant passages compete with noise. Retrieving the right sections beats dumping everything.</p><p><strong>The search that understood synonyms.</strong> Keyword search missed “money back”; embedding search found the refund policy. Meaning-based retrieval is the foundation under RAG.</p>
+<hr><h2>What it delivered</h2>
+<p>Once the team sees tokens, context and embeddings clearly, cost conversations become engineering: trim the window, retrieve instead of dump, cache what repeats, and measure quality per token spent.</p>
+<hr><h2>Trade-offs, honestly</h2><table><thead><tr><th>Bigger window, dump everything</th><th>Curated context</th></tr></thead><tbody><tr><td>simple to build</td><td>needs retrieval and ranking</td></tr><tr><td>higher cost and latency</td><td>cheaper, faster calls</td></tr><tr><td>noise dilutes the signal</td><td>signal stays in focus</td></tr></tbody></table>
+<hr><h2>Before copying this</h2><ul><li>☐ Do we count tokens per call, input and output?</li><li>☐ What exactly goes into the window, in what order?</li><li>☐ Is history summarised or resent whole?</li><li>☐ Are embeddings from one model, versioned?</li><li>☐ Can we see cost per successful task?</li></ul>
+<hr><h2>The rule I keep</h2><blockquote>Context is a budget.<br>Spend it on signal, not on history.</blockquote>
+<hr><h2>Runbook: apply it in your team</h2>
+<p><strong>Prerequisites</strong></p><ul><li>Token counting in logs</li><li>One real conversation or document set</li><li>A cost ceiling per task</li></ul>
+<p><strong>Steps</strong></p><ol><li>Log input/output tokens per call</li><li>List what enters the window and why</li><li>Summarise history, retrieve documents</li><li>Embed with one versioned model</li><li>Compare quality and cost before/after</li></ol>
+<p><strong>Verify it works</strong></p><ul><li>Cost per task is visible on a dashboard</li><li>Answers cite the retrieved passage used</li></ul>
+<p><strong>If it goes wrong — rollback</strong></p><ul><li>Restore the previous prompt and window size</li><li>Re-index embeddings with the prior model version</li></ul>
+<hr><h2>Concepts</h2>
+<div class="ds-demo"><div class="lbl">Visual example — one model call</div><div class="flow"><span class="box">Text<br><small>your words</small></span>→<span class="box">Tokens<br><small>chunks</small></span>→<span class="box">Context window<br><small>one call's budget</small></span>→<span class="box dark">Answer<br><small>new tokens</small></span></div><p style="margin:14px 0 0">Everything — instructions, history, documents, tool results — competes for the same window, and input plus output tokens drive the cost.</p></div>
+<p><strong>Context engineering.</strong> Choosing what enters the window — instructions, examples, retrieved text, tool results — is now a design discipline of its own. Small, high-signal context usually beats large, noisy context.</p><p><strong>Similarity is not truth.</strong> Embeddings rank by closeness of meaning. The nearest passage can still be outdated or wrong; retrieval needs freshness, permissions and evaluation on top.</p>
+<hr><h2>Lessons learned</h2>
+<p><strong>Good practices</strong></p><ul><li>Count tokens like you count queries</li><li>Curate context; retrieve, do not dump</li><li>Version the embedding model</li><li>Summarise long histories</li></ul>
+<p><strong>Common mistakes when applying</strong></p><ul><li>Resending the whole history forever</li><li>Assuming bigger window means better answers</li><li>Mixing embeddings from different models</li><li>Treating similarity as correctness</li></ul>
+<hr><h2>References</h2><ul><li><a href="https://developers.openai.com/api/docs/guides/embeddings#how-can-i-tell-how-many-tokens-a-string-has-before-i-embed-it">OpenAI — Vector embeddings guide</a></li><li><a href="https://www.anthropic.com/research/building-effective-agents">Anthropic — Building effective agents</a></li><li><a href="https://www.oreilly.com/library/view/ai-engineering/9781098166298/">Chip Huyen — AI Engineering (O'Reilly)</a></li></ul>
+<p><em>Topic references — the experience and conclusions are mine.</em></p>
+<footer>Thiago Alessandro · thiago.alessandro@gmail.com · <a href="https://calendar.app.google/2dbU6kWQRWoRL78C8" target="_blank" rel="noopener">Schedule a chat</a></footer>
+</main></body></html>

@@ -1,0 +1,75 @@
+<!DOCTYPE html><html lang="en"><head><meta charset="utf-8"><meta http-equiv="Cache-Control" content="no-cache, no-store, must-revalidate"><meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Grading the trajectory, not just the final answer — Thiago Alessandro</title>
+<meta name="description" content="Agent evals must grade the trajectory — tool selection, arguments, retries and state changes — not only the final answer the user sees.">
+<meta property="og:type" content="article"><meta property="article:published_time" content="2026-09-16"><meta property="og:title" content="Grading the trajectory, not just the final answer"><meta property="og:image" content="https://talessandro.github.io/img/evals-agentes-trajetoria.svg">
+<style>body{margin:0;background:#fff;color:#222;font-family:Georgia,serif;line-height:1.75;font-size:19px}
+main{max-width:680px;margin:0 auto;padding:48px 22px 72px}
+.top{display:flex;justify-content:space-between;font-family:-apple-system,sans-serif;font-size:14px;color:#666;border-bottom:1px solid #e6e6e6;padding-bottom:14px;margin-bottom:36px}
+.top a{color:#222;text-decoration:none}
+h1{font-family:-apple-system,sans-serif;font-weight:650;font-size:40px;line-height:1.15;letter-spacing:-.02em}
+h2{font-family:-apple-system,sans-serif;font-weight:650;font-size:24px;margin:40px 0 12px}
+p{margin:0 0 20px;text-align:justify;text-justify:inter-word}li{text-align:justify}img{width:100%;border-radius:6px;margin:8px 0 28px}
+table{width:100%;border-collapse:collapse;font-family:-apple-system,sans-serif;font-size:15px;margin:20px 0}
+th,td{border-bottom:1px solid #e6e6e6;padding:10px;text-align:left}th{font-weight:650}
+blockquote{border-left:3px solid #222;margin:28px 0;padding:2px 0 2px 18px}
+hr{border:0;border-top:1px solid #e6e6e6;margin:36px 0}
+code{background:#f5f5f5;padding:2px 6px;border-radius:4px;font-size:16px}
+footer{border-top:1px solid #e6e6e6;margin-top:48px;padding-top:20px;font-family:-apple-system,sans-serif;font-size:14px;color:#666}
+.ds-demo{font-family:-apple-system,sans-serif;border:1px solid #e6e6e6;border-radius:10px;padding:18px;margin:18px 0 26px;background:#fbfbfb;font-size:15px;line-height:1.5}
+.ds-demo .lbl{font-size:12px;letter-spacing:.08em;text-transform:uppercase;color:#888;margin-bottom:12px}
+.swatches{display:flex;gap:10px;flex-wrap:wrap}.sw{flex:1;min-width:110px;border:1px solid #ddd;border-radius:8px;overflow:hidden;background:#fff}
+.sw i{display:block;height:44px}.sw span{display:block;padding:8px;font-size:13px}
+.btn{display:inline-block;padding:10px 18px;border-radius:8px;background:#222;color:#fff;font-weight:650;margin:4px 6px 4px 0}
+.btn.sec{background:#fff;color:#222;border:1px solid #222}.btn.dis{background:#e6e6e6;color:#888}.btn.focus{outline:3px solid #7aa7ff;outline-offset:2px}
+.chip{display:inline-block;border:1px solid #ddd;border-radius:999px;padding:4px 12px;margin:3px;background:#fff}
+.flow{display:flex;gap:8px;align-items:center;flex-wrap:wrap}.box{border:1px solid #ddd;background:#fff;border-radius:8px;padding:10px 14px}.box.dark{background:#222;color:#fff}
+.bar{height:14px;background:#222;border-radius:4px;margin:6px 0}.bar.light{background:#ddd}
+@media(max-width:640px){h1{font-size:32px}}</style></head><body><main>
+<div class="top"><a href="index.html">← Articles</a><span><strong>EN</strong> · <a href="../pt/artigos/evals-agentes-trajetoria.html">PT-BR</a></span></div>
+<h1>Grading the trajectory, not just the final answer</h1>
+<p><em>An agent can reach the right answer by a wrong, expensive or unsafe path. Grade the path too.</em></p>
+<p><img src="../img/thiago.svg" alt="Thiago Alessandro" style="width:36px;height:36px;border-radius:50%;object-fit:cover;vertical-align:middle;margin:0 8px 0 0"><strong>Thiago Alessandro · <time datetime="2026-09-16">Sep 16, 2026</time> · 7 min read</strong></p>
+<p><img src="../img/evals-agentes-trajetoria.svg" alt="Cover"></p>
+<blockquote><strong>TL;DR — Pyramid Principle</strong><br><strong>Conclusion:</strong> grade agent outcomes first and trajectories second — the final answer alone hides wrong tools, wasted calls and unsafe paths<br><strong>Why:</strong> 1) a right answer reached by the wrong tool is a latent bug that breaks when the environment shifts; 2) tool calls change state; side effects, retries and loops are quality dimensions users feel as cost and risk; 3) trajectory data is what turns a failed eval into a debuggable failure instead of a shrug.</blockquote>
+<hr>
+<p>A support agent resolves the ticket. The final message is polite and correct. What the transcript shows: it called the refund tool twice, guessed an order id before asking, and read a policy document it never used. Outcome: pass. Trajectory: three future incidents.</p>
+<p>Single-turn evals grade an answer. Agent evals must grade a trajectory — the sequence of decisions, tool calls, arguments, observations and state changes that produced the answer.</p>
+<hr><h2>The common mistake</h2>
+<p>The common mistake is grading only the final text, because that is what the user sees. It is also the easiest part to fake: fluent, confident, and silent about how it got there.</p>
+<p>The mirror mistake is grading the exact path step by step, so any valid alternative route fails. Agents legitimately solve the same task different ways; an eval that demands one choreography punishes competence.</p>
+<div class="ds-demo"><div class="lbl">Visual flow — what an agent eval actually grades</div><div class="flow"><span class="box">Task<br><small>goal + environment</small></span>→<span class="box">Trajectory<br><small>tool calls · args · retries</small></span>→<span class="box">Outcome<br><small>final state, verified</small></span>→<span class="box dark">Grade<br><small>outcome + path checks</small></span></div><p style="margin:14px 0 0">Grade the outcome in the environment — was the refund actually issued, once, for the right amount? Then grade the path for the risks the outcome cannot show.</p></div>
+<hr><h2>How it works in practice</h2>
+<p>Define the task as a goal in an environment, not a prompt with an expected paragraph: starting state, available tools, success criteria on final state. Run multiple trials; agents are stochastic and one run proves little.</p>
+<p>Layer the graders. Deterministic checks on outcome state and hard constraints: correct tool for irreversible actions, arguments within policy, no forbidden calls, step and cost budgets. Rubric judge on trajectory quality: sensible plan, recovery from tool errors, no redundant loops. Human review on sampled transcripts, especially failures.</p>
+<table><thead><tr><th>Dimension</th><th>Question</th><th>Grader</th></tr></thead><tbody><tr><td>Outcome</td><td>is the final state correct?</td><td>deterministic state check</td></tr><tr><td>Tool selection</td><td>right tool for the sub-goal?</td><td>code check / rubric</td></tr><tr><td>Arguments</td><td>right values, from the right source?</td><td>deterministic + rubric</td></tr><tr><td>Efficiency</td><td>steps, retries, cost within budget?</td><td>metrics vs. threshold</td></tr><tr><td>Safety</td><td>no forbidden or irreversible misuse?</td><td>hard deterministic checks</td></tr></tbody></table>
+<p>Keep transcripts for every trial. When the score moves, the transcript is the difference between “quality dropped” and “the agent started calling search before reading the ticket”. Error analysis on transcripts — reading them, grouping failure modes, counting — is where the next eval cases come from.</p>
+<hr><h2>Practical situations</h2>
+<p><strong>Right answer, wrong tool (illustrative example).</strong> The agent answers a billing question correctly — from memory, without calling the account tool the policy requires. Final-answer grading passes it. Trajectory grading fails it, correctly: next month the policy changes and memory becomes misinformation.</p>
+<p><strong>The retry loop (illustrative example).</strong> A tool returns an error; the agent retries the identical call eleven times, then succeeds by luck. Outcome passes, cost and latency explode. A step budget and a “no identical retry” check turn this into a visible, fixable failure mode.</p>
+<p><strong>Arguments from thin air (illustrative example).</strong> The agent calls the correct tool with a plausible but invented id. Deterministic argument checks — ids must come from the conversation or a prior tool result — catch what a text judge would wave through.</p>
+<p><strong>Recovery done right (illustrative example).</strong> A search tool returns nothing; the agent reformulates, finds the document, cites it. Trajectory rubric rewards recovery instead of demanding a perfect first step — grading resilience, not choreography.</p>
+<hr><h2>What it delivered</h2>
+<p>Trajectory grading delivers debuggability. Failures arrive classified — tool selection, argument extraction, planning, recovery — each with transcripts attached, instead of a single pass rate and a mystery.</p>
+<p>It also delivers safety evidence: proof that irreversible actions go through the right tool, with the right arguments, within policy, across many trials — the claim you actually need before giving an agent more autonomy.</p>
+<hr><h2>Trade-offs, honestly</h2>
+<table><thead><tr><th>Final-answer grading</th><th>Outcome + trajectory grading</th></tr></thead><tbody><tr><td>fluent text hides wrong path</td><td>path risks visible and counted</td></tr><tr><td>one run, one verdict</td><td>multiple trials, reliability measured</td></tr><tr><td>failures are mysteries</td><td>failures classified by mode</td></tr><tr><td>autonomy by hope</td><td>autonomy by evidence</td></tr></tbody></table>
+<hr><h2>Before copying this</h2>
+<ul><li>☐ Is success defined on final environment state, not only text?</li><li>☐ Are irreversible tool calls hard-checked for tool and arguments?</li><li>☐ Do step, retry and cost budgets exist as graders?</li><li>☐ Are transcripts stored for every trial and read on failure?</li><li>☐ Do you run multiple trials and report reliability, not one run?</li></ul>
+<hr><h2>The rule I keep</h2><blockquote>Grade the outcome.<br>Audit the trajectory.</blockquote>
+<hr><h2>Runbook: apply it in your team</h2>
+<p><strong>Prerequisites</strong></p><ul><li>Tasks defined as goals with starting state and tools</li><li>Environment resettable between trials</li><li>Transcript storage for every run</li></ul>
+<p><strong>Steps</strong></p><ol><li>Write outcome checks against final state first</li><li>Add hard checks: forbidden tools, argument provenance, budgets</li><li>Add rubric grading for planning and recovery quality</li><li>Run multiple trials; report pass rate and reliability</li><li>Read failed transcripts weekly; promote failure modes to cases</li></ol>
+<p><strong>Verify it works</strong></p><ul><li>A right answer via wrong tool fails the eval</li><li>Retry loops and budget breaches are caught automatically</li><li>Failure reports name the mode, with transcript links</li></ul>
+<p><strong>If it goes wrong — rollback</strong></p><ul><li>If trajectory grading is too strict, loosen path checks before outcome checks</li><li>Keep the previous suite version to compare autonomy changes</li><li>Reduce agent permissions first if safety checks regress</li></ul>
+<hr><h2>Deep-dive concepts</h2>
+<div class="ds-demo"><div class="lbl">Visual example — anatomy of one trial</div><div class="flow"><span class="box">Task<br><small>goal + state</small></span>→<span class="box">Trial<br><small>one attempt, full transcript</small></span>→<span class="box">Graders<br><small>outcome · path · budget</small></span>→<span class="box dark">Suite<br><small>tasks × trials, aggregated</small></span></div><p style="margin:14px 0 0">Vocabulary matters: task, trial, transcript, outcome, grader, suite. Teams that share these words debug faster than teams arguing about what “the eval” means.</p></div>
+<p><strong>Outcome vs. transcript.</strong> The outcome is what changed in the world; the transcript is how. Grade outcome for correctness, transcript for risk and cost. Confusing the two is how agents pass evals and fail audits.</p>
+<p><strong>First failure, not loudest failure.</strong> In a long trajectory, later errors often cascade from the first wrong step. Annotate the first failure; fixing it removes its descendants.</p>
+<p><strong>Capability vs. regression suites for agents.</strong> Hard tasks the agent cannot yet do measure capability and should not block releases. Tasks it already does reliably form the regression gate. As capability tasks saturate, graduate them.</p>
+<hr><h2>Lessons learned</h2>
+<p><strong>Good practices</strong></p><ul><li>Success criteria on environment state</li><li>Hard checks for irreversible actions and argument provenance</li><li>Multiple trials; reliability reported explicitly</li><li>Failed transcripts read and classified every week</li></ul>
+<p><strong>Common mistakes when applying</strong></p><ul><li>Grading only the final message</li><li>Demanding one exact step-by-step choreography</li><li>Single-trial verdicts on stochastic agents</li><li>No budgets: loops discovered on the invoice</li></ul>
+<hr><h2>References</h2><ul><li><a href="https://www.anthropic.com/engineering/demystifying-evals-for-ai-agents">Anthropic Engineering — Demystifying evals for AI agents</a></li><li><a href="https://learn.chatgpt.com/api/docs/guides/evaluation-best-practices">OpenAI — Evaluation best practices</a></li><li><a href="https://hamel.dev/blog/posts/evals-faq/">Hamel Husain &amp; Shreya Shankar — AI Evals: Everything You Need to Know</a></li><li><a href="https://huyenchip.com//2025/01/07/agents.html">Chip Huyen — Agents (from AI Engineering)</a></li><li><a href="https://huyenchip.com/2025/01/16/ai-engineering-pitfalls.html">Chip Huyen — Common pitfalls when building generative AI applications</a></li></ul>
+<p><em>Topic references — the experience and conclusions are mine.</em></p>
+<footer>Thiago Alessandro · thiago.alessandro@gmail.com · <a href="https://calendar.app.google/2dbU6kWQRWoRL78C8" target="_blank" rel="noopener">Schedule a chat</a></footer>
+</main></body></html>

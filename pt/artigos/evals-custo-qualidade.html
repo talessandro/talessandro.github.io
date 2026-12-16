@@ -1,0 +1,75 @@
+<!DOCTYPE html><html lang="pt-BR"><head><meta charset="utf-8"><meta http-equiv="Cache-Control" content="no-cache, no-store, must-revalidate"><meta name="viewport" content="width=device-width, initial-scale=1">
+<title>A curva custo × qualidade decide o modelo — Thiago Alessandro</title>
+<meta name="description" content="Escolha de modelo é curva, não ranking: plote qualidade, latência e custo por tarefa com sucesso no seu dataset de ouro e compre o ponto mais barato acima da régua.">
+<meta property="og:type" content="article"><meta property="article:published_time" content="2026-11-09"><meta property="og:title" content="A curva custo × qualidade decide o modelo"><meta property="og:image" content="https://talessandro.github.io/img/evals-custo-qualidade.svg">
+<style>body{margin:0;background:#fff;color:#222;font-family:Georgia,serif;line-height:1.75;font-size:19px}
+main{max-width:680px;margin:0 auto;padding:48px 22px 72px}
+.top{display:flex;justify-content:space-between;font-family:-apple-system,sans-serif;font-size:14px;color:#666;border-bottom:1px solid #e6e6e6;padding-bottom:14px;margin-bottom:36px}
+.top a{color:#222;text-decoration:none}
+h1{font-family:-apple-system,sans-serif;font-weight:650;font-size:40px;line-height:1.15;letter-spacing:-.02em}
+h2{font-family:-apple-system,sans-serif;font-weight:650;font-size:24px;margin:40px 0 12px}
+p{margin:0 0 20px;text-align:justify;text-justify:inter-word}li{text-align:justify}img{width:100%;border-radius:6px;margin:8px 0 28px}
+table{width:100%;border-collapse:collapse;font-family:-apple-system,sans-serif;font-size:15px;margin:20px 0}
+th,td{border-bottom:1px solid #e6e6e6;padding:10px;text-align:left}th{font-weight:650}
+blockquote{border-left:3px solid #222;margin:28px 0;padding:2px 0 2px 18px}
+hr{border:0;border-top:1px solid #e6e6e6;margin:36px 0}
+code{background:#f5f5f5;padding:2px 6px;border-radius:4px;font-size:16px}
+footer{border-top:1px solid #e6e6e6;margin-top:48px;padding-top:20px;font-family:-apple-system,sans-serif;font-size:14px;color:#666}
+.ds-demo{font-family:-apple-system,sans-serif;border:1px solid #e6e6e6;border-radius:10px;padding:18px;margin:18px 0 26px;background:#fbfbfb;font-size:15px;line-height:1.5}
+.ds-demo .lbl{font-size:12px;letter-spacing:.08em;text-transform:uppercase;color:#888;margin-bottom:12px}
+.swatches{display:flex;gap:10px;flex-wrap:wrap}.sw{flex:1;min-width:110px;border:1px solid #ddd;border-radius:8px;overflow:hidden;background:#fff}
+.sw i{display:block;height:44px}.sw span{display:block;padding:8px;font-size:13px}
+.btn{display:inline-block;padding:10px 18px;border-radius:8px;background:#222;color:#fff;font-weight:650;margin:4px 6px 4px 0}
+.btn.sec{background:#fff;color:#222;border:1px solid #222}.btn.dis{background:#e6e6e6;color:#888}.btn.focus{outline:3px solid #7aa7ff;outline-offset:2px}
+.chip{display:inline-block;border:1px solid #ddd;border-radius:999px;padding:4px 12px;margin:3px;background:#fff}
+.flow{display:flex;gap:8px;align-items:center;flex-wrap:wrap}.box{border:1px solid #ddd;background:#fff;border-radius:8px;padding:10px 14px}.box.dark{background:#222;color:#fff}
+.bar{height:14px;background:#222;border-radius:4px;margin:6px 0}.bar.light{background:#ddd}
+@media(max-width:640px){h1{font-size:32px}}</style></head><body><main>
+<div class="top"><a href="index.html">← Artigos</a><span><a href="../../artigos/evals-custo-qualidade.html">EN</a> · <strong>PT-BR</strong></span></div>
+<h1>A curva custo × qualidade decide o modelo</h1>
+<p><em>Nem o maior modelo, nem o mais barato: o mais barato que segura sua régua de qualidade.</em></p>
+<p><img src="../../img/thiago.svg" alt="Thiago Alessandro" style="width:36px;height:36px;border-radius:50%;object-fit:cover;vertical-align:middle;margin:0 8px 0 0"><strong>Thiago Alessandro · <time datetime="2026-11-09">9 de nov de 2026</time> · 7 min de leitura</strong></p>
+<p><img src="../../img/evals-custo-qualidade.svg" alt="Capa"></p>
+<blockquote><strong>TL;DR — Princípio da Pirâmide</strong><br><strong>Conclusão:</strong> escolha modelo pela curva custo × qualidade do seu próprio eval — a configuração mais barata acima da régua de qualidade vence<br><strong>Por quê:</strong> 1) leaderboard mede a tarefa dos outros; seu dataset de ouro mede a sua; 2) custo por token é a unidade errada — custo por tarefa com sucesso é o que o financeiro sente; 3) amostragem e roteamento deixam você gastar dinheiro frontier só nos casos que precisam.</blockquote>
+<hr>
+<p>Reunião de escolha de modelo tem ritual: alguém mostra um leaderboard, outro mostra tabela de preço, e o time escolhe por vibe com gráfico. Nenhum dos dois artefatos responde a única pergunta que importa: nos nossos casos, na nossa régua de qualidade, quanto custa o sucesso?</p>
+<p>Essa resposta é uma curva. Rode toda configuração candidata — modelo, prompt, roteamento — contra o dataset de ouro e plote qualidade contra custo por tarefa com sucesso, com latência como restrição. A decisão costuma se tomar sozinha.</p>
+<hr><h2>O erro comum</h2>
+<p>O erro comum é comparar preço por token. Modelo barato que falha duas vezes e repete, ou empurra trabalho para revisão humana, pode custar mais por tarefa com sucesso que o modelo caro que acerta de primeira.</p>
+<p>O segundo erro é maximizar qualidade sem régua. Além do ponto que o usuário percebe ou que o negócio monetiza, acurácia extra é doação ao provedor.</p>
+<div class="ds-demo"><div class="lbl">Fluxo visual — dos candidatos à decisão de compra</div><div class="flow"><span class="box">Régua de qualidade<br><small>completude · acurácia · latência</small></span>→<span class="box">Candidatos<br><small>modelos · prompts · roteamento</small></span>→<span class="box">Curva<br><small>qualidade vs. custo / sucesso</small></span>→<span class="box dark">Escolha<br><small>mais barato acima da régua</small></span></div><p style="margin:14px 0 0">A régua vem primeiro e vem do produto: que completude, acurácia e latência a experiência exige? Acima dela tudo é negociável; abaixo dela nada é candidato.</p></div>
+<hr><h2>Como funciona na prática</h2>
+<p>Fixe a régua em termos de produto antes de testar: para extração de documentos, digamos completude em torno de ~90%, com acurácia por campo e latência que o fluxo tolera. Depois rode os candidatos — modelo frontier, modelo menor, modelo menor com prompt melhor, mistura roteada — no mesmo dataset de ouro, com os mesmos graders.</p>
+<p>Calcule custo por tarefa com sucesso: gasto total (tokens, juiz, retries, revisão humana disparada) dividido pelas tarefas que passaram da régua. Plote. Candidato abaixo da régua está fora, qualquer que seja o preço; entre os acima, vence o mais barato por sucesso, e latência desempata.</p>
+<table><thead><tr><th>Candidato (ilustrativo)</th><th>Qualidade vs. régua</th><th>Custo / sucesso</th><th>Veredito</th></tr></thead><tbody><tr><td>Modelo frontier, prompt simples</td><td>acima</td><td>o maior</td><td>seguro, caro demais para caso fácil</td></tr><tr><td>Modelo pequeno, prompt ajustado</td><td>acima</td><td>o menor</td><td>o vencedor usual</td></tr><tr><td>Modelo pequeno, sem ajuste</td><td>abaixo</td><td>baixo, mas irrelevante</td><td>falha barata continua falha</td></tr><tr><td>Roteado: pequeno primeiro, escala o difícil</td><td>acima</td><td>baixo</td><td>melhor quando a dificuldade varia</td></tr></tbody></table>
+<p>Amostragem é como você mantém a curva honesta em produção: avalie continuamente uma fatia estratificada do tráfego real, acompanhe custo por sucesso por segmento e rode o conjunto de candidatos de novo quando um modelo novo lança. Lançamento de modelo deixa de ser emergência e vira comparação agendada.</p>
+<hr><h2>Situações práticas</h2>
+<p><strong>Extração: a curva se pagou.</strong> No eval de extração que rodei, comparar modelos por custo, latência e acurácia contra um dataset de ouro com régua de completude em torno de ~90% mostrou uma configuração mais barata segurando a qualidade — cortando o custo em ~35%. A economia não veio de negociar preço; veio de medir onde a qualidade realmente estabilizava.</p>
+<p><strong>A ilusão do retry (exemplo ilustrativo).</strong> Um modelo pequeno parece 5× mais barato por token, mas falha na validação o bastante para retries e correções humanas apagarem a diferença. Custo por tarefa com sucesso expõe isso num número; custo por token esconde para sempre.</p>
+<p><strong>Roteamento por dificuldade (exemplo ilustrativo).</strong> A maioria dos documentos é limpa; uma minoria é scan, rotação e layout de borda. Rotear caso limpo para o modelo pequeno e escalar baixa confiança ou layout difícil para o frontier compra qualidade frontier só onde precisa. Limiar de confiança vem do eval, não da esperança.</p>
+<p><strong>Latência é dimensão de qualidade (exemplo ilustrativo).</strong> O candidato mais acurado responde devagar demais para o fluxo interativo, o usuário abandona e reenvia — criando duplicidade rio abaixo. Na curva, latência é linha de restrição, não nota de rodapé.</p>
+<hr><h2>O que entregou</h2>
+<p>A curva entrega decisão defensável: financeiro vê custo por sucesso, produto vê a régua segurada, engenharia vê latência e fatias de falha. Ninguém precisa confiar em leaderboard.</p>
+<p>Também entrega hábito de renegociação. Todo lançamento de modelo, mudança de preço ou melhora de prompt reentra na mesma medição, e a configuração segue deslizando para o mais barato acima da régua.</p>
+<hr><h2>Trade-offs, com honestidade</h2>
+<table><thead><tr><th>Leaderboard + tabela de preço</th><th>Curva custo × qualidade nos seus casos</th></tr></thead><tbody><tr><td>tarefa dos outros</td><td>seu dataset de ouro</td></tr><tr><td>custo por token</td><td>custo por tarefa com sucesso</td></tr><tr><td>maior modelo por padrão</td><td>mais barato acima da régua</td></tr><tr><td>pânico em dia de lançamento</td><td>recomparação agendada</td></tr></tbody></table>
+<hr><h2>Antes de copiar isso</h2>
+<ul><li>☐ A régua de qualidade está escrita em termos de produto antes do teste?</li><li>☐ Candidatos são comparados no mesmo dataset e graders?</li><li>☐ Custo é medido por tarefa com sucesso, retries e revisão incluídos?</li><li>☐ Latência é tratada como restrição, não nota de rodapé?</li><li>☐ Produção é amostrada para a curva continuar honesta após o lançamento?</li></ul>
+<hr><h2>A regra que eu mantenho</h2><blockquote>Compre a régua, não o modelo.<br>O mais barato acima dela vence.</blockquote>
+<hr><h2>Runbook: aplique no seu time</h2>
+<p><strong>Pré-requisitos</strong></p><ul><li>Dataset de ouro com graders e régua de qualidade escrita</li><li>Lista de candidatos: modelos, prompts e opções de roteamento</li><li>Contabilidade de custo por rodada: tokens, retries, revisão disparada</li></ul>
+<p><strong>Passos</strong></p><ol><li>Fixe a régua: qualidade e latência que o produto exige</li><li>Rode todos os candidatos no mesmo dataset e graders</li><li>Calcule custo por tarefa com sucesso de cada candidato</li><li>Escolha o mais barato acima da régua; roteie caso difícil se a dificuldade variar</li><li>Amostre produção continuamente e rode de novo em lançamento de modelo</li></ol>
+<p><strong>Verifique se funciona</strong></p><ul><li>A configuração escolhida segura a régua em casos held-out</li><li>Custo por sucesso em produção acompanha a estimativa offline</li><li>Lançamento de modelo novo dispara comparação, não pânico de migração</li></ul>
+<p><strong>Se der errado — rollback</strong></p><ul><li>Mantenha a configuração anterior implantável enquanto a nova se prova</li><li>Se a qualidade de produção cair abaixo da régua, roteie de volta primeiro, diagnostique depois</li><li>Reverta limiar de roteamento independente da escolha de modelo</li></ul>
+<hr><h2>Conceitos aprofundados</h2>
+<div class="ds-demo"><div class="lbl">Exemplo visual — lendo a curva</div><div class="flow"><span class="box">Abaixo da régua<br><small>fora, qualquer preço</small></span>→<span class="box">Na régua<br><small>mais barato vence</small></span>→<span class="box">Acima da régua<br><small>pague só se o usuário sentir</small></span>→<span class="box dark">Mistura roteada<br><small>gaste onde mora a dificuldade</small></span></div><p style="margin:14px 0 0">Qualidade além da régua tem retorno decrescente; custo além da régua, não. A curva torna essa assimetria impossível de desver numa reunião de orçamento.</p></div>
+<p><strong>Custo por sucesso, não por token.</strong> Retry, falha de validação, revisão humana e retrabalho rio abaixo são todos custo de modelo. Dividir gasto total por tarefas com sucesso é a unidade que sobrevive ao contato com o financeiro.</p>
+<p><strong>Amostragem para verdade contínua.</strong> Você não consegue avaliar toda saída de produção com juiz, e não precisa. Amostra estratificada, avaliada com as mesmas rubricas, estima qualidade e custo por sucesso por segmento — o bastante para capturar desvio e reprecificar a curva.</p>
+<p><strong>A régua se move; meça de novo.</strong> Usuário eleva expectativa, documento muda, preço cai. A curva é artefato vivo: revisite a régua com produto, rode os candidatos de novo e deixe a configuração acompanhar.</p>
+<hr><h2>Lições aprendidas</h2>
+<p><strong>Boas práticas</strong></p><ul><li>Régua de qualidade fixada antes de testar candidato</li><li>Mesmo dataset e graders para todo candidato</li><li>Custo por tarefa com sucesso, tudo incluído</li><li>Roteamento e amostragem desenhados a partir de evidência do eval</li></ul>
+<p><strong>Erros comuns ao aplicar</strong></p><ul><li>Escolher por leaderboard ou preço por token</li><li>Maximizar acurácia além do que o usuário sente</li><li>Ignorar retry e revisão humana no custo</li><li>Tratar escolha de modelo como decisão única</li></ul>
+<hr><h2>Referências</h2><ul><li><a href="https://platform.claude.com/docs/en/test-and-evaluate/develop-tests">Anthropic — Define success criteria and build evaluations</a></li><li><a href="https://learn.chatgpt.com/api/docs/guides/evaluation-best-practices">OpenAI — Evaluation best practices</a></li><li><a href="https://hamel.dev/evals/">Hamel Husain — Your AI Product Needs Evals</a></li><li><a href="https://huyenchip.com/2025/01/16/ai-engineering-pitfalls.html">Chip Huyen — Common pitfalls when building generative AI applications</a></li><li><a href="https://huyenchip.com/2023/04/11/llm-engineering.html">Chip Huyen — Building LLM applications for production</a></li></ul>
+<p><em>Referências do tema — a experiência e as conclusões são minhas.</em></p>
+<footer>Thiago Alessandro · thiago.alessandro@gmail.com · <a href="https://calendar.app.google/2dbU6kWQRWoRL78C8" target="_blank" rel="noopener">Agendar papo</a></footer>
+</main></body></html>

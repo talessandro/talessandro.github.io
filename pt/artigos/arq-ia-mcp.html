@@ -1,0 +1,58 @@
+<!DOCTYPE html><html lang="pt-BR"><head><meta charset="utf-8"><meta http-equiv="Cache-Control" content="no-cache, no-store, must-revalidate"><meta name="viewport" content="width=device-width, initial-scale=1">
+<title>MCP: a porta USB-C das ferramentas e do contexto — Thiago Alessandro</title>
+<meta name="description" content="MCP padroniza como hosts de IA conectam a ferramentas, recursos e prompts via servidores — escreva a integração uma vez, reuse em todo cliente.">
+<meta property="og:type" content="article"><meta property="article:published_time" content="2026-07-22"><meta property="og:title" content="MCP: a porta USB-C das ferramentas e do contexto"><meta property="og:image" content="https://talessandro.github.io/img/arq-ia-mcp.svg">
+<style>body{margin:0;background:#fff;color:#222;font-family:Georgia,serif;line-height:1.75;font-size:19px}
+main{max-width:680px;margin:0 auto;padding:48px 22px 72px}
+.top{display:flex;justify-content:space-between;font-family:-apple-system,sans-serif;font-size:14px;color:#666;border-bottom:1px solid #e6e6e6;padding-bottom:14px;margin-bottom:36px}
+.top a{color:#222;text-decoration:none}
+h1{font-family:-apple-system,sans-serif;font-weight:650;font-size:40px;line-height:1.15;letter-spacing:-.02em}
+h2{font-family:-apple-system,sans-serif;font-weight:650;font-size:24px;margin:40px 0 12px}
+p{margin:0 0 20px;text-align:justify;text-justify:inter-word}li{text-align:justify}img{width:100%;border-radius:6px;margin:8px 0 28px}
+table{width:100%;border-collapse:collapse;font-family:-apple-system,sans-serif;font-size:15px;margin:20px 0}
+th,td{border-bottom:1px solid #e6e6e6;padding:10px;text-align:left}th{font-weight:650}
+blockquote{border-left:3px solid #222;margin:28px 0;padding:2px 0 2px 18px}
+hr{border:0;border-top:1px solid #e6e6e6;margin:36px 0}
+code{background:#f5f5f5;padding:2px 6px;border-radius:4px;font-size:16px}
+footer{border-top:1px solid #e6e6e6;margin-top:48px;padding-top:20px;font-family:-apple-system,sans-serif;font-size:14px;color:#666}
+.ds-demo{font-family:-apple-system,sans-serif;border:1px solid #e6e6e6;border-radius:10px;padding:18px;margin:18px 0 26px;background:#fbfbfb;font-size:15px;line-height:1.5}
+.ds-demo .lbl{font-size:12px;letter-spacing:.08em;text-transform:uppercase;color:#888;margin-bottom:12px}
+.swatches{display:flex;gap:10px;flex-wrap:wrap}.sw{flex:1;min-width:110px;border:1px solid #ddd;border-radius:8px;overflow:hidden;background:#fff}
+.sw i{display:block;height:44px}.sw span{display:block;padding:8px;font-size:13px}
+.btn{display:inline-block;padding:10px 18px;border-radius:8px;background:#222;color:#fff;font-weight:650;margin:4px 6px 4px 0}
+.btn.sec{background:#fff;color:#222;border:1px solid #222}.btn.dis{background:#e6e6e6;color:#888}.btn.focus{outline:3px solid #7aa7ff;outline-offset:2px}
+.chip{display:inline-block;border:1px solid #ddd;border-radius:999px;padding:4px 12px;margin:3px;background:#fff}
+.flow{display:flex;gap:8px;align-items:center;flex-wrap:wrap}.box{border:1px solid #ddd;background:#fff;border-radius:8px;padding:10px 14px}.box.dark{background:#222;color:#fff}
+.bar{height:14px;background:#222;border-radius:4px;margin:6px 0}.bar.light{background:#ddd}
+@media(max-width:640px){h1{font-size:32px}}</style></head><body><main>
+<div class="top"><a href="index.html">← Artigos</a><span><a href="../../artigos/arq-ia-mcp.html">EN</a> · <strong>PT-BR</strong></span></div>
+<h1>MCP: a porta USB-C das ferramentas e do contexto</h1>
+<p><em>Um protocolo para todo app de IA plugar em toda ferramenta — com segurança.</em></p>
+<p><img src="../../img/thiago.svg" alt="Thiago Alessandro" style="width:36px;height:36px;border-radius:50%;object-fit:cover;vertical-align:middle;margin:0 8px 0 0"><strong>Thiago Alessandro · <time datetime="2026-07-22">22 de jul de 2026</time> · 4 min de leitura</strong></p>
+<p><img src="../../img/arq-ia-mcp.svg" alt="Capa"></p>
+<blockquote><strong>TL;DR — Princípio da Pirâmide</strong><br><strong>Conclusão:</strong> exponha ferramentas e contexto via servidores MCP com contratos estreitos, e trate todo servidor como fronteira de permissão<br><strong>Por quê:</strong> 1) sem protocolo, cada app de IA reimplementa cada integração; 2) ferramentas, recursos e prompts separam quem decide o quê; 3) servidor é código rodando com suas credenciais — confiança se desenha, não se assume.</blockquote>
+<hr>
+<p>Todo aplicativo de IA precisa das mesmas coisas: ler um arquivo, consultar um banco, chamar uma API interna, buscar um documento. Sem padrão, cada app constrói cada integração do seu jeito — N apps vezes M ferramentas, tudo levemente diferente, tudo para manter.</p><p>MCP, o Model Context Protocol, é a tomada padrão. Um host de IA (o app) conecta a servidores MCP (programas pequenos que expõem capacidades), e o modelo descobre em tempo de execução o que pode usar. Escreva a integração uma vez como servidor; todo cliente compatível pluga.</p>
+<div class="ds-demo"><div class="lbl">Exemplo visual — a arquitetura de relance</div><div class="flow"><span class="box">Host<br><small>o app de IA</small></span>→<span class="box">Cliente<br><small>um por servidor</small></span>→<span class="box">Servidor MCP<br><small>ferramentas · recursos · prompts</small></span>→<span class="box dark">Seus sistemas<br><small>API · banco · arquivos</small></span></div><p style="margin:14px 0 0">Host coordena, cliente conecta, servidor expõe. O modelo só vê o que o servidor escolhe oferecer.</p></div>
+<hr><h2>O erro comum</h2><p>O erro é expor a API inteira como ferramentas e chamar de integração. Cinquenta ferramentas vagas confundem o modelo e ampliam o raio de impacto. Um bom servidor MCP é superfície curada: poucas ferramentas, nomes claros, entradas tipadas, somente leitura por padrão, escrita explícita e com portão.</p>
+<hr><h2>Como funciona na prática</h2><p>Um servidor oferece três primitivas. Ferramentas são ações que o modelo pode chamar (buscar tickets, criar rascunho). Recursos são contexto legível que o app anexa (um documento, um schema). Prompts são templates que o usuário escolhe (um checklist de review). O host negocia capacidades, o usuário aprova chamada sensível, e o transporte é local (stdio) ou remoto (HTTP) com autenticação.</p>
+<table><thead><tr><th>Primitiva</th><th>Quem decide</th><th>Exemplo</th></tr></thead><tbody><tr><td>Ferramenta</td><td>o modelo chama</td><td>search_orders, create_draft</td></tr><tr><td>Recurso</td><td>o app anexa</td><td>documento de política, schema do banco</td></tr><tr><td>Prompt</td><td>o usuário escolhe</td><td>template de code review</td></tr><tr><td>Transporte</td><td>a implantação</td><td>stdio local, HTTP remoto</td></tr><tr><td>Aprovação</td><td>usuário / política</td><td>confirmar antes de enviar ou apagar</td></tr></tbody></table>
+<hr><h2>Situações práticas</h2><p><strong>Um servidor, muitos clientes.</strong> O servidor de conhecimento interno feito para um assistente funciona no IDE e no app de chat também — custo de integração pago uma vez.</p><p><strong>O padrão somente leitura.</strong> Um servidor de banco que só expõe ferramentas em forma de SELECT deixa o modelo explorar com segurança; escrita vai por caminho separado e aprovado.</p><p><strong>O servidor não confiável.</strong> Um servidor de terceiro pode devolver descrição de ferramenta ou dado envenenado. Trate saída de servidor como entrada não confiável, fixe versões e revise o que instala como qualquer dependência.</p>
+<hr><h2>O que entregou</h2><p>MCP transforma integração de cola sob medida em servidor reusável e revisável. A vitória arquitetural é a fronteira: capacidade declarada, permissão explícita, e trocar de cliente para de significar reescrever ferramenta.</p>
+<hr><h2>Trade-offs, com honestidade</h2><table><thead><tr><th>Integração sob medida por app</th><th>Servidor MCP</th></tr></thead><tbody><tr><td>controle total, manutenção total</td><td>contrato padrão, ecossistema compartilhado</td></tr><tr><td>rápido para o primeiro app</td><td>se paga a partir do segundo cliente</td></tr><tr><td>permissão espalhada no código do app</td><td>permissão concentrada no servidor</td></tr></tbody></table>
+<hr><h2>Antes de copiar isso</h2><ul><li>☐ A superfície de ferramentas é curada — poucas, claras, tipadas?</li><li>☐ Somente leitura por padrão, escrita com portão e aprovação?</li><li>☐ Credenciais com menor privilégio por servidor?</li><li>☐ Saída de servidor é tratada como entrada não confiável?</li><li>☐ Versões de servidor fixadas e revisadas como dependência?</li></ul>
+<hr><h2>A regra que eu mantenho</h2><blockquote>Ferramenta é permissão.<br>Exponha a menor que funciona.</blockquote>
+<hr><h2>Runbook: aplique no seu time</h2>
+<p><strong>Pré-requisitos</strong></p><ul><li>Inventário dos sistemas que o modelo realmente precisa</li><li>Escopo de credencial por servidor</li><li>Política de quais chamadas precisam de aprovação</li></ul>
+<p><strong>Passos</strong></p><ol><li>Escolha um sistema e desenhe sua superfície curada</li><li>Implemente ferramentas/recursos com schemas tipados</li><li>Conecte a um host e avalie tarefas reais</li><li>Adicione portões de aprovação para escrita</li><li>Reuse o mesmo servidor num segundo cliente</li></ol>
+<p><strong>Verifique se funciona</strong></p><ul><li>O modelo escolhe a ferramenta certa sem truque de prompt</li><li>Ação de escrita pausa para aprovação</li><li>Revogar credencial do servidor corta o acesso limpo</li></ul>
+<p><strong>Se der errado — rollback</strong></p><ul><li>Desabilite o servidor na config do host — sem redeploy do app</li><li>Volte para a integração sob medida anterior</li></ul>
+<hr><h2>Conceitos</h2>
+<p><strong>Host, cliente, servidor.</strong> O host é o aplicativo de IA, cada cliente mantém uma conexão com um servidor, e o servidor expõe capacidades. Manter os papéis claros é manter as fronteiras de confiança claras.</p><p><strong>Negociação de capacidades.</strong> Cliente e servidor declaram o que suportam antes de trocar trabalho — a versão protocolo de um contrato, para funcionalidade degradar explicitamente em vez de falhar misteriosamente.</p>
+<hr><h2>Lições aprendidas</h2>
+<p><strong>Boas práticas</strong></p><ul><li>Cure a superfície: poucas ferramentas, nomes claros</li><li>Somente leitura primeiro, escrita explícita e com portão</li><li>Credencial por servidor, menor privilégio</li><li>Revise e fixe servidor como dependência</li></ul>
+<p><strong>Erros comuns ao aplicar</strong></p><ul><li>Espelhar a API inteira como ferramentas</li><li>Um mega-servidor com todas as credenciais</li><li>Confiar na saída do servidor como instrução</li><li>Sem caminho de aprovação para ação destrutiva</li></ul>
+<hr><h2>Referências</h2><ul><li><a href="https://modelcontextprotocol.io/docs/draft/learn/architecture">Model Context Protocol — Architecture overview</a></li><li><a href="https://modelcontextprotocol.io/docs/draft/learn/server-concepts">Model Context Protocol — Server concepts</a></li><li><a href="https://www.anthropic.com/engineering/writing-tools-for-agents">Anthropic — Writing tools for agents</a></li></ul>
+<p><em>Referências do tema — a experiência e as conclusões são minhas.</em></p>
+<footer>Thiago Alessandro · thiago.alessandro@gmail.com · <a href="https://calendar.app.google/2dbU6kWQRWoRL78C8" target="_blank" rel="noopener">Agendar papo</a></footer>
+</main></body></html>

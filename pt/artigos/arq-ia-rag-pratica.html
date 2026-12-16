@@ -1,0 +1,58 @@
+<!DOCTYPE html><html lang="pt-BR"><head><meta charset="utf-8"><meta http-equiv="Cache-Control" content="no-cache, no-store, must-revalidate"><meta name="viewport" content="width=device-width, initial-scale=1">
+<title>RAG na prática: a busca é o produto — Thiago Alessandro</title>
+<meta name="description" content="RAG na prática: chunking, busca híbrida, reranking e citações — quem decide a resposta é a qualidade da busca, não o modelo.">
+<meta property="og:type" content="article"><meta property="article:published_time" content="2026-02-07"><meta property="og:title" content="RAG na prática: a busca é o produto"><meta property="og:image" content="https://talessandro.github.io/img/arq-ia-rag-pratica.svg">
+<style>body{margin:0;background:#fff;color:#222;font-family:Georgia,serif;line-height:1.75;font-size:19px}
+main{max-width:680px;margin:0 auto;padding:48px 22px 72px}
+.top{display:flex;justify-content:space-between;font-family:-apple-system,sans-serif;font-size:14px;color:#666;border-bottom:1px solid #e6e6e6;padding-bottom:14px;margin-bottom:36px}
+.top a{color:#222;text-decoration:none}
+h1{font-family:-apple-system,sans-serif;font-weight:650;font-size:40px;line-height:1.15;letter-spacing:-.02em}
+h2{font-family:-apple-system,sans-serif;font-weight:650;font-size:24px;margin:40px 0 12px}
+p{margin:0 0 20px;text-align:justify;text-justify:inter-word}li{text-align:justify}img{width:100%;border-radius:6px;margin:8px 0 28px}
+table{width:100%;border-collapse:collapse;font-family:-apple-system,sans-serif;font-size:15px;margin:20px 0}
+th,td{border-bottom:1px solid #e6e6e6;padding:10px;text-align:left}th{font-weight:650}
+blockquote{border-left:3px solid #222;margin:28px 0;padding:2px 0 2px 18px}
+hr{border:0;border-top:1px solid #e6e6e6;margin:36px 0}
+code{background:#f5f5f5;padding:2px 6px;border-radius:4px;font-size:16px}
+footer{border-top:1px solid #e6e6e6;margin-top:48px;padding-top:20px;font-family:-apple-system,sans-serif;font-size:14px;color:#666}
+.ds-demo{font-family:-apple-system,sans-serif;border:1px solid #e6e6e6;border-radius:10px;padding:18px;margin:18px 0 26px;background:#fbfbfb;font-size:15px;line-height:1.5}
+.ds-demo .lbl{font-size:12px;letter-spacing:.08em;text-transform:uppercase;color:#888;margin-bottom:12px}
+.swatches{display:flex;gap:10px;flex-wrap:wrap}.sw{flex:1;min-width:110px;border:1px solid #ddd;border-radius:8px;overflow:hidden;background:#fff}
+.sw i{display:block;height:44px}.sw span{display:block;padding:8px;font-size:13px}
+.btn{display:inline-block;padding:10px 18px;border-radius:8px;background:#222;color:#fff;font-weight:650;margin:4px 6px 4px 0}
+.btn.sec{background:#fff;color:#222;border:1px solid #222}.btn.dis{background:#e6e6e6;color:#888}.btn.focus{outline:3px solid #7aa7ff;outline-offset:2px}
+.chip{display:inline-block;border:1px solid #ddd;border-radius:999px;padding:4px 12px;margin:3px;background:#fff}
+.flow{display:flex;gap:8px;align-items:center;flex-wrap:wrap}.box{border:1px solid #ddd;background:#fff;border-radius:8px;padding:10px 14px}.box.dark{background:#222;color:#fff}
+.bar{height:14px;background:#222;border-radius:4px;margin:6px 0}.bar.light{background:#ddd}
+@media(max-width:640px){h1{font-size:32px}}</style></head><body><main>
+<div class="top"><a href="index.html">← Artigos</a><span><a href="../../artigos/arq-ia-rag-pratica.html">EN</a> · <strong>PT-BR</strong></span></div>
+<h1>RAG na prática: a busca é o produto</h1>
+<p><em>O modelo responde bem só o que a busca conseguiu trazer.</em></p>
+<p><img src="../../img/thiago.svg" alt="Thiago Alessandro" style="width:36px;height:36px;border-radius:50%;object-fit:cover;vertical-align:middle;margin:0 8px 0 0"><strong>Thiago Alessandro · <time datetime="2026-02-07">7 de fev de 2026</time> · 4 min de leitura</strong></p>
+<p><img src="../../img/arq-ia-rag-pratica.svg" alt="Capa"></p>
+<blockquote><strong>TL;DR — Princípio da Pirâmide</strong><br><strong>Conclusão:</strong> trate RAG como sistema de busca com um modelo por cima, não como chat com documento anexado<br><strong>Por quê:</strong> 1) se o trecho certo nunca chega, o modelo preenche o vazio com invenção fluente; 2) chunking e metadados decidem o que pode ser encontrado; 3) citação transforma resposta em algo auditável.</blockquote>
+<hr>
+<p>RAG — retrieval-augmented generation, geração aumentada por busca — é uma ideia simples: antes de responder, busque nos seus documentos, coloque os trechos relevantes no prompt e peça ao modelo para responder a partir deles. É assim que um modelo que não sabe nada da sua empresa passa a responder sobre suas políticas, contratos e manuais.</p><p>A demo sempre funciona. Produção é onde quebra: o documento mudou e o índice não, a pergunta usa palavras que o documento nunca usa, o trecho certo ficou em sétimo e só cabem cinco. Nada disso é problema do modelo. É problema de busca.</p>
+<div class="ds-demo"><div class="lbl">Exemplo visual — a arquitetura de relance</div><div class="flow"><span class="box">Documentos<br><small>fonte da verdade</small></span>→<span class="box">Chunk + embedding<br><small>índice</small></span>→<span class="box">Busca + rerank<br><small>melhores trechos</small></span>→<span class="box dark">Resposta<br><small>com citações</small></span></div><p style="margin:14px 0 0">Dois pipelines, não um: a ingestão mantém o índice fresco; na consulta, busca, reranqueia e só então gera.</p></div>
+<hr><h2>O erro comum</h2><p>O erro comum é ajustar o prompt quando a resposta sai errada. Se o trecho com a resposta não foi recuperado, nenhum prompt resolve — só faz a invenção soar melhor. Depure a busca primeiro: imprima os trechos que o modelo viu antes de culpar o modelo.</p>
+<hr><h2>Como funciona na prática</h2><p>Divida os documentos em chunks que preservam sentido (uma seção, uma cláusula, um procedimento — não um corte arbitrário), anexe metadados (fonte, data, dono, permissão), gere embeddings e indexe. Na consulta, combine busca vetorial com busca por palavra-chave, reranqueie os candidatos e envie só os melhores trechos, com instrução de citar e de dizer &quot;não encontrado&quot; quando o contexto não responde.</p>
+<table><thead><tr><th>Peça</th><th>Responde</th><th>Cuidado</th></tr></thead><tbody><tr><td>Chunking</td><td>qual unidade é encontrada</td><td>cortar no meio da frase destrói o sentido</td></tr><tr><td>Metadados</td><td>quem pode ver, quão fresco</td><td>filtro de permissão é na busca, não no prompt</td></tr><tr><td>Busca híbrida</td><td>sentido + termo exato</td><td>código, nome e número pedem palavra-chave</td></tr><tr><td>Reranker</td><td>quais trechos vão primeiro</td><td>top-k por similaridade não é top-k por utilidade</td></tr><tr><td>Citações</td><td>de onde veio a resposta</td><td>sem citação, sem confiança em auditoria</td></tr></tbody></table>
+<hr><h2>Situações práticas</h2><p><strong>A política que mudou.</strong> O documento foi atualizado, o índice não, e o assistente respondeu com a regra do ano passado — com confiança. Ingestão precisa de dono, agenda e sinal de frescor, como qualquer pipeline de dados.</p><p><strong>A pergunta com código.</strong> A busca semântica perdeu um código de erro que a busca por palavra-chave acha na hora. Busca híbrida existe para isso: sentido para conceito, exato para identificador.</p><p><strong>O &quot;não sei&quot; honesto.</strong> Quando a busca não retorna nada relevante, a resposta correta é dizer isso e rotear para um humano. Sistema que sempre responde é sistema que às vezes inventa.</p>
+<hr><h2>O que entregou</h2><p>Bem feito, RAG transforma uma pilha de documentos em fonte respondível e citável — e toda resposta errada vira depurável: ou o trecho faltou, ou ranqueou baixo, ou o modelo ignorou. Três bugs diferentes, três correções diferentes.</p>
+<hr><h2>Trade-offs, com honestidade</h2><table><thead><tr><th>Contexto maior, despejar tudo</th><th>Busca engenheirada</th></tr></thead><tbody><tr><td>simples para começar</td><td>mais peças móveis</td></tr><tr><td>custo e latência crescem com o corpus</td><td>paga só pelos trechos relevantes</td></tr><tr><td>modelo se afoga em texto irrelevante</td><td>qualidade medida no nível da busca</td></tr></tbody></table>
+<hr><h2>Antes de copiar isso</h2><ul><li>☐ Todo chunk carrega fonte, data e permissão?</li><li>☐ A busca é híbrida (vetor + palavra-chave) com reranker?</li><li>☐ Dá para ver os trechos por trás de qualquer resposta?</li><li>☐ O sistema diz &quot;não encontrado&quot; em vez de inventar?</li><li>☐ Existe um conjunto de eval com perguntas reais e fontes esperadas?</li></ul>
+<hr><h2>A regra que eu mantenho</h2><blockquote>O modelo escreve a resposta.<br>A busca decide se ela é verdade.</blockquote>
+<hr><h2>Runbook: aplique no seu time</h2>
+<p><strong>Pré-requisitos</strong></p><ul><li>Documentos com dono nomeado e cadência de atualização</li><li>Modelo de permissão mapeado para metadados</li><li>Um conjunto de perguntas reais para avaliar</li></ul>
+<p><strong>Passos</strong></p><ol><li>Faça chunking por sentido e anexe metadados</li><li>Indexe embeddings e campos de palavra-chave</li><li>Busque híbrido, reranqueie, corte nos melhores trechos</li><li>Gere com citações e caminho de não-encontrado</li><li>Avalie busca e resposta separados, itere</li></ol>
+<p><strong>Verifique se funciona</strong></p><ul><li>A fonte esperada aparece nos trechos recuperados</li><li>Respostas citam o trecho que usaram</li><li>Pergunta sem resposta é recusada, não inventada</li></ul>
+<p><strong>Se der errado — rollback</strong></p><ul><li>Mantenha a versão anterior do índice para reverter a ingestão</li><li>Volte para busca só por palavra-chave se o embedding degradar</li></ul>
+<hr><h2>Conceitos</h2>
+<p><strong>Grounding.</strong> Responder só a partir do contexto fornecido, com citações. É um contrato que você impõe em prompt, eval e interface — não uma propriedade que o modelo traz de graça.</p><p><strong>Recall vs precisão na busca.</strong> Recall: o trecho certo entrou no conjunto de candidatos? Precisão: quanto ruído veio junto? Ajuste recall primeiro; o reranker limpa a precisão.</p>
+<hr><h2>Lições aprendidas</h2>
+<p><strong>Boas práticas</strong></p><ul><li>Depure a busca antes de tocar no prompt</li><li>Chunking pela estrutura do documento, não só tamanho fixo</li><li>Filtre permissão dentro da busca</li><li>Meça busca e geração como evals separados</li></ul>
+<p><strong>Erros comuns ao aplicar</strong></p><ul><li>Indexar uma vez e esquecer o frescor</li><li>Enviar top-20 trechos &quot;por via das dúvidas&quot;</li><li>Tratar resposta fluente como resposta correta</li><li>Sem caminho de não-encontrado: o modelo sempre responde</li></ul>
+<hr><h2>Referências</h2><ul><li><a href="https://docs.aws.amazon.com/bedrock/latest/userguide/kb-test-retrieve.html">AWS — Query a knowledge base and retrieve data (Amazon Bedrock)</a></li><li><a href="https://developers.openai.com/api/docs/guides/embeddings#how-can-i-tell-how-many-tokens-a-string-has-before-i-embed-it">OpenAI — Embeddings guide</a></li><li><a href="https://www.anthropic.com/research/effective-context-engineering-for-ai-agents">Anthropic — Effective context engineering for AI agents</a></li></ul>
+<p><em>Referências do tema — a experiência e as conclusões são minhas.</em></p>
+<footer>Thiago Alessandro · thiago.alessandro@gmail.com · <a href="https://calendar.app.google/2dbU6kWQRWoRL78C8" target="_blank" rel="noopener">Agendar papo</a></footer>
+</main></body></html>

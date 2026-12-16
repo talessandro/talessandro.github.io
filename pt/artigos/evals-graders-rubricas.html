@@ -1,0 +1,75 @@
+<!DOCTYPE html><html lang="pt-BR"><head><meta charset="utf-8"><meta http-equiv="Cache-Control" content="no-cache, no-store, must-revalidate"><meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Graders e rubricas: quem decide o que é “bom” — Thiago Alessandro</title>
+<meta name="description" content="Três graders, três trabalhos: código decide o verificável, LLM juiz pontua o que exige julgamento e humano calibra o juiz contra a realidade.">
+<meta property="og:type" content="article"><meta property="article:published_time" content="2026-03-16"><meta property="og:title" content="Graders e rubricas: quem decide o que é “bom”"><meta property="og:image" content="https://talessandro.github.io/img/evals-graders-rubricas.svg">
+<style>body{margin:0;background:#fff;color:#222;font-family:Georgia,serif;line-height:1.75;font-size:19px}
+main{max-width:680px;margin:0 auto;padding:48px 22px 72px}
+.top{display:flex;justify-content:space-between;font-family:-apple-system,sans-serif;font-size:14px;color:#666;border-bottom:1px solid #e6e6e6;padding-bottom:14px;margin-bottom:36px}
+.top a{color:#222;text-decoration:none}
+h1{font-family:-apple-system,sans-serif;font-weight:650;font-size:40px;line-height:1.15;letter-spacing:-.02em}
+h2{font-family:-apple-system,sans-serif;font-weight:650;font-size:24px;margin:40px 0 12px}
+p{margin:0 0 20px;text-align:justify;text-justify:inter-word}li{text-align:justify}img{width:100%;border-radius:6px;margin:8px 0 28px}
+table{width:100%;border-collapse:collapse;font-family:-apple-system,sans-serif;font-size:15px;margin:20px 0}
+th,td{border-bottom:1px solid #e6e6e6;padding:10px;text-align:left}th{font-weight:650}
+blockquote{border-left:3px solid #222;margin:28px 0;padding:2px 0 2px 18px}
+hr{border:0;border-top:1px solid #e6e6e6;margin:36px 0}
+code{background:#f5f5f5;padding:2px 6px;border-radius:4px;font-size:16px}
+footer{border-top:1px solid #e6e6e6;margin-top:48px;padding-top:20px;font-family:-apple-system,sans-serif;font-size:14px;color:#666}
+.ds-demo{font-family:-apple-system,sans-serif;border:1px solid #e6e6e6;border-radius:10px;padding:18px;margin:18px 0 26px;background:#fbfbfb;font-size:15px;line-height:1.5}
+.ds-demo .lbl{font-size:12px;letter-spacing:.08em;text-transform:uppercase;color:#888;margin-bottom:12px}
+.swatches{display:flex;gap:10px;flex-wrap:wrap}.sw{flex:1;min-width:110px;border:1px solid #ddd;border-radius:8px;overflow:hidden;background:#fff}
+.sw i{display:block;height:44px}.sw span{display:block;padding:8px;font-size:13px}
+.btn{display:inline-block;padding:10px 18px;border-radius:8px;background:#222;color:#fff;font-weight:650;margin:4px 6px 4px 0}
+.btn.sec{background:#fff;color:#222;border:1px solid #222}.btn.dis{background:#e6e6e6;color:#888}.btn.focus{outline:3px solid #7aa7ff;outline-offset:2px}
+.chip{display:inline-block;border:1px solid #ddd;border-radius:999px;padding:4px 12px;margin:3px;background:#fff}
+.flow{display:flex;gap:8px;align-items:center;flex-wrap:wrap}.box{border:1px solid #ddd;background:#fff;border-radius:8px;padding:10px 14px}.box.dark{background:#222;color:#fff}
+.bar{height:14px;background:#222;border-radius:4px;margin:6px 0}.bar.light{background:#ddd}
+@media(max-width:640px){h1{font-size:32px}}</style></head><body><main>
+<div class="top"><a href="index.html">← Artigos</a><span><a href="../../artigos/evals-graders-rubricas.html">EN</a> · <strong>PT-BR</strong></span></div>
+<h1>Graders e rubricas: quem decide o que é “bom”</h1>
+<p><em>Check determinístico primeiro, LLM juiz onde mora o julgamento, humano para calibrar os dois.</em></p>
+<p><img src="../../img/thiago.svg" alt="Thiago Alessandro" style="width:36px;height:36px;border-radius:50%;object-fit:cover;vertical-align:middle;margin:0 8px 0 0"><strong>Thiago Alessandro · <time datetime="2026-03-16">16 de mar de 2026</time> · 7 min de leitura</strong></p>
+<p><img src="../../img/evals-graders-rubricas.svg" alt="Capa"></p>
+<blockquote><strong>TL;DR — Princípio da Pirâmide</strong><br><strong>Conclusão:</strong> use o grader mais barato capaz de decidir — código primeiro, LLM juiz depois, humano como calibrador<br><strong>Por quê:</strong> 1) check determinístico é rápido, gratuito e não discute; boa parte da qualidade de extração e formato é verificável; 2) LLM juiz escala julgamento, mas desvia, bajula e prefere o próprio estilo sem calibração; 3) humano é lento demais para avaliar tudo e importante demais para não avaliar nada.</blockquote>
+<hr>
+<p>O score de um eval é tão honesto quanto o grader por trás dele. Troque o grader e o mesmo sistema “melhora” sem mudar uma linha — por isso desenhar grader não é encanamento, é o instrumento de medição.</p>
+<p>São três famílias: graders determinísticos (código), graders de modelo (LLM como juiz) e graders humanos. Eval maduro usa os três, cada um onde é forte, e trata a rubrica — a definição escrita de “bom” — como artefato de produto.</p>
+<hr><h2>O erro comum</h2>
+<p>O erro comum é correr para o LLM juiz porque parece moderno e pedir nota de 1 a 10 com rubrica tipo “avalie a qualidade”. O juiz entrega um número, o número se move e ninguém sabe dizer o que mudou.</p>
+<p>O erro espelhado é avaliar tudo por match exato: resposta certa com outras palavras reprova e o time aprende a escrever para o grader, não para o usuário.</p>
+<div class="ds-demo"><div class="lbl">Fluxo visual — o grader mais barato capaz de decidir</div><div class="flow"><span class="box">Saída<br><small>resultado do modelo / agente</small></span>→<span class="box">Checks de código<br><small>schema · exato · regras</small></span>→<span class="box">LLM juiz<br><small>rubrica · evidência</small></span>→<span class="box dark">Amostra humana<br><small>calibração + disputas</small></span></div><p style="margin:14px 0 0">Cada camada só vê o que a anterior não conseguiu decidir. Código filtra o verificável, o juiz pontua o julgamento, humano audita o juiz.</p></div>
+<hr><h2>Como funciona na prática</h2>
+<p>Comece separando sua definição de qualidade em parte verificável e parte de julgamento. Campo presente, valor no intervalo, JSON válido, citação existe, total igual à soma dos itens: código. Fiel à fonte, completo, claro, tom certo: juiz, com rubrica. “Entregaríamos isso a um cliente?”: humano, em amostra.</p>
+<p>Escreva rubricas como critérios binários ou de escala estreita, uma dimensão por critério, cada um com definição de passa e exemplo de falha. Rubrica que um revisor novo aplica sem perguntar é rubrica que um modelo juiz aplica com consistência.</p>
+<table><thead><tr><th>Grader</th><th>Decide bem</th><th>Falha em</th><th>Perfil de custo</th></tr></thead><tbody><tr><td>Determinístico (código)</td><td>formato, campos, valores exatos, regras</td><td>significado, nuance, paráfrase</td><td>~grátis, instantâneo</td></tr><tr><td>LLM juiz</td><td>fidelidade, completude, tom</td><td>viés, desvio, autopreferência</td><td>custo por chamada + latência</td></tr><tr><td>Humano</td><td>gosto, risco, “entregaríamos?”</td><td>escala, consistência, velocidade</td><td>o mais lento e caro</td></tr></tbody></table>
+<p>Calibre o juiz antes de confiar: rotule uma amostra à mão, meça a concordância, leia as discordâncias. Discordância é onde a rubrica está vaga ou o juiz está enviesado — os dois têm conserto, mas só se você olhar. Recalibre sempre que modelo juiz, rubrica ou produto mudar.</p>
+<hr><h2>Situações práticas</h2>
+<p><strong>Extração: o código faz quase tudo (exemplo ilustrativo).</strong> Em extração de documentos, quase toda a qualidade é determinística: schema válido, campos obrigatórios presentes, datas parseáveis, valores consistentes. Um grader de match exato campo a campo contra o dataset de ouro entrega acurácia e completude por campo. O juiz fica para o único julgamento: extraiu da seção certa do documento?</p>
+<p><strong>A rubrica que finalmente funcionou (exemplo ilustrativo).</strong> “Nota de 1 a 10 para o resumo” produzia ruído. Quebrar em três critérios binários — contém os cinco fatos obrigatórios; não inventa fato; dentro do limite de tamanho — produziu scores com os quais dois revisores e o juiz concordavam na maioria. Binário vence escala quando a decisão é binária.</p>
+<p><strong>O juiz bajulador (exemplo ilustrativo).</strong> As saídas ficaram mais longas após uma mudança de prompt e o score do juiz subiu, enquanto revisores humanos viam enchimento. Viés de verbosidade: o juiz premia tamanho. O conserto foi uma linha na rubrica penalizando afirmação sem suporte, mais amostra humana de calibração em toda rodada.</p>
+<p><strong>Humano onde importa.</strong> No eval de comparação de modelos que rodei para extração de documentos, os checks determinísticos por campo carregaram os números de acurácia e completude, e a revisão humana se concentrou nas discordâncias e nos documentos ambíguos — onde a definição de correto era genuinamente disputada.</p>
+<hr><h2>O que entregou</h2>
+<p>Grading em camadas entrega score decomponível. Quando o número cai, você sabe se quebrou formato, se escorregou fidelidade ou se o juiz desviou — três consertos diferentes, três donos diferentes.</p>
+<p>Também entrega controle de custo: o grader gratuito cuida do volume, o juiz pago vê uma fração e o tempo humano vai para calibração, não para rotulagem burocrática.</p>
+<hr><h2>Trade-offs, com honestidade</h2>
+<table><thead><tr><th>Juiz para tudo</th><th>Graders em camadas</th></tr></thead><tbody><tr><td>um número, nenhum diagnóstico</td><td>score decomposto por dimensão</td></tr><tr><td>viés invisível</td><td>viés medido contra humano</td></tr><tr><td>paga custo de juiz em todo caso</td><td>paga só onde mora o julgamento</td></tr><tr><td>rubrica continua vaga</td><td>rubrica afiada pelas discordâncias</td></tr></tbody></table>
+<hr><h2>Antes de copiar isso</h2>
+<ul><li>☐ Tudo que é verificável é avaliado por código, não por modelo?</li><li>☐ Cada critério da rubrica é binário ou estreito, com exemplo de falha?</li><li>☐ O juiz foi calibrado contra rótulos humanos recentemente?</li><li>☐ Você lê as discordâncias juiz–humano ou só a média?</li><li>☐ O modelo juiz está fixado e versionado como código de produção?</li></ul>
+<hr><h2>A regra que eu mantenho</h2><blockquote>Código decide o que consegue.<br>O juiz pontua o resto — calibrado.</blockquote>
+<hr><h2>Runbook: aplique no seu time</h2>
+<p><strong>Pré-requisitos</strong></p><ul><li>Dataset de ouro com saídas esperadas ou critérios</li><li>Especialista de domínio para a amostra de calibração</li><li>Modelo juiz fixado, temperatura o mais baixa que o provedor permitir</li></ul>
+<p><strong>Passos</strong></p><ol><li>Separe qualidade em dimensões verificáveis vs. julgamento</li><li>Escreva checks determinísticos para a parte verificável</li><li>Escreva um critério binário de rubrica por dimensão de julgamento</li><li>Rotule amostra humana e meça a concordância do juiz</li><li>Corrija rubrica ou juiz onde discordam, depois escale</li></ol>
+<p><strong>Verifique se funciona</strong></p><ul><li>Concordância juiz–humano é medida, não presumida</li><li>Saída quebrada de propósito reprova no grader certo</li><li>Queda de score é atribuível a uma dimensão</li></ul>
+<p><strong>Se der errado — rollback</strong></p><ul><li>Mantenha rubrica e juiz anteriores executáveis</li><li>Se a concordância desabar, volte a grading humano em amostra</li><li>Nunca mude juiz e sistema avaliado no mesmo release</li></ul>
+<hr><h2>Conceitos aprofundados</h2>
+<div class="ds-demo"><div class="lbl">Exemplo visual — um critério de rubrica escrito para ser aplicado</div><div class="flow"><span class="box">Critério<br><small>fiel à fonte</small></span>→<span class="box">Passa<br><small>toda afirmação com suporte</small></span>→<span class="box">Falha<br><small>um fato inventado</small></span>→<span class="box dark">Evidência<br><small>cite a linha da fonte</small></span></div><p style="margin:14px 0 0">Pedir evidência ao juiz — a citação que sustenta — torna o veredito auditável e melhora a acurácia em silêncio: o juiz precisa achar o fato antes de abençoá-lo.</p></div>
+<p><strong>Viés de juiz é conhecido; desenhe contra ele.</strong> Viés de posição em comparação pareada, viés de verbosidade e autopreferência quando juiz e gerador são da mesma família. Contramedidas: inverter a ordem, penalizar tamanho sem suporte, preferir juiz diferente ou mais forte.</p>
+<p><strong>Pareado vs. absoluto.</strong> “Qual resposta é melhor?” é mais fácil para juiz e humano do que “nota de 1 a 10”. Use pareado para comparar modelo ou prompt, critério binário absoluto para portão de release.</p>
+<p><strong>Concordância não é acurácia.</strong> O juiz pode concordar com humanos nos casos fáceis e falhar justamente na fatia difícil que importa. Reporte concordância por fatia — borda, adversarial — não só no geral.</p>
+<hr><h2>Lições aprendidas</h2>
+<p><strong>Boas práticas</strong></p><ul><li>Determinístico primeiro, juiz depois, humano calibrando</li><li>Critérios binários com exemplos de passa/falha</li><li>Juiz fixado, versionado e recalibrado a cada mudança</li><li>Leia as discordâncias; elas são o backlog da rubrica</li></ul>
+<p><strong>Erros comuns ao aplicar</strong></p><ul><li>Pedir ao juiz uma nota vaga de “qualidade” de 1 a 10</li><li>Avaliar paráfrase por match exato</li><li>Mudar juiz e prompt no mesmo experimento</li><li>Confiar em concordância medida só em caso fácil</li></ul>
+<hr><h2>Referências</h2><ul><li><a href="https://platform.claude.com/docs/en/test-and-evaluate/develop-tests">Anthropic — Define success criteria and build evaluations</a></li><li><a href="https://www.anthropic.com/engineering/demystifying-evals-for-ai-agents">Anthropic Engineering — Demystifying evals for AI agents</a></li><li><a href="https://learn.chatgpt.com/api/docs/guides/evaluation-best-practices">OpenAI — Evaluation best practices</a></li><li><a href="https://hamel.dev/blog/posts/llm-judge/">Hamel Husain — Using LLM-as-a-Judge for Evaluation: A Complete Guide</a></li><li><a href="https://huyenchip.com/2025/01/16/ai-engineering-pitfalls.html">Chip Huyen — Common pitfalls when building generative AI applications</a></li></ul>
+<p><em>Referências do tema — a experiência e as conclusões são minhas.</em></p>
+<footer>Thiago Alessandro · thiago.alessandro@gmail.com · <a href="https://calendar.app.google/2dbU6kWQRWoRL78C8" target="_blank" rel="noopener">Agendar papo</a></footer>
+</main></body></html>

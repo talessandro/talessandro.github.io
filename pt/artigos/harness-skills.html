@@ -1,0 +1,60 @@
+<!DOCTYPE html><html lang="pt-BR"><head><meta charset="utf-8"><meta http-equiv="Cache-Control" content="no-cache, no-store, must-revalidate"><meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Skills: conhecimento reutilizável dentro do harness — Thiago Alessandro</title>
+<meta name="description" content="Uma skill empacota instruções, exemplos e scripts para o agente carregar o seu jeito de trabalhar só quando a tarefa precisa.">
+<meta property="og:type" content="article"><meta property="article:published_time" content="2026-05-25"><meta property="og:title" content="Skills: conhecimento reutilizável dentro do harness"><meta property="og:image" content="https://talessandro.github.io/img/harness-skills.svg">
+<style>body{margin:0;background:#fff;color:#222;font-family:Georgia,serif;line-height:1.75;font-size:19px}
+main{max-width:680px;margin:0 auto;padding:48px 22px 72px}
+.top{display:flex;justify-content:space-between;font-family:-apple-system,sans-serif;font-size:14px;color:#666;border-bottom:1px solid #e6e6e6;padding-bottom:14px;margin-bottom:36px}
+.top a{color:#222;text-decoration:none}
+h1{font-family:-apple-system,sans-serif;font-weight:650;font-size:40px;line-height:1.15;letter-spacing:-.02em}
+h2{font-family:-apple-system,sans-serif;font-weight:650;font-size:24px;margin:40px 0 12px}
+p{margin:0 0 20px;text-align:justify;text-justify:inter-word}li{text-align:justify}img{width:100%;border-radius:6px;margin:8px 0 28px}
+table{width:100%;border-collapse:collapse;font-family:-apple-system,sans-serif;font-size:15px;margin:20px 0}
+th,td{border-bottom:1px solid #e6e6e6;padding:10px;text-align:left}th{font-weight:650}
+blockquote{border-left:3px solid #222;margin:28px 0;padding:2px 0 2px 18px}
+hr{border:0;border-top:1px solid #e6e6e6;margin:36px 0}
+code{background:#f5f5f5;padding:2px 6px;border-radius:4px;font-size:16px}
+footer{border-top:1px solid #e6e6e6;margin-top:48px;padding-top:20px;font-family:-apple-system,sans-serif;font-size:14px;color:#666}
+.ds-demo{font-family:-apple-system,sans-serif;border:1px solid #e6e6e6;border-radius:10px;padding:18px;margin:18px 0 26px;background:#fbfbfb;font-size:15px;line-height:1.5}
+.ds-demo .lbl{font-size:12px;letter-spacing:.08em;text-transform:uppercase;color:#888;margin-bottom:12px}
+.swatches{display:flex;gap:10px;flex-wrap:wrap}.sw{flex:1;min-width:110px;border:1px solid #ddd;border-radius:8px;overflow:hidden;background:#fff}
+.sw i{display:block;height:44px}.sw span{display:block;padding:8px;font-size:13px}
+.btn{display:inline-block;padding:10px 18px;border-radius:8px;background:#222;color:#fff;font-weight:650;margin:4px 6px 4px 0}
+.btn.sec{background:#fff;color:#222;border:1px solid #222}.btn.dis{background:#e6e6e6;color:#888}.btn.focus{outline:3px solid #7aa7ff;outline-offset:2px}
+.chip{display:inline-block;border:1px solid #ddd;border-radius:999px;padding:4px 12px;margin:3px;background:#fff}
+.flow{display:flex;gap:8px;align-items:center;flex-wrap:wrap}.box{border:1px solid #ddd;background:#fff;border-radius:8px;padding:10px 14px}.box.dark{background:#222;color:#fff}
+.bar{height:14px;background:#222;border-radius:4px;margin:6px 0}.bar.light{background:#ddd}
+@media(max-width:640px){h1{font-size:32px}}</style></head><body><main>
+<div class="top"><a href="index.html">← Artigos</a><span><a href="../../artigos/harness-skills.html">EN</a> · <strong>PT-BR</strong></span></div>
+<h1>Skills: conhecimento reutilizável dentro do harness</h1>
+<p><em>Pare de reexplicar o mesmo procedimento. Empacote uma vez, carregue sob demanda.</em></p>
+<p><img src="../../img/thiago.svg" alt="Thiago Alessandro" style="width:36px;height:36px;border-radius:50%;object-fit:cover;vertical-align:middle;margin:0 8px 0 0"><strong>Thiago Alessandro · <time datetime="2026-05-25">25 de mai de 2026</time> · 4 min de leitura</strong></p>
+<p><img src="../../img/harness-skills.svg" alt="Capa"></p>
+<blockquote><strong>TL;DR — Princípio da Pirâmide</strong><br><strong>Conclusão:</strong> transforme procedimentos repetidos em skills — pasta com descrição clara, passos, exemplos e verificações — em vez de construir um agente novo por tarefa<br><strong>Por quê:</strong> 1) a mesma instrução colada toda semana é uma skill esperando para existir; 2) a divulgação progressiva carrega o conhecimento só quando é relevante, protegendo o contexto; 3) skill é revisável e versionável, diferente de hábito tribal de chat.</blockquote>
+<hr>
+<p>Todo time tem procedimentos que vivem na cabeça de uma pessoa: como avaliar uma vaga, como revisar um pull request, como preparar uma entrevista. Com agentes, essa cabeça vira o gargalo.</p><p>Uma skill escreve o procedimento onde o harness consegue carregar: nome, descrição de quando usar, passos, exemplos e as verificações que provam que foi seguido.</p>
+<hr><h2>O erro comum</h2><p>O erro comum é construir um agente especializado novo para cada procedimento, ou colar um bloco gigante de instruções em todo prompt. Os dois desperdiçam contexto e espalham o conhecimento por lugares que ninguém mantém.</p>
+<div class="ds-demo"><div class="lbl">Exemplo visual — do hábito à skill</div><div class="flow"><span class="box">Tarefa repetida<br><small>mesmo cola semanal</small></span>→<span class="box">Pasta da skill<br><small>passos · exemplos</small></span>→<span class="box">Carrega sob demanda<br><small>só quando relevante</small></span>→<span class="box dark">Mesma qualidade<br><small>toda execução</small></span></div><p style="margin:14px 0 0">A descrição decide quando carrega; o corpo decide quão bem executa.</p></div>
+<hr><h2>Como funciona na prática</h2><p>Meus exemplos: uma skill que avalia vaga requisito a requisito contra evidências, uma que analisa posts salvos e roteia vagas e aprendizados, uma que escreve respostas de candidatura. Cada uma carrega suas regras — nunca inventar evidência, só link oficial, conclusão primeiro — para o agente partir do meu método, não do zero.</p>
+<table><thead><tr><th>Peça</th><th>Função</th><th>Exemplo</th></tr></thead><tbody><tr><td>Descrição</td><td>quando carregar</td><td>avaliar vaga contra minhas evidências</td></tr><tr><td>Passos</td><td>o procedimento</td><td>casar requisitos, classificar lacunas, veredito</td></tr><tr><td>Exemplos</td><td>como é o bom</td><td>uma avaliação preenchida</td></tr><tr><td>Scripts / refs</td><td>detalhe pesado</td><td>modelos carregados só se precisar</td></tr><tr><td>Verificações</td><td>prova de que funcionou</td><td>sem métrica inventada, link verificado</td></tr></tbody></table>
+<hr><h2>Situações práticas</h2><p><strong>A avaliação de vaga.</strong> Em vez de reexplicar fit, lacunas e formato do veredito toda vez, a skill carrega o método e o agente gasta o esforço na vaga de verdade.</p><p><strong>A triagem de posts salvos.</strong> Uma skill classifica cada post salvo como vaga, aprendizado ou outro, e roteia para o painel certo — procedimento que antes era triagem manual pura.</p><p><strong>O colega novo, humano ou agente.</strong> Skill escrita serve também de integração: o procedimento é legível, revisável em pull request e melhorável por qualquer pessoa.</p>
+<hr><h2>O que entregou</h2>
+<p>O que entregou foi consistência sem rigidez: mesmo método em toda execução, melhoria feita uma vez na skill em vez de em todo prompt, e um lugar claro para corrigir quando a saída desviava.</p>
+<hr><h2>Trade-offs, com honestidade</h2><table><thead><tr><th>Prompt colado toda vez</th><th>Skill no harness</th></tr></thead><tbody><tr><td>conhecimento numa cabeça</td><td>conhecimento versionado numa pasta</td></tr><tr><td>sempre carregado, sempre custando</td><td>carregado só quando relevante</td></tr><tr><td>corrigir em todo lugar</td><td>corrigir uma vez, beneficiar todo lugar</td></tr></tbody></table>
+<hr><h2>Antes de copiar isso</h2><ul><li>☐ Você já colou esse procedimento mais de duas vezes?</li><li>☐ A descrição diz o que faz e quando usar?</li><li>☐ Passos, exemplos e verificações estão dentro?</li><li>☐ Detalhe pesado está em arquivos referenciados, não no corpo?</li><li>☐ Você confiaria nessa skill vinda de um estranho? Se não, revise como código</li></ul>
+<hr><h2>A regra que eu mantenho</h2><blockquote>Se você explicou duas vezes,<br>escreva a skill na terceira.</blockquote>
+<hr><h2>Runbook: aplique no seu time</h2>
+<p><strong>Pré-requisitos</strong></p><ul><li>Um procedimento repetido com saída boa conhecida</li><li>Exemplos de resultado bom e ruim</li><li>Um lugar para versionar skills com o time</li></ul>
+<p><strong>Passos</strong></p><ol><li>Escreva nome e descrição: o quê, e quando usar</li><li>Documente os passos em ordem, com pontos de decisão</li><li>Adicione um exemplo preenchido e as verificações</li><li>Mova referências longas para arquivos apontados pela skill</li><li>Teste em casos reais e refine a descrição</li></ol>
+<p><strong>Verifique se funciona</strong></p><ul><li>O agente carrega sem ser pedido nas tarefas que casam</li><li>A saída segue o método sem lembrete</li></ul>
+<p><strong>Se der errado — rollback</strong></p><ul><li>Desative a skill e volte ao prompt manual</li><li>Fixe a versão anterior da skill enquanto corrige</li></ul>
+<hr><h2>Conceitos</h2>
+<div class="ds-demo"><div class="lbl">Exemplo visual — do hábito à skill</div><div class="flow"><span class="box">Tarefa repetida<br><small>mesmo cola semanal</small></span>→<span class="box">Pasta da skill<br><small>passos · exemplos</small></span>→<span class="box">Carrega sob demanda<br><small>só quando relevante</small></span>→<span class="box dark">Mesma qualidade<br><small>toda execução</small></span></div><p style="margin:14px 0 0">A descrição decide quando carrega; o corpo decide quão bem executa.</p></div>
+<p><strong>Divulgação progressiva.</strong> A Anthropic descreve skills carregando em níveis: nome e descrição sempre visíveis, instruções completas só quando relevante, arquivos empacotados só quando referenciados. É isso que torna muitas skills viáveis num harness só.</p><p><strong>Skill versus MCP.</strong> MCP conecta o agente aos sistemas; a skill ensina o procedimento que usa bem essas conexões. Acesso sem conhecimento é ferramenta que ninguém usa direito.</p>
+<hr><h2>Lições aprendidas</h2>
+<p><strong>Boas práticas</strong></p><ul><li>Descrição escrita para a decisão do agente, não para marketing</li><li>Passos mais exemplos mais verificações, sempre</li><li>Versionar e revisar skill como código</li><li>Refinar a partir de falha real, não de imaginação</li></ul>
+<p><strong>Erros comuns ao aplicar</strong></p><ul><li>Um agente novo para cada procedimento</li><li>Corpo de skill gigante sempre carregado</li><li>Descrição vaga que nunca dispara</li><li>Instalar skill não revisada com scripts</li></ul>
+<hr><h2>Referências</h2><ul><li><a href="https://www.anthropic.com/engineering/equipping-agents-for-the-real-world-with-agent-skills">Anthropic — Equipping agents for the real world with Agent Skills</a></li><li><a href="https://www.anthropic.com/research/effective-context-engineering-for-ai-agents">Anthropic — Effective context engineering for AI agents</a></li><li><a href="https://www.anthropic.com/engineering/writing-tools-for-agents">Anthropic — Writing effective tools for AI agents</a></li></ul>
+<p><em>Referências do tema — a experiência e as conclusões são minhas.</em></p>
+<footer>Thiago Alessandro · thiago.alessandro@gmail.com · <a href="https://calendar.app.google/2dbU6kWQRWoRL78C8" target="_blank" rel="noopener">Agendar papo</a></footer>
+</main></body></html>

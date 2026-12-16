@@ -1,0 +1,75 @@
+<!DOCTYPE html><html lang="en"><head><meta charset="utf-8"><meta http-equiv="Cache-Control" content="no-cache, no-store, must-revalidate"><meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Graders and rubrics: who decides what “good” means — Thiago Alessandro</title>
+<meta name="description" content="Three graders, three jobs: code decides what is checkable, an LLM judge scores what needs judgment, and humans calibrate the judge against reality.">
+<meta property="og:type" content="article"><meta property="article:published_time" content="2026-03-16"><meta property="og:title" content="Graders and rubrics: who decides what “good” means"><meta property="og:image" content="https://talessandro.github.io/img/evals-graders-rubricas.svg">
+<style>body{margin:0;background:#fff;color:#222;font-family:Georgia,serif;line-height:1.75;font-size:19px}
+main{max-width:680px;margin:0 auto;padding:48px 22px 72px}
+.top{display:flex;justify-content:space-between;font-family:-apple-system,sans-serif;font-size:14px;color:#666;border-bottom:1px solid #e6e6e6;padding-bottom:14px;margin-bottom:36px}
+.top a{color:#222;text-decoration:none}
+h1{font-family:-apple-system,sans-serif;font-weight:650;font-size:40px;line-height:1.15;letter-spacing:-.02em}
+h2{font-family:-apple-system,sans-serif;font-weight:650;font-size:24px;margin:40px 0 12px}
+p{margin:0 0 20px;text-align:justify;text-justify:inter-word}li{text-align:justify}img{width:100%;border-radius:6px;margin:8px 0 28px}
+table{width:100%;border-collapse:collapse;font-family:-apple-system,sans-serif;font-size:15px;margin:20px 0}
+th,td{border-bottom:1px solid #e6e6e6;padding:10px;text-align:left}th{font-weight:650}
+blockquote{border-left:3px solid #222;margin:28px 0;padding:2px 0 2px 18px}
+hr{border:0;border-top:1px solid #e6e6e6;margin:36px 0}
+code{background:#f5f5f5;padding:2px 6px;border-radius:4px;font-size:16px}
+footer{border-top:1px solid #e6e6e6;margin-top:48px;padding-top:20px;font-family:-apple-system,sans-serif;font-size:14px;color:#666}
+.ds-demo{font-family:-apple-system,sans-serif;border:1px solid #e6e6e6;border-radius:10px;padding:18px;margin:18px 0 26px;background:#fbfbfb;font-size:15px;line-height:1.5}
+.ds-demo .lbl{font-size:12px;letter-spacing:.08em;text-transform:uppercase;color:#888;margin-bottom:12px}
+.swatches{display:flex;gap:10px;flex-wrap:wrap}.sw{flex:1;min-width:110px;border:1px solid #ddd;border-radius:8px;overflow:hidden;background:#fff}
+.sw i{display:block;height:44px}.sw span{display:block;padding:8px;font-size:13px}
+.btn{display:inline-block;padding:10px 18px;border-radius:8px;background:#222;color:#fff;font-weight:650;margin:4px 6px 4px 0}
+.btn.sec{background:#fff;color:#222;border:1px solid #222}.btn.dis{background:#e6e6e6;color:#888}.btn.focus{outline:3px solid #7aa7ff;outline-offset:2px}
+.chip{display:inline-block;border:1px solid #ddd;border-radius:999px;padding:4px 12px;margin:3px;background:#fff}
+.flow{display:flex;gap:8px;align-items:center;flex-wrap:wrap}.box{border:1px solid #ddd;background:#fff;border-radius:8px;padding:10px 14px}.box.dark{background:#222;color:#fff}
+.bar{height:14px;background:#222;border-radius:4px;margin:6px 0}.bar.light{background:#ddd}
+@media(max-width:640px){h1{font-size:32px}}</style></head><body><main>
+<div class="top"><a href="index.html">← Articles</a><span><strong>EN</strong> · <a href="../pt/artigos/evals-graders-rubricas.html">PT-BR</a></span></div>
+<h1>Graders and rubrics: who decides what “good” means</h1>
+<p><em>Deterministic checks first, LLM judge where judgment lives, humans to calibrate both.</em></p>
+<p><img src="../img/thiago.svg" alt="Thiago Alessandro" style="width:36px;height:36px;border-radius:50%;object-fit:cover;vertical-align:middle;margin:0 8px 0 0"><strong>Thiago Alessandro · <time datetime="2026-03-16">Mar 16, 2026</time> · 7 min read</strong></p>
+<p><img src="../img/evals-graders-rubricas.svg" alt="Cover"></p>
+<blockquote><strong>TL;DR — Pyramid Principle</strong><br><strong>Conclusion:</strong> use the cheapest grader that can decide — code first, LLM judge second, human as calibrator<br><strong>Why:</strong> 1) deterministic checks are fast, free and never argue; most extraction and format quality is checkable; 2) an LLM judge scales judgment but drifts, flatters and prefers its own style unless calibrated; 3) humans are too slow to grade everything and too important to grade nothing.</blockquote>
+<hr>
+<p>An eval score is only as honest as the grader behind it. Swap the grader and the same system “improves” without changing a line — which is why grader design is not plumbing, it is the measurement instrument.</p>
+<p>There are three families: deterministic graders (code), model graders (LLM-as-judge) and human graders. Mature evals use all three, each where it is strongest, and treat the rubric — the written definition of good — as a product artifact.</p>
+<hr><h2>The common mistake</h2>
+<p>The common mistake is reaching for the LLM judge first because it feels modern, then asking it for a 1–10 score with a rubric like “rate quality”. The judge obliges with a number, the number moves, and nobody can say what changed.</p>
+<p>The mirror mistake is grading everything by exact match, so a correct answer in different words fails and the team learns to write for the grader instead of the user.</p>
+<div class="ds-demo"><div class="lbl">Visual flow — cheapest grader that can decide</div><div class="flow"><span class="box">Output<br><small>model / agent result</small></span>→<span class="box">Code checks<br><small>schema · exact · rules</small></span>→<span class="box">LLM judge<br><small>rubric · evidence</small></span>→<span class="box dark">Human sample<br><small>calibration + disputes</small></span></div><p style="margin:14px 0 0">Each layer only sees what the previous one could not decide. Code filters the checkable, the judge scores the judgment calls, humans audit the judge.</p></div>
+<hr><h2>How it works in practice</h2>
+<p>Start by splitting your quality definition into checkable and judgment parts. Field present, value in range, JSON valid, citation exists, total equals the sum of items: code. Faithful to the source, complete, clear, right tone: judge, with a rubric. “Would we ship this to a customer?”: human, on a sample.</p>
+<p>Write rubrics as binary or narrow-scale criteria, one dimension per criterion, each with a pass definition and a fail example. A rubric a new reviewer can apply without asking questions is a rubric a judge model can apply consistently.</p>
+<table><thead><tr><th>Grader</th><th>Decides well</th><th>Fails at</th><th>Cost profile</th></tr></thead><tbody><tr><td>Deterministic (code)</td><td>format, fields, exact values, rules</td><td>meaning, nuance, paraphrase</td><td>~free, instant</td></tr><tr><td>LLM judge</td><td>faithfulness, completeness, tone</td><td>bias, drift, self-preference</td><td>per-call cost + latency</td></tr><tr><td>Human</td><td>taste, risk, “would we ship it”</td><td>scale, consistency, speed</td><td>slowest, most expensive</td></tr></tbody></table>
+<p>Calibrate the judge before trusting it: label a sample by hand, measure agreement, read the disagreements. Disagreements are where the rubric is vague or the judge is biased — both are fixable, but only if you look. Re-calibrate whenever the judge model, rubric or product changes.</p>
+<hr><h2>Practical situations</h2>
+<p><strong>Extraction: code does almost everything (illustrative example).</strong> For document extraction, most quality is deterministic: schema valid, required fields present, dates parseable, amounts consistent. A field-level exact-match grader against the golden dataset gives accuracy and completeness per field. The judge is reserved for the one judgment call: did it extract from the right document section?</p>
+<p><strong>The rubric that finally worked (illustrative example).</strong> “Score summary quality 1–10” produced noise. Splitting it into three binary criteria — contains all five required facts; invents no fact; under the length limit — produced scores two reviewers and the judge mostly agreed on. Binary beats scale when the decision is binary.</p>
+<p><strong>The flattering judge (illustrative example).</strong> Outputs got longer after a prompt change and judge scores rose, while human reviewers saw padding. Verbosity bias: the judge rewards length. The fix was a rubric line penalizing unsupported claims plus a human calibration sample in every run.</p>
+<p><strong>Humans where they matter.</strong> In the model-comparison eval I ran for document extraction, deterministic field checks carried the accuracy and completeness numbers, and human review concentrated on the disagreements and the ambiguous documents — the places where the definition of correct was genuinely contested.</p>
+<hr><h2>What it delivered</h2>
+<p>Layered grading delivers a score you can decompose. When the number drops, you know whether format broke, faithfulness slipped or the judge drifted — three different fixes, three different owners.</p>
+<p>It also delivers cost control: the free grader handles the bulk, the paid judge sees a fraction, and human time goes to calibration instead of clerical labeling.</p>
+<hr><h2>Trade-offs, honestly</h2>
+<table><thead><tr><th>Judge for everything</th><th>Layered graders</th></tr></thead><tbody><tr><td>one number, no diagnosis</td><td>score decomposed by dimension</td></tr><tr><td>bias invisible</td><td>bias measured against humans</td></tr><tr><td>pays judge cost on every case</td><td>pays only where judgment lives</td></tr><tr><td>rubric stays vague</td><td>rubric sharpened by disagreements</td></tr></tbody></table>
+<hr><h2>Before copying this</h2>
+<ul><li>☐ Is everything checkable graded by code, not by a model?</li><li>☐ Is each rubric criterion binary or narrow, with a fail example?</li><li>☐ Has the judge been calibrated against human labels recently?</li><li>☐ Do you read judge–human disagreements, or only the average?</li><li>☐ Is the judge model pinned and versioned like production code?</li></ul>
+<hr><h2>The rule I keep</h2><blockquote>Code decides what it can.<br>The judge scores the rest — calibrated.</blockquote>
+<hr><h2>Runbook: apply it in your team</h2>
+<p><strong>Prerequisites</strong></p><ul><li>Golden dataset with expected outputs or criteria</li><li>A domain expert for the calibration sample</li><li>Judge model pinned, temperature as low as the provider allows</li></ul>
+<p><strong>Steps</strong></p><ol><li>Split quality into checkable vs. judgment dimensions</li><li>Write deterministic checks for the checkable part</li><li>Write one binary rubric criterion per judgment dimension</li><li>Label a human sample and measure judge agreement</li><li>Fix rubric or judge where they disagree, then scale</li></ol>
+<p><strong>Verify it works</strong></p><ul><li>Judge–human agreement is measured, not assumed</li><li>A deliberately broken output fails the right grader</li><li>Score drops can be attributed to a dimension</li></ul>
+<p><strong>If it goes wrong — rollback</strong></p><ul><li>Keep the previous rubric and judge version runnable</li><li>If agreement collapses, fall back to human grading on a sample</li><li>Never change judge and system under test in the same release</li></ul>
+<hr><h2>Deep-dive concepts</h2>
+<div class="ds-demo"><div class="lbl">Visual example — one rubric criterion, written to be applied</div><div class="flow"><span class="box">Criterion<br><small>faithful to source</small></span>→<span class="box">Pass<br><small>every claim supported</small></span>→<span class="box">Fail<br><small>one invented fact</small></span>→<span class="box dark">Evidence<br><small>quote the source line</small></span></div><p style="margin:14px 0 0">Asking the judge for evidence — the supporting quote — makes verdicts auditable and quietly improves accuracy: the judge must find the fact before it can bless it.</p></div>
+<p><strong>Judge biases are known; design against them.</strong> Position bias in pairwise comparisons, verbosity bias, and self-preference when judge and generator share a family. Countermeasures: swap order, penalize unsupported length, prefer a different or stronger judge model.</p>
+<p><strong>Pairwise vs. absolute.</strong> “Which answer is better?” is easier for judges and humans than “score this 1–10”. Use pairwise for model or prompt comparisons, absolute binary criteria for release gates.</p>
+<p><strong>Agreement is not accuracy.</strong> A judge can agree with humans on easy cases and fail exactly on the hard slice you care about. Report agreement per slice — edge cases, adversarial cases — not only overall.</p>
+<hr><h2>Lessons learned</h2>
+<p><strong>Good practices</strong></p><ul><li>Deterministic first, judge second, human as calibrator</li><li>Binary rubric criteria with pass/fail examples</li><li>Judge pinned, versioned and re-calibrated on change</li><li>Read disagreements; they are the rubric backlog</li></ul>
+<p><strong>Common mistakes when applying</strong></p><ul><li>Asking a judge for a vague 1–10 “quality” score</li><li>Grading paraphrase by exact match</li><li>Changing judge and prompt in the same experiment</li><li>Trusting agreement measured only on easy cases</li></ul>
+<hr><h2>References</h2><ul><li><a href="https://platform.claude.com/docs/en/test-and-evaluate/develop-tests">Anthropic — Define success criteria and build evaluations</a></li><li><a href="https://www.anthropic.com/engineering/demystifying-evals-for-ai-agents">Anthropic Engineering — Demystifying evals for AI agents</a></li><li><a href="https://learn.chatgpt.com/api/docs/guides/evaluation-best-practices">OpenAI — Evaluation best practices</a></li><li><a href="https://hamel.dev/blog/posts/llm-judge/">Hamel Husain — Using LLM-as-a-Judge for Evaluation: A Complete Guide</a></li><li><a href="https://huyenchip.com/2025/01/16/ai-engineering-pitfalls.html">Chip Huyen — Common pitfalls when building generative AI applications</a></li></ul>
+<p><em>Topic references — the experience and conclusions are mine.</em></p>
+<footer>Thiago Alessandro · thiago.alessandro@gmail.com · <a href="https://calendar.app.google/2dbU6kWQRWoRL78C8" target="_blank" rel="noopener">Schedule a chat</a></footer>
+</main></body></html>

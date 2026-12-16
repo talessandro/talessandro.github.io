@@ -1,0 +1,60 @@
+<!DOCTYPE html><html lang="en"><head><meta charset="utf-8"><meta http-equiv="Cache-Control" content="no-cache, no-store, must-revalidate"><meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Skills: reusable know-how inside the harness — Thiago Alessandro</title>
+<meta name="description" content="A skill packages instructions, examples and scripts so the agent loads your way of working only when the task needs it.">
+<meta property="og:type" content="article"><meta property="article:published_time" content="2026-05-25"><meta property="og:title" content="Skills: reusable know-how inside the harness"><meta property="og:image" content="https://talessandro.github.io/img/harness-skills.svg">
+<style>body{margin:0;background:#fff;color:#222;font-family:Georgia,serif;line-height:1.75;font-size:19px}
+main{max-width:680px;margin:0 auto;padding:48px 22px 72px}
+.top{display:flex;justify-content:space-between;font-family:-apple-system,sans-serif;font-size:14px;color:#666;border-bottom:1px solid #e6e6e6;padding-bottom:14px;margin-bottom:36px}
+.top a{color:#222;text-decoration:none}
+h1{font-family:-apple-system,sans-serif;font-weight:650;font-size:40px;line-height:1.15;letter-spacing:-.02em}
+h2{font-family:-apple-system,sans-serif;font-weight:650;font-size:24px;margin:40px 0 12px}
+p{margin:0 0 20px;text-align:justify;text-justify:inter-word}li{text-align:justify}img{width:100%;border-radius:6px;margin:8px 0 28px}
+table{width:100%;border-collapse:collapse;font-family:-apple-system,sans-serif;font-size:15px;margin:20px 0}
+th,td{border-bottom:1px solid #e6e6e6;padding:10px;text-align:left}th{font-weight:650}
+blockquote{border-left:3px solid #222;margin:28px 0;padding:2px 0 2px 18px}
+hr{border:0;border-top:1px solid #e6e6e6;margin:36px 0}
+code{background:#f5f5f5;padding:2px 6px;border-radius:4px;font-size:16px}
+footer{border-top:1px solid #e6e6e6;margin-top:48px;padding-top:20px;font-family:-apple-system,sans-serif;font-size:14px;color:#666}
+.ds-demo{font-family:-apple-system,sans-serif;border:1px solid #e6e6e6;border-radius:10px;padding:18px;margin:18px 0 26px;background:#fbfbfb;font-size:15px;line-height:1.5}
+.ds-demo .lbl{font-size:12px;letter-spacing:.08em;text-transform:uppercase;color:#888;margin-bottom:12px}
+.swatches{display:flex;gap:10px;flex-wrap:wrap}.sw{flex:1;min-width:110px;border:1px solid #ddd;border-radius:8px;overflow:hidden;background:#fff}
+.sw i{display:block;height:44px}.sw span{display:block;padding:8px;font-size:13px}
+.btn{display:inline-block;padding:10px 18px;border-radius:8px;background:#222;color:#fff;font-weight:650;margin:4px 6px 4px 0}
+.btn.sec{background:#fff;color:#222;border:1px solid #222}.btn.dis{background:#e6e6e6;color:#888}.btn.focus{outline:3px solid #7aa7ff;outline-offset:2px}
+.chip{display:inline-block;border:1px solid #ddd;border-radius:999px;padding:4px 12px;margin:3px;background:#fff}
+.flow{display:flex;gap:8px;align-items:center;flex-wrap:wrap}.box{border:1px solid #ddd;background:#fff;border-radius:8px;padding:10px 14px}.box.dark{background:#222;color:#fff}
+.bar{height:14px;background:#222;border-radius:4px;margin:6px 0}.bar.light{background:#ddd}
+@media(max-width:640px){h1{font-size:32px}}</style></head><body><main>
+<div class="top"><a href="index.html">← Articles</a><span><strong>EN</strong> · <a href="../pt/artigos/harness-skills.html">PT-BR</a></span></div>
+<h1>Skills: reusable know-how inside the harness</h1>
+<p><em>Stop re-explaining the same procedure. Package it once, load it on demand.</em></p>
+<p><img src="../img/thiago.svg" alt="Thiago Alessandro" style="width:36px;height:36px;border-radius:50%;object-fit:cover;vertical-align:middle;margin:0 8px 0 0"><strong>Thiago Alessandro · <time datetime="2026-05-25">May 25, 2026</time> · 4 min read</strong></p>
+<p><img src="../img/harness-skills.svg" alt="Capa"></p>
+<blockquote><strong>TL;DR — Pyramid Principle</strong><br><strong>Conclusion:</strong> turn repeated procedures into skills — a folder with a clear description, steps, examples and checks — instead of building a new agent per task<br><strong>Why:</strong> 1) the same instructions pasted weekly are a skill waiting to exist; 2) progressive disclosure loads know-how only when relevant, protecting context; 3) a skill is reviewable and versionable, unlike tribal chat habits.</blockquote>
+<hr>
+<p>Every team has procedures that live in one person's head: how to evaluate a vacancy, how to review a pull request, how to prepare an interview. With agents, that head becomes the bottleneck.</p><p>A skill writes the procedure down where the harness can load it: name, description of when to use it, steps, examples, and the checks that prove it was followed.</p>
+<hr><h2>The common mistake</h2><p>The common mistake is building a new specialized agent for every procedure, or pasting a giant instruction block into every prompt. Both waste context and scatter the know-how across places nobody maintains.</p>
+<div class="ds-demo"><div class="lbl">Visual example — from habit to skill</div><div class="flow"><span class="box">Repeated task<br><small>same paste weekly</small></span>→<span class="box">Skill folder<br><small>steps · examples</small></span>→<span class="box">Loads on demand<br><small>only when relevant</small></span>→<span class="box dark">Same quality<br><small>every run</small></span></div><p style="margin:14px 0 0">The description decides when it loads; the body decides how well it runs.</p></div>
+<hr><h2>How it works in practice</h2><p>My own examples: a skill that evaluates a job vacancy requirement by requirement against evidence, one that analyzes saved posts and routes vacancies and learnings, one that drafts application answers. Each carries its rules — never invent evidence, official link only, conclusion first — so the agent starts from my method, not from zero.</p>
+<table><thead><tr><th>Piece</th><th>Job</th><th>Example</th></tr></thead><tbody><tr><td>Description</td><td>when to load</td><td>evaluate a vacancy against my evidence</td></tr><tr><td>Steps</td><td>the procedure</td><td>match, classify gaps, verdict</td></tr><tr><td>Examples</td><td>what good looks like</td><td>a filled evaluation</td></tr><tr><td>Scripts / refs</td><td>heavy detail</td><td>templates loaded only if needed</td></tr><tr><td>Checks</td><td>proof it worked</td><td>no invented metric, link verified</td></tr></tbody></table>
+<hr><h2>Practical situations</h2><p><strong>The vacancy evaluation.</strong> Instead of re-explaining fit, gaps and verdict format each time, the skill carries the method and the agent spends its effort on the actual vacancy.</p><p><strong>The saved-posts triage.</strong> A skill classifies each saved post as vacancy, learning or other, and routes it to the right panel — a procedure that was pure manual sorting before.</p><p><strong>The new teammate, human or agent.</strong> A written skill doubles as onboarding: the procedure is readable, reviewable in a pull request, and improvable by anyone.</p>
+<hr><h2>What it delivered</h2>
+<p>What it delivered was consistency without rigidity: same method every run, improvements made once in the skill instead of in every prompt, and a clear place to fix when the output drifted.</p>
+<hr><h2>Trade-offs, honestly</h2><table><thead><tr><th>Prompt pasted each time</th><th>Skill in the harness</th></tr></thead><tbody><tr><td>know-how in one head</td><td>know-how versioned in a folder</td></tr><tr><td>always loaded, always costing</td><td>loaded only when relevant</td></tr><tr><td>fix everywhere</td><td>fix once, benefit everywhere</td></tr></tbody></table>
+<hr><h2>Before copying this</h2><ul><li>☐ Have you pasted this procedure more than twice?</li><li>☐ Does the description say what it does and when to use it?</li><li>☐ Are steps, examples and checks inside?</li><li>☐ Is heavy detail in referenced files, not the body?</li><li>☐ Would you trust this skill from a stranger? If not, review it like code</li></ul>
+<hr><h2>The rule I keep</h2><blockquote>If you explained it twice,<br>write the skill the third time.</blockquote>
+<hr><h2>Runbook: apply it in your team</h2>
+<p><strong>Prerequisites</strong></p><ul><li>One repeated procedure with a known good output</li><li>Examples of good and bad results</li><li>A place to version skills with the team</li></ul>
+<p><strong>Steps</strong></p><ol><li>Write name and description: what, and when to use</li><li>Document steps in order, with decision points</li><li>Add one filled example and the checks</li><li>Move long references to files the skill points to</li><li>Test on real cases and refine the description</li></ol>
+<p><strong>Verify it works</strong></p><ul><li>The agent loads it unprompted on matching tasks</li><li>Output follows the method without reminders</li></ul>
+<p><strong>If it goes wrong — rollback</strong></p><ul><li>Disable the skill and return to the manual prompt</li><li>Pin the previous skill version while fixing</li></ul>
+<hr><h2>Concepts</h2>
+<div class="ds-demo"><div class="lbl">Visual example — from habit to skill</div><div class="flow"><span class="box">Repeated task<br><small>same paste weekly</small></span>→<span class="box">Skill folder<br><small>steps · examples</small></span>→<span class="box">Loads on demand<br><small>only when relevant</small></span>→<span class="box dark">Same quality<br><small>every run</small></span></div><p style="margin:14px 0 0">The description decides when it loads; the body decides how well it runs.</p></div>
+<p><strong>Progressive disclosure.</strong> Anthropic describes skills loading in levels: name and description always visible, the full instructions only when relevant, bundled files only when referenced. That is what makes many skills affordable in one harness.</p><p><strong>Skill versus MCP.</strong> MCP connects the agent to systems; a skill teaches the procedure that uses those connections well. Access without know-how is a tool nobody uses correctly.</p>
+<hr><h2>Lessons learned</h2>
+<p><strong>Good practices</strong></p><ul><li>Description written for the agent decision, not marketing</li><li>Steps plus examples plus checks, always</li><li>Version and review skills like code</li><li>Refine from real failures, not imagination</li></ul>
+<p><strong>Common mistakes when applying</strong></p><ul><li>A new agent for every procedure</li><li>Giant skill bodies loaded always</li><li>Vague descriptions that never trigger</li><li>Installing unreviewed skills with scripts</li></ul>
+<hr><h2>References</h2><ul><li><a href="https://www.anthropic.com/engineering/equipping-agents-for-the-real-world-with-agent-skills">Anthropic — Equipping agents for the real world with Agent Skills</a></li><li><a href="https://www.anthropic.com/research/effective-context-engineering-for-ai-agents">Anthropic — Effective context engineering for AI agents</a></li><li><a href="https://www.anthropic.com/engineering/writing-tools-for-agents">Anthropic — Writing effective tools for AI agents</a></li></ul>
+<p><em>Topic references — the experience and conclusions are mine.</em></p>
+<footer>Thiago Alessandro · thiago.alessandro@gmail.com · <a href="https://calendar.app.google/2dbU6kWQRWoRL78C8" target="_blank" rel="noopener">Schedule a chat</a></footer>
+</main></body></html>

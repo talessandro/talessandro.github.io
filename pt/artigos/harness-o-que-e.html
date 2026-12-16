@@ -1,0 +1,60 @@
+<!DOCTYPE html><html lang="pt-BR"><head><meta charset="utf-8"><meta http-equiv="Cache-Control" content="no-cache, no-store, must-revalidate"><meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Harness: o modelo não é o agente — Thiago Alessandro</title>
+<meta name="description" content="Agente é modelo mais harness: o loop, o contexto, as ferramentas, as permissões e as verificações em volta do modelo decidem o que realmente acontece.">
+<meta property="og:type" content="article"><meta property="article:published_time" content="2026-01-21"><meta property="og:title" content="Harness: o modelo não é o agente"><meta property="og:image" content="https://talessandro.github.io/img/harness-o-que-e.svg">
+<style>body{margin:0;background:#fff;color:#222;font-family:Georgia,serif;line-height:1.75;font-size:19px}
+main{max-width:680px;margin:0 auto;padding:48px 22px 72px}
+.top{display:flex;justify-content:space-between;font-family:-apple-system,sans-serif;font-size:14px;color:#666;border-bottom:1px solid #e6e6e6;padding-bottom:14px;margin-bottom:36px}
+.top a{color:#222;text-decoration:none}
+h1{font-family:-apple-system,sans-serif;font-weight:650;font-size:40px;line-height:1.15;letter-spacing:-.02em}
+h2{font-family:-apple-system,sans-serif;font-weight:650;font-size:24px;margin:40px 0 12px}
+p{margin:0 0 20px;text-align:justify;text-justify:inter-word}li{text-align:justify}img{width:100%;border-radius:6px;margin:8px 0 28px}
+table{width:100%;border-collapse:collapse;font-family:-apple-system,sans-serif;font-size:15px;margin:20px 0}
+th,td{border-bottom:1px solid #e6e6e6;padding:10px;text-align:left}th{font-weight:650}
+blockquote{border-left:3px solid #222;margin:28px 0;padding:2px 0 2px 18px}
+hr{border:0;border-top:1px solid #e6e6e6;margin:36px 0}
+code{background:#f5f5f5;padding:2px 6px;border-radius:4px;font-size:16px}
+footer{border-top:1px solid #e6e6e6;margin-top:48px;padding-top:20px;font-family:-apple-system,sans-serif;font-size:14px;color:#666}
+.ds-demo{font-family:-apple-system,sans-serif;border:1px solid #e6e6e6;border-radius:10px;padding:18px;margin:18px 0 26px;background:#fbfbfb;font-size:15px;line-height:1.5}
+.ds-demo .lbl{font-size:12px;letter-spacing:.08em;text-transform:uppercase;color:#888;margin-bottom:12px}
+.swatches{display:flex;gap:10px;flex-wrap:wrap}.sw{flex:1;min-width:110px;border:1px solid #ddd;border-radius:8px;overflow:hidden;background:#fff}
+.sw i{display:block;height:44px}.sw span{display:block;padding:8px;font-size:13px}
+.btn{display:inline-block;padding:10px 18px;border-radius:8px;background:#222;color:#fff;font-weight:650;margin:4px 6px 4px 0}
+.btn.sec{background:#fff;color:#222;border:1px solid #222}.btn.dis{background:#e6e6e6;color:#888}.btn.focus{outline:3px solid #7aa7ff;outline-offset:2px}
+.chip{display:inline-block;border:1px solid #ddd;border-radius:999px;padding:4px 12px;margin:3px;background:#fff}
+.flow{display:flex;gap:8px;align-items:center;flex-wrap:wrap}.box{border:1px solid #ddd;background:#fff;border-radius:8px;padding:10px 14px}.box.dark{background:#222;color:#fff}
+.bar{height:14px;background:#222;border-radius:4px;margin:6px 0}.bar.light{background:#ddd}
+@media(max-width:640px){h1{font-size:32px}}</style></head><body><main>
+<div class="top"><a href="index.html">← Artigos</a><span><a href="../../artigos/harness-o-que-e.html">EN</a> · <strong>PT-BR</strong></span></div>
+<h1>Harness: o modelo não é o agente</h1>
+<p><em>O modelo propõe o próximo passo. O harness decide o que realmente acontece.</em></p>
+<p><img src="../../img/thiago.svg" alt="Thiago Alessandro" style="width:36px;height:36px;border-radius:50%;object-fit:cover;vertical-align:middle;margin:0 8px 0 0"><strong>Thiago Alessandro · <time datetime="2026-01-21">21 de jan de 2026</time> · 4 min de leitura</strong></p>
+<p><img src="../../img/harness-o-que-e.svg" alt="Capa"></p>
+<blockquote><strong>TL;DR — Princípio da Pirâmide</strong><br><strong>Conclusão:</strong> desenhe o harness como produto — loop, contexto, ferramentas, permissões e verificação — em vez de sair comprando um modelo mais esperto<br><strong>Por quê:</strong> 1) modelo sozinho só produz texto; 2) o mesmo modelo se comporta muito diferente com outras ferramentas e limites; 3) a maioria das falhas que vi em produção era falha de harness, não de raciocínio.</blockquote>
+<hr>
+<p>Dois times usam o mesmo modelo. Um entrega funcionalidade toda semana com uma squad de agentes; o outro recebe texto plausível e pull request quebrado. A diferença raramente é o modelo.</p><p>A diferença é tudo em volta dele: qual contexto entra, quais ferramentas existem, o que precisa de aprovação humana e como o resultado é verificado. Esse software em volta é o harness.</p>
+<hr><h2>O erro comum</h2><p>O erro comum é tratar o agente como uma janela de chat com um prompt bom. Quando falha, o time troca o modelo, reescreve o prompt e falha de novo — porque ninguém desenhou o loop, os limites ou a verificação.</p>
+<div class="ds-demo"><div class="lbl">Exemplo visual — modelo + harness = agente</div><div class="flow"><span class="box">Modelo<br><small>propõe</small></span>→<span class="box">Harness<br><small>loop · contexto</small></span>→<span class="box">Ferramentas<br><small>agem no mundo</small></span>→<span class="box dark">Agente<br><small>resultado verificado</small></span></div><p style="margin:14px 0 0">Tire qualquer caixa e você não tem mais um agente: tem geração de texto com esperança anexada.</p></div>
+<hr><h2>Como funciona na prática</h2><p>Na squad de agentes que eu rodei, o modelo escrevia código, mas quem carregava a disciplina era o harness: TDD, BDD, testes de integração e de contrato, revisão de código por outro agente e merge humano. O modelo de operação funcionou porque cada passo tinha dono, entrada e verificação — e depois foi adotado pelo time de produto e tecnologia como um todo.</p>
+<table><thead><tr><th>Parte</th><th>Decide</th><th>Exemplo</th></tr></thead><tbody><tr><td>Loop</td><td>quando continuar ou parar</td><td>tentar de novo, passar, desistir</td></tr><tr><td>Contexto</td><td>o que o modelo vê</td><td>instruções, arquivos, histórico</td></tr><tr><td>Ferramentas</td><td>o que ele pode tocar</td><td>ler, editar, rodar teste, abrir PR</td></tr><tr><td>Permissões</td><td>o que precisa de humano</td><td>merge, deploy, envio externo</td></tr><tr><td>Verificação</td><td>se funcionou</td><td>testes, evals, revisão</td></tr></tbody></table>
+<hr><h2>Situações práticas</h2><p><strong>A resposta brilhante que não mudou nada.</strong> Sem ferramentas, o modelo descreve a correção perfeitamente e o código continua quebrado. É o harness que transforma descrição em ação.</p><p><strong>O mesmo modelo, duas reputações.</strong> Com ferramentas estreitas e testes como retorno, o agente parece sênior. Com acesso amplo ao terminal e nenhuma verificação, o mesmo modelo parece imprudente.</p><p><strong>A falha que ninguém explicava.</strong> Sem registro de contexto, chamadas de ferramenta e decisões, toda falha vira concurso de opinião. O harness registra; o time aprende.</p>
+<hr><h2>O que entregou</h2>
+<p>O ganho não é autonomia mágica: é repetibilidade. Um harness desenhado faz o bom comportamento ser o caminho padrão e o mau comportamento aparecer cedo — num teste falhando ou numa chamada bloqueada, não em produção.</p>
+<hr><h2>Trade-offs, com honestidade</h2><table><thead><tr><th>Só o modelo</th><th>Modelo + harness</th></tr></thead><tbody><tr><td>produz texto</td><td>produz mudança verificada</td></tr><tr><td>falha é surpresa</td><td>falha é sinal</td></tr><tr><td>ajuste de prompt para sempre</td><td>loop, ferramentas e verificações melhoram</td></tr></tbody></table>
+<hr><h2>Antes de copiar isso</h2><ul><li>☐ O loop é explícito: continuar, tentar de novo, passar, parar?</li><li>☐ O modelo vê só o contexto de que precisa?</li><li>☐ As ferramentas são estreitas e nomeadas pela intenção?</li><li>☐ Algo irreversível precisa de aprovação humana?</li><li>☐ Existe uma verificação que prova o resultado?</li></ul>
+<hr><h2>A regra que eu mantenho</h2><blockquote>O modelo propõe.<br>O harness decide o que acontece.</blockquote>
+<hr><h2>Runbook: aplique no seu time</h2>
+<p><strong>Pré-requisitos</strong></p><ul><li>Uma tarefa real e repetida para automatizar</li><li>Um lugar onde o resultado pode ser verificado (testes, revisão, eval)</li><li>Um dono humano para as aprovações</li></ul>
+<p><strong>Passos</strong></p><ol><li>Mapeie a tarefa como loop: observar, decidir, agir, verificar</li><li>Dê o menor conjunto de ferramentas que a completa</li><li>Escreva o contexto de que o modelo realmente precisa</li><li>Adicione aprovação antes de ações irreversíveis</li><li>Registre rastros e revise as falhas toda semana</li></ol>
+<p><strong>Verifique se funciona</strong></p><ul><li>O agente completa a tarefa sem efeito colateral silencioso</li><li>Falhas aparecem nas verificações, não em reclamação</li></ul>
+<p><strong>Se der errado — rollback</strong></p><ul><li>Desligue a ferramenta arriscada e mantenha o modo somente leitura</li><li>Volte ao caminho manual enquanto corrige o harness</li></ul>
+<hr><h2>Conceitos</h2>
+<div class="ds-demo"><div class="lbl">Exemplo visual — modelo + harness = agente</div><div class="flow"><span class="box">Modelo<br><small>propõe</small></span>→<span class="box">Harness<br><small>loop · contexto</small></span>→<span class="box">Ferramentas<br><small>agem no mundo</small></span>→<span class="box dark">Agente<br><small>resultado verificado</small></span></div><p style="margin:14px 0 0">Tire qualquer caixa e você não tem mais um agente: tem geração de texto com esperança anexada.</p></div>
+<p><strong>Workflow versus agente.</strong> A Anthropic separa workflows, em que os caminhos de código são predefinidos, de agentes, em que o modelo dirige os próprios passos. Um harness pode hospedar os dois — e deve, usando workflow onde o caminho é conhecido.</p><p><strong>Modelo aumentado.</strong> Busca, ferramentas e memória transformam um modelo de linguagem no bloco de construção de um sistema agêntico. É no harness que esses aumentos são desenhados, limitados e observados.</p>
+<hr><h2>Lições aprendidas</h2>
+<p><strong>Boas práticas</strong></p><ul><li>Comece por uma tarefa repetida com resultado verificável</li><li>Ferramentas estreitas, condição de parada clara</li><li>Merge ou aprovação humana nos passos irreversíveis</li><li>Rastros revisados como log de produção</li></ul>
+<p><strong>Erros comuns ao aplicar</strong></p><ul><li>Trocar de modelo antes de corrigir o loop</li><li>Dar acesso amplo porque hoje é mais rápido</li><li>Nenhuma verificação: confiar no texto final</li><li>Chamar janela de chat de agente</li></ul>
+<hr><h2>Referências</h2><ul><li><a href="https://www.anthropic.com/research/building-effective-agents">Anthropic — Building effective agents</a></li><li><a href="https://www.anthropic.com/research/effective-context-engineering-for-ai-agents">Anthropic — Effective context engineering for AI agents</a></li><li><a href="https://developers.openai.com/api/docs/guides/agents/define-agents">OpenAI — Agent definitions</a></li></ul>
+<p><em>Referências do tema — a experiência e as conclusões são minhas.</em></p>
+<footer>Thiago Alessandro · thiago.alessandro@gmail.com · <a href="https://calendar.app.google/2dbU6kWQRWoRL78C8" target="_blank" rel="noopener">Agendar papo</a></footer>
+</main></body></html>

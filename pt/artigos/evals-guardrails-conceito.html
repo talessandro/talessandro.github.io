@@ -1,0 +1,60 @@
+<!DOCTYPE html><html lang="pt-BR"><head><meta charset="utf-8"><meta http-equiv="Cache-Control" content="no-cache, no-store, must-revalidate"><meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Evals e guardrails: testes e cercas para software probabilístico — Thiago Alessandro</title>
+<meta name="description" content="Evals e guardrails explicados: datasets de ouro, graders, checagens determinísticas e aprovação humana para features de IA.">
+<meta property="og:type" content="article"><meta property="article:published_time" content="2026-06-15"><meta property="article:section" content="Conceitos de IA"><meta property="og:title" content="Evals e guardrails: testes e cercas para software probabilístico"><meta property="og:image" content="https://talessandro.github.io/img/evals-guardrails-conceito.svg">
+<style>body{margin:0;background:#fff;color:#222;font-family:Georgia,serif;line-height:1.75;font-size:19px}
+main{max-width:680px;margin:0 auto;padding:48px 22px 72px}
+.top{display:flex;justify-content:space-between;font-family:-apple-system,sans-serif;font-size:14px;color:#666;border-bottom:1px solid #e6e6e6;padding-bottom:14px;margin-bottom:36px}
+.top a{color:#222;text-decoration:none}
+h1{font-family:-apple-system,sans-serif;font-weight:650;font-size:40px;line-height:1.15;letter-spacing:-.02em}
+h2{font-family:-apple-system,sans-serif;font-weight:650;font-size:24px;margin:40px 0 12px}
+p{margin:0 0 20px;text-align:justify;text-justify:inter-word}li{text-align:justify}img{width:100%;border-radius:6px;margin:8px 0 28px}
+table{width:100%;border-collapse:collapse;font-family:-apple-system,sans-serif;font-size:15px;margin:20px 0}
+th,td{border-bottom:1px solid #e6e6e6;padding:10px;text-align:left}th{font-weight:650}
+blockquote{border-left:3px solid #222;margin:28px 0;padding:2px 0 2px 18px}
+hr{border:0;border-top:1px solid #e6e6e6;margin:36px 0}
+code{background:#f5f5f5;padding:2px 6px;border-radius:4px;font-size:16px}
+footer{border-top:1px solid #e6e6e6;margin-top:48px;padding-top:20px;font-family:-apple-system,sans-serif;font-size:14px;color:#666}
+.ds-demo{font-family:-apple-system,sans-serif;border:1px solid #e6e6e6;border-radius:10px;padding:18px;margin:18px 0 26px;background:#fbfbfb;font-size:15px;line-height:1.5}
+.ds-demo .lbl{font-size:12px;letter-spacing:.08em;text-transform:uppercase;color:#888;margin-bottom:12px}
+.swatches{display:flex;gap:10px;flex-wrap:wrap}.sw{flex:1;min-width:110px;border:1px solid #ddd;border-radius:8px;overflow:hidden;background:#fff}
+.sw i{display:block;height:44px}.sw span{display:block;padding:8px;font-size:13px}
+.btn{display:inline-block;padding:10px 18px;border-radius:8px;background:#222;color:#fff;font-weight:650;margin:4px 6px 4px 0}
+.btn.sec{background:#fff;color:#222;border:1px solid #222}.btn.dis{background:#e6e6e6;color:#888}.btn.focus{outline:3px solid #7aa7ff;outline-offset:2px}
+.chip{display:inline-block;border:1px solid #ddd;border-radius:999px;padding:4px 12px;margin:3px;background:#fff}
+.flow{display:flex;gap:8px;align-items:center;flex-wrap:wrap}.box{border:1px solid #ddd;background:#fff;border-radius:8px;padding:10px 14px}.box.dark{background:#222;color:#fff}
+.bar{height:14px;background:#222;border-radius:4px;margin:6px 0}.bar.light{background:#ddd}
+@media(max-width:640px){h1{font-size:32px}}</style></head><body><main>
+<div class="top"><a href="index.html">← Artigos</a><span><a href="../../artigos/evals-guardrails-conceito.html">EN</a> · <strong>PT-BR</strong></span></div>
+<h1>Evals e guardrails: testes e cercas para software probabilístico</h1>
+<p><em>Evals dizem se melhorou. Guardrails impedem o dano enquanto você descobre.</em></p>
+<p><img src="../../img/thiago.svg" alt="Thiago Alessandro" style="width:36px;height:36px;border-radius:50%;object-fit:cover;vertical-align:middle;margin:0 8px 0 0"><strong>Thiago Alessandro · <time datetime="2026-06-15">15 de jun de 2026</time> · 4 min de leitura</strong></p>
+<p><img src="../../img/evals-guardrails-conceito.svg" alt="Capa"></p>
+<blockquote><strong>TL;DR — Princípio da Pirâmide</strong><br><strong>Conclusão:</strong> não entregue feature de IA sem conjunto de evals e guardrails determinísticos — sensação não é estratégia de teste<br><strong>Por quê:</strong> 1) a saída do modelo é probabilística, então exemplos isolados não provam nada; 2) evals transformam “parece melhor” num número contra o qual regredir; 3) guardrails moram no código, não no prompt, onde a regra é dura.</blockquote>
+<hr>
+<p>Software tradicional ou passa nos testes ou não passa. Features de IA passam no prompt de terça e falham na formulação de quinta do mesmo pedido.</p><p>Duas disciplinas fecham essa lacuna. Evals medem qualidade sobre muitos exemplos. Guardrails limitam o que o sistema pode fazer, antes, durante e depois da chamada ao modelo.</p>
+<hr><h2>O erro comum</h2><p>O erro é avaliar por demo: três prompts escolhidos a dedo, uma sala feliz, entrega. A primeira formulação real de usuário, caso de borda ou entrada adversarial vira então sua suíte de testes — em produção, com clientes assistindo.</p>
+<div class="ds-demo"><div class="lbl">Exemplo visual — cercas em volta do modelo</div><div class="flow"><span class="box">Entrada<br><small>pedido do usuário</small></span>→<span class="box">Guardrail<br><small>validar · filtrar</small></span>→<span class="box">Modelo<br><small>probabilístico</small></span>→<span class="box dark">Eval + checagem<br><small>pontuar · bloquear · aprovar</small></span></div><p style="margin:14px 0 0">Código determinístico valida entradas, schemas, permissões e saídas. O modelo propõe; o sistema dispõe.</p></div>
+<hr><h2>Como funciona na prática</h2><p>Um conjunto de evals são entradas reais com critérios de boa saída: checagens exatas onde possível, rubricas avaliadas por humanos ou por um modelo juiz onde não. Rode a cada mudança de prompt, modelo ou recuperação. Guardrails são a contrapartida em runtime: validação de entrada, checagem de schema de saída, filtros de permissão, limites de gasto e taxa, e aprovação humana para ações irreversíveis.</p>
+<table><thead><tr><th>Peça</th><th>Pergunta que responde</th><th>Exemplo</th><th>Falha que previne</th></tr></thead><tbody><tr><td>Dataset de ouro</td><td>melhor ou pior que antes?</td><td>casos reais com comportamento esperado</td><td>regressões silenciosas</td></tr><tr><td>Grader</td><td>quão boa é esta saída?</td><td>match exato, rubrica, modelo juiz</td><td>discutir por anedota</td></tr><tr><td>Guardrail de entrada</td><td>isto pode entrar?</td><td>checagem de injeção e PII</td><td>abuso, vazamento de dados</td></tr><tr><td>Guardrail de saída</td><td>isto pode sair/agir?</td><td>schema, política, aprovação</td><td>ações ruins, formato quebrado</td></tr></tbody></table>
+<hr><h2>Situações práticas</h2><p><strong>O ajuste de prompt que quebrou respostas de cobrança.</strong> Uma mudança de redação melhorou o tom e degradou em silêncio respostas de reembolso. O conjunto de evals pegou antes do release; a demo não pegaria.</p><p><strong>O agente com ferramenta de deletar.</strong> O modelo podia propor deleções, mas código determinístico exigia checagem de escopo e aprovação humana. A autonomia ficou, o raio de explosão não.</p><p><strong>O juiz que precisava ser julgado.</strong> Um modelo juiz avaliava fluência bem e factualidade mal. Separar critérios — checagens exatas para fatos, juiz para estilo — tornou as notas confiáveis.</p>
+<hr><h2>O que entregou</h2>
+<p>Evals tornam a melhoria cumulativa em vez de acidental, e guardrails tornam a autonomia segura o bastante para conceder. Juntos, são a diferença entre uma demo e um produto.</p>
+<hr><h2>Trade-offs, com honestidade</h2><table><thead><tr><th>Segurança só no prompt</th><th>Evals + guardrails no código</th></tr></thead><tbody><tr><td>regras que o modelo pode ignorar</td><td>regras que o sistema impõe</td></tr><tr><td>qualidade discutida por exemplos</td><td>qualidade medida sobre um conjunto</td></tr><tr><td>incidentes ensinam você</td><td>regressões pegas antes do release</td></tr></tbody></table>
+<hr><h2>Antes de copiar isso</h2><ul><li>☐ Existe um dataset de ouro de casos reais?</li><li>☐ Toda mudança roda os evals?</li><li>☐ Regras duras são impostas no código, não no prompt?</li><li>☐ Ações irreversíveis precisam de aprovação?</li><li>☐ Falhas voltam para o conjunto de evals?</li></ul>
+<hr><h2>A regra que eu mantenho</h2><blockquote>O modelo propõe.<br>Código determinístico dispõe.</blockquote>
+<hr><h2>Runbook: aplique no seu time</h2>
+<p><strong>Pré-requisitos</strong></p><ul><li>Exemplos reais de falha e sucesso</li><li>Critérios que um grader consegue aplicar</li><li>Log de entradas, saídas e decisões</li></ul>
+<p><strong>Passos</strong></p><ol><li>Colete casos reais num conjunto de ouro</li><li>Escreva graders: exato primeiro, rubrica depois</li><li>Adicione guardrails de entrada/saída no código</li><li>Trave releases nos resultados dos evals</li><li>Alimente o conjunto com falhas de produção</li></ol>
+<p><strong>Verifique se funciona</strong></p><ul><li>Uma mudança sabidamente ruim falha no gate de evals</li><li>Uma ação bloqueada mostra motivo claro nos logs</li></ul>
+<p><strong>Se der errado — rollback</strong></p><ul><li>Reverta prompt/modelo para a última versão aprovada</li><li>Aperte guardrails para modo só-aprovação</li></ul>
+<hr><h2>Conceitos</h2>
+<div class="ds-demo"><div class="lbl">Exemplo visual — cercas em volta do modelo</div><div class="flow"><span class="box">Entrada<br><small>pedido do usuário</small></span>→<span class="box">Guardrail<br><small>validar · filtrar</small></span>→<span class="box">Modelo<br><small>probabilístico</small></span>→<span class="box dark">Eval + checagem<br><small>pontuar · bloquear · aprovar</small></span></div><p style="margin:14px 0 0">Código determinístico valida entradas, schemas, permissões e saídas. O modelo propõe; o sistema dispõe.</p></div>
+<p><strong>LLM como juiz.</strong> Usar um modelo para avaliar saídas escala a avaliação, mas juízes têm vieses. Calibre contra notas humanas e mantenha checagens determinísticas para tudo que é contável.</p><p><strong>Defesa em profundidade.</strong> Nenhum guardrail sozinho basta: validação, permissões, limites, aprovação e monitoramento se somam, para um bypass não virar brecha.</p>
+<hr><h2>Lições aprendidas</h2>
+<p><strong>Boas práticas</strong></p><ul><li>Construa evals a partir de falhas reais</li><li>Checagens exatas antes de modelo juiz</li><li>Regras duras no código, orientação suave no prompt</li><li>Aprovação para ações irreversíveis</li></ul>
+<p><strong>Erros comuns ao aplicar</strong></p><ul><li>Entregar na sensação da demo</li><li>Regras de segurança só no prompt</li><li>Conjuntos de evals que ninguém roda na mudança</li><li>Notas de juiz nunca calibradas</li></ul>
+<hr><h2>Referências</h2><ul><li><a href="https://www.anthropic.com/research/building-effective-agents">Anthropic — Building effective agents</a></li><li><a href="https://www.oreilly.com/library/view/ai-engineering/9781098166298/">Chip Huyen — AI Engineering (O'Reilly)</a></li><li><a href="https://www.oreilly.com/library/view/designing-machine-learning/9781098107956/preface01.html">Chip Huyen — Designing Machine Learning Systems (O'Reilly)</a></li></ul>
+<p><em>Referências do tema — a experiência e as conclusões são minhas.</em></p>
+<footer>Thiago Alessandro · thiago.alessandro@gmail.com · <a href="https://calendar.app.google/2dbU6kWQRWoRL78C8" target="_blank" rel="noopener">Agendar papo</a></footer>
+</main></body></html>

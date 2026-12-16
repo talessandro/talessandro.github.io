@@ -1,0 +1,60 @@
+<!DOCTYPE html><html lang="pt-BR"><head><meta charset="utf-8"><meta http-equiv="Cache-Control" content="no-cache, no-store, must-revalidate"><meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Contexto, memória e ferramentas: o que o harness entrega ao modelo — Thiago Alessandro</title>
+<meta name="description" content="Contexto é orçamento finito: instruções, memória e ferramentas competem pela atenção do modelo, então o harness precisa curar, não acumular.">
+<meta property="og:type" content="article"><meta property="article:published_time" content="2026-03-25"><meta property="og:title" content="Contexto, memória e ferramentas: o que o harness entrega ao modelo"><meta property="og:image" content="https://talessandro.github.io/img/harness-contexto-ferramentas.svg">
+<style>body{margin:0;background:#fff;color:#222;font-family:Georgia,serif;line-height:1.75;font-size:19px}
+main{max-width:680px;margin:0 auto;padding:48px 22px 72px}
+.top{display:flex;justify-content:space-between;font-family:-apple-system,sans-serif;font-size:14px;color:#666;border-bottom:1px solid #e6e6e6;padding-bottom:14px;margin-bottom:36px}
+.top a{color:#222;text-decoration:none}
+h1{font-family:-apple-system,sans-serif;font-weight:650;font-size:40px;line-height:1.15;letter-spacing:-.02em}
+h2{font-family:-apple-system,sans-serif;font-weight:650;font-size:24px;margin:40px 0 12px}
+p{margin:0 0 20px;text-align:justify;text-justify:inter-word}li{text-align:justify}img{width:100%;border-radius:6px;margin:8px 0 28px}
+table{width:100%;border-collapse:collapse;font-family:-apple-system,sans-serif;font-size:15px;margin:20px 0}
+th,td{border-bottom:1px solid #e6e6e6;padding:10px;text-align:left}th{font-weight:650}
+blockquote{border-left:3px solid #222;margin:28px 0;padding:2px 0 2px 18px}
+hr{border:0;border-top:1px solid #e6e6e6;margin:36px 0}
+code{background:#f5f5f5;padding:2px 6px;border-radius:4px;font-size:16px}
+footer{border-top:1px solid #e6e6e6;margin-top:48px;padding-top:20px;font-family:-apple-system,sans-serif;font-size:14px;color:#666}
+.ds-demo{font-family:-apple-system,sans-serif;border:1px solid #e6e6e6;border-radius:10px;padding:18px;margin:18px 0 26px;background:#fbfbfb;font-size:15px;line-height:1.5}
+.ds-demo .lbl{font-size:12px;letter-spacing:.08em;text-transform:uppercase;color:#888;margin-bottom:12px}
+.swatches{display:flex;gap:10px;flex-wrap:wrap}.sw{flex:1;min-width:110px;border:1px solid #ddd;border-radius:8px;overflow:hidden;background:#fff}
+.sw i{display:block;height:44px}.sw span{display:block;padding:8px;font-size:13px}
+.btn{display:inline-block;padding:10px 18px;border-radius:8px;background:#222;color:#fff;font-weight:650;margin:4px 6px 4px 0}
+.btn.sec{background:#fff;color:#222;border:1px solid #222}.btn.dis{background:#e6e6e6;color:#888}.btn.focus{outline:3px solid #7aa7ff;outline-offset:2px}
+.chip{display:inline-block;border:1px solid #ddd;border-radius:999px;padding:4px 12px;margin:3px;background:#fff}
+.flow{display:flex;gap:8px;align-items:center;flex-wrap:wrap}.box{border:1px solid #ddd;background:#fff;border-radius:8px;padding:10px 14px}.box.dark{background:#222;color:#fff}
+.bar{height:14px;background:#222;border-radius:4px;margin:6px 0}.bar.light{background:#ddd}
+@media(max-width:640px){h1{font-size:32px}}</style></head><body><main>
+<div class="top"><a href="index.html">← Artigos</a><span><a href="../../artigos/harness-contexto-ferramentas.html">EN</a> · <strong>PT-BR</strong></span></div>
+<h1>Contexto, memória e ferramentas: o que o harness entrega ao modelo</h1>
+<p><em>Mais contexto não é mais inteligência. É mais competição por atenção.</em></p>
+<p><img src="../../img/thiago.svg" alt="Thiago Alessandro" style="width:36px;height:36px;border-radius:50%;object-fit:cover;vertical-align:middle;margin:0 8px 0 0"><strong>Thiago Alessandro · <time datetime="2026-03-25">25 de mar de 2026</time> · 4 min de leitura</strong></p>
+<p><img src="../../img/harness-contexto-ferramentas.svg" alt="Capa"></p>
+<blockquote><strong>TL;DR — Princípio da Pirâmide</strong><br><strong>Conclusão:</strong> cure o contexto como orçamento — menor conjunto de alto sinal, memória fora da janela, poucas ferramentas bem descritas<br><strong>Por quê:</strong> 1) todo token compete por atenção finita; 2) despejar o repositório inteiro enterra a instrução que importa; 3) ferramenta é contrato: nome, descrição e formato da resposta decidem se o agente age bem.</blockquote>
+<hr>
+<p>O primeiro instinto é colar tudo: a base de código inteira, todos os documentos, o histórico completo. O agente fica mais lento, mais vago e mais confiante sobre o arquivo errado.</p><p>Engenharia de contexto é o movimento contrário: decidir, a cada turno, o menor conjunto de informação de alto sinal que torna o comportamento desejado provável.</p>
+<hr><h2>O erro comum</h2><p>O erro comum é confundir acesso com contexto. Dar ao agente uma ferramenta de busca não é o mesmo que forçar todo resultado de busca para dentro da janela para sempre. Histórico sem curadoria vira ruído que o modelo carrega em cada passo.</p>
+<div class="ds-demo"><div class="lbl">Exemplo visual — curando o orçamento</div><div class="flow"><span class="box">Instruções<br><small>regras estáveis</small></span>→<span class="box">Memória<br><small>notas fora da janela</small></span>→<span class="box">Ferramentas / MCP<br><small>busca sob demanda</small></span>→<span class="box dark">Contexto<br><small>pequeno, alto sinal</small></span></div><p style="margin:14px 0 0">Memória e ferramentas existem para a janela não precisar segurar tudo ao mesmo tempo.</p></div>
+<hr><h2>Como funciona na prática</h2><p>Na prática eu separo três camadas: instruções estáveis que raramente mudam, memória de trabalho escrita em arquivos que o agente pode reler e ferramentas — incluindo servidores MCP — que buscam dado fresco sob demanda. O modelo vê identificadores e resumos primeiro, detalhe só quando a tarefa pede.</p>
+<table><thead><tr><th>Camada</th><th>Guarda</th><th>Regra</th></tr></thead><tbody><tr><td>Instruções</td><td>papel, limites, formato</td><td>curtas, estáveis, versionadas</td></tr><tr><td>Memória</td><td>decisões, progresso, fatos</td><td>escrita, relida sob demanda</td></tr><tr><td>Ferramentas / MCP</td><td>buscar, ler, agir</td><td>poucas, nomeadas pela intenção</td></tr><tr><td>Histórico</td><td>esta conversa</td><td>compactado, não idolatrado</td></tr></tbody></table>
+<hr><h2>Situações práticas</h2><p><strong>O agente que esqueceu a decisão.</strong> A decisão vivia só no histórico do chat e foi compactada para fora. Escrita num arquivo de memória, sobreviveu a cada sessão nova.</p><p><strong>Cinquenta ferramentas, nenhuma bem escolhida.</strong> Encapsular cada endpoint da API criou um cardápio que o modelo não conseguia ler. Poucas ferramentas moldadas pela intenção — buscar, pegar contexto, agendar — passaram a ser escolhidas certo.</p><p><strong>A resposta gigante da ferramenta.</strong> Uma ferramenta devolveu o payload inteiro e afogou os próximos passos. Devolver resumo mais referência manteve o agente orientado.</p>
+<hr><h2>O que entregou</h2>
+<p>O que entregou foi foco: execuções mais curtas, menos edição em arquivo errado e falhas que eu conseguia atribuir — instrução ruim, memória velha ou descrição de ferramenta ruim — em vez de culpar o modelo em geral.</p>
+<hr><h2>Trade-offs, com honestidade</h2><table><thead><tr><th>Despejar tudo</th><th>Curar o orçamento</th></tr></thead><tbody><tr><td>contexto como depósito</td><td>contexto como briefing</td></tr><tr><td>ferramenta espelha a API</td><td>ferramenta espelha a intenção</td></tr><tr><td>histórico cresce para sempre</td><td>memória é escrita e compactada</td></tr></tbody></table>
+<hr><h2>Antes de copiar isso</h2><ul><li>☐ Você sabe dizer o que entra na janela a cada turno, e por quê?</li><li>☐ Regras estáveis estão separadas do dado da tarefa?</li><li>☐ A memória é escrita fora da conversa?</li><li>☐ Os nomes das ferramentas descrevem intenção, não endpoint?</li><li>☐ As respostas das ferramentas trazem resumo antes do payload?</li></ul>
+<hr><h2>A regra que eu mantenho</h2><blockquote>Contexto é orçamento.<br>Gaste com sinal, não com arquivo morto.</blockquote>
+<hr><h2>Runbook: aplique no seu time</h2>
+<p><strong>Pré-requisitos</strong></p><ul><li>Lista de fontes que o agente pode consultar</li><li>Arquivo ou repositório de memória que o agente pode escrever</li><li>Descrições de ferramenta revisadas como material de integração</li></ul>
+<p><strong>Passos</strong></p><ol><li>Separe instruções estáveis do dado de cada tarefa</li><li>Mova decisões e progresso para arquivos de memória</li><li>Consolide ferramentas em volta da intenção; use prefixos claros</li><li>Deixe respostas compactas, com referência para o detalhe</li><li>Compacte o histórico antes que ele compacte você</li></ol>
+<p><strong>Verifique se funciona</strong></p><ul><li>O agente cita a fonte certa sem reler tudo</li><li>Chamadas de ferramenta errada caem depois de corrigir descrições</li></ul>
+<p><strong>Se der errado — rollback</strong></p><ul><li>Restaure o conjunto anterior de instruções e ferramentas</li><li>Fixe a memória na última versão conhecida boa</li></ul>
+<hr><h2>Conceitos</h2>
+<div class="ds-demo"><div class="lbl">Exemplo visual — curando o orçamento</div><div class="flow"><span class="box">Instruções<br><small>regras estáveis</small></span>→<span class="box">Memória<br><small>notas fora da janela</small></span>→<span class="box">Ferramentas / MCP<br><small>busca sob demanda</small></span>→<span class="box dark">Contexto<br><small>pequeno, alto sinal</small></span></div><p style="margin:14px 0 0">Memória e ferramentas existem para a janela não precisar segurar tudo ao mesmo tempo.</p></div>
+<p><strong>Engenharia de contexto.</strong> A Anthropic enquadra como curar o conjunto ideal de tokens durante a inferência — instruções de sistema, ferramentas, dados externos e histórico gerenciados como um estado finito só, não como um prompt único.</p><p><strong>Ferramenta como contrato.</strong> Ferramenta é contrato entre sistema determinístico e agente não determinístico. A descrição dela é material de integração: contexto implícito precisa ficar explícito, e erro deve orientar a próxima tentativa.</p>
+<hr><h2>Lições aprendidas</h2>
+<p><strong>Boas práticas</strong></p><ul><li>Menor contexto de alto sinal que funciona</li><li>Memória em arquivo, não só no chat</li><li>Poucas ferramentas, nomeadas pela intenção, testadas com evals</li><li>Respostas compactas com caminho para o detalhe</li></ul>
+<p><strong>Erros comuns ao aplicar</strong></p><ul><li>Colar o repositório inteiro a cada turno</li><li>Uma ferramenta por endpoint da API</li><li>Erro de ferramenta que não diz nada útil</li><li>Tratar histórico como memória permanente</li></ul>
+<hr><h2>Referências</h2><ul><li><a href="https://www.anthropic.com/research/effective-context-engineering-for-ai-agents">Anthropic — Effective context engineering for AI agents</a></li><li><a href="https://www.anthropic.com/engineering/writing-tools-for-agents">Anthropic — Writing effective tools for AI agents</a></li><li><a href="https://modelcontextprotocol.io/docs/draft/learn/server-concepts">Model Context Protocol — Understanding MCP servers</a></li></ul>
+<p><em>Referências do tema — a experiência e as conclusões são minhas.</em></p>
+<footer>Thiago Alessandro · thiago.alessandro@gmail.com · <a href="https://calendar.app.google/2dbU6kWQRWoRL78C8" target="_blank" rel="noopener">Agendar papo</a></footer>
+</main></body></html>

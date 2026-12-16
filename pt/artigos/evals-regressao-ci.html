@@ -1,0 +1,75 @@
+<!DOCTYPE html><html lang="pt-BR"><head><meta charset="utf-8"><meta http-equiv="Cache-Control" content="no-cache, no-store, must-revalidate"><meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Eval no CI: portão, não loteria — Thiago Alessandro</title>
+<meta name="description" content="Eval no CI só funciona com limiar que respeita ruído: portão agregado, trials repetidos, flake em quarentena e suíte rápida o bastante para rodar.">
+<meta property="og:type" content="article"><meta property="article:published_time" content="2026-07-04"><meta property="og:title" content="Eval no CI: portão, não loteria"><meta property="og:image" content="https://talessandro.github.io/img/evals-regressao-ci.svg">
+<style>body{margin:0;background:#fff;color:#222;font-family:Georgia,serif;line-height:1.75;font-size:19px}
+main{max-width:680px;margin:0 auto;padding:48px 22px 72px}
+.top{display:flex;justify-content:space-between;font-family:-apple-system,sans-serif;font-size:14px;color:#666;border-bottom:1px solid #e6e6e6;padding-bottom:14px;margin-bottom:36px}
+.top a{color:#222;text-decoration:none}
+h1{font-family:-apple-system,sans-serif;font-weight:650;font-size:40px;line-height:1.15;letter-spacing:-.02em}
+h2{font-family:-apple-system,sans-serif;font-weight:650;font-size:24px;margin:40px 0 12px}
+p{margin:0 0 20px;text-align:justify;text-justify:inter-word}li{text-align:justify}img{width:100%;border-radius:6px;margin:8px 0 28px}
+table{width:100%;border-collapse:collapse;font-family:-apple-system,sans-serif;font-size:15px;margin:20px 0}
+th,td{border-bottom:1px solid #e6e6e6;padding:10px;text-align:left}th{font-weight:650}
+blockquote{border-left:3px solid #222;margin:28px 0;padding:2px 0 2px 18px}
+hr{border:0;border-top:1px solid #e6e6e6;margin:36px 0}
+code{background:#f5f5f5;padding:2px 6px;border-radius:4px;font-size:16px}
+footer{border-top:1px solid #e6e6e6;margin-top:48px;padding-top:20px;font-family:-apple-system,sans-serif;font-size:14px;color:#666}
+.ds-demo{font-family:-apple-system,sans-serif;border:1px solid #e6e6e6;border-radius:10px;padding:18px;margin:18px 0 26px;background:#fbfbfb;font-size:15px;line-height:1.5}
+.ds-demo .lbl{font-size:12px;letter-spacing:.08em;text-transform:uppercase;color:#888;margin-bottom:12px}
+.swatches{display:flex;gap:10px;flex-wrap:wrap}.sw{flex:1;min-width:110px;border:1px solid #ddd;border-radius:8px;overflow:hidden;background:#fff}
+.sw i{display:block;height:44px}.sw span{display:block;padding:8px;font-size:13px}
+.btn{display:inline-block;padding:10px 18px;border-radius:8px;background:#222;color:#fff;font-weight:650;margin:4px 6px 4px 0}
+.btn.sec{background:#fff;color:#222;border:1px solid #222}.btn.dis{background:#e6e6e6;color:#888}.btn.focus{outline:3px solid #7aa7ff;outline-offset:2px}
+.chip{display:inline-block;border:1px solid #ddd;border-radius:999px;padding:4px 12px;margin:3px;background:#fff}
+.flow{display:flex;gap:8px;align-items:center;flex-wrap:wrap}.box{border:1px solid #ddd;background:#fff;border-radius:8px;padding:10px 14px}.box.dark{background:#222;color:#fff}
+.bar{height:14px;background:#222;border-radius:4px;margin:6px 0}.bar.light{background:#ddd}
+@media(max-width:640px){h1{font-size:32px}}</style></head><body><main>
+<div class="top"><a href="index.html">← Artigos</a><span><a href="../../artigos/evals-regressao-ci.html">EN</a> · <strong>PT-BR</strong></span></div>
+<h1>Eval no CI: portão, não loteria</h1>
+<p><em>Limiares, flakiness e a disciplina de uma suíte em que o time ainda acredita.</em></p>
+<p><img src="../../img/thiago.svg" alt="Thiago Alessandro" style="width:36px;height:36px;border-radius:50%;object-fit:cover;vertical-align:middle;margin:0 8px 0 0"><strong>Thiago Alessandro · <time datetime="2026-07-04">4 de jul de 2026</time> · 7 min de leitura</strong></p>
+<p><img src="../../img/evals-regressao-ci.svg" alt="Capa"></p>
+<blockquote><strong>TL;DR — Princípio da Pirâmide</strong><br><strong>Conclusão:</strong> barre merge por limiar agregado de eval com margem de ruído — nunca por um caso instável isolado<br><strong>Por quê:</strong> 1) saída de LLM varia entre rodadas, então portão por caso único falha aleatoriamente e ensina o time a ignorar o vermelho; 2) limiar agregado com margem separa regressão real de ruído de amostragem; 3) suíte lenta, cara ou instável é contornada, e portão contornado não protege nada.</blockquote>
+<hr>
+<p>Todo time quer eval no CI. Poucos sobrevivem ao primeiro mês: a suíte fica vermelha numa terça sem motivo, verde no re-run, e na sexta alguém adiciona uma flag “pular evals” que vira permanente.</p>
+<p>O problema não é a ideia; é tratar sistema probabilístico como suíte de teste determinística. Eval no CI precisa de limiar, repetição e gestão de flake — a mesma disciplina de qualquer medição ruidosa, aplicada ao merge.</p>
+<hr><h2>O erro comum</h2>
+<p>O erro comum é ligar o dataset de ouro inteiro, juiz incluído, como check bloqueante em todo pull request, com passa/falha por caso. Custo e latência explodem, um caso limítrofe joga moeda a cada rodada e o portão vira loteria que o dev re-rola até ficar verde.</p>
+<p>O segundo erro é o oposto: eval roda à noite, ninguém é dono das falhas e o relatório vira papel de parede. Portão que ninguém lê é documentação, não proteção.</p>
+<div class="ds-demo"><div class="lbl">Fluxo visual — da mudança à decisão de merge</div><div class="flow"><span class="box">Mudança<br><small>prompt · modelo · ferramentas</small></span>→<span class="box">Suíte rápida<br><small>determinístico + casos núcleo</small></span>→<span class="box">Limiar<br><small>agregado ± margem</small></span>→<span class="box dark">Portão<br><small>merge · bloquear · investigar</small></span></div><p style="margin:14px 0 0">Duas velocidades: suíte rápida, majoritariamente determinística, em todo PR; suíte completa — juiz incluído — no merge para main ou à noite, com dono.</p></div>
+<hr><h2>Como funciona na prática</h2>
+<p>Divida a suíte por velocidade e determinismo. Portão de PR: checks determinísticos mais uma fatia núcleo dos casos de ouro, minutos, não horas. Suíte completa: tudo, incluindo rubricas avaliadas por juiz, no merge ou à noite. As duas comparam contra baseline armazenado, não contra perfeição.</p>
+<p>Defina limiar sobre agregado com margem: “completude não pode cair mais que X pontos vs. baseline” vence “todo caso precisa passar”. Escolha X a partir da variância observada entre rodadas — meça o ruído antes de legislar contra ele.</p>
+<table><thead><tr><th>Sinal</th><th>Tipo de portão</th><th>Por quê</th></tr></thead><tbody><tr><td>Checks de schema / formato</td><td>falha dura, por caso</td><td>determinístico; quebrou, quebrou</td></tr><tr><td>Acurácia / completude por campo</td><td>limiar agregado + margem</td><td>varia por amostragem; tendência importa</td></tr><tr><td>Score de rubrica do juiz</td><td>agregado + margem maior</td><td>o juiz soma o próprio ruído</td></tr><tr><td>Casos de regressão severa</td><td>falha dura, lista nomeada</td><td>as falhas que você se recusa a reentregar</td></tr></tbody></table>
+<p>Gerencie flakiness como bug, não como clima. Caso que alterna entre rodadas entra em quarentena com dono e prazo: corrigir o caso, corrigir o grader ou aceitar e alargar a margem. Repita trials em suíte limítrofe — taxa de sucesso em k rodadas é medição; uma rodada é anedota.</p>
+<hr><h2>Situações práticas</h2>
+<p><strong>O caso moeda (exemplo ilustrativo).</strong> Um caso de ouro passa em 60% das rodadas no sistema sem mudança. Como portão duro, bloqueia dois merges em cinco, aleatoriamente. Em quarentena e investigado, descobre-se que a resposta esperada é ambígua — o caso ganha rubrica em vez de match exato e o flake some.</p>
+<p><strong>O limiar que gritava lobo (exemplo ilustrativo).</strong> Um portão exige score do juiz ≥ baseline, exatamente. Variância normal reprova metade dos PRs. O time re-roda até ficar verde, sem aprender nada. Margem baseada em variância medida — bloquear só queda além do ruído — restaura a autoridade do portão.</p>
+<p><strong>Custo como restrição de desenho do CI (exemplo ilustrativo).</strong> Grading completo por juiz em todo PR custa mais do que a feature economiza. Camadas resolvem: checks determinísticos e casos núcleo por PR, suíte completa com juiz à noite e em mudança de modelo/prompt. Mesma proteção, conta sã.</p>
+<p><strong>Suíte de regressão vs. suíte de capacidade.</strong> Caso que o sistema já passa pertence ao portão de regressão, perto de 100%, difícil de quebrar. Caso que ele ainda não passa pertence a uma suíte de capacidade que acompanha progresso sem bloquear merge. Misturar os dois torna o portão ou sem dentes ou impossível.</p>
+<hr><h2>O que entregou</h2>
+<p>Eval de CI bem calibrado entrega o que o time realmente quer: mudar prompt ou trocar modelo deixa de ser salto de fé. O próprio PR carrega a evidência — deltas por fatia, custo e latência incluídos.</p>
+<p>Também entrega confiança no vermelho. Quando o portão bloqueia, o dev investiga em vez de re-rolar, porque vermelho historicamente significou alguma coisa.</p>
+<hr><h2>Trade-offs, com honestidade</h2>
+<table><thead><tr><th>Portão duro por caso em tudo</th><th>Limiar agregado + lista dura</th></tr></thead><tbody><tr><td>vermelho aleatório, cultura do re-run</td><td>vermelho significa regressão</td></tr><tr><td>lento, caro, contornado</td><td>núcleo rápido, suíte completa assíncrona</td></tr><tr><td>flake escondido por retry</td><td>flake em quarentena com dono</td></tr><tr><td>lacuna de capacidade bloqueia merge</td><td>capacidade acompanhada, regressão barrada</td></tr></tbody></table>
+<hr><h2>Antes de copiar isso</h2>
+<ul><li>☐ Existe suíte rápida de PR separada da suíte completa?</li><li>☐ Limiares são agregados, com margem da variância medida?</li><li>☐ Existe lista nomeada de falha dura para regressão severa?</li><li>☐ Caso instável entra em quarentena com dono e prazo?</li><li>☐ Portão vermelho bloqueia, ou todo mundo só re-roda?</li></ul>
+<hr><h2>A regra que eu mantenho</h2><blockquote>Barre pelo agregado.<br>Coloque o flake em quarentena, nunca ignore.</blockquote>
+<hr><h2>Runbook: aplique no seu time</h2>
+<p><strong>Pré-requisitos</strong></p><ul><li>Dataset de ouro com scores base armazenados</li><li>Variância medida: mesma suíte, várias rodadas, sistema sem mudança</li><li>Orçamento de CI para chamadas de juiz, acordado antes de ligar o portão</li></ul>
+<p><strong>Passos</strong></p><ol><li>Divida a suíte: núcleo determinístico rápido para PR, completa assíncrona</li><li>Defina limiares agregados com margem do ruído medido</li><li>Nomeie explicitamente a lista de regressão com falha dura</li><li>Coloque caso instável em quarentena com dono e prazo</li><li>Revise falhas do portão semanalmente; ajuste margem com dado</li></ol>
+<p><strong>Verifique se funciona</strong></p><ul><li>Sistema sem mudança passa no portão com consistência</li><li>Prompt regredido de propósito é bloqueado com delta legível</li><li>Dev investiga o vermelho em vez de re-rodar</li></ul>
+<p><strong>Se der errado — rollback</strong></p><ul><li>Se o portão falhar em incidente, contorne com aprovador nomeado e issue de follow-up</li><li>Mantenha mudança de baseline e limiar em commit revisado</li><li>Nunca apague caso que falha para ficar verde; quarentena em público</li></ul>
+<hr><h2>Conceitos aprofundados</h2>
+<div class="ds-demo"><div class="lbl">Exemplo visual — lendo um delta de eval no CI</div><div class="flow"><span class="box">Baseline<br><small>armazenado por fatia</small></span>→<span class="box">Candidato<br><small>mesma suíte, mesmos graders</small></span>→<span class="box">Delta<br><small>score · custo · latência</small></span>→<span class="box dark">Veredito<br><small>dentro do ruído / regressão</small></span></div><p style="margin:14px 0 0">Reporte o delta por fatia, não um número misturado. Candidato pode ganhar no caso típico e regredir na borda; a média esconde os dois com prazer.</p></div>
+<p><strong>Pass@k vs. pass^k.</strong> Pass@k pergunta se pelo menos um de k trials acerta — certo para tarefa em que humano escolhe a melhor tentativa. Pass^k pergunta se todos os k acertam — certo quando o usuário precisa de confiabilidade toda vez. Escolha o que combina com a promessa do produto.</p>
+<p><strong>Desvio de baseline.</strong> Baseline precisa se mover quando dataset, grader ou juiz muda — em commit revisado que diz por quê. Baseline velho torna todo delta sem significado.</p>
+<p><strong>Custo do eval faz parte do desenho.</strong> Chamada de juiz, trial repetido e suíte grande custam dinheiro e minutos. Amostrar casos, gradear em camadas e cachear resultado determinístico mantêm o portão pagável o bastante para sobreviver.</p>
+<hr><h2>Lições aprendidas</h2>
+<p><strong>Boas práticas</strong></p><ul><li>Suíte núcleo rápida no PR, completa no merge/à noite</li><li>Margem derivada da variância medida entre rodadas</li><li>Flake em quarentena pública com dono</li><li>Delta por fatia no PR, incluindo custo e latência</li></ul>
+<p><strong>Erros comuns ao aplicar</strong></p><ul><li>Portão duro por caso em saída probabilística</li><li>Limiar definido por esperança, não por variância</li><li>Retry-até-verde como fluxo de trabalho</li><li>Apagar caso que falha para destravar merge</li></ul>
+<hr><h2>Referências</h2><ul><li><a href="https://www.anthropic.com/engineering/demystifying-evals-for-ai-agents">Anthropic Engineering — Demystifying evals for AI agents</a></li><li><a href="https://platform.claude.com/docs/en/test-and-evaluate/develop-tests">Anthropic — Define success criteria and build evaluations</a></li><li><a href="https://learn.chatgpt.com/api/docs/guides/evaluation-best-practices">OpenAI — Evaluation best practices</a></li><li><a href="https://hamel.dev/evals/">Hamel Husain — Your AI Product Needs Evals</a></li><li><a href="https://huyenchip.com/2023/04/11/llm-engineering.html">Chip Huyen — Building LLM applications for production</a></li></ul>
+<p><em>Referências do tema — a experiência e as conclusões são minhas.</em></p>
+<footer>Thiago Alessandro · thiago.alessandro@gmail.com · <a href="https://calendar.app.google/2dbU6kWQRWoRL78C8" target="_blank" rel="noopener">Agendar papo</a></footer>
+</main></body></html>

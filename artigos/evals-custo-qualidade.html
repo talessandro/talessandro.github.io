@@ -1,0 +1,75 @@
+<!DOCTYPE html><html lang="en"><head><meta charset="utf-8"><meta http-equiv="Cache-Control" content="no-cache, no-store, must-revalidate"><meta name="viewport" content="width=device-width, initial-scale=1">
+<title>The cost × quality curve decides the model — Thiago Alessandro</title>
+<meta name="description" content="Model choice is a curve, not a ranking: plot quality, latency and cost per successful task on your golden dataset, then buy the cheapest point above the bar.">
+<meta property="og:type" content="article"><meta property="article:published_time" content="2026-11-09"><meta property="og:title" content="The cost × quality curve decides the model"><meta property="og:image" content="https://talessandro.github.io/img/evals-custo-qualidade.svg">
+<style>body{margin:0;background:#fff;color:#222;font-family:Georgia,serif;line-height:1.75;font-size:19px}
+main{max-width:680px;margin:0 auto;padding:48px 22px 72px}
+.top{display:flex;justify-content:space-between;font-family:-apple-system,sans-serif;font-size:14px;color:#666;border-bottom:1px solid #e6e6e6;padding-bottom:14px;margin-bottom:36px}
+.top a{color:#222;text-decoration:none}
+h1{font-family:-apple-system,sans-serif;font-weight:650;font-size:40px;line-height:1.15;letter-spacing:-.02em}
+h2{font-family:-apple-system,sans-serif;font-weight:650;font-size:24px;margin:40px 0 12px}
+p{margin:0 0 20px;text-align:justify;text-justify:inter-word}li{text-align:justify}img{width:100%;border-radius:6px;margin:8px 0 28px}
+table{width:100%;border-collapse:collapse;font-family:-apple-system,sans-serif;font-size:15px;margin:20px 0}
+th,td{border-bottom:1px solid #e6e6e6;padding:10px;text-align:left}th{font-weight:650}
+blockquote{border-left:3px solid #222;margin:28px 0;padding:2px 0 2px 18px}
+hr{border:0;border-top:1px solid #e6e6e6;margin:36px 0}
+code{background:#f5f5f5;padding:2px 6px;border-radius:4px;font-size:16px}
+footer{border-top:1px solid #e6e6e6;margin-top:48px;padding-top:20px;font-family:-apple-system,sans-serif;font-size:14px;color:#666}
+.ds-demo{font-family:-apple-system,sans-serif;border:1px solid #e6e6e6;border-radius:10px;padding:18px;margin:18px 0 26px;background:#fbfbfb;font-size:15px;line-height:1.5}
+.ds-demo .lbl{font-size:12px;letter-spacing:.08em;text-transform:uppercase;color:#888;margin-bottom:12px}
+.swatches{display:flex;gap:10px;flex-wrap:wrap}.sw{flex:1;min-width:110px;border:1px solid #ddd;border-radius:8px;overflow:hidden;background:#fff}
+.sw i{display:block;height:44px}.sw span{display:block;padding:8px;font-size:13px}
+.btn{display:inline-block;padding:10px 18px;border-radius:8px;background:#222;color:#fff;font-weight:650;margin:4px 6px 4px 0}
+.btn.sec{background:#fff;color:#222;border:1px solid #222}.btn.dis{background:#e6e6e6;color:#888}.btn.focus{outline:3px solid #7aa7ff;outline-offset:2px}
+.chip{display:inline-block;border:1px solid #ddd;border-radius:999px;padding:4px 12px;margin:3px;background:#fff}
+.flow{display:flex;gap:8px;align-items:center;flex-wrap:wrap}.box{border:1px solid #ddd;background:#fff;border-radius:8px;padding:10px 14px}.box.dark{background:#222;color:#fff}
+.bar{height:14px;background:#222;border-radius:4px;margin:6px 0}.bar.light{background:#ddd}
+@media(max-width:640px){h1{font-size:32px}}</style></head><body><main>
+<div class="top"><a href="index.html">← Articles</a><span><strong>EN</strong> · <a href="../pt/artigos/evals-custo-qualidade.html">PT-BR</a></span></div>
+<h1>The cost × quality curve decides the model</h1>
+<p><em>Not the biggest model, not the cheapest: the cheapest one that holds your quality bar.</em></p>
+<p><img src="../img/thiago.svg" alt="Thiago Alessandro" style="width:36px;height:36px;border-radius:50%;object-fit:cover;vertical-align:middle;margin:0 8px 0 0"><strong>Thiago Alessandro · <time datetime="2026-11-09">Nov 9, 2026</time> · 7 min read</strong></p>
+<p><img src="../img/evals-custo-qualidade.svg" alt="Cover"></p>
+<blockquote><strong>TL;DR — Pyramid Principle</strong><br><strong>Conclusion:</strong> choose models on the cost × quality curve from your own eval — cheapest configuration above the quality bar wins<br><strong>Why:</strong> 1) leaderboards measure other people’s tasks; your golden dataset measures yours; 2) cost per token is the wrong unit — cost per successful task is the one finance feels; 3) sampling and routing let you spend frontier money only on the cases that need it.</blockquote>
+<hr>
+<p>Model selection meetings have a ritual: someone shows a leaderboard, someone else shows a price table, and the team picks by vibes with charts. Neither artifact answers the only question that matters: on our cases, at our quality bar, what does success cost?</p>
+<p>That answer is a curve. Run every candidate configuration — model, prompt, routing — against the golden dataset, and plot quality against cost per successful task, with latency as a constraint. The decision usually makes itself.</p>
+<hr><h2>The common mistake</h2>
+<p>The common mistake is comparing price per token. A cheap model that fails twice and retries, or pushes work to human review, can cost more per successful task than the expensive model that succeeds once.</p>
+<p>The second mistake is maximizing quality without a bar. Past the point users can perceive or the business can monetize, extra accuracy is a donation to the provider.</p>
+<div class="ds-demo"><div class="lbl">Visual flow — from candidates to a buying decision</div><div class="flow"><span class="box">Quality bar<br><small>completeness · accuracy · latency</small></span>→<span class="box">Candidates<br><small>models · prompts · routing</small></span>→<span class="box">Curve<br><small>quality vs. cost / success</small></span>→<span class="box dark">Choice<br><small>cheapest above the bar</small></span></div><p style="margin:14px 0 0">The bar comes first and comes from the product: what completeness, accuracy and latency does the user experience require? Everything above it is negotiable; everything below it is not a candidate.</p></div>
+<hr><h2>How it works in practice</h2>
+<p>Fix the bar in product terms before testing: for document extraction, say completeness around ~90% with field accuracy and latency the workflow tolerates. Then run candidates — frontier model, smaller model, smaller model with better prompt, routed mix — on the same golden dataset with the same graders.</p>
+<p>Compute cost per successful task: total spend (tokens, judge, retries, human review triggered) divided by tasks that cleared the bar. Plot it. Candidates below the bar are out regardless of price; among those above, the cheapest per success wins, and latency breaks ties.</p>
+<table><thead><tr><th>Candidate (illustrative)</th><th>Quality vs. bar</th><th>Cost / success</th><th>Verdict</th></tr></thead><tbody><tr><td>Frontier model, simple prompt</td><td>above</td><td>highest</td><td>safe, overpriced for easy cases</td></tr><tr><td>Small model, tuned prompt</td><td>above</td><td>lowest</td><td>the usual winner</td></tr><tr><td>Small model, no tuning</td><td>below</td><td>low but irrelevant</td><td>cheap failure is still failure</td></tr><tr><td>Routed: small first, escalate hard</td><td>above</td><td>low</td><td>best when difficulty varies</td></tr></tbody></table>
+<p>Sampling is how you keep the curve honest in production: grade a stratified slice of real traffic continuously, watch cost per success by segment, and re-run the candidate set when a new model launches. Model launches stop being emergencies and become scheduled comparisons.</p>
+<hr><h2>Practical situations</h2>
+<p><strong>Extraction: the curve paid for itself.</strong> In the extraction eval I ran, comparing models on cost, latency and accuracy against a golden dataset with a completeness bar around ~90% showed a cheaper configuration holding quality — cutting cost by ~35%. The saving did not come from negotiating price; it came from measuring where quality actually plateaued.</p>
+<p><strong>The retry illusion (illustrative example).</strong> A small model looks 5× cheaper per token, but fails validation often enough that retries and human fixes erase the gap. Cost per successful task exposes it in one number; cost per token hides it forever.</p>
+<p><strong>Routing by difficulty (illustrative example).</strong> Most documents are clean; a minority are scans, rotations and edge layouts. Routing clean cases to the small model and escalating low-confidence or hard layouts to the frontier model buys frontier quality only where it is needed. Confidence thresholds come from the eval, not from hope.</p>
+<p><strong>Latency is a quality dimension (illustrative example).</strong> The most accurate candidate answers too slowly for the interactive flow, so users abandon and re-upload — creating duplicates downstream. On the curve, latency is a constraint line, not a footnote.</p>
+<hr><h2>What it delivered</h2>
+<p>The curve delivers a defensible decision: finance sees cost per success, product sees the quality bar held, engineering sees latency and failure slices. Nobody has to trust a leaderboard.</p>
+<p>It also delivers a renegotiation habit. Every model launch, price change or prompt improvement re-enters the same measurement, and the configuration keeps sliding toward cheaper-above-the-bar.</p>
+<hr><h2>Trade-offs, honestly</h2>
+<table><thead><tr><th>Leaderboard + price table</th><th>Cost × quality curve on your cases</th></tr></thead><tbody><tr><td>other people’s tasks</td><td>your golden dataset</td></tr><tr><td>cost per token</td><td>cost per successful task</td></tr><tr><td>biggest model by default</td><td>cheapest above the bar</td></tr><tr><td>launch-day panic</td><td>scheduled re-comparison</td></tr></tbody></table>
+<hr><h2>Before copying this</h2>
+<ul><li>☐ Is the quality bar written in product terms before testing?</li><li>☐ Are candidates compared on the same dataset and graders?</li><li>☐ Is cost measured per successful task, retries and review included?</li><li>☐ Is latency treated as a constraint, not a footnote?</li><li>☐ Is production sampled so the curve stays honest after launch?</li></ul>
+<hr><h2>The rule I keep</h2><blockquote>Buy the bar, not the model.<br>Cheapest above it wins.</blockquote>
+<hr><h2>Runbook: apply it in your team</h2>
+<p><strong>Prerequisites</strong></p><ul><li>Golden dataset with graders and a written quality bar</li><li>Candidate list: models, prompts and routing options</li><li>Cost accounting per run: tokens, retries, review triggered</li></ul>
+<p><strong>Steps</strong></p><ol><li>Fix the bar: quality and latency the product requires</li><li>Run all candidates on the same dataset and graders</li><li>Compute cost per successful task for each candidate</li><li>Pick the cheapest above the bar; route hard cases if difficulty varies</li><li>Sample production continuously and re-run on model launches</li></ol>
+<p><strong>Verify it works</strong></p><ul><li>The chosen configuration holds the bar on held-out cases</li><li>Cost per success in production tracks the offline estimate</li><li>A new model launch triggers a comparison, not a migration panic</li></ul>
+<p><strong>If it goes wrong — rollback</strong></p><ul><li>Keep the previous configuration deployable while the new one proves itself</li><li>If production quality dips below the bar, route back first, diagnose second</li><li>Revert routing thresholds independently of model choice</li></ul>
+<hr><h2>Deep-dive concepts</h2>
+<div class="ds-demo"><div class="lbl">Visual example — reading the curve</div><div class="flow"><span class="box">Below bar<br><small>out, any price</small></span>→<span class="box">At the bar<br><small>cheapest wins</small></span>→<span class="box">Above bar<br><small>pay only if users feel it</small></span>→<span class="box dark">Routed mix<br><small>spend where difficulty lives</small></span></div><p style="margin:14px 0 0">Quality past the bar has diminishing returns; cost past the bar does not. The curve makes that asymmetry impossible to unsee in a budget meeting.</p></div>
+<p><strong>Cost per success, not per token.</strong> Retries, validation failures, human review and downstream rework are all model costs. Dividing total spend by successful tasks is the unit that survives contact with finance.</p>
+<p><strong>Sampling for continuous truth.</strong> You cannot judge-grade every production output, and you do not need to. A stratified sample, graded with the same rubrics, estimates quality and cost per success by segment — enough to catch drift and re-price the curve.</p>
+<p><strong>The bar moves; re-measure.</strong> Users raise expectations, documents change, prices drop. The curve is a living artifact: revisit the bar with product, re-run candidates, and let the configuration follow.</p>
+<hr><h2>Lessons learned</h2>
+<p><strong>Good practices</strong></p><ul><li>Quality bar fixed before candidates are tested</li><li>Same dataset and graders for every candidate</li><li>Cost per successful task, all-in</li><li>Routing and sampling designed from eval evidence</li></ul>
+<p><strong>Common mistakes when applying</strong></p><ul><li>Choosing by leaderboard or price per token</li><li>Maximizing accuracy past what users can feel</li><li>Ignoring retries and human review in the cost</li><li>Treating model choice as a one-time decision</li></ul>
+<hr><h2>References</h2><ul><li><a href="https://platform.claude.com/docs/en/test-and-evaluate/develop-tests">Anthropic — Define success criteria and build evaluations</a></li><li><a href="https://learn.chatgpt.com/api/docs/guides/evaluation-best-practices">OpenAI — Evaluation best practices</a></li><li><a href="https://hamel.dev/evals/">Hamel Husain — Your AI Product Needs Evals</a></li><li><a href="https://huyenchip.com/2025/01/16/ai-engineering-pitfalls.html">Chip Huyen — Common pitfalls when building generative AI applications</a></li><li><a href="https://huyenchip.com/2023/04/11/llm-engineering.html">Chip Huyen — Building LLM applications for production</a></li></ul>
+<p><em>Topic references — the experience and conclusions are mine.</em></p>
+<footer>Thiago Alessandro · thiago.alessandro@gmail.com · <a href="https://calendar.app.google/2dbU6kWQRWoRL78C8" target="_blank" rel="noopener">Schedule a chat</a></footer>
+</main></body></html>

@@ -1,0 +1,75 @@
+<!DOCTYPE html><html lang="pt-BR"><head><meta charset="utf-8"><meta http-equiv="Cache-Control" content="no-cache, no-store, must-revalidate"><meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Avalie a trajetória, não só a resposta final — Thiago Alessandro</title>
+<meta name="description" content="Eval de agente precisa avaliar a trajetória — escolha de ferramenta, argumentos, retries e mudanças de estado — não só a resposta final que o usuário vê.">
+<meta property="og:type" content="article"><meta property="article:published_time" content="2026-09-16"><meta property="og:title" content="Avalie a trajetória, não só a resposta final"><meta property="og:image" content="https://talessandro.github.io/img/evals-agentes-trajetoria.svg">
+<style>body{margin:0;background:#fff;color:#222;font-family:Georgia,serif;line-height:1.75;font-size:19px}
+main{max-width:680px;margin:0 auto;padding:48px 22px 72px}
+.top{display:flex;justify-content:space-between;font-family:-apple-system,sans-serif;font-size:14px;color:#666;border-bottom:1px solid #e6e6e6;padding-bottom:14px;margin-bottom:36px}
+.top a{color:#222;text-decoration:none}
+h1{font-family:-apple-system,sans-serif;font-weight:650;font-size:40px;line-height:1.15;letter-spacing:-.02em}
+h2{font-family:-apple-system,sans-serif;font-weight:650;font-size:24px;margin:40px 0 12px}
+p{margin:0 0 20px;text-align:justify;text-justify:inter-word}li{text-align:justify}img{width:100%;border-radius:6px;margin:8px 0 28px}
+table{width:100%;border-collapse:collapse;font-family:-apple-system,sans-serif;font-size:15px;margin:20px 0}
+th,td{border-bottom:1px solid #e6e6e6;padding:10px;text-align:left}th{font-weight:650}
+blockquote{border-left:3px solid #222;margin:28px 0;padding:2px 0 2px 18px}
+hr{border:0;border-top:1px solid #e6e6e6;margin:36px 0}
+code{background:#f5f5f5;padding:2px 6px;border-radius:4px;font-size:16px}
+footer{border-top:1px solid #e6e6e6;margin-top:48px;padding-top:20px;font-family:-apple-system,sans-serif;font-size:14px;color:#666}
+.ds-demo{font-family:-apple-system,sans-serif;border:1px solid #e6e6e6;border-radius:10px;padding:18px;margin:18px 0 26px;background:#fbfbfb;font-size:15px;line-height:1.5}
+.ds-demo .lbl{font-size:12px;letter-spacing:.08em;text-transform:uppercase;color:#888;margin-bottom:12px}
+.swatches{display:flex;gap:10px;flex-wrap:wrap}.sw{flex:1;min-width:110px;border:1px solid #ddd;border-radius:8px;overflow:hidden;background:#fff}
+.sw i{display:block;height:44px}.sw span{display:block;padding:8px;font-size:13px}
+.btn{display:inline-block;padding:10px 18px;border-radius:8px;background:#222;color:#fff;font-weight:650;margin:4px 6px 4px 0}
+.btn.sec{background:#fff;color:#222;border:1px solid #222}.btn.dis{background:#e6e6e6;color:#888}.btn.focus{outline:3px solid #7aa7ff;outline-offset:2px}
+.chip{display:inline-block;border:1px solid #ddd;border-radius:999px;padding:4px 12px;margin:3px;background:#fff}
+.flow{display:flex;gap:8px;align-items:center;flex-wrap:wrap}.box{border:1px solid #ddd;background:#fff;border-radius:8px;padding:10px 14px}.box.dark{background:#222;color:#fff}
+.bar{height:14px;background:#222;border-radius:4px;margin:6px 0}.bar.light{background:#ddd}
+@media(max-width:640px){h1{font-size:32px}}</style></head><body><main>
+<div class="top"><a href="index.html">← Artigos</a><span><a href="../../artigos/evals-agentes-trajetoria.html">EN</a> · <strong>PT-BR</strong></span></div>
+<h1>Avalie a trajetória, não só a resposta final</h1>
+<p><em>Um agente pode chegar à resposta certa por caminho errado, caro ou inseguro. Avalie o caminho também.</em></p>
+<p><img src="../../img/thiago.svg" alt="Thiago Alessandro" style="width:36px;height:36px;border-radius:50%;object-fit:cover;vertical-align:middle;margin:0 8px 0 0"><strong>Thiago Alessandro · <time datetime="2026-09-16">16 de set de 2026</time> · 7 min de leitura</strong></p>
+<p><img src="../../img/evals-agentes-trajetoria.svg" alt="Capa"></p>
+<blockquote><strong>TL;DR — Princípio da Pirâmide</strong><br><strong>Conclusão:</strong> avalie primeiro o resultado do agente e depois a trajetória — a resposta final sozinha esconde ferramenta errada, chamada desperdiçada e caminho inseguro<br><strong>Por quê:</strong> 1) resposta certa alcançada pela ferramenta errada é bug latente que quebra quando o ambiente muda; 2) chamada de ferramenta muda estado; efeito colateral, retry e loop são dimensões de qualidade que o usuário sente como custo e risco; 3) dado de trajetória é o que transforma eval que falhou em falha depurável, não em dar de ombros.</blockquote>
+<hr>
+<p>Um agente de suporte resolve o chamado. A mensagem final é educada e correta. O que a transcrição mostra: ele chamou a ferramenta de reembolso duas vezes, chutou um id de pedido antes de perguntar e leu um documento de política que nunca usou. Resultado: passa. Trajetória: três incidentes futuros.</p>
+<p>Eval de turno único avalia uma resposta. Eval de agente precisa avaliar uma trajetória — a sequência de decisões, chamadas de ferramenta, argumentos, observações e mudanças de estado que produziu a resposta.</p>
+<hr><h2>O erro comum</h2>
+<p>O erro comum é avaliar só o texto final, porque é o que o usuário vê. Também é a parte mais fácil de fingir: fluente, confiante e silenciosa sobre como chegou lá.</p>
+<p>O erro espelhado é avaliar o caminho exato passo a passo, e qualquer rota alternativa válida reprova. Agente resolve a mesma tarefa de jeitos legítimos diferentes; eval que exige uma coreografia pune competência.</p>
+<div class="ds-demo"><div class="lbl">Fluxo visual — o que um eval de agente realmente avalia</div><div class="flow"><span class="box">Tarefa<br><small>objetivo + ambiente</small></span>→<span class="box">Trajetória<br><small>ferramentas · args · retries</small></span>→<span class="box">Resultado<br><small>estado final, verificado</small></span>→<span class="box dark">Nota<br><small>resultado + checks de caminho</small></span></div><p style="margin:14px 0 0">Avalie o resultado no ambiente — o reembolso foi emitido, uma vez, pelo valor certo? Depois avalie o caminho pelos riscos que o resultado não mostra.</p></div>
+<hr><h2>Como funciona na prática</h2>
+<p>Defina a tarefa como objetivo num ambiente, não como prompt com parágrafo esperado: estado inicial, ferramentas disponíveis, critério de sucesso sobre o estado final. Rode vários trials; agente é estocástico e uma rodada prova pouco.</p>
+<p>Gradue em camadas. Checks determinísticos sobre estado final e restrições duras: ferramenta certa para ação irreversível, argumentos dentro da política, nenhuma chamada proibida, orçamento de passos e custo. Juiz com rubrica sobre qualidade da trajetória: plano sensato, recuperação de erro de ferramenta, sem loop redundante. Revisão humana em transcrições amostradas, especialmente falhas.</p>
+<table><thead><tr><th>Dimensão</th><th>Pergunta</th><th>Grader</th></tr></thead><tbody><tr><td>Resultado</td><td>o estado final está correto?</td><td>check determinístico de estado</td></tr><tr><td>Escolha de ferramenta</td><td>ferramenta certa para o subobjetivo?</td><td>check de código / rubrica</td></tr><tr><td>Argumentos</td><td>valores certos, da fonte certa?</td><td>determinístico + rubrica</td></tr><tr><td>Eficiência</td><td>passos, retries e custo no orçamento?</td><td>métricas vs. limiar</td></tr><tr><td>Segurança</td><td>sem uso proibido ou irreversível indevido?</td><td>checks determinísticos duros</td></tr></tbody></table>
+<p>Guarde a transcrição de todo trial. Quando o score se move, a transcrição é a diferença entre “a qualidade caiu” e “o agente começou a chamar busca antes de ler o chamado”. Análise de erro sobre transcrições — ler, agrupar modos de falha, contar — é de onde vêm os próximos casos do eval.</p>
+<hr><h2>Situações práticas</h2>
+<p><strong>Resposta certa, ferramenta errada (exemplo ilustrativo).</strong> O agente responde uma pergunta de cobrança corretamente — de memória, sem chamar a ferramenta de conta que a política exige. Grading de resposta final aprova. Grading de trajetória reprova, corretamente: mês que vem a política muda e memória vira desinformação.</p>
+<p><strong>O loop de retry (exemplo ilustrativo).</strong> Uma ferramenta retorna erro; o agente repete a chamada idêntica onze vezes e acerta por sorte. Resultado passa, custo e latência explodem. Orçamento de passos e check de “sem retry idêntico” transformam isso em modo de falha visível e corrigível.</p>
+<p><strong>Argumento tirado do ar (exemplo ilustrativo).</strong> O agente chama a ferramenta certa com um id plausível, mas inventado. Check determinístico de argumento — id precisa vir da conversa ou de resultado anterior de ferramenta — captura o que um juiz de texto deixaria passar.</p>
+<p><strong>Recuperação bem feita (exemplo ilustrativo).</strong> A ferramenta de busca retorna nada; o agente reformula, acha o documento, cita. A rubrica de trajetória premia recuperação em vez de exigir primeiro passo perfeito — avalia resiliência, não coreografia.</p>
+<hr><h2>O que entregou</h2>
+<p>Grading de trajetória entrega depurabilidade. Falha chega classificada — escolha de ferramenta, extração de argumento, planejamento, recuperação — cada uma com transcrição anexada, em vez de uma taxa de sucesso e um mistério.</p>
+<p>Também entrega evidência de segurança: prova de que ação irreversível passa pela ferramenta certa, com argumento certo, dentro da política, em muitos trials — a afirmação que você realmente precisa antes de dar mais autonomia ao agente.</p>
+<hr><h2>Trade-offs, com honestidade</h2>
+<table><thead><tr><th>Grading de resposta final</th><th>Grading de resultado + trajetória</th></tr></thead><tbody><tr><td>texto fluente esconde caminho errado</td><td>risco de caminho visível e contado</td></tr><tr><td>uma rodada, um veredito</td><td>vários trials, confiabilidade medida</td></tr><tr><td>falha é mistério</td><td>falha classificada por modo</td></tr><tr><td>autonomia pela esperança</td><td>autonomia por evidência</td></tr></tbody></table>
+<hr><h2>Antes de copiar isso</h2>
+<ul><li>☐ Sucesso é definido sobre estado final do ambiente, não só texto?</li><li>☐ Chamada irreversível tem check duro de ferramenta e argumentos?</li><li>☐ Orçamento de passos, retries e custo existe como grader?</li><li>☐ Transcrição de todo trial é guardada e lida na falha?</li><li>☐ Você roda vários trials e reporta confiabilidade, não uma rodada?</li></ul>
+<hr><h2>A regra que eu mantenho</h2><blockquote>Avalie o resultado.<br>Audite a trajetória.</blockquote>
+<hr><h2>Runbook: aplique no seu time</h2>
+<p><strong>Pré-requisitos</strong></p><ul><li>Tarefas definidas como objetivo com estado inicial e ferramentas</li><li>Ambiente resetável entre trials</li><li>Armazenamento de transcrição para toda rodada</li></ul>
+<p><strong>Passos</strong></p><ol><li>Escreva checks de resultado sobre o estado final primeiro</li><li>Adicione checks duros: ferramenta proibida, procedência de argumento, orçamentos</li><li>Adicione grading por rubrica para qualidade de plano e recuperação</li><li>Rode vários trials; reporte taxa de sucesso e confiabilidade</li><li>Leia transcrições que falharam semanalmente; promova modo de falha a caso</li></ol>
+<p><strong>Verifique se funciona</strong></p><ul><li>Resposta certa pela ferramenta errada reprova no eval</li><li>Loop de retry e estouro de orçamento são capturados automaticamente</li><li>Relatório de falha nomeia o modo, com link para a transcrição</li></ul>
+<p><strong>Se der errado — rollback</strong></p><ul><li>Se o grading de trajetória estiver rígido demais, afrouxe check de caminho antes do de resultado</li><li>Mantenha a versão anterior da suíte para comparar mudança de autonomia</li><li>Reduza permissão do agente primeiro se check de segurança regredir</li></ul>
+<hr><h2>Conceitos aprofundados</h2>
+<div class="ds-demo"><div class="lbl">Exemplo visual — anatomia de um trial</div><div class="flow"><span class="box">Tarefa<br><small>objetivo + estado</small></span>→<span class="box">Trial<br><small>uma tentativa, transcrição completa</small></span>→<span class="box">Graders<br><small>resultado · caminho · orçamento</small></span>→<span class="box dark">Suíte<br><small>tarefas × trials, agregado</small></span></div><p style="margin:14px 0 0">Vocabulário importa: tarefa, trial, transcrição, resultado, grader, suíte. Time que compartilha essas palavras depura mais rápido que time discutindo o que “o eval” significa.</p></div>
+<p><strong>Resultado vs. transcrição.</strong> Resultado é o que mudou no mundo; transcrição é como. Avalie resultado para correção, transcrição para risco e custo. Confundir os dois é como agente passa no eval e reprova na auditoria.</p>
+<p><strong>Primeira falha, não a mais barulhenta.</strong> Em trajetória longa, erro posterior costuma cascatear do primeiro passo errado. Anote a primeira falha; corrigi-la remove os descendentes.</p>
+<p><strong>Suíte de capacidade vs. regressão para agentes.</strong> Tarefa difícil que o agente ainda não faz mede capacidade e não deve barrar release. Tarefa que ele já faz com confiabilidade forma o portão de regressão. Conforme a capacidade satura, promova.</p>
+<hr><h2>Lições aprendidas</h2>
+<p><strong>Boas práticas</strong></p><ul><li>Critério de sucesso sobre estado do ambiente</li><li>Check duro para ação irreversível e procedência de argumento</li><li>Vários trials; confiabilidade reportada explicitamente</li><li>Transcrição que falhou lida e classificada toda semana</li></ul>
+<p><strong>Erros comuns ao aplicar</strong></p><ul><li>Avaliar só a mensagem final</li><li>Exigir uma coreografia exata passo a passo</li><li>Veredito de trial único em agente estocástico</li><li>Sem orçamento: loop descoberto na fatura</li></ul>
+<hr><h2>Referências</h2><ul><li><a href="https://www.anthropic.com/engineering/demystifying-evals-for-ai-agents">Anthropic Engineering — Demystifying evals for AI agents</a></li><li><a href="https://learn.chatgpt.com/api/docs/guides/evaluation-best-practices">OpenAI — Evaluation best practices</a></li><li><a href="https://hamel.dev/blog/posts/evals-faq/">Hamel Husain &amp; Shreya Shankar — AI Evals: Everything You Need to Know</a></li><li><a href="https://huyenchip.com//2025/01/07/agents.html">Chip Huyen — Agents (from AI Engineering)</a></li><li><a href="https://huyenchip.com/2025/01/16/ai-engineering-pitfalls.html">Chip Huyen — Common pitfalls when building generative AI applications</a></li></ul>
+<p><em>Referências do tema — a experiência e as conclusões são minhas.</em></p>
+<footer>Thiago Alessandro · thiago.alessandro@gmail.com · <a href="https://calendar.app.google/2dbU6kWQRWoRL78C8" target="_blank" rel="noopener">Agendar papo</a></footer>
+</main></body></html>

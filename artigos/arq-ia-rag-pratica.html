@@ -1,0 +1,58 @@
+<!DOCTYPE html><html lang="en"><head><meta charset="utf-8"><meta http-equiv="Cache-Control" content="no-cache, no-store, must-revalidate"><meta name="viewport" content="width=device-width, initial-scale=1">
+<title>RAG in practice: retrieval is the product — Thiago Alessandro</title>
+<meta name="description" content="RAG in practice: chunking, hybrid search, reranking and citations — retrieval quality decides the answer, not the model.">
+<meta property="og:type" content="article"><meta property="article:published_time" content="2026-02-07"><meta property="og:title" content="RAG in practice: retrieval is the product"><meta property="og:image" content="https://talessandro.github.io/img/arq-ia-rag-pratica.svg">
+<style>body{margin:0;background:#fff;color:#222;font-family:Georgia,serif;line-height:1.75;font-size:19px}
+main{max-width:680px;margin:0 auto;padding:48px 22px 72px}
+.top{display:flex;justify-content:space-between;font-family:-apple-system,sans-serif;font-size:14px;color:#666;border-bottom:1px solid #e6e6e6;padding-bottom:14px;margin-bottom:36px}
+.top a{color:#222;text-decoration:none}
+h1{font-family:-apple-system,sans-serif;font-weight:650;font-size:40px;line-height:1.15;letter-spacing:-.02em}
+h2{font-family:-apple-system,sans-serif;font-weight:650;font-size:24px;margin:40px 0 12px}
+p{margin:0 0 20px;text-align:justify;text-justify:inter-word}li{text-align:justify}img{width:100%;border-radius:6px;margin:8px 0 28px}
+table{width:100%;border-collapse:collapse;font-family:-apple-system,sans-serif;font-size:15px;margin:20px 0}
+th,td{border-bottom:1px solid #e6e6e6;padding:10px;text-align:left}th{font-weight:650}
+blockquote{border-left:3px solid #222;margin:28px 0;padding:2px 0 2px 18px}
+hr{border:0;border-top:1px solid #e6e6e6;margin:36px 0}
+code{background:#f5f5f5;padding:2px 6px;border-radius:4px;font-size:16px}
+footer{border-top:1px solid #e6e6e6;margin-top:48px;padding-top:20px;font-family:-apple-system,sans-serif;font-size:14px;color:#666}
+.ds-demo{font-family:-apple-system,sans-serif;border:1px solid #e6e6e6;border-radius:10px;padding:18px;margin:18px 0 26px;background:#fbfbfb;font-size:15px;line-height:1.5}
+.ds-demo .lbl{font-size:12px;letter-spacing:.08em;text-transform:uppercase;color:#888;margin-bottom:12px}
+.swatches{display:flex;gap:10px;flex-wrap:wrap}.sw{flex:1;min-width:110px;border:1px solid #ddd;border-radius:8px;overflow:hidden;background:#fff}
+.sw i{display:block;height:44px}.sw span{display:block;padding:8px;font-size:13px}
+.btn{display:inline-block;padding:10px 18px;border-radius:8px;background:#222;color:#fff;font-weight:650;margin:4px 6px 4px 0}
+.btn.sec{background:#fff;color:#222;border:1px solid #222}.btn.dis{background:#e6e6e6;color:#888}.btn.focus{outline:3px solid #7aa7ff;outline-offset:2px}
+.chip{display:inline-block;border:1px solid #ddd;border-radius:999px;padding:4px 12px;margin:3px;background:#fff}
+.flow{display:flex;gap:8px;align-items:center;flex-wrap:wrap}.box{border:1px solid #ddd;background:#fff;border-radius:8px;padding:10px 14px}.box.dark{background:#222;color:#fff}
+.bar{height:14px;background:#222;border-radius:4px;margin:6px 0}.bar.light{background:#ddd}
+@media(max-width:640px){h1{font-size:32px}}</style></head><body><main>
+<div class="top"><a href="index.html">← Articles</a><span><strong>EN</strong> · <a href="../pt/artigos/arq-ia-rag-pratica.html">PT-BR</a></span></div>
+<h1>RAG in practice: retrieval is the product</h1>
+<p><em>The model answers well only what the search managed to bring.</em></p>
+<p><img src="../img/thiago.svg" alt="Thiago Alessandro" style="width:36px;height:36px;border-radius:50%;object-fit:cover;vertical-align:middle;margin:0 8px 0 0"><strong>Thiago Alessandro · <time datetime="2026-02-07">Feb 7, 2026</time> · 4 min read</strong></p>
+<p><img src="../img/arq-ia-rag-pratica.svg" alt="Capa"></p>
+<blockquote><strong>TL;DR — Pyramid Principle</strong><br><strong>Conclusion:</strong> treat RAG as a search system with a model on top, not as a chat with documents attached<br><strong>Why:</strong> 1) if the right chunk never arrives, the model fills the gap with fluent invention; 2) chunking and metadata decide what can be found; 3) citations turn an answer into something auditable.</blockquote>
+<hr>
+<p>RAG — retrieval-augmented generation — is a simple idea: before answering, search your own documents, put the relevant excerpts in the prompt, and ask the model to answer from them. It is how a model that knows nothing about your company starts answering about your policies, contracts and manuals.</p><p>The demo always works. Production is where it breaks: the document changed and the index did not, the question uses words the document never uses, the right excerpt ranked seventh and only five fit. None of that is a model problem. It is a retrieval problem.</p>
+<div class="ds-demo"><div class="lbl">Visual example — the architecture at a glance</div><div class="flow"><span class="box">Documents<br><small>source of truth</small></span>→<span class="box">Chunk + embed<br><small>index</small></span>→<span class="box">Search + rerank<br><small>top excerpts</small></span>→<span class="box dark">Answer<br><small>with citations</small></span></div><p style="margin:14px 0 0">Two pipelines, not one: ingestion keeps the index fresh; query time finds, reranks and only then generates.</p></div>
+<hr><h2>The common mistake</h2><p>The common mistake is tuning the prompt when the answer is wrong. If the excerpt with the answer was not retrieved, no prompt fixes it — it only makes the invention sound better. Debug retrieval first: print the excerpts the model saw before blaming the model.</p>
+<hr><h2>How it works in practice</h2><p>Split documents into chunks that keep meaning (a section, a clause, a procedure — not an arbitrary slice), attach metadata (source, date, owner, permission), embed and index. At query time, combine vector search with keyword search, rerank the candidates, and send only the best excerpts, with an instruction to cite and to say &quot;not found&quot; when the context does not answer.</p>
+<table><thead><tr><th>Piece</th><th>Answers</th><th>Watch out</th></tr></thead><tbody><tr><td>Chunking</td><td>what unit is found</td><td>cutting mid-sentence destroys meaning</td></tr><tr><td>Metadata</td><td>who may see it, how fresh</td><td>permission filter belongs in search, not in the prompt</td></tr><tr><td>Hybrid search</td><td>meaning + exact terms</td><td>codes, names and numbers need keyword</td></tr><tr><td>Reranker</td><td>which excerpts go first</td><td>top-k by similarity is not top-k by usefulness</td></tr><tr><td>Citations</td><td>where the answer came from</td><td>no citation, no trust in audit</td></tr></tbody></table>
+<hr><h2>Practical situations</h2><p><strong>The policy that changed.</strong> The document was updated, the index was not, and the assistant answered with last year’s rule — confidently. Ingestion needs an owner, a schedule and a freshness signal, like any data pipeline.</p><p><strong>The question with a code.</strong> Semantic search missed an error code that keyword search finds instantly. Hybrid search exists for exactly this: meaning for concepts, exact match for identifiers.</p><p><strong>The honest &quot;I don’t know&quot;.</strong> When retrieval returns nothing relevant, the correct answer is to say so and route to a human. A system that always answers is a system that sometimes invents.</p>
+<hr><h2>What it delivered</h2><p>Done well, RAG turns a pile of documents into an answerable, citable source — and every wrong answer becomes debuggable: either the excerpt was missing, ranked low, or the model ignored it. Three different bugs, three different fixes.</p>
+<hr><h2>Trade-offs, honestly</h2><table><thead><tr><th>Bigger context, dump everything</th><th>Retrieval engineered</th></tr></thead><tbody><tr><td>simple to start</td><td>more moving pieces</td></tr><tr><td>cost and latency grow with the corpus</td><td>pays only for relevant excerpts</td></tr><tr><td>model drowns in irrelevant text</td><td>quality measured at search level</td></tr></tbody></table>
+<hr><h2>Before copying this</h2><ul><li>☐ Does every chunk carry source, date and permission metadata?</li><li>☐ Is search hybrid (vector + keyword) with a reranker?</li><li>☐ Can you see the excerpts behind any answer?</li><li>☐ Does the system say &quot;not found&quot; instead of inventing?</li><li>☐ Is there an eval set of real questions with expected sources?</li></ul>
+<hr><h2>The rule I keep</h2><blockquote>The model writes the answer.<br>Retrieval decides if it is true.</blockquote>
+<hr><h2>Runbook: apply it in your team</h2>
+<p><strong>Prerequisites</strong></p><ul><li>Documents with a named owner and update cadence</li><li>Permission model mapped to metadata</li><li>A set of real questions to evaluate against</li></ul>
+<p><strong>Steps</strong></p><ol><li>Chunk by meaning and attach metadata</li><li>Index embeddings plus keyword fields</li><li>Retrieve hybrid, rerank, cut to the best excerpts</li><li>Generate with citations and a not-found path</li><li>Evaluate retrieval and answer separately, iterate</li></ol>
+<p><strong>Verify it works</strong></p><ul><li>Expected source appears in the retrieved excerpts</li><li>Answers cite the excerpt they used</li><li>Not-found questions are refused, not invented</li></ul>
+<p><strong>If it goes wrong — rollback</strong></p><ul><li>Keep the previous index version to revert ingestion</li><li>Fall back to keyword-only search if embeddings degrade</li></ul>
+<hr><h2>Concepts</h2>
+<p><strong>Grounding.</strong> Answering only from supplied context, with citations. It is a contract you enforce in prompt, eval and UI — not a property the model brings for free.</p><p><strong>Recall vs precision in retrieval.</strong> Recall: did the right excerpt enter the candidate set? Precision: how much noise came with it? Tune recall first; the reranker cleans precision.</p>
+<hr><h2>Lessons learned</h2>
+<p><strong>Good practices</strong></p><ul><li>Debug retrieval before touching the prompt</li><li>Chunk by document structure, not fixed size alone</li><li>Filter by permission inside the search</li><li>Measure retrieval and generation as separate evals</li></ul>
+<p><strong>Common mistakes when applying</strong></p><ul><li>Indexing once and forgetting freshness</li><li>Sending top-20 excerpts &quot;just in case&quot;</li><li>Treating a fluent answer as a correct answer</li><li>No not-found path: the model always answers</li></ul>
+<hr><h2>References</h2><ul><li><a href="https://docs.aws.amazon.com/bedrock/latest/userguide/kb-test-retrieve.html">AWS — Query a knowledge base and retrieve data (Amazon Bedrock)</a></li><li><a href="https://developers.openai.com/api/docs/guides/embeddings#how-can-i-tell-how-many-tokens-a-string-has-before-i-embed-it">OpenAI — Embeddings guide</a></li><li><a href="https://www.anthropic.com/research/effective-context-engineering-for-ai-agents">Anthropic — Effective context engineering for AI agents</a></li></ul>
+<p><em>Topic references — the experience and conclusions are mine.</em></p>
+<footer>Thiago Alessandro · thiago.alessandro@gmail.com · <a href="https://calendar.app.google/2dbU6kWQRWoRL78C8" target="_blank" rel="noopener">Schedule a chat</a></footer>
+</main></body></html>

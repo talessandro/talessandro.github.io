@@ -1,0 +1,58 @@
+<!DOCTYPE html><html lang="pt-BR"><head><meta charset="utf-8"><meta http-equiv="Cache-Control" content="no-cache, no-store, must-revalidate"><meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Embeddings e banco vetorial, sem mágica — Thiago Alessandro</title>
+<meta name="description" content="Embeddings transformam texto em vetores onde proximidade significa similaridade; o banco vetorial acha vizinhos rápido — com filtro, frescor e custo sob controle.">
+<meta property="og:type" content="article"><meta property="article:published_time" content="2026-04-04"><meta property="og:title" content="Embeddings e banco vetorial, sem mágica"><meta property="og:image" content="https://talessandro.github.io/img/arq-ia-embeddings-vector-db.svg">
+<style>body{margin:0;background:#fff;color:#222;font-family:Georgia,serif;line-height:1.75;font-size:19px}
+main{max-width:680px;margin:0 auto;padding:48px 22px 72px}
+.top{display:flex;justify-content:space-between;font-family:-apple-system,sans-serif;font-size:14px;color:#666;border-bottom:1px solid #e6e6e6;padding-bottom:14px;margin-bottom:36px}
+.top a{color:#222;text-decoration:none}
+h1{font-family:-apple-system,sans-serif;font-weight:650;font-size:40px;line-height:1.15;letter-spacing:-.02em}
+h2{font-family:-apple-system,sans-serif;font-weight:650;font-size:24px;margin:40px 0 12px}
+p{margin:0 0 20px;text-align:justify;text-justify:inter-word}li{text-align:justify}img{width:100%;border-radius:6px;margin:8px 0 28px}
+table{width:100%;border-collapse:collapse;font-family:-apple-system,sans-serif;font-size:15px;margin:20px 0}
+th,td{border-bottom:1px solid #e6e6e6;padding:10px;text-align:left}th{font-weight:650}
+blockquote{border-left:3px solid #222;margin:28px 0;padding:2px 0 2px 18px}
+hr{border:0;border-top:1px solid #e6e6e6;margin:36px 0}
+code{background:#f5f5f5;padding:2px 6px;border-radius:4px;font-size:16px}
+footer{border-top:1px solid #e6e6e6;margin-top:48px;padding-top:20px;font-family:-apple-system,sans-serif;font-size:14px;color:#666}
+.ds-demo{font-family:-apple-system,sans-serif;border:1px solid #e6e6e6;border-radius:10px;padding:18px;margin:18px 0 26px;background:#fbfbfb;font-size:15px;line-height:1.5}
+.ds-demo .lbl{font-size:12px;letter-spacing:.08em;text-transform:uppercase;color:#888;margin-bottom:12px}
+.swatches{display:flex;gap:10px;flex-wrap:wrap}.sw{flex:1;min-width:110px;border:1px solid #ddd;border-radius:8px;overflow:hidden;background:#fff}
+.sw i{display:block;height:44px}.sw span{display:block;padding:8px;font-size:13px}
+.btn{display:inline-block;padding:10px 18px;border-radius:8px;background:#222;color:#fff;font-weight:650;margin:4px 6px 4px 0}
+.btn.sec{background:#fff;color:#222;border:1px solid #222}.btn.dis{background:#e6e6e6;color:#888}.btn.focus{outline:3px solid #7aa7ff;outline-offset:2px}
+.chip{display:inline-block;border:1px solid #ddd;border-radius:999px;padding:4px 12px;margin:3px;background:#fff}
+.flow{display:flex;gap:8px;align-items:center;flex-wrap:wrap}.box{border:1px solid #ddd;background:#fff;border-radius:8px;padding:10px 14px}.box.dark{background:#222;color:#fff}
+.bar{height:14px;background:#222;border-radius:4px;margin:6px 0}.bar.light{background:#ddd}
+@media(max-width:640px){h1{font-size:32px}}</style></head><body><main>
+<div class="top"><a href="index.html">← Artigos</a><span><a href="../../artigos/arq-ia-embeddings-vector-db.html">EN</a> · <strong>PT-BR</strong></span></div>
+<h1>Embeddings e banco vetorial, sem mágica</h1>
+<p><em>Sentido vira coordenada; busca vira geometria.</em></p>
+<p><img src="../../img/thiago.svg" alt="Thiago Alessandro" style="width:36px;height:36px;border-radius:50%;object-fit:cover;vertical-align:middle;margin:0 8px 0 0"><strong>Thiago Alessandro · <time datetime="2026-04-04">4 de abr de 2026</time> · 4 min de leitura</strong></p>
+<p><img src="../../img/arq-ia-embeddings-vector-db.svg" alt="Capa"></p>
+<blockquote><strong>TL;DR — Princípio da Pirâmide</strong><br><strong>Conclusão:</strong> embedding é um endereço para o sentido, e o banco vetorial é só um jeito rápido de achar endereços próximos — escolha os dois por eval, não por benchmark<br><strong>Por quê:</strong> 1) textos parecidos caem perto um do outro, e é isso que viabiliza busca semântica; 2) o índice troca um pouco de precisão por muita velocidade; 3) trocar o modelo de embedding significa reindexar tudo.</blockquote>
+<hr>
+<p>Um modelo de embedding lê texto e devolve uma lista de números — um vetor. Textos sobre coisas parecidas ganham vetores parecidos, mesmo sem nenhuma palavra em comum: &quot;política de reembolso&quot; cai perto de &quot;como recupero meu dinheiro&quot;. Esse truque único viabiliza busca semântica, deduplicação, agrupamento e recomendação.</p><p>Um banco vetorial guarda esses vetores e responde uma pergunta muito rápido: quais vetores guardados estão mais perto deste vetor de consulta? Todo o resto — filtros, frescor, permissão, custo — é engenharia em volta dessa pergunta.</p>
+<div class="ds-demo"><div class="lbl">Exemplo visual — a arquitetura de relance</div><div class="flow"><span class="box">Texto<br><small>chunk ou consulta</small></span>→<span class="box">Modelo de embedding<br><small>texto → vetor</small></span>→<span class="box">Índice vetorial<br><small>vizinhos mais próximos</small></span>→<span class="box dark">Resultados<br><small>filtrados, ranqueados</small></span></div><p style="margin:14px 0 0">Mesmo modelo dos dois lados: consulta e documentos precisam viver no mesmo espaço vetorial, senão proximidade não significa nada.</p></div>
+<hr><h2>O erro comum</h2><p>O erro é comprar banco vetorial antes de conhecer escala e filtros. Muitos produtos já têm um banco que guarda vetores bem o suficiente para começar. As partes difíceis raramente são o índice — são chunking, filtro de metadados, reindexação e avaliar se o vizinho é útil de verdade.</p>
+<hr><h2>Como funciona na prática</h2><p>Gere embedding dos documentos uma vez na ingestão, da consulta na hora da busca, peça os vizinhos mais próximos ao índice e então aplique filtros de metadados (tenant, data, permissão) e reranqueie. Índices aproximados (como HNSW) pulam comparações para responder em milissegundos; a busca exata é a referência de comparação.</p>
+<table><thead><tr><th>Termo</th><th>Em palavras simples</th><th>Decisão que força</th></tr></thead><tbody><tr><td>Dimensão</td><td>quantos números por vetor</td><td>armazenamento e velocidade vs nuance</td></tr><tr><td>Similaridade de cosseno</td><td>ângulo entre vetores</td><td>a medida usual de proximidade para texto</td></tr><tr><td>HNSW / ANN</td><td>busca aproximada de vizinhos</td><td>velocidade em troca de perdas raras</td></tr><tr><td>Filtro de metadados</td><td>where ao lado do vetor</td><td>permissão e frescor moram aqui</td></tr><tr><td>Reindexação</td><td>re-embeddar o corpus inteiro</td><td>obrigatória quando o modelo muda</td></tr></tbody></table>
+<hr><h2>Situações práticas</h2><p><strong>Busca que entende sinônimo.</strong> Usuário digita &quot;cancelar meu plano&quot;, documento diz &quot;rescisão contratual&quot;. Palavra-chave falha, vetor conecta os dois — é a vitória canônica.</p><p><strong>Deduplicação sem regra.</strong> Tickets de suporte quase idênticos se agrupam por proximidade vetorial, sem regra escrita à mão para cada fraseado.</p><p><strong>O upgrade de modelo que piorou.</strong> Um modelo novo pontuou melhor em benchmark público e pior no seu corpus. Só seu conjunto de eval sabe. Trocar modelo = reindexar + reavaliar, orçado como migração.</p>
+<hr><h2>O que entregou</h2><p>Embeddings entregam busca por sentido como bloco de construção. O valor não é o vetor — é toda funcionalidade que para de depender de o usuário adivinhar as palavras exatas que seus documentos usam.</p>
+<hr><h2>Trade-offs, com honestidade</h2><table><thead><tr><th>Banco vetorial primeiro</th><th>Começar onde o dado já vive</th></tr></thead><tbody><tr><td>escala e recursos especializados</td><td>um sistema a menos para operar</td></tr><tr><td>outro sistema para sincronizar e proteger</td><td>pode bater no limite quando o corpus cresce</td></tr><tr><td>faz sentido em volume real</td><td>faz sentido para validar o caso de uso</td></tr></tbody></table>
+<hr><h2>Antes de copiar isso</h2><ul><li>☐ Mesmo modelo de embedding para documento e consulta?</li><li>☐ Filtro de metadados por tenant/permissão/data na consulta?</li><li>☐ Eval provando que vizinho é útil, não só próximo?</li><li>☐ Plano e custo de reindexação quando o modelo mudar?</li><li>☐ Híbrido com palavra-chave para código e nome exato?</li></ul>
+<hr><h2>A regra que eu mantenho</h2><blockquote>Proximidade é pista,<br>não veredito.</blockquote>
+<hr><h2>Runbook: aplique no seu time</h2>
+<p><strong>Pré-requisitos</strong></p><ul><li>Corpus com metadados que vale filtrar</li><li>Perguntas ou pares para avaliar similaridade</li><li>Decisão de onde os vetores vão morar</li></ul>
+<p><strong>Passos</strong></p><ol><li>Faça chunking e embedding de uma amostra representativa</li><li>Indexe com filtros de metadados ativos</li><li>Avalie vizinhos contra perguntas reais</li><li>Adicione híbrido com palavra-chave e reranking se precisar</li><li>Planeje a reindexação antes de trocar de modelo</li></ol>
+<p><strong>Verifique se funciona</strong></p><ul><li>Documentos sabidamente relevantes aparecem entre os vizinhos</li><li>Filtros excluem o que o usuário não pode ver</li><li>Latência se mantém no tamanho de produção do corpus</li></ul>
+<p><strong>Se der errado — rollback</strong></p><ul><li>Mantenha o índice antigo até o novo vencer no eval</li><li>Volte para busca por palavra-chave se a qualidade vetorial cair</li></ul>
+<hr><h2>Conceitos</h2>
+<p><strong>Espaço vetorial.</strong> O mapa onde sentido vira posição. Ele é aprendido de dados, então carrega vieses e pontos cegos do corpus de treino — teste no seu idioma e domínio.</p><p><strong>Vizinhos aproximados (ANN).</strong> Índices como HNSW navegam um grafo de vetores em vez de comparar todos. Você troca uma chance pequena de perder um vizinho por ordens de magnitude em velocidade.</p>
+<hr><h2>Lições aprendidas</h2>
+<p><strong>Boas práticas</strong></p><ul><li>Avalie no seu corpus e idioma, não em leaderboard</li><li>Filtre por metadados dentro da busca</li><li>Versione o índice pelo modelo de embedding</li><li>Combine com palavra-chave para termo exato</li></ul>
+<p><strong>Erros comuns ao aplicar</strong></p><ul><li>Escolher o banco antes do caso de uso</li><li>Misturar vetores de modelos diferentes num índice só</li><li>Assumir que perto significa relevante sem conferir</li><li>Esquecer o custo de reindexação no roadmap</li></ul>
+<hr><h2>Referências</h2><ul><li><a href="https://developers.openai.com/api/docs/guides/embeddings#how-can-i-tell-how-many-tokens-a-string-has-before-i-embed-it">OpenAI — Embeddings guide</a></li><li><a href="https://docs.aws.amazon.com/bedrock/latest/userguide/kb-test-retrieve.html">AWS — Query a knowledge base and retrieve data (Amazon Bedrock)</a></li><li><a href="https://www.anthropic.com/research/effective-context-engineering-for-ai-agents">Anthropic — Effective context engineering for AI agents</a></li></ul>
+<p><em>Referências do tema — a experiência e as conclusões são minhas.</em></p>
+<footer>Thiago Alessandro · thiago.alessandro@gmail.com · <a href="https://calendar.app.google/2dbU6kWQRWoRL78C8" target="_blank" rel="noopener">Agendar papo</a></footer>
+</main></body></html>

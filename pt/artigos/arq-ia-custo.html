@@ -1,0 +1,58 @@
+<!DOCTYPE html><html lang="pt-BR"><head><meta charset="utf-8"><meta http-equiv="Cache-Control" content="no-cache, no-store, must-revalidate"><meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Custo de IA: preço por resultado, cache e roteamento de modelo — Thiago Alessandro</title>
+<meta name="description" content="Arquitetura de custo de IA: meça custo por resultado com sucesso, cacheie prefixo estável, roteie caso fácil para modelo pequeno e reserve o frontier para o difícil.">
+<meta property="og:type" content="article"><meta property="article:published_time" content="2026-12-13"><meta property="og:title" content="Custo de IA: preço por resultado, cache e roteamento de modelo"><meta property="og:image" content="https://talessandro.github.io/img/arq-ia-custo.svg">
+<style>body{margin:0;background:#fff;color:#222;font-family:Georgia,serif;line-height:1.75;font-size:19px}
+main{max-width:680px;margin:0 auto;padding:48px 22px 72px}
+.top{display:flex;justify-content:space-between;font-family:-apple-system,sans-serif;font-size:14px;color:#666;border-bottom:1px solid #e6e6e6;padding-bottom:14px;margin-bottom:36px}
+.top a{color:#222;text-decoration:none}
+h1{font-family:-apple-system,sans-serif;font-weight:650;font-size:40px;line-height:1.15;letter-spacing:-.02em}
+h2{font-family:-apple-system,sans-serif;font-weight:650;font-size:24px;margin:40px 0 12px}
+p{margin:0 0 20px;text-align:justify;text-justify:inter-word}li{text-align:justify}img{width:100%;border-radius:6px;margin:8px 0 28px}
+table{width:100%;border-collapse:collapse;font-family:-apple-system,sans-serif;font-size:15px;margin:20px 0}
+th,td{border-bottom:1px solid #e6e6e6;padding:10px;text-align:left}th{font-weight:650}
+blockquote{border-left:3px solid #222;margin:28px 0;padding:2px 0 2px 18px}
+hr{border:0;border-top:1px solid #e6e6e6;margin:36px 0}
+code{background:#f5f5f5;padding:2px 6px;border-radius:4px;font-size:16px}
+footer{border-top:1px solid #e6e6e6;margin-top:48px;padding-top:20px;font-family:-apple-system,sans-serif;font-size:14px;color:#666}
+.ds-demo{font-family:-apple-system,sans-serif;border:1px solid #e6e6e6;border-radius:10px;padding:18px;margin:18px 0 26px;background:#fbfbfb;font-size:15px;line-height:1.5}
+.ds-demo .lbl{font-size:12px;letter-spacing:.08em;text-transform:uppercase;color:#888;margin-bottom:12px}
+.swatches{display:flex;gap:10px;flex-wrap:wrap}.sw{flex:1;min-width:110px;border:1px solid #ddd;border-radius:8px;overflow:hidden;background:#fff}
+.sw i{display:block;height:44px}.sw span{display:block;padding:8px;font-size:13px}
+.btn{display:inline-block;padding:10px 18px;border-radius:8px;background:#222;color:#fff;font-weight:650;margin:4px 6px 4px 0}
+.btn.sec{background:#fff;color:#222;border:1px solid #222}.btn.dis{background:#e6e6e6;color:#888}.btn.focus{outline:3px solid #7aa7ff;outline-offset:2px}
+.chip{display:inline-block;border:1px solid #ddd;border-radius:999px;padding:4px 12px;margin:3px;background:#fff}
+.flow{display:flex;gap:8px;align-items:center;flex-wrap:wrap}.box{border:1px solid #ddd;background:#fff;border-radius:8px;padding:10px 14px}.box.dark{background:#222;color:#fff}
+.bar{height:14px;background:#222;border-radius:4px;margin:6px 0}.bar.light{background:#ddd}
+@media(max-width:640px){h1{font-size:32px}}</style></head><body><main>
+<div class="top"><a href="index.html">← Artigos</a><span><a href="../../artigos/arq-ia-custo.html">EN</a> · <strong>PT-BR</strong></span></div>
+<h1>Custo de IA: preço por resultado, cache e roteamento de modelo</h1>
+<p><em>Token barato, resultado caro — meça a unidade certa.</em></p>
+<p><img src="../../img/thiago.svg" alt="Thiago Alessandro" style="width:36px;height:36px;border-radius:50%;object-fit:cover;vertical-align:middle;margin:0 8px 0 0"><strong>Thiago Alessandro · <time datetime="2026-12-13">13 de dez de 2026</time> · 4 min de leitura</strong></p>
+<p><img src="../../img/arq-ia-custo.svg" alt="Capa"></p>
+<blockquote><strong>TL;DR — Princípio da Pirâmide</strong><br><strong>Conclusão:</strong> otimize custo por resultado com sucesso — com cache, roteamento e eval como juiz — não custo por token<br><strong>Por quê:</strong> 1) modelo barato que falha e repete pode custar mais que um caro que acerta; 2) prefixo de prompt repetido é dinheiro queimado sem cache; 3) a maioria das requisições é fácil e não precisa do maior modelo.</blockquote>
+<hr>
+<p>A fatura de IA chega por token, então o time otimiza por token: prompt mais curto, modelo mais barato, pronto. Aí a qualidade cai, as repetições multiplicam, humanos refazem o trabalho — e o custo real, por resultado com sucesso, subiu enquanto o preço do token desceu.</p><p>Custo é decisão de arquitetura com três alavancas: cachear o que repete, rotear por dificuldade e medir por resultado com eval decidindo se o caminho mais barato é realmente equivalente. FinOps de IA é engenharia, não compras.</p>
+<div class="ds-demo"><div class="lbl">Exemplo visual — a arquitetura de relance</div><div class="flow"><span class="box">Requisição<br><small>classificar dificuldade</small></span>→<span class="box">Cache<br><small>reusar prefixo estável</small></span>→<span class="box">Roteador<br><small>modelo pequeno vs frontier</small></span>→<span class="box dark">Resultado<br><small>sucesso medido, custo anexado</small></span></div><p style="margin:14px 0 0">Toda requisição ganha dificuldade, decisão de cache, escolha de modelo — e custo ligado a se funcionou.</p></div>
+<hr><h2>O erro comum</h2><p>O erro é um modelo para tudo: o frontier respondendo &quot;qual o horário de funcionamento&quot; e a análise difícil de vários passos do mesmo jeito. O erro espelho é rebaixar tudo para o modelo mais barato e pagar em falha, repetição e churn. Os dois nascem de não medir custo por resultado por fatia.</p>
+<hr><h2>Como funciona na prática</h2><p>Coloque conteúdo estável primeiro no prompt (instruções, ferramentas, material de referência) para o cache de prompt reusar o prefixo; conteúdo variável por último. Roteie: classifique ou pontue a dificuldade, mande caso fácil para modelo pequeno e rápido, difícil para frontier, com fallback quando confiança ou eval mandar. Anexe custo ao resultado nos traces e revise por fatia, como qualquer economia unitária.</p>
+<table><thead><tr><th>Alavanca</th><th>Como economiza</th><th>Risco a vigiar</th></tr></thead><tbody><tr><td>Cache de prompt</td><td>prefixo repetido cobrado mais barato e rápido</td><td>conteúdo variável mal posicionado quebra o hit</td></tr><tr><td>Roteamento de modelo</td><td>caso fácil em modelo pequeno</td><td>caso difícil mal roteado falha em silêncio</td></tr><tr><td>Corte de contexto</td><td>menos token irrelevante por chamada</td><td>cortar o trecho que importava</td></tr><tr><td>Batch / assíncrono</td><td>processamento fora de pico para o não urgente</td><td>latência onde o usuário realmente espera</td></tr><tr><td>Portão de eval</td><td>prova que o caminho barato é equivalente</td><td>economizar perdendo qualidade sem ver</td></tr></tbody></table>
+<hr><h2>Situações práticas</h2><p><strong>O bot de suporte com dois cérebros.</strong> Intenção simples vai para modelo pequeno com contexto de política cacheado; disputa complexa escala para frontier. Mesma qualidade onde importa, custo concentrado onde está o valor.</p><p><strong>O loop agente que reenvia tudo.</strong> Cada passo reenviava ferramentas, instruções e histórico. Prefixo estável primeiro mais cache transformou a parte repetida na parte barata.</p><p><strong>O rebaixamento que custou mais.</strong> Um modelo mais barato dobrou falha e repetição na extração. Custo por extração com sucesso subiu — a visão de eval por fatia pegou o que o preço do token escondia.</p>
+<hr><h2>O que entregou</h2><p>Bem feito, arquitetura de custo faz o gasto com IA se comportar como engenharia: previsível por resultado, fatiado por intenção, com portão de qualidade em toda economia. A fatura para de ser surpresa e vira variável de design.</p>
+<hr><h2>Trade-offs, com honestidade</h2><table><thead><tr><th>Token mais barato</th><th>Resultado com sucesso mais barato</th></tr></thead><tbody><tr><td>simples de comprar, fácil de se enganar</td><td>precisa de trace, fatia e eval</td></tr><tr><td>falha e repetição invisíveis</td><td>custo da falha contado onde acontece</td></tr><tr><td>qualidade trocada em silêncio</td><td>qualidade com portão antes da economia</td></tr></tbody></table>
+<hr><h2>Antes de copiar isso</h2><ul><li>☐ Custo é medido por resultado com sucesso, por fatia?</li><li>☐ Conteúdo estável do prompt vem primeiro, variável por último?</li><li>☐ Caso fácil roteia para modelo menor, com fallback?</li><li>☐ Um portão de eval aprova todo rebaixamento de custo?</li><li>☐ Repetição e retrabalho humano entram na conta?</li></ul>
+<hr><h2>A regra que eu mantenho</h2><blockquote>Não compre token barato.<br>Compre resultado com sucesso.</blockquote>
+<hr><h2>Runbook: aplique no seu time</h2>
+<p><strong>Pré-requisitos</strong></p><ul><li>Traces com tokens, custo e resultado por requisição</li><li>Conjunto de eval para julgar caminho mais barato</li><li>Sinal de dificuldade: classificador, regras ou confiança</li></ul>
+<p><strong>Passos</strong></p><ol><li>Meça custo por resultado por fatia hoje</li><li>Reordene prompts para cache: estável primeiro</li><li>Roteie caso fácil para modelo pequeno, mantenha fallback</li><li>Coloque cada economia atrás de equivalência de eval</li><li>Revise economia unitária por fatia todo mês</li></ol>
+<p><strong>Verifique se funciona</strong></p><ul><li>Taxa de hit de cache é visível e sobe onde esperado</li><li>Fatia roteada mantém nota de eval após rebaixamento</li><li>Custo por resultado cai sem alerta de qualidade</li></ul>
+<p><strong>Se der errado — rollback</strong></p><ul><li>Roteie de volta para o frontier por fatia</li><li>Desabilite cache num fluxo se aparecer dado velho</li></ul>
+<hr><h2>Conceitos</h2>
+<p><strong>Cache de prompt.</strong> Provedores reusam computação de prefixo de prompt repetido, cobrando entrada cacheada mais barata e respondendo mais rápido. Ele premia estrutura de prompt: estável primeiro, variável por último, bytes idênticos.</p><p><strong>Roteamento de modelo.</strong> Escolher o modelo por requisição conforme dificuldade, latência e risco, em vez de um modelo para tudo. O roteador é tão bom quanto seu sinal de dificuldade e seu fallback.</p>
+<hr><h2>Lições aprendidas</h2>
+<p><strong>Boas práticas</strong></p><ul><li>Meça custo por resultado, fatiado por intenção</li><li>Estruture prompt para hit de cache</li><li>Roteie por dificuldade com fallback de qualidade</li><li>Coloque economia atrás de equivalência de eval</li></ul>
+<p><strong>Erros comuns ao aplicar</strong></p><ul><li>Um modelo frontier para toda requisição</li><li>Rebaixar sem medir falha</li><li>Conteúdo variável primeiro, matando o cache</li><li>Comemorar economia de token enquanto repetição cresce</li></ul>
+<hr><h2>Referências</h2><ul><li><a href="https://developers.openai.com/cookbook/examples/prompt_caching_201">OpenAI — Prompt Caching 201 (cookbook)</a></li><li><a href="https://docs.aws.amazon.com/wellarchitected/latest/generative-ai-lens/gencost03-bp03.html">AWS — Generative AI cost optimization (Well-Architected)</a></li><li><a href="https://developers.openai.com/api/docs/guides/deployment-checklist">OpenAI — API deployment checklist</a></li></ul>
+<p><em>Referências do tema — a experiência e as conclusões são minhas.</em></p>
+<footer>Thiago Alessandro · thiago.alessandro@gmail.com · <a href="https://calendar.app.google/2dbU6kWQRWoRL78C8" target="_blank" rel="noopener">Agendar papo</a></footer>
+</main></body></html>

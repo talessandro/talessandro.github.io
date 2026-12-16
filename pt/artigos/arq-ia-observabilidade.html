@@ -1,0 +1,58 @@
+<!DOCTYPE html><html lang="pt-BR"><head><meta charset="utf-8"><meta http-equiv="Cache-Control" content="no-cache, no-store, must-revalidate"><meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Observabilidade de IA: rastreie a decisão, não só a requisição — Thiago Alessandro</title>
+<meta name="description" content="Observabilidade de IA rastreia prompts, busca, chamadas de ferramenta, tokens e custo por decisão — para a resposta errada poder ser reproduzida, explicada e virar caso de eval.">
+<meta property="og:type" content="article"><meta property="article:published_time" content="2026-11-26"><meta property="og:title" content="Observabilidade de IA: rastreie a decisão, não só a requisição"><meta property="og:image" content="https://talessandro.github.io/img/arq-ia-observabilidade.svg">
+<style>body{margin:0;background:#fff;color:#222;font-family:Georgia,serif;line-height:1.75;font-size:19px}
+main{max-width:680px;margin:0 auto;padding:48px 22px 72px}
+.top{display:flex;justify-content:space-between;font-family:-apple-system,sans-serif;font-size:14px;color:#666;border-bottom:1px solid #e6e6e6;padding-bottom:14px;margin-bottom:36px}
+.top a{color:#222;text-decoration:none}
+h1{font-family:-apple-system,sans-serif;font-weight:650;font-size:40px;line-height:1.15;letter-spacing:-.02em}
+h2{font-family:-apple-system,sans-serif;font-weight:650;font-size:24px;margin:40px 0 12px}
+p{margin:0 0 20px;text-align:justify;text-justify:inter-word}li{text-align:justify}img{width:100%;border-radius:6px;margin:8px 0 28px}
+table{width:100%;border-collapse:collapse;font-family:-apple-system,sans-serif;font-size:15px;margin:20px 0}
+th,td{border-bottom:1px solid #e6e6e6;padding:10px;text-align:left}th{font-weight:650}
+blockquote{border-left:3px solid #222;margin:28px 0;padding:2px 0 2px 18px}
+hr{border:0;border-top:1px solid #e6e6e6;margin:36px 0}
+code{background:#f5f5f5;padding:2px 6px;border-radius:4px;font-size:16px}
+footer{border-top:1px solid #e6e6e6;margin-top:48px;padding-top:20px;font-family:-apple-system,sans-serif;font-size:14px;color:#666}
+.ds-demo{font-family:-apple-system,sans-serif;border:1px solid #e6e6e6;border-radius:10px;padding:18px;margin:18px 0 26px;background:#fbfbfb;font-size:15px;line-height:1.5}
+.ds-demo .lbl{font-size:12px;letter-spacing:.08em;text-transform:uppercase;color:#888;margin-bottom:12px}
+.swatches{display:flex;gap:10px;flex-wrap:wrap}.sw{flex:1;min-width:110px;border:1px solid #ddd;border-radius:8px;overflow:hidden;background:#fff}
+.sw i{display:block;height:44px}.sw span{display:block;padding:8px;font-size:13px}
+.btn{display:inline-block;padding:10px 18px;border-radius:8px;background:#222;color:#fff;font-weight:650;margin:4px 6px 4px 0}
+.btn.sec{background:#fff;color:#222;border:1px solid #222}.btn.dis{background:#e6e6e6;color:#888}.btn.focus{outline:3px solid #7aa7ff;outline-offset:2px}
+.chip{display:inline-block;border:1px solid #ddd;border-radius:999px;padding:4px 12px;margin:3px;background:#fff}
+.flow{display:flex;gap:8px;align-items:center;flex-wrap:wrap}.box{border:1px solid #ddd;background:#fff;border-radius:8px;padding:10px 14px}.box.dark{background:#222;color:#fff}
+.bar{height:14px;background:#222;border-radius:4px;margin:6px 0}.bar.light{background:#ddd}
+@media(max-width:640px){h1{font-size:32px}}</style></head><body><main>
+<div class="top"><a href="index.html">← Artigos</a><span><a href="../../artigos/arq-ia-observabilidade.html">EN</a> · <strong>PT-BR</strong></span></div>
+<h1>Observabilidade de IA: rastreie a decisão, não só a requisição</h1>
+<p><em>Um 200 OK com resposta errada continua sendo incidente.</em></p>
+<p><img src="../../img/thiago.svg" alt="Thiago Alessandro" style="width:36px;height:36px;border-radius:50%;object-fit:cover;vertical-align:middle;margin:0 8px 0 0"><strong>Thiago Alessandro · <time datetime="2026-11-26">26 de nov de 2026</time> · 4 min de leitura</strong></p>
+<p><img src="../../img/arq-ia-observabilidade.svg" alt="Capa"></p>
+<blockquote><strong>TL;DR — Princípio da Pirâmide</strong><br><strong>Conclusão:</strong> instrumente o caminho da decisão — versão do prompt, contexto recuperado, ferramentas, tokens, custo, desfecho — como um trace reproduzível<br><strong>Por quê:</strong> 1) falha de IA é silenciosa: HTTP 200, texto fluente, resposta errada; 2) sem o contexto recuperado e a versão do prompt, reclamação é indepurável; 3) trace é matéria-prima para eval e controle de custo.</blockquote>
+<hr>
+<p>Observabilidade clássica pergunta: o serviço está no ar, rápido, errando? Funcionalidade de IA adiciona uma pergunta mais dura: a resposta estava certa? Um sistema pode estar perfeitamente saudável em toda métrica de infraestrutura enquanto diz ao cliente, com confiança, a política errada.</p><p>Observabilidade de IA rastreia a decisão: qual versão de prompt, qual modelo, que contexto foi recuperado, quais ferramentas foram chamadas com quais argumentos, quantos tokens, quanto custou, o que o usuário fez depois. Um trace por decisão, reproduzível de ponta a ponta.</p>
+<div class="ds-demo"><div class="lbl">Exemplo visual — a arquitetura de relance</div><div class="flow"><span class="box">Requisição<br><small>usuário + intenção</small></span>→<span class="box">Trace da decisão<br><small>prompt · contexto · ferramentas</small></span>→<span class="box">Desfecho<br><small>resposta · ação · feedback</small></span>→<span class="box dark">Aprender<br><small>caso de eval · alerta · correção</small></span></div><p style="margin:14px 0 0">O trace conecta o que o usuário pediu, o que o sistema viu, o que ele fez e o que aconteceu depois.</p></div>
+<hr><h2>O erro comum</h2><p>O erro é logar só latência e erro, e depurar reclamação de qualidade a partir de print. Se você não reconstrói exatamente o que o modelo viu, toda discussão de qualidade é opinião. O segundo erro é logar tudo para sempre, incluindo dado pessoal — observabilidade precisa de redação e retenção como qualquer sistema de dados.</p>
+<hr><h2>Como funciona na prática</h2><p>Emita um trace estruturado por requisição: identificadores, versões de prompt e modelo, ids e notas dos documentos recuperados, chamadas de ferramenta e resultados, contagem de tokens, custo, latência por passo, intervenções de guardrail e feedback do usuário. Amostre payload completo, guarde metadado sempre, redija dado pessoal na emissão e alerte em sinal de qualidade — taxa de recusa, falha de grounding, proporção de feedback — não só em erro.</p>
+<table><thead><tr><th>Sinal</th><th>Pergunta que responde</th><th>Alertar quando</th></tr></thead><tbody><tr><td>Versão de prompt/modelo</td><td>o que mudou antes de a qualidade mexer</td><td>regressão correlaciona com um deploy</td></tr><tr><td>Contexto recuperado</td><td>o modelo viu a fonte certa</td><td>fonte esperada fora dos primeiros resultados</td></tr><tr><td>Chamadas de ferramenta</td><td>que ações foram tomadas, com quais args</td><td>padrão incomum de ferramenta ou argumento</td></tr><tr><td>Tokens e custo</td><td>quanto cada decisão custa</td><td>custo por resultado deriva para cima</td></tr><tr><td>Feedback</td><td>o usuário aceitou a resposta</td><td>proporção negativa sobe numa fatia</td></tr></tbody></table>
+<hr><h2>Situações práticas</h2><p><strong>A reclamação com trace.</strong> Um cliente reporta resposta errada; o trace mostra que a política recuperada era a versão antiga. Bug localizado na ingestão em minutos — sem trace, seria uma semana de opiniões.</p><p><strong>A regressão silenciosa.</strong> Uma atualização de modelo mudou estilo de resposta e taxa de recusa. Alerta de qualidade disparou com taxa de erro estável — dashboard de infraestrutura não viu nada.</p><p><strong>A fatia cara.</strong> Custo por resultado estava ok na média e péssimo numa intenção que disparava loops longos de ferramenta. Trace fatiado achou; a média escondia.</p>
+<hr><h2>O que entregou</h2><p>Observabilidade transforma qualidade de IA de anedota em operação: incidente reproduzível, regressão atribuível e toda falha virando caso de eval em vez de história contada em reunião.</p>
+<hr><h2>Trade-offs, com honestidade</h2><table><thead><tr><th>Só métrica de infraestrutura</th><th>Trace de decisão</th></tr></thead><tbody><tr><td>sabe que o serviço está no ar</td><td>sabe se a resposta está certa</td></tr><tr><td>bug de qualidade indepurável</td><td>bug de qualidade reproduzível</td></tr><tr><td>custo visto mensal, no total</td><td>custo visto por decisão e fatia</td></tr></tbody></table>
+<hr><h2>Antes de copiar isso</h2><ul><li>☐ Qualquer resposta pode ser reproduzida com seu contexto exato?</li><li>☐ Versões de prompt, modelo e índice estão no trace?</li><li>☐ Tokens e custo são registrados por decisão?</li><li>☐ Sinal de qualidade alerta, não só erro?</li><li>☐ Dado pessoal é redigido, com política de retenção?</li></ul>
+<hr><h2>A regra que eu mantenho</h2><blockquote>Se não dá para reproduzir,<br>não dá para depurar.</blockquote>
+<hr><h2>Runbook: aplique no seu time</h2>
+<p><strong>Pré-requisitos</strong></p><ul><li>Schema de trace acordado antes do lançamento</li><li>Política de redação e retenção de payload</li><li>Sinais de qualidade definidos por funcionalidade</li></ul>
+<p><strong>Passos</strong></p><ol><li>Instrumente prompt, contexto, ferramentas, tokens, custo</li><li>Versione tudo que pode mudar comportamento</li><li>Construa visões por fatia: intenção, modelo, versão de prompt</li><li>Alerte em deriva de qualidade e custo, não só erro</li><li>Transforme falha rastreada em caso de eval</li></ol>
+<p><strong>Verifique se funciona</strong></p><ul><li>Uma resposta amostrada reproduz exata a partir do trace</li><li>Uma regressão de qualidade aponta a mudança que causou</li><li>Custo por resultado é visível por fatia</li></ul>
+<p><strong>Se der errado — rollback</strong></p><ul><li>Reduza amostragem de payload se volume ou privacidade exigir</li><li>Mantenha trace de metadado mesmo sem payload</li></ul>
+<hr><h2>Conceitos</h2>
+<p><strong>Trace vs log.</strong> Log é evento; trace é a história ligada de uma decisão entre passos. Depuração de IA precisa da história, porque o bug geralmente está na interação entre passos.</p><p><strong>Sinais de qualidade.</strong> Proxies de corretude mensuráveis continuamente: taxa de recusa, cobertura de citação, proporção de feedback, intervenção de guardrail. Imperfeitos, mas se movem quando a qualidade se move.</p>
+<hr><h2>Lições aprendidas</h2>
+<p><strong>Boas práticas</strong></p><ul><li>Um trace reproduzível por decisão</li><li>Versione prompt, modelo e índice em todo trace</li><li>Alerte em qualidade e custo, não só erro</li><li>Realimente o dataset de eval com falhas</li></ul>
+<p><strong>Erros comuns ao aplicar</strong></p><ul><li>Logar latência e chamar de observabilidade de IA</li><li>Depurar qualidade a partir de print</li><li>Guardar payload completo com dado pessoal para sempre</li><li>Média que esconde a fatia quebrada</li></ul>
+<hr><h2>Referências</h2><ul><li><a href="https://docs.aws.amazon.com/AmazonCloudWatch/latest/monitoring/GenAI-observability.html">AWS — Generative AI observability (Amazon CloudWatch)</a></li><li><a href="https://docs.aws.amazon.com/bedrock/latest/userguide/model-invocation-logging.html">AWS — Model invocation logging (Amazon Bedrock)</a></li><li><a href="https://www.anthropic.com/research/effective-context-engineering-for-ai-agents">Anthropic — Effective context engineering for AI agents</a></li></ul>
+<p><em>Referências do tema — a experiência e as conclusões são minhas.</em></p>
+<footer>Thiago Alessandro · thiago.alessandro@gmail.com · <a href="https://calendar.app.google/2dbU6kWQRWoRL78C8" target="_blank" rel="noopener">Agendar papo</a></footer>
+</main></body></html>

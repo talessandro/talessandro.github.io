@@ -1,0 +1,58 @@
+<!DOCTYPE html><html lang="en"><head><meta charset="utf-8"><meta http-equiv="Cache-Control" content="no-cache, no-store, must-revalidate"><meta name="viewport" content="width=device-width, initial-scale=1">
+<title>MCP: the USB-C port for tools and context — Thiago Alessandro</title>
+<meta name="description" content="MCP standardizes how AI hosts connect to tools, resources and prompts through servers — write the integration once, reuse it in every client.">
+<meta property="og:type" content="article"><meta property="article:published_time" content="2026-07-22"><meta property="og:title" content="MCP: the USB-C port for tools and context"><meta property="og:image" content="https://talessandro.github.io/img/arq-ia-mcp.svg">
+<style>body{margin:0;background:#fff;color:#222;font-family:Georgia,serif;line-height:1.75;font-size:19px}
+main{max-width:680px;margin:0 auto;padding:48px 22px 72px}
+.top{display:flex;justify-content:space-between;font-family:-apple-system,sans-serif;font-size:14px;color:#666;border-bottom:1px solid #e6e6e6;padding-bottom:14px;margin-bottom:36px}
+.top a{color:#222;text-decoration:none}
+h1{font-family:-apple-system,sans-serif;font-weight:650;font-size:40px;line-height:1.15;letter-spacing:-.02em}
+h2{font-family:-apple-system,sans-serif;font-weight:650;font-size:24px;margin:40px 0 12px}
+p{margin:0 0 20px;text-align:justify;text-justify:inter-word}li{text-align:justify}img{width:100%;border-radius:6px;margin:8px 0 28px}
+table{width:100%;border-collapse:collapse;font-family:-apple-system,sans-serif;font-size:15px;margin:20px 0}
+th,td{border-bottom:1px solid #e6e6e6;padding:10px;text-align:left}th{font-weight:650}
+blockquote{border-left:3px solid #222;margin:28px 0;padding:2px 0 2px 18px}
+hr{border:0;border-top:1px solid #e6e6e6;margin:36px 0}
+code{background:#f5f5f5;padding:2px 6px;border-radius:4px;font-size:16px}
+footer{border-top:1px solid #e6e6e6;margin-top:48px;padding-top:20px;font-family:-apple-system,sans-serif;font-size:14px;color:#666}
+.ds-demo{font-family:-apple-system,sans-serif;border:1px solid #e6e6e6;border-radius:10px;padding:18px;margin:18px 0 26px;background:#fbfbfb;font-size:15px;line-height:1.5}
+.ds-demo .lbl{font-size:12px;letter-spacing:.08em;text-transform:uppercase;color:#888;margin-bottom:12px}
+.swatches{display:flex;gap:10px;flex-wrap:wrap}.sw{flex:1;min-width:110px;border:1px solid #ddd;border-radius:8px;overflow:hidden;background:#fff}
+.sw i{display:block;height:44px}.sw span{display:block;padding:8px;font-size:13px}
+.btn{display:inline-block;padding:10px 18px;border-radius:8px;background:#222;color:#fff;font-weight:650;margin:4px 6px 4px 0}
+.btn.sec{background:#fff;color:#222;border:1px solid #222}.btn.dis{background:#e6e6e6;color:#888}.btn.focus{outline:3px solid #7aa7ff;outline-offset:2px}
+.chip{display:inline-block;border:1px solid #ddd;border-radius:999px;padding:4px 12px;margin:3px;background:#fff}
+.flow{display:flex;gap:8px;align-items:center;flex-wrap:wrap}.box{border:1px solid #ddd;background:#fff;border-radius:8px;padding:10px 14px}.box.dark{background:#222;color:#fff}
+.bar{height:14px;background:#222;border-radius:4px;margin:6px 0}.bar.light{background:#ddd}
+@media(max-width:640px){h1{font-size:32px}}</style></head><body><main>
+<div class="top"><a href="index.html">← Articles</a><span><strong>EN</strong> · <a href="../pt/artigos/arq-ia-mcp.html">PT-BR</a></span></div>
+<h1>MCP: the USB-C port for tools and context</h1>
+<p><em>One protocol so every AI app can plug into every tool — safely.</em></p>
+<p><img src="../img/thiago.svg" alt="Thiago Alessandro" style="width:36px;height:36px;border-radius:50%;object-fit:cover;vertical-align:middle;margin:0 8px 0 0"><strong>Thiago Alessandro · <time datetime="2026-07-22">Jul 22, 2026</time> · 4 min read</strong></p>
+<p><img src="../img/arq-ia-mcp.svg" alt="Capa"></p>
+<blockquote><strong>TL;DR — Pyramid Principle</strong><br><strong>Conclusion:</strong> expose tools and context through MCP servers with narrow contracts, and treat every server as a permission boundary<br><strong>Why:</strong> 1) without a protocol, every AI app re-implements every integration; 2) tools, resources and prompts separate who decides what; 3) a server is code running with your credentials — trust must be designed, not assumed.</blockquote>
+<hr>
+<p>Every AI application needs the same things: read a file, query a database, call an internal API, fetch a document. Without a standard, each app builds each integration its own way — N apps times M tools, all slightly different, all to maintain.</p><p>MCP, the Model Context Protocol, is the standard socket. An AI host (the app) connects to MCP servers (small programs that expose capabilities), and the model discovers at runtime what it can use. Write the integration once as a server; every compatible client can plug in.</p>
+<div class="ds-demo"><div class="lbl">Visual example — the architecture at a glance</div><div class="flow"><span class="box">Host<br><small>the AI app</small></span>→<span class="box">Client<br><small>one per server</small></span>→<span class="box">MCP server<br><small>tools · resources · prompts</small></span>→<span class="box dark">Your systems<br><small>API · DB · files</small></span></div><p style="margin:14px 0 0">Host coordinates, client connects, server exposes. The model only sees what the server chooses to offer.</p></div>
+<hr><h2>The common mistake</h2><p>The mistake is exposing your whole API as tools and calling it integration. Fifty vague tools confuse the model and widen the blast radius. A good MCP server is a curated surface: few tools, clear names, typed inputs, read-only by default, write actions explicit and gated.</p>
+<hr><h2>How it works in practice</h2><p>A server offers three primitives. Tools are actions the model may call (search tickets, create draft). Resources are readable context the app attaches (a document, a schema). Prompts are templates the user picks (a review checklist). The host negotiates capabilities, the user approves sensitive calls, and transport is local (stdio) or remote (HTTP) with authentication.</p>
+<table><thead><tr><th>Primitive</th><th>Who decides</th><th>Example</th></tr></thead><tbody><tr><td>Tool</td><td>the model calls it</td><td>search_orders, create_draft</td></tr><tr><td>Resource</td><td>the app attaches it</td><td>policy document, DB schema</td></tr><tr><td>Prompt</td><td>the user picks it</td><td>code review template</td></tr><tr><td>Transport</td><td>the deployment</td><td>stdio local, HTTP remote</td></tr><tr><td>Approval</td><td>the user / policy</td><td>confirm before sending or deleting</td></tr></tbody></table>
+<hr><h2>Practical situations</h2><p><strong>One server, many clients.</strong> The internal knowledge server built for one assistant works in the IDE and the chat app too — integration cost paid once.</p><p><strong>The read-only default.</strong> A database server that only exposes SELECT-shaped tools lets the model explore safely; writes go through a separate, approved path.</p><p><strong>The untrusted server.</strong> A third-party server can return poisoned tool descriptions or data. Treat server output as untrusted input, pin versions, and review what you install like any dependency.</p>
+<hr><h2>What it delivered</h2><p>MCP turns integrations from bespoke glue into reusable, reviewable servers. The architectural win is the boundary: capabilities are declared, permissions are explicit, and swapping clients stops meaning rewriting tools.</p>
+<hr><h2>Trade-offs, honestly</h2><table><thead><tr><th>Bespoke integration per app</th><th>MCP server</th></tr></thead><tbody><tr><td>full control, full maintenance</td><td>standard contract, shared ecosystem</td></tr><tr><td>fast for the first app</td><td>pays off from the second client</td></tr><tr><td>permissions scattered in app code</td><td>permissions concentrated in the server</td></tr></tbody></table>
+<hr><h2>Before copying this</h2><ul><li>☐ Is the tool surface curated — few, clear, typed?</li><li>☐ Read-only by default, writes gated and approved?</li><li>☐ Are credentials scoped to least privilege per server?</li><li>☐ Is server output treated as untrusted input?</li><li>☐ Are server versions pinned and reviewed like dependencies?</li></ul>
+<hr><h2>The rule I keep</h2><blockquote>A tool is a permission.<br>Expose the smallest one that works.</blockquote>
+<hr><h2>Runbook: apply it in your team</h2>
+<p><strong>Prerequisites</strong></p><ul><li>Inventory of systems the model truly needs</li><li>Credential scoping per server</li><li>Policy for which calls need approval</li></ul>
+<p><strong>Steps</strong></p><ol><li>Pick one system and design its curated surface</li><li>Implement tools/resources with typed schemas</li><li>Connect to one host and evaluate real tasks</li><li>Add approval gates for write actions</li><li>Reuse the same server in a second client</li></ol>
+<p><strong>Verify it works</strong></p><ul><li>Model picks the right tool without prompting tricks</li><li>Write actions pause for approval</li><li>Revoking a server credential cuts access cleanly</li></ul>
+<p><strong>If it goes wrong — rollback</strong></p><ul><li>Disable the server in host config — no app redeploy</li><li>Fall back to the previous bespoke integration</li></ul>
+<hr><h2>Concepts</h2>
+<p><strong>Host, client, server.</strong> The host is the AI application, each client maintains one server connection, and the server exposes capabilities. Keeping the roles straight is keeping the trust boundaries straight.</p><p><strong>Capability negotiation.</strong> Client and server declare what they support before exchanging work — the protocol version of a contract, so features degrade explicitly instead of failing mysteriously.</p>
+<hr><h2>Lessons learned</h2>
+<p><strong>Good practices</strong></p><ul><li>Curate the surface: few tools, clear names</li><li>Read-only first, writes explicit and gated</li><li>Scope credentials per server, least privilege</li><li>Review and pin servers like dependencies</li></ul>
+<p><strong>Common mistakes when applying</strong></p><ul><li>Mirroring the whole API as tools</li><li>One mega-server with every credential</li><li>Trusting server output as instructions</li><li>No approval path for destructive actions</li></ul>
+<hr><h2>References</h2><ul><li><a href="https://modelcontextprotocol.io/docs/draft/learn/architecture">Model Context Protocol — Architecture overview</a></li><li><a href="https://modelcontextprotocol.io/docs/draft/learn/server-concepts">Model Context Protocol — Server concepts</a></li><li><a href="https://www.anthropic.com/engineering/writing-tools-for-agents">Anthropic — Writing tools for agents</a></li></ul>
+<p><em>Topic references — the experience and conclusions are mine.</em></p>
+<footer>Thiago Alessandro · thiago.alessandro@gmail.com · <a href="https://calendar.app.google/2dbU6kWQRWoRL78C8" target="_blank" rel="noopener">Schedule a chat</a></footer>
+</main></body></html>

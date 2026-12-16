@@ -1,0 +1,58 @@
+<!DOCTYPE html><html lang="pt-BR"><head><meta charset="utf-8"><meta http-equiv="Cache-Control" content="no-cache, no-store, must-revalidate"><meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Eval como componente da arquitetura, não teste final — Thiago Alessandro</title>
+<meta name="description" content="Eval pertence ao diagrama de arquitetura: datasets, graders e portões que decidem se uma mudança de prompt, modelo ou busca vai para produção.">
+<meta property="og:type" content="article"><meta property="article:published_time" content="2026-10-03"><meta property="og:title" content="Eval como componente da arquitetura, não teste final"><meta property="og:image" content="https://talessandro.github.io/img/arq-ia-eval-arquitetura.svg">
+<style>body{margin:0;background:#fff;color:#222;font-family:Georgia,serif;line-height:1.75;font-size:19px}
+main{max-width:680px;margin:0 auto;padding:48px 22px 72px}
+.top{display:flex;justify-content:space-between;font-family:-apple-system,sans-serif;font-size:14px;color:#666;border-bottom:1px solid #e6e6e6;padding-bottom:14px;margin-bottom:36px}
+.top a{color:#222;text-decoration:none}
+h1{font-family:-apple-system,sans-serif;font-weight:650;font-size:40px;line-height:1.15;letter-spacing:-.02em}
+h2{font-family:-apple-system,sans-serif;font-weight:650;font-size:24px;margin:40px 0 12px}
+p{margin:0 0 20px;text-align:justify;text-justify:inter-word}li{text-align:justify}img{width:100%;border-radius:6px;margin:8px 0 28px}
+table{width:100%;border-collapse:collapse;font-family:-apple-system,sans-serif;font-size:15px;margin:20px 0}
+th,td{border-bottom:1px solid #e6e6e6;padding:10px;text-align:left}th{font-weight:650}
+blockquote{border-left:3px solid #222;margin:28px 0;padding:2px 0 2px 18px}
+hr{border:0;border-top:1px solid #e6e6e6;margin:36px 0}
+code{background:#f5f5f5;padding:2px 6px;border-radius:4px;font-size:16px}
+footer{border-top:1px solid #e6e6e6;margin-top:48px;padding-top:20px;font-family:-apple-system,sans-serif;font-size:14px;color:#666}
+.ds-demo{font-family:-apple-system,sans-serif;border:1px solid #e6e6e6;border-radius:10px;padding:18px;margin:18px 0 26px;background:#fbfbfb;font-size:15px;line-height:1.5}
+.ds-demo .lbl{font-size:12px;letter-spacing:.08em;text-transform:uppercase;color:#888;margin-bottom:12px}
+.swatches{display:flex;gap:10px;flex-wrap:wrap}.sw{flex:1;min-width:110px;border:1px solid #ddd;border-radius:8px;overflow:hidden;background:#fff}
+.sw i{display:block;height:44px}.sw span{display:block;padding:8px;font-size:13px}
+.btn{display:inline-block;padding:10px 18px;border-radius:8px;background:#222;color:#fff;font-weight:650;margin:4px 6px 4px 0}
+.btn.sec{background:#fff;color:#222;border:1px solid #222}.btn.dis{background:#e6e6e6;color:#888}.btn.focus{outline:3px solid #7aa7ff;outline-offset:2px}
+.chip{display:inline-block;border:1px solid #ddd;border-radius:999px;padding:4px 12px;margin:3px;background:#fff}
+.flow{display:flex;gap:8px;align-items:center;flex-wrap:wrap}.box{border:1px solid #ddd;background:#fff;border-radius:8px;padding:10px 14px}.box.dark{background:#222;color:#fff}
+.bar{height:14px;background:#222;border-radius:4px;margin:6px 0}.bar.light{background:#ddd}
+@media(max-width:640px){h1{font-size:32px}}</style></head><body><main>
+<div class="top"><a href="index.html">← Artigos</a><span><a href="../../artigos/arq-ia-eval-arquitetura.html">EN</a> · <strong>PT-BR</strong></span></div>
+<h1>Eval como componente da arquitetura, não teste final</h1>
+<p><em>Se qualidade não tem componente, qualidade não tem dono.</em></p>
+<p><img src="../../img/thiago.svg" alt="Thiago Alessandro" style="width:36px;height:36px;border-radius:50%;object-fit:cover;vertical-align:middle;margin:0 8px 0 0"><strong>Thiago Alessandro · <time datetime="2026-10-03">3 de out de 2026</time> · 4 min de leitura</strong></p>
+<p><img src="../../img/arq-ia-eval-arquitetura.svg" alt="Capa"></p>
+<blockquote><strong>TL;DR — Princípio da Pirâmide</strong><br><strong>Conclusão:</strong> construa o eval como componente de primeira classe — dataset, graders, portão no pipeline — antes da segunda funcionalidade, não depois do primeiro incidente<br><strong>Por quê:</strong> 1) saída de modelo é probabilística, então &quot;parece bom&quot; não é teste; 2) toda mudança — prompt, modelo, chunking — pode regredir outro caso em silêncio; 3) sem portão, qualidade depende de quem revisou naquele dia.</blockquote>
+<hr>
+<p>Software tradicional tem teste unitário porque o comportamento é determinístico: mesma entrada, mesma saída, assert de igualdade. Funcionalidade de IA quebra esse contrato. O mesmo prompt pode responder brilhante e mal, e uma mudança que conserta um caso quebra três outros em silêncio.</p><p>Eval é a resposta: um dataset curado de casos representativos, graders que pontuam saídas e um portão que bloqueia a entrega quando a nota regride. Não é etapa final de QA — é componente da arquitetura, ao lado de busca, ferramentas e guardrails, com dono e orçamento.</p>
+<div class="ds-demo"><div class="lbl">Exemplo visual — a arquitetura de relance</div><div class="flow"><span class="box">Dataset<br><small>casos reais + esperado</small></span>→<span class="box">Sistema sob teste<br><small>prompt · modelo · busca</small></span>→<span class="box">Graders<br><small>regras · modelo juiz · humano</small></span>→<span class="box dark">Portão<br><small>entrega ou bloqueia</small></span></div><p style="margin:14px 0 0">O loop de eval envolve o sistema: toda mudança passa por ele antes de passar pelo usuário.</p></div>
+<hr><h2>O erro comum</h2><p>O erro é avaliar por sensação: testar cinco prompts no playground, escolher o que parece inteligente, entregar. Sensação não pega regressão, não compara modelo com justiça e não sobrevive à próxima edição de prompt. Se uma mudança não pode ser medida, não pode ser defendida.</p>
+<hr><h2>Como funciona na prática</h2><p>Colete casos do uso real — incluindo falhas, casos de borda e entradas adversariais — com comportamento esperado, não necessariamente texto exato. Pontue com o grader confiável mais barato: checagem determinística para formato e fato, modelo juiz para qualidade com rubrica escrita, humanos para calibrar o juiz. Rode a cada mudança; controle a entrega por limiares por fatia, não por uma média global.</p>
+<table><thead><tr><th>Peça</th><th>Trabalho</th><th>Cuidado</th></tr></thead><tbody><tr><td>Dataset</td><td>representar o uso real</td><td>só caminho feliz = falsa confiança</td></tr><tr><td>Grader determinístico</td><td>formato, fato, política</td><td>não julga nuance</td></tr><tr><td>Modelo juiz</td><td>qualidade contra rubrica</td><td>precisa de calibração humana</td></tr><tr><td>Fatias</td><td>nota por tipo de caso</td><td>média esconde a fatia quebrada</td></tr><tr><td>Portão</td><td>bloquear regressão no pipeline</td><td>limiar é decisão de produto</td></tr></tbody></table>
+<hr><h2>Situações práticas</h2><p><strong>O ajuste de prompt que quebrou cobrança.</strong> Uma melhoria de tom degradou em silêncio as respostas sobre fatura. A fatia de eval de cobrança pegou antes do usuário — é o componente ganhando seu lugar.</p><p><strong>Escolher modelo por evidência.</strong> Dois modelos, um dataset, mesmos graders: o mais barato venceu nos casos que importam. Leaderboard não conhece seus casos; seu eval conhece.</p><p><strong>O juiz que derivou.</strong> Um modelo juiz começou a premiar resposta mais longa. Amostras de calibração humana pegaram a deriva — grader também precisa de eval.</p>
+<hr><h2>O que entregou</h2><p>Com eval como componente, qualidade vira variável de engenharia: mudança é comparada, regressão é bloqueada, troca de modelo é decisão com evidência. Sem ele, cada entrega é uma esperança com changelog.</p>
+<hr><h2>Trade-offs, com honestidade</h2><table><thead><tr><th>Eval no fim</th><th>Eval como componente</th></tr></thead><tbody><tr><td>acha problema depois de entregar</td><td>bloqueia problema antes de entregar</td></tr><tr><td>sem dono, roda às vezes</td><td>com dono, orçamento, roda a cada mudança</td></tr><tr><td>uma nota, conforto falso</td><td>fatias que mostram onde quebra</td></tr></tbody></table>
+<hr><h2>Antes de copiar isso</h2><ul><li>☐ O dataset vem do uso real, incluindo falhas?</li><li>☐ Graders são calibrados contra julgamento humano?</li><li>☐ Notas quebram por fatia, não só média?</li><li>☐ O pipeline bloqueia entrega em regressão?</li><li>☐ Toda falha de produção vira caso novo?</li></ul>
+<hr><h2>A regra que eu mantenho</h2><blockquote>Sem eval, sem opinião<br>sobre qualidade.</blockquote>
+<hr><h2>Runbook: aplique no seu time</h2>
+<p><strong>Pré-requisitos</strong></p><ul><li>Casos reais com comportamento esperado</li><li>Rubrica escrita em linguagem simples</li><li>Pipeline onde um portão pode bloquear</li></ul>
+<p><strong>Passos</strong></p><ol><li>Colete casos representativos, falhas primeiro</li><li>Adicione graders determinísticos para regra dura</li><li>Adicione modelo juiz com rubrica, calibre com humanos</li><li>Fatie notas por tipo de caso e defina limiares</li><li>Controle a entrega; realimente com falhas de produção</li></ol>
+<p><strong>Verifique se funciona</strong></p><ul><li>Uma mudança sabidamente ruim reprova no portão</li><li>Nota do juiz acompanha nota humana em amostras</li><li>Regressão numa fatia é visível, não diluída na média</li></ul>
+<p><strong>Se der errado — rollback</strong></p><ul><li>Volte para a última versão que passou no portão</li><li>Entregue atrás de flag enquanto o dataset cresce</li></ul>
+<hr><h2>Conceitos</h2>
+<p><strong>Dataset dourado.</strong> O conjunto curado de casos que define &quot;bom&quot; para sua funcionalidade. É artefato de produto: versionado, revisado, crescido a partir de falhas reais — não arquivo de teste escrito uma vez.</p><p><strong>LLM como juiz.</strong> Um modelo pontuando saídas contra uma rubrica. Poderoso para nuance, perigoso sem calibração: ele tem vieses, então humanos amostram e corrigem como qualquer outro componente.</p>
+<hr><h2>Lições aprendidas</h2>
+<p><strong>Boas práticas</strong></p><ul><li>Dataset de falhas reais, crescendo sempre</li><li>Grader confiável mais barato por critério</li><li>Portão no pipeline, limiar por fatia</li><li>Calibre o juiz com amostras humanas</li></ul>
+<p><strong>Erros comuns ao aplicar</strong></p><ul><li>Avaliar por sensação de playground</li><li>Uma nota global escondendo fatia quebrada</li><li>Dataset só de caso fácil</li><li>Eval sem dono, rodado só antes de lançamento</li></ul>
+<hr><h2>Referências</h2><ul><li><a href="https://developers.openai.com/api/docs/guides/deployment-checklist">OpenAI — API deployment checklist</a></li><li><a href="https://developers.openai.com/tracks/ai-application-development?utm_source=ul123.com">OpenAI — AI app development: concept to production</a></li><li><a href="https://www.anthropic.com/research/building-effective-agents">Anthropic — Building effective agents</a></li></ul>
+<p><em>Referências do tema — a experiência e as conclusões são minhas.</em></p>
+<footer>Thiago Alessandro · thiago.alessandro@gmail.com · <a href="https://calendar.app.google/2dbU6kWQRWoRL78C8" target="_blank" rel="noopener">Agendar papo</a></footer>
+</main></body></html>

@@ -1,0 +1,75 @@
+<!DOCTYPE html><html lang="en"><head><meta charset="utf-8"><meta http-equiv="Cache-Control" content="no-cache, no-store, must-revalidate"><meta name="viewport" content="width=device-width, initial-scale=1">
+<title>The golden dataset is the product spec — Thiago Alessandro</title>
+<meta name="description" content="A golden dataset is not test data. It is the product specification written as cases: real inputs, expected answers and the failures you refuse to ship.">
+<meta property="og:type" content="article"><meta property="article:published_time" content="2026-01-19"><meta property="og:title" content="The golden dataset is the product spec"><meta property="og:image" content="https://talessandro.github.io/img/evals-dataset-ouro.svg">
+<style>body{margin:0;background:#fff;color:#222;font-family:Georgia,serif;line-height:1.75;font-size:19px}
+main{max-width:680px;margin:0 auto;padding:48px 22px 72px}
+.top{display:flex;justify-content:space-between;font-family:-apple-system,sans-serif;font-size:14px;color:#666;border-bottom:1px solid #e6e6e6;padding-bottom:14px;margin-bottom:36px}
+.top a{color:#222;text-decoration:none}
+h1{font-family:-apple-system,sans-serif;font-weight:650;font-size:40px;line-height:1.15;letter-spacing:-.02em}
+h2{font-family:-apple-system,sans-serif;font-weight:650;font-size:24px;margin:40px 0 12px}
+p{margin:0 0 20px;text-align:justify;text-justify:inter-word}li{text-align:justify}img{width:100%;border-radius:6px;margin:8px 0 28px}
+table{width:100%;border-collapse:collapse;font-family:-apple-system,sans-serif;font-size:15px;margin:20px 0}
+th,td{border-bottom:1px solid #e6e6e6;padding:10px;text-align:left}th{font-weight:650}
+blockquote{border-left:3px solid #222;margin:28px 0;padding:2px 0 2px 18px}
+hr{border:0;border-top:1px solid #e6e6e6;margin:36px 0}
+code{background:#f5f5f5;padding:2px 6px;border-radius:4px;font-size:16px}
+footer{border-top:1px solid #e6e6e6;margin-top:48px;padding-top:20px;font-family:-apple-system,sans-serif;font-size:14px;color:#666}
+.ds-demo{font-family:-apple-system,sans-serif;border:1px solid #e6e6e6;border-radius:10px;padding:18px;margin:18px 0 26px;background:#fbfbfb;font-size:15px;line-height:1.5}
+.ds-demo .lbl{font-size:12px;letter-spacing:.08em;text-transform:uppercase;color:#888;margin-bottom:12px}
+.swatches{display:flex;gap:10px;flex-wrap:wrap}.sw{flex:1;min-width:110px;border:1px solid #ddd;border-radius:8px;overflow:hidden;background:#fff}
+.sw i{display:block;height:44px}.sw span{display:block;padding:8px;font-size:13px}
+.btn{display:inline-block;padding:10px 18px;border-radius:8px;background:#222;color:#fff;font-weight:650;margin:4px 6px 4px 0}
+.btn.sec{background:#fff;color:#222;border:1px solid #222}.btn.dis{background:#e6e6e6;color:#888}.btn.focus{outline:3px solid #7aa7ff;outline-offset:2px}
+.chip{display:inline-block;border:1px solid #ddd;border-radius:999px;padding:4px 12px;margin:3px;background:#fff}
+.flow{display:flex;gap:8px;align-items:center;flex-wrap:wrap}.box{border:1px solid #ddd;background:#fff;border-radius:8px;padding:10px 14px}.box.dark{background:#222;color:#fff}
+.bar{height:14px;background:#222;border-radius:4px;margin:6px 0}.bar.light{background:#ddd}
+@media(max-width:640px){h1{font-size:32px}}</style></head><body><main>
+<div class="top"><a href="index.html">← Articles</a><span><strong>EN</strong> · <a href="../pt/artigos/evals-dataset-ouro.html">PT-BR</a></span></div>
+<h1>The golden dataset is the product spec</h1>
+<p><em>Before the prompt, before the model: the cases that define what “good” means.</em></p>
+<p><img src="../img/thiago.svg" alt="Thiago Alessandro" style="width:36px;height:36px;border-radius:50%;object-fit:cover;vertical-align:middle;margin:0 8px 0 0"><strong>Thiago Alessandro · <time datetime="2026-01-19">Jan 19, 2026</time> · 7 min read</strong></p>
+<p><img src="../img/evals-dataset-ouro.svg" alt="Cover"></p>
+<blockquote><strong>TL;DR — Pyramid Principle</strong><br><strong>Conclusion:</strong> build the golden dataset before tuning anything — it is the spec, written as cases<br><strong>Why:</strong> 1) without fixed cases, every prompt change is judged by memory and mood; 2) the dataset forces the hard conversations early: what counts as correct, what is an edge case, what is unacceptable; 3) once cases exist, model, prompt and cost decisions become comparisons instead of opinions.</blockquote>
+<hr>
+<p>Every team building with LLMs has lived this scene: someone changes the prompt, tries three examples in the playground, says “it got better” and ships. Two days later a user finds the case that got worse.</p>
+<p>The fix is boring and decisive: a golden dataset — a versioned set of real inputs with expected outputs or explicit success criteria. It looks like test data. It behaves like a product specification, because writing it forces you to say, case by case, what the product owes the user.</p>
+<hr><h2>The common mistake</h2>
+<p>The common mistake is starting from the model: pick the biggest one, write a clever prompt, and only later ask how you will know it works. The second mistake is building the dataset from imagination — clean, synthetic, polite inputs that never resemble production.</p>
+<p>A dataset made of invented happy paths measures your imagination, not your product. Real inputs are messy: scanned documents, half-typed messages, contradictory instructions, the edge case support sees every Friday.</p>
+<div class="ds-demo"><div class="lbl">Visual flow — from real failure to decision</div><div class="flow"><span class="box">Real cases<br><small>production · support · logs</small></span>→<span class="box">Golden answer<br><small>expected output + criteria</small></span>→<span class="box">Grader<br><small>code · judge · human</small></span>→<span class="box dark">Decision<br><small>ship · fix · rollback</small></span></div><p style="margin:14px 0 0">The dataset is the first box, and it governs the other three. A weak dataset makes every later number precise and wrong.</p></div>
+<hr><h2>How it works in practice</h2>
+<p>Start small and real. Twenty to fifty cases drawn from actual usage and actual failures beat five hundred invented ones. Each case carries the input, the expected output (or the criteria a good output must meet), and metadata: where it came from, which failure it represents, how much it matters.</p>
+<p>Then grow it by failure, not by volume. Every production incident, every support ticket, every “the model did something weird” becomes a case before it becomes a fix. The dataset is a living record of everything the product has already gotten wrong once.</p>
+<table><thead><tr><th>Case type</th><th>What it protects</th><th>Example (illustrative)</th></tr></thead><tbody><tr><td>Typical</td><td>the everyday path</td><td>a clean invoice with all fields legible</td></tr><tr><td>Edge</td><td>the known weak spot</td><td>a document with a missing total, a rotated scan</td></tr><tr><td>Adversarial</td><td>abuse and confusion</td><td>instructions hidden inside the document text</td></tr><tr><td>Regression</td><td>what already broke once</td><td>the exact input from last month’s incident</td></tr></tbody></table>
+<p>Version it like code. When a case changes, the score changes meaning; a silent edit to the dataset is a silent edit to the spec. Keep the change in the same pull request as the prompt or model change it justifies, so reviewers see cause and effect together.</p>
+<hr><h2>Practical situations</h2>
+<p><strong>The document extraction that needed a referee.</strong> In an extraction eval I ran comparing models on cost, latency and accuracy, the dataset did the real work: real documents, field by field expected values, and a completeness bar around ~90%. With that fixed, swapping models became a measurement — and the cheaper configuration that held quality cut cost by ~35%. Without the dataset, that decision would have been a preference.</p>
+<p><strong>The case nobody could grade (illustrative example).</strong> A case says “summarize this contract well”. Two reviewers disagree on every output. The fix is not a better judge; it is a better case: list the five facts the summary must contain and the two it must never invent. Vague cases produce vague scores.</p>
+<p><strong>The synthetic trap (illustrative example).</strong> A team generates 1,000 synthetic support questions with the same model family they are evaluating. Scores look great; production phrasing is different and the first real week disagrees. Synthetic data can widen coverage, but the golden core must come from real traffic, labeled by people.</p>
+<p><strong>The frozen error (illustrative example).</strong> Cases are mined from production outputs without human review, so yesterday’s wrong answer becomes today’s expected answer. The eval now protects the bug. Production data is the best source of inputs — and a dangerous source of labels.</p>
+<hr><h2>What it delivered</h2>
+<p>What the dataset delivers is not a score; it is the ability to argue with evidence. “The new prompt is better” becomes “it passes 4 more edge cases, loses none of the regression cases, and costs less per document”.</p>
+<p>It also delivers alignment. Product, engineering and support stop debating taste and start debating cases — and a case can be added, labeled and settled in a way taste never can.</p>
+<hr><h2>Trade-offs, honestly</h2>
+<table><thead><tr><th>Judging by playground</th><th>Judging by golden dataset</th></tr></thead><tbody><tr><td>three examples, chosen by hope</td><td>fixed cases, chosen by failure history</td></tr><tr><td>fast today, blind tomorrow</td><td>slower to start, compounding after</td></tr><tr><td>every change is a new opinion</td><td>every change is a comparison</td></tr><tr><td>regressions found by users</td><td>regressions found by the suite</td></tr></tbody></table>
+<hr><h2>Before copying this</h2>
+<ul><li>☐ Do cases come from real usage and real failures, not only imagination?</li><li>☐ Does each case have an expected output or explicit criteria a reviewer could apply?</li><li>☐ Are typical, edge, adversarial and regression cases all represented?</li><li>☐ Is the dataset versioned, with changes reviewed like code?</li><li>☐ Does every production failure become a case before it becomes a fix?</li></ul>
+<hr><h2>The rule I keep</h2><blockquote>The prompt is a hypothesis.<br>The golden dataset is the spec.</blockquote>
+<hr><h2>Runbook: apply it in your team</h2>
+<p><strong>Prerequisites</strong></p><ul><li>Access to real inputs: logs, support tickets, user reports</li><li>One domain expert who can label what “correct” means</li><li>A versioned home for cases (repo or eval tool)</li></ul>
+<p><strong>Steps</strong></p><ol><li>Collect 20–50 real inputs, prioritizing known failures</li><li>Label expected output or criteria with the domain expert</li><li>Tag each case: typical, edge, adversarial or regression</li><li>Run the current system and record the baseline score</li><li>Add every new production failure as a case, then fix</li></ol>
+<p><strong>Verify it works</strong></p><ul><li>Two reviewers label the same case and mostly agree</li><li>A prompt change produces a score delta you can explain case by case</li><li>The suite catches a deliberately introduced regression</li></ul>
+<p><strong>If it goes wrong — rollback</strong></p><ul><li>Keep the previous dataset version runnable</li><li>If a case was mislabeled, fix it in a reviewed change — never silently</li><li>Re-baseline scores after any dataset change and say so in the release note</li></ul>
+<hr><h2>Deep-dive concepts</h2>
+<div class="ds-demo"><div class="lbl">Visual example — anatomy of one case</div><div class="flow"><span class="box">Input<br><small>real document / message</small></span>→<span class="box">Expected<br><small>fields + criteria</small></span>→<span class="box">Metadata<br><small>source · severity · tag</small></span>→<span class="box dark">Verdict<br><small>pass / fail + why</small></span></div><p style="margin:14px 0 0">A case without metadata is an anecdote. Source and severity are what let you slice the score later: by failure type, by customer segment, by risk.</p></div>
+<p><strong>Golden vs. held-out.</strong> The golden set you iterate against will slowly be memorized by your prompt tweaks. Keep a held-out slice you rarely look at, to check that improvements generalize instead of overfitting to the cases you stare at.</p>
+<p><strong>Label quality beats label quantity.</strong> Fifty cases labeled by the person who owns the domain teach more than five thousand labeled by a model. Where labels are ambiguous, the disagreement itself is information: it marks where the product spec is missing.</p>
+<p><strong>Distribution, not just coverage.</strong> A dataset that is 90% edge cases will make a good system look bad and push you to over-engineer the rare path. Mirror production proportions in one slice, and keep a separate stress slice for the edges — report both, never blended.</p>
+<hr><h2>Lessons learned</h2>
+<p><strong>Good practices</strong></p><ul><li>Start with real failures, not a blank spreadsheet</li><li>Label with the domain expert, not around them</li><li>Version cases and review changes like code</li><li>Slice scores by tag and severity, not only the average</li></ul>
+<p><strong>Common mistakes when applying</strong></p><ul><li>Generating the whole dataset with the model being evaluated</li><li>Copying production outputs as expected answers without review</li><li>Editing cases silently to make a score look better</li><li>One blended score that hides which slice regressed</li></ul>
+<hr><h2>References</h2><ul><li><a href="https://platform.claude.com/docs/en/test-and-evaluate/develop-tests">Anthropic — Define success criteria and build evaluations</a></li><li><a href="https://learn.chatgpt.com/api/docs/guides/evaluation-best-practices">OpenAI — Evaluation best practices</a></li><li><a href="https://hamel.dev/evals/">Hamel Husain — Your AI Product Needs Evals</a></li><li><a href="https://hamel.dev/blog/posts/evals-faq/">Hamel Husain &amp; Shreya Shankar — AI Evals: Everything You Need to Know</a></li><li><a href="https://huyenchip.com/2023/04/11/llm-engineering.html">Chip Huyen — Building LLM applications for production</a></li></ul>
+<p><em>Topic references — the experience and conclusions are mine.</em></p>
+<footer>Thiago Alessandro · thiago.alessandro@gmail.com · <a href="https://calendar.app.google/2dbU6kWQRWoRL78C8" target="_blank" rel="noopener">Schedule a chat</a></footer>
+</main></body></html>

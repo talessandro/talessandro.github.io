@@ -1,0 +1,58 @@
+<!DOCTYPE html><html lang="pt-BR"><head><meta charset="utf-8"><meta http-equiv="Cache-Control" content="no-cache, no-store, must-revalidate"><meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Agentes: um loop com ferramentas, limites e condição de parada — Thiago Alessandro</title>
+<meta name="description" content="Agente é um modelo em loop chamando ferramentas; a arquitetura é o harness em volta — permissões, limites, estado e condição de parada clara.">
+<meta property="og:type" content="article"><meta property="article:published_time" content="2026-05-28"><meta property="og:title" content="Agentes: um loop com ferramentas, limites e condição de parada"><meta property="og:image" content="https://talessandro.github.io/img/arq-ia-agentes.svg">
+<style>body{margin:0;background:#fff;color:#222;font-family:Georgia,serif;line-height:1.75;font-size:19px}
+main{max-width:680px;margin:0 auto;padding:48px 22px 72px}
+.top{display:flex;justify-content:space-between;font-family:-apple-system,sans-serif;font-size:14px;color:#666;border-bottom:1px solid #e6e6e6;padding-bottom:14px;margin-bottom:36px}
+.top a{color:#222;text-decoration:none}
+h1{font-family:-apple-system,sans-serif;font-weight:650;font-size:40px;line-height:1.15;letter-spacing:-.02em}
+h2{font-family:-apple-system,sans-serif;font-weight:650;font-size:24px;margin:40px 0 12px}
+p{margin:0 0 20px;text-align:justify;text-justify:inter-word}li{text-align:justify}img{width:100%;border-radius:6px;margin:8px 0 28px}
+table{width:100%;border-collapse:collapse;font-family:-apple-system,sans-serif;font-size:15px;margin:20px 0}
+th,td{border-bottom:1px solid #e6e6e6;padding:10px;text-align:left}th{font-weight:650}
+blockquote{border-left:3px solid #222;margin:28px 0;padding:2px 0 2px 18px}
+hr{border:0;border-top:1px solid #e6e6e6;margin:36px 0}
+code{background:#f5f5f5;padding:2px 6px;border-radius:4px;font-size:16px}
+footer{border-top:1px solid #e6e6e6;margin-top:48px;padding-top:20px;font-family:-apple-system,sans-serif;font-size:14px;color:#666}
+.ds-demo{font-family:-apple-system,sans-serif;border:1px solid #e6e6e6;border-radius:10px;padding:18px;margin:18px 0 26px;background:#fbfbfb;font-size:15px;line-height:1.5}
+.ds-demo .lbl{font-size:12px;letter-spacing:.08em;text-transform:uppercase;color:#888;margin-bottom:12px}
+.swatches{display:flex;gap:10px;flex-wrap:wrap}.sw{flex:1;min-width:110px;border:1px solid #ddd;border-radius:8px;overflow:hidden;background:#fff}
+.sw i{display:block;height:44px}.sw span{display:block;padding:8px;font-size:13px}
+.btn{display:inline-block;padding:10px 18px;border-radius:8px;background:#222;color:#fff;font-weight:650;margin:4px 6px 4px 0}
+.btn.sec{background:#fff;color:#222;border:1px solid #222}.btn.dis{background:#e6e6e6;color:#888}.btn.focus{outline:3px solid #7aa7ff;outline-offset:2px}
+.chip{display:inline-block;border:1px solid #ddd;border-radius:999px;padding:4px 12px;margin:3px;background:#fff}
+.flow{display:flex;gap:8px;align-items:center;flex-wrap:wrap}.box{border:1px solid #ddd;background:#fff;border-radius:8px;padding:10px 14px}.box.dark{background:#222;color:#fff}
+.bar{height:14px;background:#222;border-radius:4px;margin:6px 0}.bar.light{background:#ddd}
+@media(max-width:640px){h1{font-size:32px}}</style></head><body><main>
+<div class="top"><a href="index.html">← Artigos</a><span><a href="../../artigos/arq-ia-agentes.html">EN</a> · <strong>PT-BR</strong></span></div>
+<h1>Agentes: um loop com ferramentas, limites e condição de parada</h1>
+<p><em>Autonomia é orçamento que você concede, não personalidade que você prompta.</em></p>
+<p><img src="../../img/thiago.svg" alt="Thiago Alessandro" style="width:36px;height:36px;border-radius:50%;object-fit:cover;vertical-align:middle;margin:0 8px 0 0"><strong>Thiago Alessandro · <time datetime="2026-05-28">28 de mai de 2026</time> · 4 min de leitura</strong></p>
+<p><img src="../../img/arq-ia-agentes.svg" alt="Capa"></p>
+<blockquote><strong>TL;DR — Princípio da Pirâmide</strong><br><strong>Conclusão:</strong> desenhe o harness primeiro — ferramentas, permissões, limites, condição de parada — e deixe o modelo ser a parte menos surpreendente<br><strong>Por quê:</strong> 1) workflow que dá para desenhar vence agente que não dá para prever; 2) toda ferramenta é uma permissão, e permissão precisa de fronteira; 3) sem condição de parada, o loop gasta dinheiro até alguém perceber.</blockquote>
+<hr>
+<p>Agente não é um chatbot mais esperto. É um modelo dentro de um loop: lê um objetivo, escolhe uma ação, chama uma ferramenta — busca, banco, API, código — lê o resultado e repete até atingir o objetivo ou um limite parar. O modelo decide o próximo passo; seu código decide quais passos existem.</p><p>Essa inversão é a arquitetura inteira. No software normal, você escreve o fluxo e o modelo preenche um passo. No agente, o modelo escreve o fluxo em tempo de execução — então a segurança migra para o harness: quais ferramentas, com que permissão, quantos passos, qual orçamento, quando pedir um humano.</p>
+<div class="ds-demo"><div class="lbl">Exemplo visual — a arquitetura de relance</div><div class="flow"><span class="box">Objetivo<br><small>tarefa + critério</small></span>→<span class="box">Modelo<br><small>escolhe o próximo passo</small></span>→<span class="box">Ferramentas<br><small>agem no mundo</small></span>→<span class="box dark">Checagem<br><small>pronto, repetir ou parar</small></span></div><p style="margin:14px 0 0">O loop é o agente. Tudo em volta — permissões, limites, log — é a arquitetura.</p></div>
+<hr><h2>O erro comum</h2><p>O erro é começar pela autonomia: vários agentes conversando entre si, sem eval. A maior parte do valor em produção vem de padrões sem graça — workflow fixo com um passo de modelo, um roteador, um loop com duas ferramentas. Adicione autonomia só quando o caminho realmente não dá para desenhar antes, e prove com eval.</p>
+<hr><h2>Como funciona na prática</h2><p>Comece pelo padrão mais simples que funciona: chamada única, depois workflow (passos encadeados ou roteados), depois loop com ferramentas, depois — raramente — múltiplos agentes. Cada ferramenta ganha contrato estreito: nome claro, entradas tipadas, saída previsível, menor privilégio. O loop ganha limites duros: máximo de passos, de custo, timeout e aprovação humana para ação irreversível.</p>
+<table><thead><tr><th>Padrão</th><th>Modelo decide</th><th>Use quando</th></tr></thead><tbody><tr><td>Chamada única</td><td>a resposta</td><td>classificação, extração, rascunho</td></tr><tr><td>Workflow</td><td>o conteúdo de cada passo</td><td>caminho conhecido, passos pedem julgamento</td></tr><tr><td>Loop agente</td><td>a próxima ação</td><td>caminho depende de resultado intermediário</td></tr><tr><td>Multiagente</td><td>quem faz o quê</td><td>subtarefas realmente independentes</td></tr><tr><td>Humano no loop</td><td>aprovação de passo arriscado</td><td>ação irreversível ou cara</td></tr></tbody></table>
+<hr><h2>Situações práticas</h2><p><strong>O assistente de pesquisa.</strong> Ele busca, lê, busca de novo com termos melhores. Caminho desconhecido antes — o loop se paga, com orçamento de passos e fontes citadas.</p><p><strong>O reembolso que não pode acontecer sozinho.</strong> O agente prepara tudo e para antes de executar: um humano aprova. Autonomia até a linha do irreversível, nunca além.</p><p><strong>O loop que queimou orçamento de madrugada.</strong> Sem máximo de passos, uma ferramenta errando sem parar, um modelo tentando sem parar. Limite não é burocracia; é a diferença entre bug e fatura.</p>
+<hr><h2>O que entregou</h2><p>Um agente bem harnessado transforma tarefa aberta em execução supervisionada: explora, age e reporta, enquanto você mantém as fronteiras. A entrega não é autonomia — é alavancagem com freio.</p>
+<hr><h2>Trade-offs, com honestidade</h2><table><thead><tr><th>Mais autonomia</th><th>Mais harness</th></tr></thead><tbody><tr><td>lida com caminho novo</td><td>custo e comportamento previsíveis</td></tr><tr><td>mais difícil de testar e depurar</td><td>cada passo avaliável</td></tr><tr><td>erro se acumula entre passos</td><td>erro para no portão</td></tr></tbody></table>
+<hr><h2>Antes de copiar isso</h2><ul><li>☐ Um workflow fixo resolveria isso?</li><li>☐ Toda ferramenta tem permissão de menor privilégio?</li><li>☐ Máximo de passos, custo e timeout são impostos em código?</li><li>☐ Ação irreversível exige aprovação humana?</li><li>☐ Todo passo é logado e reproduzível?</li></ul>
+<hr><h2>A regra que eu mantenho</h2><blockquote>Conceda autonomia como orçamento:<br>em doses pequenas, com limite.</blockquote>
+<hr><h2>Runbook: aplique no seu time</h2>
+<p><strong>Pré-requisitos</strong></p><ul><li>Tarefa com condição de pronto verificável</li><li>Ferramentas com contratos estreitos e tipados</li><li>Tarefas de eval que representam trabalho real</li></ul>
+<p><strong>Passos</strong></p><ol><li>Prototipe o padrão mais simples que poderia funcionar</li><li>Adicione ferramentas uma a uma, menor privilégio</li><li>Imponha limites de passo, custo e tempo no harness</li><li>Coloque ação irreversível atrás de aprovação</li><li>Avalie ponta a ponta, depois amplie a autonomia</li></ol>
+<p><strong>Verifique se funciona</strong></p><ul><li>O agente para no sucesso, no limite e na falha — os três</li><li>Chamadas de ferramenta ficam dentro da permissão concedida</li><li>Um humano consegue reproduzir por que cada passo aconteceu</li></ul>
+<p><strong>Se der errado — rollback</strong></p><ul><li>Rebaixe o loop para workflow fixo</li><li>Revogue permissão de ferramenta sem redeploy do modelo</li></ul>
+<hr><h2>Conceitos</h2>
+<p><strong>Harness.</strong> Tudo em volta do modelo: prompts, ferramentas, estado, limites, log, portões de aprovação. Em produção, o harness é o produto; o modelo é peça substituível.</p><p><strong>Contrato de ferramenta.</strong> Nome, descrição, schema de entrada e formato de saída em que o modelo pode confiar. Ferramenta vaga produz mau uso criativo; ferramenta precisa produz confiabilidade sem graça.</p>
+<hr><h2>Lições aprendidas</h2>
+<p><strong>Boas práticas</strong></p><ul><li>Padrão mais simples primeiro, autonomia por último</li><li>Ferramenta de menor privilégio com contrato tipado</li><li>Limite duro imposto fora do modelo</li><li>Log de todo passo para replay e eval</li></ul>
+<p><strong>Erros comuns ao aplicar</strong></p><ul><li>Multiagente antes de um agente funcionar</li><li>Ferramenta com escrita ampla &quot;para flexibilidade&quot;</li><li>Sem condição de parada além do modelo decidir</li><li>Julgar o agente por demo, não por tarefa de eval</li></ul>
+<hr><h2>Referências</h2><ul><li><a href="https://www.anthropic.com/research/building-effective-agents">Anthropic — Building effective agents</a></li><li><a href="https://www.anthropic.com/engineering/writing-tools-for-agents">Anthropic — Writing tools for agents</a></li><li><a href="https://docs.aws.amazon.com/bedrock-agentcore/latest/devguide/what-is-bedrock-agentcore.html">AWS — What is Amazon Bedrock AgentCore</a></li></ul>
+<p><em>Referências do tema — a experiência e as conclusões são minhas.</em></p>
+<footer>Thiago Alessandro · thiago.alessandro@gmail.com · <a href="https://calendar.app.google/2dbU6kWQRWoRL78C8" target="_blank" rel="noopener">Agendar papo</a></footer>
+</main></body></html>

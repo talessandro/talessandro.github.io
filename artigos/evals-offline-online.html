@@ -1,0 +1,75 @@
+<!DOCTYPE html><html lang="en"><head><meta charset="utf-8"><meta http-equiv="Cache-Control" content="no-cache, no-store, must-revalidate"><meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Offline evals lie politely. Online evals tell the truth late — Thiago Alessandro</title>
+<meta name="description" content="Offline evals gate releases but drift from reality; online evaluation samples production and tells the truth late. The loop between them is the system.">
+<meta property="og:type" content="article"><meta property="article:published_time" content="2026-05-11"><meta property="og:title" content="Offline evals lie politely. Online evals tell the truth late"><meta property="og:image" content="https://talessandro.github.io/img/evals-offline-online.svg">
+<style>body{margin:0;background:#fff;color:#222;font-family:Georgia,serif;line-height:1.75;font-size:19px}
+main{max-width:680px;margin:0 auto;padding:48px 22px 72px}
+.top{display:flex;justify-content:space-between;font-family:-apple-system,sans-serif;font-size:14px;color:#666;border-bottom:1px solid #e6e6e6;padding-bottom:14px;margin-bottom:36px}
+.top a{color:#222;text-decoration:none}
+h1{font-family:-apple-system,sans-serif;font-weight:650;font-size:40px;line-height:1.15;letter-spacing:-.02em}
+h2{font-family:-apple-system,sans-serif;font-weight:650;font-size:24px;margin:40px 0 12px}
+p{margin:0 0 20px;text-align:justify;text-justify:inter-word}li{text-align:justify}img{width:100%;border-radius:6px;margin:8px 0 28px}
+table{width:100%;border-collapse:collapse;font-family:-apple-system,sans-serif;font-size:15px;margin:20px 0}
+th,td{border-bottom:1px solid #e6e6e6;padding:10px;text-align:left}th{font-weight:650}
+blockquote{border-left:3px solid #222;margin:28px 0;padding:2px 0 2px 18px}
+hr{border:0;border-top:1px solid #e6e6e6;margin:36px 0}
+code{background:#f5f5f5;padding:2px 6px;border-radius:4px;font-size:16px}
+footer{border-top:1px solid #e6e6e6;margin-top:48px;padding-top:20px;font-family:-apple-system,sans-serif;font-size:14px;color:#666}
+.ds-demo{font-family:-apple-system,sans-serif;border:1px solid #e6e6e6;border-radius:10px;padding:18px;margin:18px 0 26px;background:#fbfbfb;font-size:15px;line-height:1.5}
+.ds-demo .lbl{font-size:12px;letter-spacing:.08em;text-transform:uppercase;color:#888;margin-bottom:12px}
+.swatches{display:flex;gap:10px;flex-wrap:wrap}.sw{flex:1;min-width:110px;border:1px solid #ddd;border-radius:8px;overflow:hidden;background:#fff}
+.sw i{display:block;height:44px}.sw span{display:block;padding:8px;font-size:13px}
+.btn{display:inline-block;padding:10px 18px;border-radius:8px;background:#222;color:#fff;font-weight:650;margin:4px 6px 4px 0}
+.btn.sec{background:#fff;color:#222;border:1px solid #222}.btn.dis{background:#e6e6e6;color:#888}.btn.focus{outline:3px solid #7aa7ff;outline-offset:2px}
+.chip{display:inline-block;border:1px solid #ddd;border-radius:999px;padding:4px 12px;margin:3px;background:#fff}
+.flow{display:flex;gap:8px;align-items:center;flex-wrap:wrap}.box{border:1px solid #ddd;background:#fff;border-radius:8px;padding:10px 14px}.box.dark{background:#222;color:#fff}
+.bar{height:14px;background:#222;border-radius:4px;margin:6px 0}.bar.light{background:#ddd}
+@media(max-width:640px){h1{font-size:32px}}</style></head><body><main>
+<div class="top"><a href="index.html">← Articles</a><span><strong>EN</strong> · <a href="../pt/artigos/evals-offline-online.html">PT-BR</a></span></div>
+<h1>Offline evals lie politely. Online evals tell the truth late</h1>
+<p><em>You need both: the suite that gates the release and the production sample that audits the suite.</em></p>
+<p><img src="../img/thiago.svg" alt="Thiago Alessandro" style="width:36px;height:36px;border-radius:50%;object-fit:cover;vertical-align:middle;margin:0 8px 0 0"><strong>Thiago Alessandro · <time datetime="2026-05-11">May 11, 2026</time> · 7 min read</strong></p>
+<p><img src="../img/evals-offline-online.svg" alt="Cover"></p>
+<blockquote><strong>TL;DR — Pyramid Principle</strong><br><strong>Conclusion:</strong> run offline evals to decide releases and online evaluation to audit whether the suite still resembles reality<br><strong>Why:</strong> 1) offline suites are fast and safe, but they freeze yesterday’s distribution; 2) production traffic changes — new documents, new phrasing, new abuse — and only online sampling sees it; 3) the loop that turns online failures into offline cases is what keeps quality from decaying quietly.</blockquote>
+<hr>
+<p>A team ships with a green eval suite and a good conscience. Three months later support is drowning in a failure type the suite has never seen. Nothing broke; the world moved, and the suite did not.</p>
+<p>That is the offline/online split. Offline evals run against a fixed dataset before release. Online evaluation samples real production behavior after release. Each covers the other’s blind spot, and neither is optional at scale.</p>
+<hr><h2>The common mistake</h2>
+<p>The common mistake is treating the offline score as the quality number, full stop. It is a measurement of a frozen sample, taken under laboratory conditions, of a distribution that no longer exists exactly as sampled.</p>
+<p>The opposite mistake is “we will monitor production” with no sampling discipline: dashboards of latency and errors, nobody reading outputs, quality decay invisible until churn explains it.</p>
+<div class="ds-demo"><div class="lbl">Visual flow — the loop, not the score</div><div class="flow"><span class="box">Offline suite<br><small>golden dataset · gate</small></span>→<span class="box">Release<br><small>canary · shadow</small></span>→<span class="box">Online sample<br><small>real outputs · graded</small></span>→<span class="box dark">New cases<br><small>failures become dataset</small></span></div><p style="margin:14px 0 0">The arrow that matters is the last one. Online failures that never become offline cases will be re-shipped in the next release.</p></div>
+<hr><h2>How it works in practice</h2>
+<p>Offline: the golden dataset, deterministic checks and a calibrated judge, run on every change that could move behavior — prompt, model, retrieval, tools. Its job is the release decision: better, worse or noise, per slice.</p>
+<p>Online: sample production outputs continuously — a slice of real traffic, graded by the same rubrics, plus human review of a smaller slice. Add user signals where they exist: corrections, retries, escalations, thumbs down with a reason. Its job is truth about the current distribution.</p>
+<table><thead><tr><th></th><th>Offline eval</th><th>Online evaluation</th></tr></thead><tbody><tr><td>Question</td><td>did this change break known behavior?</td><td>how is the system behaving on today’s traffic?</td></tr><tr><td>Data</td><td>fixed golden dataset</td><td>sampled production outputs</td></tr><tr><td>Speed</td><td>minutes, before release</td><td>continuous, after release</td></tr><tr><td>Blind spot</td><td>distribution drift</td><td>no counterfactual; late signal</td></tr></tbody></table>
+<p>Bridge them with shadow and canary runs: send a slice of real traffic to the candidate version without showing users its output, grade it against the current version, then canary to a small percentage with online grading watching. The release decision gets production-shaped evidence without production-sized risk.</p>
+<hr><h2>Practical situations</h2>
+<p><strong>The document type that arrived uninvited (illustrative example).</strong> A new document layout starts appearing in uploads. Offline score: unchanged. Online sample: completeness on that layout is far below the rest. The layout becomes golden cases, the prompt adapts, and the suite now guards a failure it previously could not see.</p>
+<p><strong>The metric that improved while quality fell (illustrative example).</strong> Offline judge scores rise after a prompt change; online, user corrections rise too. Reading the disagreements shows the judge rewarding confident, longer answers that users then have to fix. The rubric, not the model, was the regression.</p>
+<p><strong>Sampling with intent (illustrative example).</strong> Grading 100% of production with a judge is expensive and mostly redundant. A stratified sample — by document type, customer segment, confidence band, plus every escalated case — gives the signal at a fraction of the cost. Random sampling alone drowns rare-but-severe failures.</p>
+<p><strong>From extraction eval to production loop.</strong> Comparing models offline on cost, latency and accuracy picked a configuration with ~90% completeness at ~35% lower cost. The online loop is what protects that win: sampled production documents, graded field by field, watching for the layouts and edge cases the golden set has not met yet.</p>
+<hr><h2>What it delivered</h2>
+<p>Together they deliver two different confidences: release confidence (“this change is better on everything we know”) and reality confidence (“what we know still resembles what users send”).</p>
+<p>The loop also delivers a dataset that ages well. Every month the suite absorbs production’s newest failures, so its green checkmark keeps meaning something.</p>
+<hr><h2>Trade-offs, honestly</h2>
+<table><thead><tr><th>Offline only</th><th>Offline + online loop</th></tr></thead><tbody><tr><td>green suite, drifting reality</td><td>suite audited by production</td></tr><tr><td>failures found by users</td><td>failures found by sampling</td></tr><tr><td>dataset ages in silence</td><td>dataset fed by real failures</td></tr><tr><td>cheap, and increasingly fictional</td><td>sampling cost, grounded signal</td></tr></tbody></table>
+<hr><h2>Before copying this</h2>
+<ul><li>☐ Does the offline suite gate every behavior-changing release?</li><li>☐ Is a stratified slice of production graded continuously?</li><li>☐ Do humans read a sample of real outputs every week?</li><li>☐ Does every online failure type become an offline case?</li><li>☐ Can you compare offline score vs. online score and explain the gap?</li></ul>
+<hr><h2>The rule I keep</h2><blockquote>Offline decides the release.<br>Online decides whether to trust offline.</blockquote>
+<hr><h2>Runbook: apply it in your team</h2>
+<p><strong>Prerequisites</strong></p><ul><li>Golden dataset and graders already running offline</li><li>Production logging of inputs, outputs and user signals (privacy-reviewed)</li><li>A sampling budget: judge calls plus human review time</li></ul>
+<p><strong>Steps</strong></p><ol><li>Define the online sample: stratified by type, segment and risk</li><li>Grade sampled outputs with the same rubrics as offline</li><li>Review a human slice weekly; read failures, not averages</li><li>Turn each new failure type into golden cases</li><li>Track the offline–online gap as its own metric</li></ol>
+<p><strong>Verify it works</strong></p><ul><li>A production failure type appears in sampling before support escalates it</li><li>New golden cases trace back to real production examples</li><li>The gap between offline and online scores is explained, not ignored</li></ul>
+<p><strong>If it goes wrong — rollback</strong></p><ul><li>If online grading shows a severe regression, roll back the release first, diagnose second</li><li>Keep the previous version deployable while canary runs</li><li>Pause sampling changes during incidents; stability beats novelty</li></ul>
+<hr><h2>Deep-dive concepts</h2>
+<div class="ds-demo"><div class="lbl">Visual example — where each signal comes from</div><div class="flow"><span class="box">Offline<br><small>known cases</small></span>→<span class="box">Shadow<br><small>real inputs, hidden output</small></span>→<span class="box">Canary<br><small>small % of users</small></span>→<span class="box dark">Full online<br><small>sampled + user signals</small></span></div><p style="margin:14px 0 0">Each stage trades safety for realism. Skipping straight from offline to full release spends user trust to buy information shadow traffic would have given you free.</p></div>
+<p><strong>Distribution drift is the default.</strong> Users, documents and adversaries all change. An eval suite is a photograph; online evaluation is the security camera. Budget for drift the way you budget for dependency updates.</p>
+<p><strong>Implicit vs. explicit feedback.</strong> Corrections, retries and abandonment are feedback users give without being asked; ratings are explicit but sparse and biased. Design grading around implicit signals first, calibrate with explicit ones.</p>
+<p><strong>The counterfactual problem.</strong> Online you only see the version you shipped. Shadow runs and canaries exist to manufacture the comparison production cannot give you on its own.</p>
+<hr><h2>Lessons learned</h2>
+<p><strong>Good practices</strong></p><ul><li>Same rubrics offline and online, so scores are comparable</li><li>Stratified sampling that protects rare, severe failures</li><li>Weekly human reading of real outputs</li><li>Online failures promoted to offline cases, every time</li></ul>
+<p><strong>Common mistakes when applying</strong></p><ul><li>Reporting the offline score as “the quality”</li><li>Monitoring latency and errors but never output quality</li><li>Random-only sampling that misses the severe tail</li><li>Collecting production data with no privacy review</li></ul>
+<hr><h2>References</h2><ul><li><a href="https://www.anthropic.com/engineering/demystifying-evals-for-ai-agents">Anthropic Engineering — Demystifying evals for AI agents</a></li><li><a href="https://learn.chatgpt.com/api/docs/guides/evaluation-best-practices">OpenAI — Evaluation best practices</a></li><li><a href="https://hamel.dev/evals/">Hamel Husain — Your AI Product Needs Evals</a></li><li><a href="https://hamel.dev/blog/posts/evals-faq/">Hamel Husain &amp; Shreya Shankar — AI Evals: Everything You Need to Know</a></li><li><a href="https://huyenchip.com/2025/01/16/ai-engineering-pitfalls.html">Chip Huyen — Common pitfalls when building generative AI applications</a></li></ul>
+<p><em>Topic references — the experience and conclusions are mine.</em></p>
+<footer>Thiago Alessandro · thiago.alessandro@gmail.com · <a href="https://calendar.app.google/2dbU6kWQRWoRL78C8" target="_blank" rel="noopener">Schedule a chat</a></footer>
+</main></body></html>

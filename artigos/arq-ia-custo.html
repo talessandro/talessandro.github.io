@@ -1,0 +1,58 @@
+<!DOCTYPE html><html lang="en"><head><meta charset="utf-8"><meta http-equiv="Cache-Control" content="no-cache, no-store, must-revalidate"><meta name="viewport" content="width=device-width, initial-scale=1">
+<title>AI cost: price per outcome, cache and model routing — Thiago Alessandro</title>
+<meta name="description" content="AI cost architecture: measure cost per successful outcome, cache stable prefixes, route easy cases to small models and reserve frontier models for hard ones.">
+<meta property="og:type" content="article"><meta property="article:published_time" content="2026-12-13"><meta property="og:title" content="AI cost: price per outcome, cache and model routing"><meta property="og:image" content="https://talessandro.github.io/img/arq-ia-custo.svg">
+<style>body{margin:0;background:#fff;color:#222;font-family:Georgia,serif;line-height:1.75;font-size:19px}
+main{max-width:680px;margin:0 auto;padding:48px 22px 72px}
+.top{display:flex;justify-content:space-between;font-family:-apple-system,sans-serif;font-size:14px;color:#666;border-bottom:1px solid #e6e6e6;padding-bottom:14px;margin-bottom:36px}
+.top a{color:#222;text-decoration:none}
+h1{font-family:-apple-system,sans-serif;font-weight:650;font-size:40px;line-height:1.15;letter-spacing:-.02em}
+h2{font-family:-apple-system,sans-serif;font-weight:650;font-size:24px;margin:40px 0 12px}
+p{margin:0 0 20px;text-align:justify;text-justify:inter-word}li{text-align:justify}img{width:100%;border-radius:6px;margin:8px 0 28px}
+table{width:100%;border-collapse:collapse;font-family:-apple-system,sans-serif;font-size:15px;margin:20px 0}
+th,td{border-bottom:1px solid #e6e6e6;padding:10px;text-align:left}th{font-weight:650}
+blockquote{border-left:3px solid #222;margin:28px 0;padding:2px 0 2px 18px}
+hr{border:0;border-top:1px solid #e6e6e6;margin:36px 0}
+code{background:#f5f5f5;padding:2px 6px;border-radius:4px;font-size:16px}
+footer{border-top:1px solid #e6e6e6;margin-top:48px;padding-top:20px;font-family:-apple-system,sans-serif;font-size:14px;color:#666}
+.ds-demo{font-family:-apple-system,sans-serif;border:1px solid #e6e6e6;border-radius:10px;padding:18px;margin:18px 0 26px;background:#fbfbfb;font-size:15px;line-height:1.5}
+.ds-demo .lbl{font-size:12px;letter-spacing:.08em;text-transform:uppercase;color:#888;margin-bottom:12px}
+.swatches{display:flex;gap:10px;flex-wrap:wrap}.sw{flex:1;min-width:110px;border:1px solid #ddd;border-radius:8px;overflow:hidden;background:#fff}
+.sw i{display:block;height:44px}.sw span{display:block;padding:8px;font-size:13px}
+.btn{display:inline-block;padding:10px 18px;border-radius:8px;background:#222;color:#fff;font-weight:650;margin:4px 6px 4px 0}
+.btn.sec{background:#fff;color:#222;border:1px solid #222}.btn.dis{background:#e6e6e6;color:#888}.btn.focus{outline:3px solid #7aa7ff;outline-offset:2px}
+.chip{display:inline-block;border:1px solid #ddd;border-radius:999px;padding:4px 12px;margin:3px;background:#fff}
+.flow{display:flex;gap:8px;align-items:center;flex-wrap:wrap}.box{border:1px solid #ddd;background:#fff;border-radius:8px;padding:10px 14px}.box.dark{background:#222;color:#fff}
+.bar{height:14px;background:#222;border-radius:4px;margin:6px 0}.bar.light{background:#ddd}
+@media(max-width:640px){h1{font-size:32px}}</style></head><body><main>
+<div class="top"><a href="index.html">← Articles</a><span><strong>EN</strong> · <a href="../pt/artigos/arq-ia-custo.html">PT-BR</a></span></div>
+<h1>AI cost: price per outcome, cache and model routing</h1>
+<p><em>Cheap tokens, expensive outcomes — measure the right unit.</em></p>
+<p><img src="../img/thiago.svg" alt="Thiago Alessandro" style="width:36px;height:36px;border-radius:50%;object-fit:cover;vertical-align:middle;margin:0 8px 0 0"><strong>Thiago Alessandro · <time datetime="2026-12-13">Dec 13, 2026</time> · 4 min read</strong></p>
+<p><img src="../img/arq-ia-custo.svg" alt="Capa"></p>
+<blockquote><strong>TL;DR — Pyramid Principle</strong><br><strong>Conclusion:</strong> optimize cost per successful outcome — with caching, routing and evals as the referee — not cost per token<br><strong>Why:</strong> 1) a cheap model that fails and retries can cost more than an expensive one that succeeds; 2) repeated prompt prefixes are money burned without cache; 3) most requests are easy and do not need the biggest model.</blockquote>
+<hr>
+<p>AI bills arrive per token, so teams optimize per token: shorter prompts, cheaper model, done. Then quality drops, retries multiply, humans redo the work — and the real cost, per successful outcome, went up while the token price went down.</p><p>Cost is an architecture decision with three levers: cache what repeats, route by difficulty, and measure per outcome with evals deciding whether a cheaper path is actually equivalent. FinOps for AI is engineering, not procurement.</p>
+<div class="ds-demo"><div class="lbl">Visual example — the architecture at a glance</div><div class="flow"><span class="box">Request<br><small>classify difficulty</small></span>→<span class="box">Cache<br><small>reuse stable prefix</small></span>→<span class="box">Router<br><small>small vs frontier model</small></span>→<span class="box dark">Outcome<br><small>success measured, cost attached</small></span></div><p style="margin:14px 0 0">Every request gets a difficulty, a cache decision, a model choice — and a cost tied to whether it worked.</p></div>
+<hr><h2>The common mistake</h2><p>The mistake is one model for everything: the frontier model answering &quot;what are your opening hours&quot; and the hard multi-step analysis alike. The mirror mistake is downgrading everything to the cheapest model and paying in failures, retries and churn. Both come from not measuring cost per outcome by slice.</p>
+<hr><h2>How it works in practice</h2><p>Put stable content first in the prompt (instructions, tools, reference material) so prompt caching can reuse the prefix; keep variable content last. Route: classify or score difficulty, send easy cases to a small fast model, hard cases to a frontier model, with fallback when confidence or evals say so. Attach cost to outcome in your traces and review by slice, like any unit economics.</p>
+<table><thead><tr><th>Lever</th><th>How it saves</th><th>Risk to watch</th></tr></thead><tbody><tr><td>Prompt caching</td><td>repeated prefix billed cheaper and faster</td><td>stale or misplaced variable content breaks hits</td></tr><tr><td>Model routing</td><td>easy cases on small models</td><td>misrouted hard case fails quietly</td></tr><tr><td>Context trimming</td><td>fewer irrelevant tokens per call</td><td>cutting the excerpt that mattered</td></tr><tr><td>Batch / async</td><td>off-peak processing for non-urgent work</td><td>latency where users actually wait</td></tr><tr><td>Eval gate</td><td>proves cheaper path is equivalent</td><td>saving money by losing quality unseen</td></tr></tbody></table>
+<hr><h2>Practical situations</h2><p><strong>The support bot with two brains.</strong> Simple intents go to a small model with cached policy context; complex disputes escalate to a frontier model. Same quality where it matters, cost concentrated where value is.</p><p><strong>The agent loop that resends everything.</strong> Each step resent tools, instructions and history. Stable prefix first plus caching turned the repeated part into the cheap part.</p><p><strong>The downgrade that cost more.</strong> A cheaper model doubled failure and retry rates on extraction. Cost per successful extraction rose — the eval-by-slice view caught what the token price hid.</p>
+<hr><h2>What it delivered</h2><p>Done right, cost architecture makes AI spend behave like engineering: predictable per outcome, sliced by intent, with quality gates on every saving. The bill stops being a surprise and becomes a design variable.</p>
+<hr><h2>Trade-offs, honestly</h2><table><thead><tr><th>Cheapest token</th><th>Cheapest successful outcome</th></tr></thead><tbody><tr><td>simple to buy, easy to fool yourself</td><td>needs traces, slices and evals</td></tr><tr><td>failures and retries invisible</td><td>failure cost counted where it happens</td></tr><tr><td>quality traded away silently</td><td>quality gated before saving</td></tr></tbody></table>
+<hr><h2>Before copying this</h2><ul><li>☐ Is cost measured per successful outcome, by slice?</li><li>☐ Is stable prompt content first, variable content last?</li><li>☐ Do easy cases route to smaller models with fallback?</li><li>☐ Does an eval gate approve every cost downgrade?</li><li>☐ Are retries and human rework counted in the cost?</li></ul>
+<hr><h2>The rule I keep</h2><blockquote>Do not buy cheap tokens.<br>Buy successful outcomes.</blockquote>
+<hr><h2>Runbook: apply it in your team</h2>
+<p><strong>Prerequisites</strong></p><ul><li>Traces with tokens, cost and outcome per request</li><li>Eval set to judge cheaper paths</li><li>Difficulty signal: classifier, rules or confidence</li></ul>
+<p><strong>Steps</strong></p><ol><li>Measure cost per outcome by slice today</li><li>Reorder prompts for cache: stable first</li><li>Route easy cases to small models, keep fallback</li><li>Gate each saving behind eval equivalence</li><li>Review unit economics per slice monthly</li></ol>
+<p><strong>Verify it works</strong></p><ul><li>Cache hit rate is visible and rising where expected</li><li>Routed slices keep eval scores after downgrade</li><li>Cost per outcome falls without quality alerts</li></ul>
+<p><strong>If it goes wrong — rollback</strong></p><ul><li>Route back to the frontier model per slice</li><li>Disable caching for a flow if staleness appears</li></ul>
+<hr><h2>Concepts</h2>
+<p><strong>Prompt caching.</strong> Providers reuse computation for repeated prompt prefixes, billing cached input cheaper and answering faster. It rewards prompt structure: stable first, variable last, identical bytes.</p><p><strong>Model routing.</strong> Choosing the model per request by difficulty, latency and risk instead of one model for all. The router is only as good as its difficulty signal and its fallback.</p>
+<hr><h2>Lessons learned</h2>
+<p><strong>Good practices</strong></p><ul><li>Measure cost per outcome, sliced by intent</li><li>Structure prompts for cache hits</li><li>Route by difficulty with a quality fallback</li><li>Gate savings behind eval equivalence</li></ul>
+<p><strong>Common mistakes when applying</strong></p><ul><li>One frontier model for every request</li><li>Downgrading without measuring failures</li><li>Variable content first, killing the cache</li><li>Celebrating token savings while retries grow</li></ul>
+<hr><h2>References</h2><ul><li><a href="https://developers.openai.com/cookbook/examples/prompt_caching_201">OpenAI — Prompt Caching 201 (cookbook)</a></li><li><a href="https://docs.aws.amazon.com/wellarchitected/latest/generative-ai-lens/gencost03-bp03.html">AWS — Generative AI cost optimization (Well-Architected)</a></li><li><a href="https://developers.openai.com/api/docs/guides/deployment-checklist">OpenAI — API deployment checklist</a></li></ul>
+<p><em>Topic references — the experience and conclusions are mine.</em></p>
+<footer>Thiago Alessandro · thiago.alessandro@gmail.com · <a href="https://calendar.app.google/2dbU6kWQRWoRL78C8" target="_blank" rel="noopener">Schedule a chat</a></footer>
+</main></body></html>

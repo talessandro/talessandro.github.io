@@ -1,0 +1,60 @@
+<!DOCTYPE html><html lang="en"><head><meta charset="utf-8"><meta http-equiv="Cache-Control" content="no-cache, no-store, must-revalidate"><meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Frontier for exploring, small for repeating — Thiago Alessandro</title>
+<meta name="description" content="Frontier models explore and teach; small models repeat at scale. The eval decides where one hands over to the other.">
+<meta name="category" content="models"><meta property="article:section" content="Models">
+<meta property="og:type" content="article"><meta property="article:published_time" content="2026-05-06"><meta property="og:title" content="Frontier for exploring, small for repeating"><meta property="og:image" content="https://talessandro.github.io/img/modelos-frontier-vs-pequeno.svg">
+<style>body{margin:0;background:#fff;color:#222;font-family:Georgia,serif;line-height:1.75;font-size:19px}
+main{max-width:680px;margin:0 auto;padding:48px 22px 72px}
+.top{display:flex;justify-content:space-between;font-family:-apple-system,sans-serif;font-size:14px;color:#666;border-bottom:1px solid #e6e6e6;padding-bottom:14px;margin-bottom:36px}
+.top a{color:#222;text-decoration:none}
+h1{font-family:-apple-system,sans-serif;font-weight:650;font-size:40px;line-height:1.15;letter-spacing:-.02em}
+h2{font-family:-apple-system,sans-serif;font-weight:650;font-size:24px;margin:40px 0 12px}
+p{margin:0 0 20px;text-align:justify;text-justify:inter-word}li{text-align:justify}img{width:100%;border-radius:6px;margin:8px 0 28px}
+table{width:100%;border-collapse:collapse;font-family:-apple-system,sans-serif;font-size:15px;margin:20px 0}
+th,td{border-bottom:1px solid #e6e6e6;padding:10px;text-align:left}th{font-weight:650}
+blockquote{border-left:3px solid #222;margin:28px 0;padding:2px 0 2px 18px}
+hr{border:0;border-top:1px solid #e6e6e6;margin:36px 0}
+code{background:#f5f5f5;padding:2px 6px;border-radius:4px;font-size:16px}
+footer{border-top:1px solid #e6e6e6;margin-top:48px;padding-top:20px;font-family:-apple-system,sans-serif;font-size:14px;color:#666}
+.ds-demo{font-family:-apple-system,sans-serif;border:1px solid #e6e6e6;border-radius:10px;padding:18px;margin:18px 0 26px;background:#fbfbfb;font-size:15px;line-height:1.5}
+.ds-demo .lbl{font-size:12px;letter-spacing:.08em;text-transform:uppercase;color:#888;margin-bottom:12px}
+.swatches{display:flex;gap:10px;flex-wrap:wrap}.sw{flex:1;min-width:110px;border:1px solid #ddd;border-radius:8px;overflow:hidden;background:#fff}
+.sw i{display:block;height:44px}.sw span{display:block;padding:8px;font-size:13px}
+.btn{display:inline-block;padding:10px 18px;border-radius:8px;background:#222;color:#fff;font-weight:650;margin:4px 6px 4px 0}
+.btn.sec{background:#fff;color:#222;border:1px solid #222}.btn.dis{background:#e6e6e6;color:#888}.btn.focus{outline:3px solid #7aa7ff;outline-offset:2px}
+.chip{display:inline-block;border:1px solid #ddd;border-radius:999px;padding:4px 12px;margin:3px;background:#fff}
+.flow{display:flex;gap:8px;align-items:center;flex-wrap:wrap}.box{border:1px solid #ddd;background:#fff;border-radius:8px;padding:10px 14px}.box.dark{background:#222;color:#fff}
+.bar{height:14px;background:#222;border-radius:4px;margin:6px 0}.bar.light{background:#ddd}
+@media(max-width:640px){h1{font-size:32px}}</style></head><body><main>
+<div class="top"><a href="index.html">← Articles</a><span><strong>EN</strong> · <a href="../pt/artigos/modelos-frontier-vs-pequeno.html">PT-BR</a></span></div>
+<h1>Frontier for exploring, small for repeating</h1>
+<p><em>Use the strongest model to learn the problem. Use the smallest model that passes to run it.</em></p>
+<p><img src="../img/thiago.svg" alt="Thiago Alessandro" style="width:36px;height:36px;border-radius:50%;object-fit:cover;vertical-align:middle;margin:0 8px 0 0"><strong>Thiago Alessandro · <time datetime="2026-05-06">May 6, 2026</time> · 5 min read</strong></p>
+<p><img src="../img/modelos-frontier-vs-pequeno.svg" alt="Capa"></p>
+<blockquote><strong>TL;DR — Pyramid Principle</strong><br><strong>Conclusion:</strong> start with a frontier model to discover what good looks like, then move the repeated work to the smallest model that passes your eval<br><strong>Why:</strong> 1) frontier models are best when the task is still ambiguous and failure is expensive; 2) small models win when the task is defined, frequent and verifiable; 3) the handover is an eval result, not a budget opinion.</blockquote>
+<hr>
+<p>By May 2026 the shape of every major family is the same: a frontier tier for the hardest work and smaller, faster tiers for volume. Google pairs Pro depth with Flash speed. Amazon positions Nova 2 Lite as the fast, cost-effective reasoning model for everyday workloads. Mistral released Small 4 in March 2026 under Apache 2.0, unifying reasoning, multimodal input and agentic coding in one open-weight model. DeepSeek released V4-Pro and V4-Flash in April 2026 with MIT-licensed weights. The names differ; the ladder does not.</p><p>The ladder is the strategy. A frontier model is an exploration instrument: it shows you what a good answer looks like before you know how to ask. A small model is a production instrument: it repeats a defined task thousands of times. Confusing the two roles is how teams end up paying frontier prices for classification — or trusting a small model with a problem nobody has defined yet.</p>
+<hr><h2>The common mistake</h2><p>The common mistake is choosing one model for the whole product. Either everything runs on the frontier tier and the bill grows with success, or everything runs on the small tier and quality quietly caps the product. Both are single-model thinking in a multi-model market.</p>
+<hr><h2>How it works in practice</h2><p>Work the ladder deliberately. Explore with the frontier model on real cases until the task definition stabilizes: inputs, output shape, failure modes, what “good” means. Turn that learning into an eval set and, often, into examples, schemas and validators. Then test smaller tiers against the same eval. The smallest model that passes — with margin on the failure cases — takes the repeated traffic. The frontier model stays for the ambiguous tail, for new task shapes and for periodic re-checks.</p>
+<table><thead><tr><th>Stage</th><th>Model tier</th><th>Job</th></tr></thead><tbody><tr><td>Explore</td><td>frontier</td><td>discover what good looks like</td></tr><tr><td>Define</td><td>frontier + eval</td><td>freeze cases, schema, validators</td></tr><tr><td>Repeat</td><td>smallest that passes</td><td>run the defined task at volume</td></tr><tr><td>Escalate</td><td>frontier</td><td>handle ambiguity and high failure cost</td></tr><tr><td>Re-check</td><td>frontier vs small</td><td>confirm the gap did not move</td></tr></tbody></table>
+<hr><h2>Practical situations</h2><p><strong>Extraction that graduated.</strong> Invoice and document extraction starts on a frontier model because layouts vary and nobody knows the failure modes. After the eval set covers the real layouts, a smaller multimodal model passes with margin — and the frontier model only sees the documents the validator rejects.</p><p><strong>Classification that never needed depth.</strong> Routing support tickets by intent is a defined task with a fixed label set. A small model with good examples matches the frontier tier on the eval, answers faster and costs a fraction. Depth was never the constraint; label quality was.</p><p><strong>The agent that needed both.</strong> A coding agent explores a repository with a strong model, then repeats mechanical edits with a smaller one. Planning is ambiguous and expensive to get wrong; applying a defined change is not. Same workflow, two tiers, one eval per step.</p>
+<hr><h2>What it delivered</h2>
+<p>What this delivers is a cost curve that bends the right way: as volume grows, the share of traffic on small models grows with it. Quality is protected by the eval and by escalation, not by paying frontier prices on every request.</p>
+<hr><h2>Trade-offs, honestly</h2><table><thead><tr><th>Frontier everywhere</th><th>Ladder by task</th></tr></thead><tbody><tr><td>simple to reason about</td><td>needs routing and evals</td></tr><tr><td>bill grows with success</td><td>cost per task falls with definition</td></tr><tr><td>quality ceiling is high</td><td>quality ceiling is measured</td></tr><tr><td>one vendor decision</td><td>tier decision per task</td></tr><tr><td>waste hides in volume</td><td>waste shows in the eval</td></tr></tbody></table>
+<hr><h2>Before copying this</h2><ul><li>☐ Is the task defined well enough to repeat?</li><li>☐ Does an eval set cover the real failure cases?</li><li>☐ Did the small model pass with margin, not by luck?</li><li>☐ Is there an escalation path for ambiguous cases?</li><li>☐ Do I re-check the gap when models change?</li></ul>
+<hr><h2>The rule I keep</h2><blockquote>Frontier to learn the problem.<br>Small to repeat the answer.</blockquote>
+<hr><h2>Runbook: apply it in your team</h2>
+<p><strong>Prerequisites</strong></p><ul><li>Real cases from production, labeled</li><li>A frontier baseline on those cases</li><li>A validator or schema for the output</li></ul>
+<p><strong>Steps</strong></p><ol><li>Explore with the frontier model until the task stabilizes</li><li>Freeze the eval set from real cases and failures</li><li>Test smaller tiers on the identical set</li><li>Route defined traffic to the smallest passing tier</li><li>Escalate low-confidence or invalid outputs to frontier</li></ol>
+<p><strong>Verify it works</strong></p><ul><li>Small tier holds quality on failure cases over time</li><li>Cost per completed task drops as volume grows</li></ul>
+<p><strong>If it goes wrong — rollback</strong></p><ul><li>Route traffic back to the frontier tier</li><li>Keep the cases that broke the small model in the eval</li></ul>
+<hr><h2>Concepts</h2>
+<div class="ds-demo"><div class="lbl">Visual example — the ladder</div><div class="flow"><span class="box">Explore<br><small>frontier</small></span>→<span class="box">Define<br><small>eval + schema</small></span>→<span class="box">Repeat<br><small>small model</small></span>→<span class="box dark">Escalate<br><small>frontier tail</small></span></div><p style="margin:14px 0 0">Movement down the ladder is earned by eval results. Movement up is triggered by ambiguity or failure cost.</p></div>
+<p><strong>Definition is the discount.</strong> Small models are not cheap because they are weak; they are cheap because the task got defined. Every example, schema and validator you add is a price cut you control.</p><p><strong>Escalation beats averaging.</strong> A router that sends the hard tail to a frontier model beats a single mid-tier model that is mediocre at everything. Design for the distribution, not the average.</p>
+<hr><h2>Lessons learned</h2>
+<p><strong>Good practices</strong></p><ul><li>Explore first, optimize second</li><li>Freeze eval cases before testing small tiers</li><li>Route by ambiguity and failure cost</li><li>Re-check the ladder at every launch</li></ul>
+<p><strong>Common mistakes when applying</strong></p><ul><li>Paying frontier prices for classification</li><li>Trusting a small model with an undefined task</li><li>Comparing tiers on vendor benchmarks</li><li>No escalation path for the tail</li></ul>
+<hr><h2>References</h2><ul><li><a href="https://aws.amazon.com/blogs/aws/introducing-amazon-nova-2-lite-a-fast-cost-effective-reasoning-model/">AWS — Introducing Amazon Nova 2 Lite</a></li><li><a href="https://mistral.ai/news/mistral-small-4/">Mistral AI — Introducing Mistral Small 4</a></li><li><a href="https://api-docs.deepseek.com/news/news260424">DeepSeek — V4 preview release</a></li><li><a href="https://www.cognativ.com/blog/google-gemini-3/">Gemini 3: capabilities, benchmarks and what changed</a></li></ul>
+<p><em>Topic references — the experience and conclusions are mine.</em></p>
+<footer>Thiago Alessandro · thiago.alessandro@gmail.com · <a href="https://calendar.app.google/2dbU6kWQRWoRL78C8" target="_blank" rel="noopener">Schedule a chat</a></footer>
+</main></body></html>

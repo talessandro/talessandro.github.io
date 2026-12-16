@@ -1,0 +1,60 @@
+<!DOCTYPE html><html lang="en"><head><meta charset="utf-8"><meta http-equiv="Cache-Control" content="no-cache, no-store, must-revalidate"><meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Permissions and guardrails: autonomy with brakes — Thiago Alessandro</title>
+<meta name="description" content="Sandbox, least-privilege tools, guardrails and human approval let the agent move fast where it is safe and stop where it is not.">
+<meta property="og:type" content="article"><meta property="article:published_time" content="2026-07-25"><meta property="og:title" content="Permissions and guardrails: autonomy with brakes"><meta property="og:image" content="https://talessandro.github.io/img/harness-permissoes-guardrails.svg">
+<style>body{margin:0;background:#fff;color:#222;font-family:Georgia,serif;line-height:1.75;font-size:19px}
+main{max-width:680px;margin:0 auto;padding:48px 22px 72px}
+.top{display:flex;justify-content:space-between;font-family:-apple-system,sans-serif;font-size:14px;color:#666;border-bottom:1px solid #e6e6e6;padding-bottom:14px;margin-bottom:36px}
+.top a{color:#222;text-decoration:none}
+h1{font-family:-apple-system,sans-serif;font-weight:650;font-size:40px;line-height:1.15;letter-spacing:-.02em}
+h2{font-family:-apple-system,sans-serif;font-weight:650;font-size:24px;margin:40px 0 12px}
+p{margin:0 0 20px;text-align:justify;text-justify:inter-word}li{text-align:justify}img{width:100%;border-radius:6px;margin:8px 0 28px}
+table{width:100%;border-collapse:collapse;font-family:-apple-system,sans-serif;font-size:15px;margin:20px 0}
+th,td{border-bottom:1px solid #e6e6e6;padding:10px;text-align:left}th{font-weight:650}
+blockquote{border-left:3px solid #222;margin:28px 0;padding:2px 0 2px 18px}
+hr{border:0;border-top:1px solid #e6e6e6;margin:36px 0}
+code{background:#f5f5f5;padding:2px 6px;border-radius:4px;font-size:16px}
+footer{border-top:1px solid #e6e6e6;margin-top:48px;padding-top:20px;font-family:-apple-system,sans-serif;font-size:14px;color:#666}
+.ds-demo{font-family:-apple-system,sans-serif;border:1px solid #e6e6e6;border-radius:10px;padding:18px;margin:18px 0 26px;background:#fbfbfb;font-size:15px;line-height:1.5}
+.ds-demo .lbl{font-size:12px;letter-spacing:.08em;text-transform:uppercase;color:#888;margin-bottom:12px}
+.swatches{display:flex;gap:10px;flex-wrap:wrap}.sw{flex:1;min-width:110px;border:1px solid #ddd;border-radius:8px;overflow:hidden;background:#fff}
+.sw i{display:block;height:44px}.sw span{display:block;padding:8px;font-size:13px}
+.btn{display:inline-block;padding:10px 18px;border-radius:8px;background:#222;color:#fff;font-weight:650;margin:4px 6px 4px 0}
+.btn.sec{background:#fff;color:#222;border:1px solid #222}.btn.dis{background:#e6e6e6;color:#888}.btn.focus{outline:3px solid #7aa7ff;outline-offset:2px}
+.chip{display:inline-block;border:1px solid #ddd;border-radius:999px;padding:4px 12px;margin:3px;background:#fff}
+.flow{display:flex;gap:8px;align-items:center;flex-wrap:wrap}.box{border:1px solid #ddd;background:#fff;border-radius:8px;padding:10px 14px}.box.dark{background:#222;color:#fff}
+.bar{height:14px;background:#222;border-radius:4px;margin:6px 0}.bar.light{background:#ddd}
+@media(max-width:640px){h1{font-size:32px}}</style></head><body><main>
+<div class="top"><a href="index.html">← Articles</a><span><strong>EN</strong> · <a href="../pt/artigos/harness-permissoes-guardrails.html">PT-BR</a></span></div>
+<h1>Permissions and guardrails: autonomy with brakes</h1>
+<p><em>Autonomy is not the absence of brakes. It is knowing exactly where they are.</em></p>
+<p><img src="../img/thiago.svg" alt="Thiago Alessandro" style="width:36px;height:36px;border-radius:50%;object-fit:cover;vertical-align:middle;margin:0 8px 0 0"><strong>Thiago Alessandro · <time datetime="2026-07-25">Jul 25, 2026</time> · 4 min read</strong></p>
+<p><img src="../img/harness-permissoes-guardrails.svg" alt="Capa"></p>
+<blockquote><strong>TL;DR — Pyramid Principle</strong><br><strong>Conclusion:</strong> grant autonomy by reversibility — free where undo is cheap, human approval where it is not, guardrails checking input, tools and output<br><strong>Why:</strong> 1) an agent that can do anything will eventually do the wrong thing at machine speed; 2) approval on everything recreates the bottleneck you wanted to remove; 3) the merge, the send and the deploy are the natural human gates.</blockquote>
+<hr>
+<p>The fear is legitimate: an agent with broad access can delete, send or publish before anyone reads. The answer is not to keep it read-only forever.</p><p>The answer is a permission design: sandbox for execution, narrow tools, guardrails around calls, and a human gate exactly where the action becomes hard to undo.</p>
+<hr><h2>The common mistake</h2><p>The common mistake is binary thinking: either full autonomy or a human approving every step. The first is reckless, the second makes the agent a slow typist. Reversibility, not fear, should draw the line.</p>
+<div class="ds-demo"><div class="lbl">Visual example — autonomy by reversibility</div><div class="flow"><span class="box">Read<br><small>free</small></span>→<span class="box">Write in sandbox<br><small>free, disposable</small></span>→<span class="box">External action<br><small>approval</small></span>→<span class="box dark">Merge / deploy<br><small>human gate</small></span></div><p style="margin:14px 0 0">Speed where undo is cheap; a person where it is not.</p></div>
+<hr><h2>How it works in practice</h2><p>In my agent squad, agents could read, write code, run tests and open pull requests on their own. The merge stayed human. That single gate kept weekly delivery fast and made every change reviewable before it touched the main branch.</p>
+<table><thead><tr><th>Layer</th><th>Controls</th><th>Example</th></tr></thead><tbody><tr><td>Sandbox</td><td>where code runs</td><td>disposable environment, no prod data</td></tr><tr><td>Tool permissions</td><td>what can be called</td><td>read freely, write narrowly</td></tr><tr><td>Guardrails</td><td>input, tool, output checks</td><td>block secrets, validate arguments</td></tr><tr><td>Approval</td><td>who says yes</td><td>human before send, merge, deploy</td></tr><tr><td>Trace</td><td>what happened</td><td>every call recorded and reviewable</td></tr></tbody></table>
+<hr><h2>Practical situations</h2><p><strong>The helpful deletion.</strong> An agent cleaning up files is one ambiguous instruction away from removing the wrong folder. In a sandbox with version control, that mistake is a diff, not a disaster.</p><p><strong>The email that should not send itself.</strong> Drafting is reversible; sending is not. The harness drafts freely and stops at the send button for a human yes.</p><p><strong>The approval queue nobody reads.</strong> When everything needs approval, people approve blindly. Fewer, meaningful gates get real attention.</p>
+<hr><h2>What it delivered</h2>
+<p>What it delivered was trust with evidence: the team let agents do more because the dangerous steps were visibly gated, and every action left a trace that could be audited after the fact.</p>
+<hr><h2>Trade-offs, honestly</h2><table><thead><tr><th>Full autonomy</th><th>Autonomy with brakes</th></tr></thead><tbody><tr><td>fast until the incident</td><td>fast where undo is cheap</td></tr><tr><td>trust by hope</td><td>trust by design and trace</td></tr><tr><td>human as bottleneck</td><td>human as gatekeeper of the irreversible</td></tr></tbody></table>
+<hr><h2>Before copying this</h2><ul><li>☐ Which actions are irreversible here?</li><li>☐ Does code run in a sandbox without production data?</li><li>☐ Are tool arguments validated before execution?</li><li>☐ Is approval bound to the exact action shown?</li><li>☐ Can you reconstruct what the agent did, step by step?</li></ul>
+<hr><h2>The rule I keep</h2><blockquote>Free where undo is cheap.<br>Human where it is not.</blockquote>
+<hr><h2>Runbook: apply it in your team</h2>
+<p><strong>Prerequisites</strong></p><ul><li>Inventory of actions the agent can take</li><li>Sandbox or disposable environment</li><li>A named approver for irreversible steps</li></ul>
+<p><strong>Steps</strong></p><ol><li>Classify actions by reversibility</li><li>Default to read-only; widen deliberately</li><li>Add guardrails on input, tool calls and output</li><li>Put approval before send, merge and deploy</li><li>Review traces and approval quality regularly</li></ol>
+<p><strong>Verify it works</strong></p><ul><li>Risky actions pause with full context for the approver</li><li>No silent external side effects in traces</li></ul>
+<p><strong>If it goes wrong — rollback</strong></p><ul><li>Revoke write tools and return to read-only</li><li>Require approval on everything until the cause is fixed</li></ul>
+<hr><h2>Concepts</h2>
+<div class="ds-demo"><div class="lbl">Visual example — autonomy by reversibility</div><div class="flow"><span class="box">Read<br><small>free</small></span>→<span class="box">Write in sandbox<br><small>free, disposable</small></span>→<span class="box">External action<br><small>approval</small></span>→<span class="box dark">Merge / deploy<br><small>human gate</small></span></div><p style="margin:14px 0 0">Speed where undo is cheap; a person where it is not.</p></div>
+<p><strong>Guardrails versus approval.</strong> Guardrails are automatic checks on input, tool behavior and output; human review pauses the run for a decision. OpenAI documents both as complementary: checks catch the predictable, people judge the consequential.</p><p><strong>Least privilege for agents.</strong> Give the smallest toolset and data access that completes the task. Every extra permission is surface area for a mistake you will have to explain later.</p>
+<hr><h2>Lessons learned</h2>
+<p><strong>Good practices</strong></p><ul><li>Classify by reversibility, not by fear</li><li>Sandbox first, production never by default</li><li>Approval shows the exact action and arguments</li><li>Traces reviewed, not just stored</li></ul>
+<p><strong>Common mistakes when applying</strong></p><ul><li>Broad shell and production credentials on day one</li><li>Approving everything until nobody reads</li><li>Guardrails only on the final text</li><li>Secrets pasted into context or traces</li></ul>
+<hr><h2>References</h2><ul><li><a href="https://openai.github.io/openai-agents-python/guardrails/">OpenAI Agents SDK — Guardrails</a></li><li><a href="https://openai.github.io/openai-agents-python/human_in_the_loop/">OpenAI Agents SDK — Human-in-the-loop</a></li><li><a href="https://www.anthropic.com/research/building-effective-agents">Anthropic — Building effective agents</a></li></ul>
+<p><em>Topic references — the experience and conclusions are mine.</em></p>
+<footer>Thiago Alessandro · thiago.alessandro@gmail.com · <a href="https://calendar.app.google/2dbU6kWQRWoRL78C8" target="_blank" rel="noopener">Schedule a chat</a></footer>
+</main></body></html>
