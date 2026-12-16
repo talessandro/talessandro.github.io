@@ -1,0 +1,62 @@
+<!DOCTYPE html><html lang="pt-BR"><head><meta charset="utf-8"><meta http-equiv="Cache-Control" content="no-cache, no-store, must-revalidate"><meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Componente é contrato, com versão — Thiago Alessandro</title>
+<meta name="description" content="Componente do design system é contrato: estados definidos, versão semântica e depreciação anunciada.">
+<meta property="og:type" content="article"><meta property="article:published_time" content="2026-04-16"><meta property="og:title" content="Componente é contrato, com versão"><meta property="og:image" content="https://talessandro.github.io/img/componente-contrato-versao.svg">
+<style>body{margin:0;background:#fff;color:#222;font-family:Georgia,serif;line-height:1.75;font-size:19px}
+main{max-width:680px;margin:0 auto;padding:48px 22px 72px}
+.top{display:flex;justify-content:space-between;font-family:-apple-system,sans-serif;font-size:14px;color:#666;border-bottom:1px solid #e6e6e6;padding-bottom:14px;margin-bottom:36px}
+.top a{color:#222;text-decoration:none}
+h1{font-family:-apple-system,sans-serif;font-weight:650;font-size:40px;line-height:1.15;letter-spacing:-.02em}
+h2{font-family:-apple-system,sans-serif;font-weight:650;font-size:24px;margin:40px 0 12px}
+p{margin:0 0 20px;text-align:justify;text-justify:inter-word}li{text-align:justify}img{width:100%;border-radius:6px;margin:8px 0 28px}
+table{width:100%;border-collapse:collapse;font-family:-apple-system,sans-serif;font-size:15px;margin:20px 0}
+th,td{border-bottom:1px solid #e6e6e6;padding:10px;text-align:left}th{font-weight:650}
+blockquote{border-left:3px solid #222;margin:28px 0;padding:2px 0 2px 18px}
+hr{border:0;border-top:1px solid #e6e6e6;margin:36px 0}
+code{background:#f5f5f5;padding:2px 6px;border-radius:4px;font-size:16px}
+footer{border-top:1px solid #e6e6e6;margin-top:48px;padding-top:20px;font-family:-apple-system,sans-serif;font-size:14px;color:#666}
+.ds-demo{font-family:-apple-system,sans-serif;border:1px solid #e6e6e6;border-radius:10px;padding:18px;margin:18px 0 26px;background:#fbfbfb;font-size:15px;line-height:1.5}
+.ds-demo .lbl{font-size:12px;letter-spacing:.08em;text-transform:uppercase;color:#888;margin-bottom:12px}
+.swatches{display:flex;gap:10px;flex-wrap:wrap}.sw{flex:1;min-width:110px;border:1px solid #ddd;border-radius:8px;overflow:hidden;background:#fff}
+.sw i{display:block;height:44px}.sw span{display:block;padding:8px;font-size:13px}
+.btn{display:inline-block;padding:10px 18px;border-radius:8px;background:#222;color:#fff;font-weight:650;margin:4px 6px 4px 0}
+.btn.sec{background:#fff;color:#222;border:1px solid #222}.btn.dis{background:#e6e6e6;color:#888}.btn.focus{outline:3px solid #7aa7ff;outline-offset:2px}
+.chip{display:inline-block;border:1px solid #ddd;border-radius:999px;padding:4px 12px;margin:3px;background:#fff}
+.flow{display:flex;gap:8px;align-items:center;flex-wrap:wrap}.box{border:1px solid #ddd;background:#fff;border-radius:8px;padding:10px 14px}.box.dark{background:#222;color:#fff}
+.bar{height:14px;background:#222;border-radius:4px;margin:6px 0}.bar.light{background:#ddd}
+@media(max-width:640px){h1{font-size:32px}}</style></head><body><main>
+<div class="top"><a href="index.html">← Artigos</a><span><a href="../../artigos/componente-contrato-versao.html">EN</a> · <strong>PT-BR</strong></span></div>
+<h1>Componente é contrato, com versão</h1>
+<p><em>Props, estados e acessibilidade são API pública — quebrar exige major version.</em></p>
+<p><img src="../../img/thiago.svg" alt="Thiago Alessandro" style="width:36px;height:36px;border-radius:50%;object-fit:cover;vertical-align:middle;margin:0 8px 0 0"><strong>Thiago Alessandro · <time datetime="2026-04-16">16 de abr de 2026</time> · 4 min de leitura</strong></p>
+<p><img src="../../img/componente-contrato-versao.svg" alt="Capa"></p>
+<blockquote><strong>TL;DR — Princípio da Pirâmide</strong><br><strong>Conclusão:</strong> trate componente como API pública: contrato explícito, estados completos e quebra só com major version<br><strong>Por quê:</strong> 1) consumidor constrói em cima do comportamento que você publicou; 2) estado não definido vira improviso em cada tela; 3) versão semântica transforma atualização em decisão, não em susto.</blockquote>
+<hr>
+<p>O botão mudou de altura numa terça. Na quarta, três telas quebraram layout e ninguém sabia qual atualização tinha feito isso.</p><p>Componente compartilhado sem contrato é dependência sem acordo: todo mundo usa, ninguém pode confiar.</p>
+<hr><h2>O erro comum</h2><p>O erro é publicar componente como código solto: prop nova sem documentação, estado de loading inventado por cada consumidor, mudança visual silenciosa em patch version.</p>
+<p><img src="../../diagramas-visuais/componente-contrato-versao-01-pt.svg" alt="Componente é contrato, com versão"></p>
+<hr><h2>Como funciona na prática</h2><p>Contrato completo: props tipadas, estados desenhados (default, hover, foco, desabilitado, loading, erro), comportamento de teclado e leitor de tela, exemplos de uso e de não-uso. Mudança que quebra contrato sobe major; depreciação anuncia prazo e substituto.</p>
+<table><thead><tr><th>Mudança</th><th>Versão</th><th>Exemplo</th></tr></thead><tbody><tr><td>Correção sem mudar contrato</td><td>patch</td><td>ajuste de espaçamento interno</td></tr><tr><td>Capacidade nova compatível</td><td>minor</td><td>nova variante opcional</td></tr><tr><td>Quebra de contrato</td><td>major</td><td>prop removida, estado renomeado</td></tr></tbody></table>
+<p><img src="../../diagramas-visuais/componente-contrato-versao-02-pt.svg" alt="Componente é contrato, com versão"></p>
+<hr><h2>Situações práticas</h2><p><strong>O loading que cada tela inventava.</strong> Estado de loading no contrato acabou com cinco spinners diferentes para a mesma ação.</p><p><strong>A prop que ninguém devia usar.</strong> Depreciar com aviso, prazo e substituto migrou os consumidores sem mutirão.</p><p><strong>O upgrade sem medo.</strong> Changelog por versão deixou cada time atualizar quando podia, sabendo o que mudava.</p>
+<hr><h2>O que entregou</h2>
+<p><img src="../../diagramas-visuais/componente-contrato-versao-03-pt.svg" alt="Checklist"></p>
+<p>Confiança vira propriedade do sistema: time consome sem ler o código-fonte, e atualiza sem rezar.</p>
+<hr><h2>Trade-offs, com honestidade</h2><table><thead><tr><th>Componente solto</th><th>Componente contrato</th></tr></thead><tbody><tr><td>estado improvisado</td><td>estado desenhado</td></tr><tr><td>atualização é susto</td><td>atualização é decisão</td></tr><tr><td>quebra silenciosa</td><td>major version anunciada</td></tr></tbody></table>
+<hr><h2>Antes de copiar isso</h2><ul><li>☐ Estados completos estão desenhados e testados?</li><li>☐ Teclado e leitor de tela fazem parte do contrato?</li><li>☐ Changelog diz o que quebra, em linguagem simples?</li><li>☐ Depreciação tem prazo e substituto?</li><li>☐ Exemplo de não-uso está documentado?</li></ul>
+<hr><h2>A regra que eu mantenho</h2><blockquote>Componente publicado é promessa.<br>Quebrar promessa pede major version.</blockquote>
+<hr><h2>Runbook: aplique no seu time</h2>
+<p><strong>Pré-requisitos</strong></p><ul><li>Dono nomeado do sistema</li><li>Tokens e catálogo versionados</li><li>Canal de contribuição com prazo de resposta</li></ul>
+<p><strong>Passos</strong></p><ol><li>Mapeie onde o padrão se repete hoje</li><li>Defina contrato, estados e exemplos</li><li>Publique com versão e changelog</li><li>Meça cobertura, desvio e velocidade</li><li>Deprecie o caminho antigo com prazo</li></ol>
+<p><strong>Verifique se funciona</strong></p><ul><li>Tela nova nasce consistente sem review de pixel</li><li>Desvio aparece em painel, não em reclamação</li></ul>
+<p><strong>Se der errado — rollback</strong></p><ul><li>Mantenha a versão anterior publicada durante a migração</li><li>Volte por tela se o padrão novo se comportar mal</li></ul>
+<hr><h2>Conceitos</h2>
+<div class="ds-demo"><div class="lbl">Exemplo visual — estados são parte do contrato</div><span class="btn">Salvar</span><span class="btn sec">Cancelar</span><span class="btn focus">Salvar (foco)</span><span class="btn dis">Salvar (desabilitado)</span><p style="margin:14px 0 0"><code>Button variant="primary|secondary" state="default|focus|disabled|loading"</code> — quem consome não inventa estado; quem publica não quebra sem major version.</p></div>
+<p><strong>Versionamento semântico.</strong> Major, minor e patch comunicam risco de atualização antes do clique. Em design system, mudança visual que quebra layout é quebra de contrato, mesmo sem mudar uma prop.</p><p><strong>Contrato de componente.</strong> Props, estados, eventos e acessibilidade formam a superfície pública. O exemplo visual acima mostra: estado é parte do contrato, não detalhe de implementação.</p>
+<hr><h2>Lições aprendidas</h2>
+<p><strong>Boas práticas</strong></p><ul><li>Desenhar todos os estados antes de publicar</li><li>Changelog escrito para quem consome</li><li>Depreciar com prazo, aviso e substituto</li><li>Testar teclado e leitor de tela no componente</li></ul>
+<p><strong>Erros comuns ao aplicar</strong></p><ul><li>Mudança visual quebrando layout em patch</li><li>Prop nova sem exemplo de uso</li><li>Estado de erro/loading por conta do consumidor</li><li>Remover variante sem avisar ninguém</li></ul>
+<hr><h2>Referências</h2><ul><li><a href="https://atomicdesign.bradfrost.com/">Brad Frost — Atomic Design</a></li><li><a href="https://www.smashingmagazine.com/printed-books/design-systems/">Alla Kholmatova — Design Systems (Smashing Magazine)</a></li><li><a href="https://www.w3.org/TR/WCAG22/">W3C — WCAG 2.2</a></li><li><a href="https://www.designtokens.org/">Design Tokens Community Group</a></li><li><a href="https://m3.material.io/">Material Design 3</a></li></ul>
+<p><em>Referências do tema — a experiência e as conclusões são minhas.</em></p>
+<footer>Thiago Alessandro · thiago.alessandro@gmail.com · <a href="https://calendar.app.google/2dbU6kWQRWoRL78C8" target="_blank" rel="noopener">Agendar papo</a></footer>
+</main></body></html>

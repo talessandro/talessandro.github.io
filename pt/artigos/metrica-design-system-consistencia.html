@@ -1,0 +1,62 @@
+<!DOCTYPE html><html lang="pt-BR"><head><meta charset="utf-8"><meta http-equiv="Cache-Control" content="no-cache, no-store, must-revalidate"><meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Métrica do sistema: consistência com velocidade — Thiago Alessandro</title>
+<meta name="description" content="Métricas de design system: cobertura, valores fora de token, velocidade e retrabalho.">
+<meta property="og:type" content="article"><meta property="article:published_time" content="2026-10-15"><meta property="og:title" content="Métrica do sistema: consistência com velocidade"><meta property="og:image" content="https://talessandro.github.io/img/metrica-design-system-consistencia.svg">
+<style>body{margin:0;background:#fff;color:#222;font-family:Georgia,serif;line-height:1.75;font-size:19px}
+main{max-width:680px;margin:0 auto;padding:48px 22px 72px}
+.top{display:flex;justify-content:space-between;font-family:-apple-system,sans-serif;font-size:14px;color:#666;border-bottom:1px solid #e6e6e6;padding-bottom:14px;margin-bottom:36px}
+.top a{color:#222;text-decoration:none}
+h1{font-family:-apple-system,sans-serif;font-weight:650;font-size:40px;line-height:1.15;letter-spacing:-.02em}
+h2{font-family:-apple-system,sans-serif;font-weight:650;font-size:24px;margin:40px 0 12px}
+p{margin:0 0 20px;text-align:justify;text-justify:inter-word}li{text-align:justify}img{width:100%;border-radius:6px;margin:8px 0 28px}
+table{width:100%;border-collapse:collapse;font-family:-apple-system,sans-serif;font-size:15px;margin:20px 0}
+th,td{border-bottom:1px solid #e6e6e6;padding:10px;text-align:left}th{font-weight:650}
+blockquote{border-left:3px solid #222;margin:28px 0;padding:2px 0 2px 18px}
+hr{border:0;border-top:1px solid #e6e6e6;margin:36px 0}
+code{background:#f5f5f5;padding:2px 6px;border-radius:4px;font-size:16px}
+footer{border-top:1px solid #e6e6e6;margin-top:48px;padding-top:20px;font-family:-apple-system,sans-serif;font-size:14px;color:#666}
+.ds-demo{font-family:-apple-system,sans-serif;border:1px solid #e6e6e6;border-radius:10px;padding:18px;margin:18px 0 26px;background:#fbfbfb;font-size:15px;line-height:1.5}
+.ds-demo .lbl{font-size:12px;letter-spacing:.08em;text-transform:uppercase;color:#888;margin-bottom:12px}
+.swatches{display:flex;gap:10px;flex-wrap:wrap}.sw{flex:1;min-width:110px;border:1px solid #ddd;border-radius:8px;overflow:hidden;background:#fff}
+.sw i{display:block;height:44px}.sw span{display:block;padding:8px;font-size:13px}
+.btn{display:inline-block;padding:10px 18px;border-radius:8px;background:#222;color:#fff;font-weight:650;margin:4px 6px 4px 0}
+.btn.sec{background:#fff;color:#222;border:1px solid #222}.btn.dis{background:#e6e6e6;color:#888}.btn.focus{outline:3px solid #7aa7ff;outline-offset:2px}
+.chip{display:inline-block;border:1px solid #ddd;border-radius:999px;padding:4px 12px;margin:3px;background:#fff}
+.flow{display:flex;gap:8px;align-items:center;flex-wrap:wrap}.box{border:1px solid #ddd;background:#fff;border-radius:8px;padding:10px 14px}.box.dark{background:#222;color:#fff}
+.bar{height:14px;background:#222;border-radius:4px;margin:6px 0}.bar.light{background:#ddd}
+@media(max-width:640px){h1{font-size:32px}}</style></head><body><main>
+<div class="top"><a href="index.html">← Artigos</a><span><a href="../../artigos/metrica-design-system-consistencia.html">EN</a> · <strong>PT-BR</strong></span></div>
+<h1>Métrica do sistema: consistência com velocidade</h1>
+<p><em>Cobertura, desvio e tempo de tela nova — sem transformar sistema em burocracia.</em></p>
+<p><img src="../../img/thiago.svg" alt="Thiago Alessandro" style="width:36px;height:36px;border-radius:50%;object-fit:cover;vertical-align:middle;margin:0 8px 0 0"><strong>Thiago Alessandro · <time datetime="2026-10-15">15 de out de 2026</time> · 4 min de leitura</strong></p>
+<p><img src="../../img/metrica-design-system-consistencia.svg" alt="Capa"></p>
+<blockquote><strong>TL;DR — Princípio da Pirâmide</strong><br><strong>Conclusão:</strong> meça cobertura, desvio e velocidade juntos — consistência sozinha vira burocracia, velocidade sozinha vira retrabalho<br><strong>Por quê:</strong> 1) o que não se mede vira opinião em reunião de prioridade; 2) desvio mostra onde o sistema não resolve a dor real; 3) velocidade prova valor para quem financia o sistema.</blockquote>
+<hr>
+<p>“O design system está funcionando?” Sem número, a resposta depende de quem fala mais alto na reunião.</p><p>Com três medidas simples, a conversa muda: onde o sistema cobre, onde ele é contornado e quanto tempo ele devolve.</p>
+<hr><h2>O erro comum</h2><p>O erro é medir só quantidade de componentes publicados. Catálogo grande com uso baixo é custo, não resultado — e cobertura forçada sem velocidade só empurra o fork para debaixo do tapete.</p>
+<p><img src="../../diagramas-visuais/metrica-design-system-consistencia-01-pt.svg" alt="Métrica do sistema: consistência com velocidade"></p>
+<hr><h2>Como funciona na prática</h2><p>Painel mínimo: cobertura de componentes do sistema nas telas, desvio (valor hardcoded, componente paralelo, versão antiga) e velocidade (tempo de tela nova e retrabalho visual). Revisar desvio como backlog do sistema, não como culpa do time.</p>
+<table><thead><tr><th>Métrica</th><th>Pergunta que responde</th><th>Ação típica</th></tr></thead><tbody><tr><td>Cobertura</td><td>o sistema está nas telas?</td><td>priorizar padrão faltante</td></tr><tr><td>Desvio</td><td>onde ele é contornado?</td><td>variante, token ou suporte</td></tr><tr><td>Velocidade</td><td>ele devolve tempo?</td><td>provar valor e investir</td></tr><tr><td>Retrabalho</td><td>consistência custa quanto?</td><td>ajustar padrão, não cobrar time</td></tr></tbody></table>
+<p><img src="../../diagramas-visuais/metrica-design-system-consistencia-02-pt.svg" alt="Métrica do sistema: consistência com velocidade"></p>
+<hr><h2>Situações práticas</h2><p><strong>O desvio que era pedido.</strong> Valores fora de token concentrados num fluxo mostraram um papel semântico faltando — virou token, desvio caiu.</p><p><strong>A cobertura que enganava.</strong> Componente publicado e pouco usado indicou padrão errado para a jornada real; o redesenho veio do uso, não do gosto.</p><p><strong>A velocidade que financiou.</strong> Tempo de tela nova menor justificou investir no sistema sem discurso de marca.</p>
+<hr><h2>O que entregou</h2>
+<p><img src="../../diagramas-visuais/metrica-design-system-consistencia-03-pt.svg" alt="Checklist"></p>
+<p>O sistema ganha conversa de produto: investimento segue evidência de uso, desvio e tempo devolvido.</p>
+<hr><h2>Trade-offs, com honestidade</h2><table><thead><tr><th>Medir catálogo</th><th>Medir uso e desvio</th></tr></thead><tbody><tr><td>componentes publicados</td><td>telas cobertas</td></tr><tr><td>desvio é culpa</td><td>desvio é backlog</td></tr><tr><td>valor é discurso</td><td>valor é tempo devolvido</td></tr></tbody></table>
+<hr><h2>Antes de copiar isso</h2><ul><li>☐ Cobertura é medida nas telas reais?</li><li>☐ Desvio vira backlog do sistema?</li><li>☐ Velocidade de tela nova é acompanhada?</li><li>☐ Versão antiga em uso é visível?</li><li>☐ Métrica muda prioridade de verdade?</li></ul>
+<hr><h2>A regra que eu mantenho</h2><blockquote>Consistência sem velocidade é burocracia.<br>Velocidade sem consistência é retrabalho.</blockquote>
+<hr><h2>Runbook: aplique no seu time</h2>
+<p><strong>Pré-requisitos</strong></p><ul><li>Dono nomeado do sistema</li><li>Tokens e catálogo versionados</li><li>Canal de contribuição com prazo de resposta</li></ul>
+<p><strong>Passos</strong></p><ol><li>Mapeie onde o padrão se repete hoje</li><li>Defina contrato, estados e exemplos</li><li>Publique com versão e changelog</li><li>Meça cobertura, desvio e velocidade</li><li>Deprecie o caminho antigo com prazo</li></ol>
+<p><strong>Verifique se funciona</strong></p><ul><li>Tela nova nasce consistente sem review de pixel</li><li>Desvio aparece em painel, não em reclamação</li></ul>
+<p><strong>Se der errado — rollback</strong></p><ul><li>Mantenha a versão anterior publicada durante a migração</li><li>Volte por tela se o padrão novo se comportar mal</li></ul>
+<hr><h2>Conceitos</h2>
+<div class="ds-demo"><div class="lbl">Exemplo visual — painel mínimo do sistema</div><div>Cobertura de componentes do sistema</div><div class="bar" style="width:82%"></div><div>Valores fora de token (hardcoded)</div><div class="bar light" style="width:18%"></div><div>Tempo de tela nova (antes → depois)</div><div class="bar" style="width:55%"></div><p style="margin:10px 0 0">Exemplo ilustrativo de painel — meça os seus números. Consistência sem velocidade vira burocracia; velocidade sem consistência vira retrabalho.</p></div>
+<p><strong>Cobertura e desvio.</strong> Cobertura diz onde o sistema chegou; desvio diz onde ele falhou em resolver. Juntos, desenham o roadmap melhor que qualquer wishlist — o painel visual acima é o mínimo viável.</p><p><strong>Métrica de produto interno.</strong> Sistema com cliente interno precisa provar valor como produto: adoção, tempo devolvido e custo de contorno.</p>
+<hr><h2>Lições aprendidas</h2>
+<p><strong>Boas práticas</strong></p><ul><li>Medir uso nas telas, não no catálogo</li><li>Tratar desvio como backlog do sistema</li><li>Acompanhar tempo de tela nova</li><li>Publicar o painel para quem consome</li></ul>
+<p><strong>Erros comuns ao aplicar</strong></p><ul><li>Contar componente publicado como sucesso</li><li>Forçar cobertura sem resolver dor</li><li>Esconder versão antiga em uso</li><li>Métrica que não muda nenhuma decisão</li></ul>
+<hr><h2>Referências</h2><ul><li><a href="https://atomicdesign.bradfrost.com/">Brad Frost — Atomic Design</a></li><li><a href="https://www.smashingmagazine.com/printed-books/design-systems/">Alla Kholmatova — Design Systems (Smashing Magazine)</a></li><li><a href="https://www.w3.org/TR/WCAG22/">W3C — WCAG 2.2</a></li><li><a href="https://www.designtokens.org/">Design Tokens Community Group</a></li><li><a href="https://m3.material.io/">Material Design 3</a></li></ul>
+<p><em>Referências do tema — a experiência e as conclusões são minhas.</em></p>
+<footer>Thiago Alessandro · thiago.alessandro@gmail.com · <a href="https://calendar.app.google/2dbU6kWQRWoRL78C8" target="_blank" rel="noopener">Agendar papo</a></footer>
+</main></body></html>

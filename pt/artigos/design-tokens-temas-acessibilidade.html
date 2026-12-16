@@ -1,0 +1,62 @@
+<!DOCTYPE html><html lang="pt-BR"><head><meta charset="utf-8"><meta http-equiv="Cache-Control" content="no-cache, no-store, must-revalidate"><meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Tokens, temas e acessibilidade — Thiago Alessandro</title>
+<meta name="description" content="Tokens semânticos permitem tema claro/escuro e acessibilidade testada na fonte.">
+<meta property="og:type" content="article"><meta property="article:published_time" content="2026-03-12"><meta property="og:title" content="Tokens, temas e acessibilidade"><meta property="og:image" content="https://talessandro.github.io/img/design-tokens-temas-acessibilidade.svg">
+<style>body{margin:0;background:#fff;color:#222;font-family:Georgia,serif;line-height:1.75;font-size:19px}
+main{max-width:680px;margin:0 auto;padding:48px 22px 72px}
+.top{display:flex;justify-content:space-between;font-family:-apple-system,sans-serif;font-size:14px;color:#666;border-bottom:1px solid #e6e6e6;padding-bottom:14px;margin-bottom:36px}
+.top a{color:#222;text-decoration:none}
+h1{font-family:-apple-system,sans-serif;font-weight:650;font-size:40px;line-height:1.15;letter-spacing:-.02em}
+h2{font-family:-apple-system,sans-serif;font-weight:650;font-size:24px;margin:40px 0 12px}
+p{margin:0 0 20px;text-align:justify;text-justify:inter-word}li{text-align:justify}img{width:100%;border-radius:6px;margin:8px 0 28px}
+table{width:100%;border-collapse:collapse;font-family:-apple-system,sans-serif;font-size:15px;margin:20px 0}
+th,td{border-bottom:1px solid #e6e6e6;padding:10px;text-align:left}th{font-weight:650}
+blockquote{border-left:3px solid #222;margin:28px 0;padding:2px 0 2px 18px}
+hr{border:0;border-top:1px solid #e6e6e6;margin:36px 0}
+code{background:#f5f5f5;padding:2px 6px;border-radius:4px;font-size:16px}
+footer{border-top:1px solid #e6e6e6;margin-top:48px;padding-top:20px;font-family:-apple-system,sans-serif;font-size:14px;color:#666}
+.ds-demo{font-family:-apple-system,sans-serif;border:1px solid #e6e6e6;border-radius:10px;padding:18px;margin:18px 0 26px;background:#fbfbfb;font-size:15px;line-height:1.5}
+.ds-demo .lbl{font-size:12px;letter-spacing:.08em;text-transform:uppercase;color:#888;margin-bottom:12px}
+.swatches{display:flex;gap:10px;flex-wrap:wrap}.sw{flex:1;min-width:110px;border:1px solid #ddd;border-radius:8px;overflow:hidden;background:#fff}
+.sw i{display:block;height:44px}.sw span{display:block;padding:8px;font-size:13px}
+.btn{display:inline-block;padding:10px 18px;border-radius:8px;background:#222;color:#fff;font-weight:650;margin:4px 6px 4px 0}
+.btn.sec{background:#fff;color:#222;border:1px solid #222}.btn.dis{background:#e6e6e6;color:#888}.btn.focus{outline:3px solid #7aa7ff;outline-offset:2px}
+.chip{display:inline-block;border:1px solid #ddd;border-radius:999px;padding:4px 12px;margin:3px;background:#fff}
+.flow{display:flex;gap:8px;align-items:center;flex-wrap:wrap}.box{border:1px solid #ddd;background:#fff;border-radius:8px;padding:10px 14px}.box.dark{background:#222;color:#fff}
+.bar{height:14px;background:#222;border-radius:4px;margin:6px 0}.bar.light{background:#ddd}
+@media(max-width:640px){h1{font-size:32px}}</style></head><body><main>
+<div class="top"><a href="index.html">← Artigos</a><span><a href="../../artigos/design-tokens-temas-acessibilidade.html">EN</a> · <strong>PT-BR</strong></span></div>
+<h1>Tokens, temas e acessibilidade</h1>
+<p><em>Nomeie o papel da cor, não o valor — e teste contraste onde a decisão nasce.</em></p>
+<p><img src="../../img/thiago.svg" alt="Thiago Alessandro" style="width:36px;height:36px;border-radius:50%;object-fit:cover;vertical-align:middle;margin:0 8px 0 0"><strong>Thiago Alessandro · <time datetime="2026-03-12">12 de mar de 2026</time> · 4 min de leitura</strong></p>
+<p><img src="../../img/design-tokens-temas-acessibilidade.svg" alt="Capa"></p>
+<blockquote><strong>TL;DR — Princípio da Pirâmide</strong><br><strong>Conclusão:</strong> token semântico é a unidade de tema e de acessibilidade — componente pede papel, tema entrega valor<br><strong>Por quê:</strong> 1) valor hardcoded espalha a mesma decisão por centenas de arquivos; 2) tema vira mapa trocável, não projeto de migração; 3) contraste testado no token protege todas as telas de uma vez.</blockquote>
+<hr>
+<p>Dark mode costuma chegar como projeto: meses caçando cor fixa, sombra fixa, borda fixa.</p><p>Quando a cor tem nome de papel — ação primária, superfície, texto secundário — tema é só outro mapa de valores para os mesmos nomes.</p>
+<hr><h2>O erro comum</h2><p>O erro é token com nome de valor: azul-500 usado como fundo, borda e texto em lugares diferentes. Quando a marca muda ou o tema inverte, ninguém sabe o que pode mexer sem quebrar o resto.</p>
+<p><img src="../../diagramas-visuais/design-tokens-temas-acessibilidade-01-pt.svg" alt="Tokens, temas e acessibilidade"></p>
+<hr><h2>Como funciona na prática</h2><p>Três camadas: primitivo guarda o valor bruto, semântico guarda o papel, componente consome o papel. Acessibilidade entra no semântico: pares texto/fundo e foco são validados por contraste antes de qualquer tela existir.</p>
+<table><thead><tr><th>Camada</th><th>Nomeia</th><th>Exemplo</th></tr></thead><tbody><tr><td>Primitivo</td><td>o valor</td><td>azul-600</td></tr><tr><td>Semântico</td><td>o papel</td><td>color.action.primary</td></tr><tr><td>Componente</td><td>o uso</td><td>button.background</td></tr></tbody></table>
+<p><img src="../../diagramas-visuais/design-tokens-temas-acessibilidade-02-pt.svg" alt="Tokens, temas e acessibilidade"></p>
+<hr><h2>Situações práticas</h2><p><strong>O tema escuro sem mutirão.</strong> Com papéis nomeados, o tema escuro é um segundo mapa revisado por contraste — não uma caça a hexadecimal.</p><p><strong>O foco invisível.</strong> Anel de foco como token com contraste mínimo garantido resolve teclado em todas as telas de uma vez.</p><p><strong>A marca que mudou o azul.</strong> Um valor primitivo muda; todos os papéis que apontam para ele acompanham, com revisão visual focada.</p>
+<hr><h2>O que entregou</h2>
+<p><img src="../../diagramas-visuais/design-tokens-temas-acessibilidade-03-pt.svg" alt="Checklist"></p>
+<p>Tema deixa de ser projeto e vira configuração. Acessibilidade deixa de ser auditoria tardia e vira propriedade da fonte.</p>
+<hr><h2>Trade-offs, com honestidade</h2><table><thead><tr><th>Valor hardcoded</th><th>Token semântico</th></tr></thead><tbody><tr><td>tema é migração</td><td>tema é mapa</td></tr><tr><td>contraste tela a tela</td><td>contraste na fonte</td></tr><tr><td>rebrand assusta</td><td>rebrand é revisão</td></tr></tbody></table>
+<hr><h2>Antes de copiar isso</h2><ul><li>☐ Componente consome papel, não valor bruto?</li><li>☐ Pares texto/fundo passam contraste AA?</li><li>☐ Foco visível é token, não improviso?</li><li>☐ Tema novo é só um mapa novo?</li><li>☐ Token morto é removido, não esquecido?</li></ul>
+<hr><h2>A regra que eu mantenho</h2><blockquote>Nomeie o papel.<br>Teste o contraste na fonte.</blockquote>
+<hr><h2>Runbook: aplique no seu time</h2>
+<p><strong>Pré-requisitos</strong></p><ul><li>Dono nomeado do sistema</li><li>Tokens e catálogo versionados</li><li>Canal de contribuição com prazo de resposta</li></ul>
+<p><strong>Passos</strong></p><ol><li>Mapeie onde o padrão se repete hoje</li><li>Defina contrato, estados e exemplos</li><li>Publique com versão e changelog</li><li>Meça cobertura, desvio e velocidade</li><li>Deprecie o caminho antigo com prazo</li></ol>
+<p><strong>Verifique se funciona</strong></p><ul><li>Tela nova nasce consistente sem review de pixel</li><li>Desvio aparece em painel, não em reclamação</li></ul>
+<p><strong>Se der errado — rollback</strong></p><ul><li>Mantenha a versão anterior publicada durante a migração</li><li>Volte por tela se o padrão novo se comportar mal</li></ul>
+<hr><h2>Conceitos</h2>
+<div class="ds-demo"><div class="lbl">Exemplo visual — token semântico, dois temas</div><div class="swatches"><div class="sw"><i style="background:#222"></i><span><code>color.action.primary</code><br>tema claro · #222</span></div><div class="sw"><i style="background:#f5f5f5"></i><span><code>color.action.primary</code><br>tema escuro · #F5F5F5</span></div><div class="sw"><i style="background:#7aa7ff"></i><span><code>color.focus.ring</code><br>contraste ≥ 3:1</span></div></div><p style="margin:14px 0 0">O componente pede o <em>papel</em> da cor, não o valor. Trocar o tema é trocar o mapa — e o contraste é testado no token, não tela a tela.</p></div>
+<p><strong>Design tokens.</strong> Decisões visuais nomeadas e versionadas como dado, consumidas por design e código da mesma fonte — o formato do Design Tokens Community Group caminha para ser a língua comum entre ferramentas.</p><p><strong>WCAG 2.2.</strong> Contraste mínimo de texto e de componentes/foco não é gosto: é critério verificável. Colocar a verificação no token transforma critério em garantia.</p>
+<hr><h2>Lições aprendidas</h2>
+<p><strong>Boas práticas</strong></p><ul><li>Papel antes de valor no nome do token</li><li>Validar pares de contraste no CI de tokens</li><li>Foco, erro e desabilitado como tokens de estado</li><li>Um mapa por tema, mesma lista de papéis</li></ul>
+<p><strong>Erros comuns ao aplicar</strong></p><ul><li>Token chamado pela cor que ele tem hoje</li><li>Dark mode como inversão automática sem revisão</li><li>Contraste conferido só na auditoria final</li><li>Componente importando primitivo direto</li></ul>
+<hr><h2>Referências</h2><ul><li><a href="https://atomicdesign.bradfrost.com/">Brad Frost — Atomic Design</a></li><li><a href="https://www.smashingmagazine.com/printed-books/design-systems/">Alla Kholmatova — Design Systems (Smashing Magazine)</a></li><li><a href="https://www.w3.org/TR/WCAG22/">W3C — WCAG 2.2</a></li><li><a href="https://www.designtokens.org/">Design Tokens Community Group</a></li><li><a href="https://m3.material.io/">Material Design 3</a></li></ul>
+<p><em>Referências do tema — a experiência e as conclusões são minhas.</em></p>
+<footer>Thiago Alessandro · thiago.alessandro@gmail.com · <a href="https://calendar.app.google/2dbU6kWQRWoRL78C8" target="_blank" rel="noopener">Agendar papo</a></footer>
+</main></body></html>

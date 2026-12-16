@@ -1,0 +1,62 @@
+<!DOCTYPE html><html lang="en"><head><meta charset="utf-8"><meta http-equiv="Cache-Control" content="no-cache, no-store, must-revalidate"><meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Tokens, themes and accessibility — Thiago Alessandro</title>
+<meta name="description" content="Semantic tokens enable light/dark themes and accessibility tested at the source.">
+<meta property="og:type" content="article"><meta property="article:published_time" content="2026-03-12"><meta property="og:title" content="Tokens, themes and accessibility"><meta property="og:image" content="https://talessandro.github.io/img/design-tokens-temas-acessibilidade.svg">
+<style>body{margin:0;background:#fff;color:#222;font-family:Georgia,serif;line-height:1.75;font-size:19px}
+main{max-width:680px;margin:0 auto;padding:48px 22px 72px}
+.top{display:flex;justify-content:space-between;font-family:-apple-system,sans-serif;font-size:14px;color:#666;border-bottom:1px solid #e6e6e6;padding-bottom:14px;margin-bottom:36px}
+.top a{color:#222;text-decoration:none}
+h1{font-family:-apple-system,sans-serif;font-weight:650;font-size:40px;line-height:1.15;letter-spacing:-.02em}
+h2{font-family:-apple-system,sans-serif;font-weight:650;font-size:24px;margin:40px 0 12px}
+p{margin:0 0 20px;text-align:justify;text-justify:inter-word}li{text-align:justify}img{width:100%;border-radius:6px;margin:8px 0 28px}
+table{width:100%;border-collapse:collapse;font-family:-apple-system,sans-serif;font-size:15px;margin:20px 0}
+th,td{border-bottom:1px solid #e6e6e6;padding:10px;text-align:left}th{font-weight:650}
+blockquote{border-left:3px solid #222;margin:28px 0;padding:2px 0 2px 18px}
+hr{border:0;border-top:1px solid #e6e6e6;margin:36px 0}
+code{background:#f5f5f5;padding:2px 6px;border-radius:4px;font-size:16px}
+footer{border-top:1px solid #e6e6e6;margin-top:48px;padding-top:20px;font-family:-apple-system,sans-serif;font-size:14px;color:#666}
+.ds-demo{font-family:-apple-system,sans-serif;border:1px solid #e6e6e6;border-radius:10px;padding:18px;margin:18px 0 26px;background:#fbfbfb;font-size:15px;line-height:1.5}
+.ds-demo .lbl{font-size:12px;letter-spacing:.08em;text-transform:uppercase;color:#888;margin-bottom:12px}
+.swatches{display:flex;gap:10px;flex-wrap:wrap}.sw{flex:1;min-width:110px;border:1px solid #ddd;border-radius:8px;overflow:hidden;background:#fff}
+.sw i{display:block;height:44px}.sw span{display:block;padding:8px;font-size:13px}
+.btn{display:inline-block;padding:10px 18px;border-radius:8px;background:#222;color:#fff;font-weight:650;margin:4px 6px 4px 0}
+.btn.sec{background:#fff;color:#222;border:1px solid #222}.btn.dis{background:#e6e6e6;color:#888}.btn.focus{outline:3px solid #7aa7ff;outline-offset:2px}
+.chip{display:inline-block;border:1px solid #ddd;border-radius:999px;padding:4px 12px;margin:3px;background:#fff}
+.flow{display:flex;gap:8px;align-items:center;flex-wrap:wrap}.box{border:1px solid #ddd;background:#fff;border-radius:8px;padding:10px 14px}.box.dark{background:#222;color:#fff}
+.bar{height:14px;background:#222;border-radius:4px;margin:6px 0}.bar.light{background:#ddd}
+@media(max-width:640px){h1{font-size:32px}}</style></head><body><main>
+<div class="top"><a href="index.html">← Articles</a><span><strong>EN</strong> · <a href="../pt/artigos/design-tokens-temas-acessibilidade.html">PT-BR</a></span></div>
+<h1>Tokens, themes and accessibility</h1>
+<p><em>Name the role of the color, not the value — and test contrast where the decision is born.</em></p>
+<p><img src="../img/thiago.svg" alt="Thiago Alessandro" style="width:36px;height:36px;border-radius:50%;object-fit:cover;vertical-align:middle;margin:0 8px 0 0"><strong>Thiago Alessandro · <time datetime="2026-03-12">Mar 12, 2026</time> · 4 min read</strong></p>
+<p><img src="../img/design-tokens-temas-acessibilidade.svg" alt="Capa"></p>
+<blockquote><strong>TL;DR — Pyramid Principle</strong><br><strong>Conclusion:</strong> the semantic token is the unit of theme and accessibility — components ask for roles, themes deliver values<br><strong>Why:</strong> 1) hardcoded values spread the same decision across hundreds of files; 2) a theme becomes a swappable map, not a migration project; 3) contrast tested at the token protects every screen at once.</blockquote>
+<hr>
+<p>Dark mode usually arrives as a project: months hunting fixed colors, fixed shadows, fixed borders.</p><p>When color carries a role name — primary action, surface, secondary text — a theme is just another value map for the same names.</p>
+<hr><h2>The common mistake</h2><p>The mistake is tokens named by value: blue-500 used as background, border and text in different places. When the brand changes or the theme flips, nobody knows what can move without breaking the rest.</p>
+<p><img src="../diagramas-visuais/design-tokens-temas-acessibilidade-01.svg" alt="Tokens, themes and accessibility"></p>
+<hr><h2>How it works in practice</h2><p>Three layers: primitives hold raw values, semantics hold roles, components consume roles. Accessibility enters at the semantic layer: text/background and focus pairs are contrast-validated before any screen exists.</p>
+<table><thead><tr><th>Layer</th><th>Names</th><th>Example</th></tr></thead><tbody><tr><td>Primitive</td><td>the value</td><td>blue-600</td></tr><tr><td>Semantic</td><td>the role</td><td>color.action.primary</td></tr><tr><td>Component</td><td>the use</td><td>button.background</td></tr></tbody></table>
+<p><img src="../diagramas-visuais/design-tokens-temas-acessibilidade-02.svg" alt="Tokens, themes and accessibility"></p>
+<hr><h2>Practical situations</h2><p><strong>Dark theme without a task force.</strong> With named roles, the dark theme is a second contrast-reviewed map — not a hex hunt.</p><p><strong>The invisible focus.</strong> A focus ring as a token with guaranteed minimum contrast fixes keyboard use on every screen at once.</p><p><strong>The brand that changed its blue.</strong> One primitive value changes; every role pointing at it follows, with focused visual review.</p>
+<hr><h2>What it delivered</h2>
+<p><img src="../diagramas-visuais/design-tokens-temas-acessibilidade-03.svg" alt="Checklist"></p>
+<p>Theme stops being a project and becomes configuration. Accessibility stops being a late audit and becomes a property of the source.</p>
+<hr><h2>Trade-offs, honestly</h2><table><thead><tr><th>Hardcoded value</th><th>Semantic token</th></tr></thead><tbody><tr><td>theme is a migration</td><td>theme is a map</td></tr><tr><td>contrast screen by screen</td><td>contrast at the source</td></tr><tr><td>rebrand is scary</td><td>rebrand is a review</td></tr></tbody></table>
+<hr><h2>Before copying this</h2><ul><li>☐ Do components consume roles, not raw values?</li><li>☐ Do text/background pairs pass AA contrast?</li><li>☐ Is visible focus a token, not improvisation?</li><li>☐ Is a new theme just a new map?</li><li>☐ Are dead tokens removed, not forgotten?</li></ul>
+<hr><h2>The rule I keep</h2><blockquote>Name the role.<br>Test contrast at the source.</blockquote>
+<hr><h2>Runbook: apply it in your team</h2>
+<p><strong>Prerequisites</strong></p><ul><li>Named system owner</li><li>Versioned tokens and catalog</li><li>Contribution channel with response deadline</li></ul>
+<p><strong>Steps</strong></p><ol><li>Map where the pattern repeats today</li><li>Define contract, states and examples</li><li>Publish with version and changelog</li><li>Measure coverage, drift and speed</li><li>Deprecate the old path with a deadline</li></ol>
+<p><strong>Verify it works</strong></p><ul><li>New screens are born consistent without pixel review</li><li>Drift shows on a dashboard, not in complaints</li></ul>
+<p><strong>If it goes wrong — rollback</strong></p><ul><li>Keep the previous version published during migration</li><li>Roll back per screen if the new pattern misbehaves</li></ul>
+<hr><h2>Concepts</h2>
+<div class="ds-demo"><div class="lbl">Visual example — one semantic token, two themes</div><div class="swatches"><div class="sw"><i style="background:#222"></i><span><code>color.action.primary</code><br>light theme · #222</span></div><div class="sw"><i style="background:#f5f5f5"></i><span><code>color.action.primary</code><br>dark theme · #F5F5F5</span></div><div class="sw"><i style="background:#7aa7ff"></i><span><code>color.focus.ring</code><br>contrast ≥ 3:1</span></div></div><p style="margin:14px 0 0">The component asks for the <em>role</em> of the color, not the value. Switching theme means switching the map — and contrast is tested at the token, not screen by screen.</p></div>
+<p><strong>Design tokens.</strong> Visual decisions named and versioned as data, consumed by design and code from the same source — the Design Tokens Community Group format is becoming the common language between tools.</p><p><strong>WCAG 2.2.</strong> Minimum contrast for text and for components/focus is not taste: it is a verifiable criterion. Putting the check in the token turns criterion into guarantee.</p>
+<hr><h2>Lessons learned</h2>
+<p><strong>Good practices</strong></p><ul><li>Role before value in token names</li><li>Validate contrast pairs in token CI</li><li>Focus, error and disabled as state tokens</li><li>One map per theme, same list of roles</li></ul>
+<p><strong>Common mistakes when applying</strong></p><ul><li>Tokens named after today’s color</li><li>Dark mode as automatic inversion without review</li><li>Contrast checked only in the final audit</li><li>Components importing primitives directly</li></ul>
+<hr><h2>References</h2><ul><li><a href="https://atomicdesign.bradfrost.com/">Brad Frost — Atomic Design</a></li><li><a href="https://www.smashingmagazine.com/printed-books/design-systems/">Alla Kholmatova — Design Systems (Smashing Magazine)</a></li><li><a href="https://www.w3.org/TR/WCAG22/">W3C — WCAG 2.2</a></li><li><a href="https://www.designtokens.org/">Design Tokens Community Group</a></li><li><a href="https://m3.material.io/">Material Design 3</a></li></ul>
+<p><em>Topic references — the experience and conclusions are mine.</em></p>
+<footer>Thiago Alessandro · thiago.alessandro@gmail.com · <a href="https://calendar.app.google/2dbU6kWQRWoRL78C8" target="_blank" rel="noopener">Schedule a chat</a></footer>
+</main></body></html>

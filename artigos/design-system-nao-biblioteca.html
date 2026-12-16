@@ -1,0 +1,62 @@
+<!DOCTYPE html><html lang="en"><head><meta charset="utf-8"><meta http-equiv="Cache-Control" content="no-cache, no-store, must-revalidate"><meta name="viewport" content="width=device-width, initial-scale=1">
+<title>A design system is not a button library — Thiago Alessandro</title>
+<meta name="description" content="A design system is tokens, components, patterns and governance — the library is only one part.">
+<meta property="og:type" content="article"><meta property="article:published_time" content="2026-01-22"><meta property="og:title" content="A design system is not a button library"><meta property="og:image" content="https://talessandro.github.io/img/design-system-nao-biblioteca.svg">
+<style>body{margin:0;background:#fff;color:#222;font-family:Georgia,serif;line-height:1.75;font-size:19px}
+main{max-width:680px;margin:0 auto;padding:48px 22px 72px}
+.top{display:flex;justify-content:space-between;font-family:-apple-system,sans-serif;font-size:14px;color:#666;border-bottom:1px solid #e6e6e6;padding-bottom:14px;margin-bottom:36px}
+.top a{color:#222;text-decoration:none}
+h1{font-family:-apple-system,sans-serif;font-weight:650;font-size:40px;line-height:1.15;letter-spacing:-.02em}
+h2{font-family:-apple-system,sans-serif;font-weight:650;font-size:24px;margin:40px 0 12px}
+p{margin:0 0 20px;text-align:justify;text-justify:inter-word}li{text-align:justify}img{width:100%;border-radius:6px;margin:8px 0 28px}
+table{width:100%;border-collapse:collapse;font-family:-apple-system,sans-serif;font-size:15px;margin:20px 0}
+th,td{border-bottom:1px solid #e6e6e6;padding:10px;text-align:left}th{font-weight:650}
+blockquote{border-left:3px solid #222;margin:28px 0;padding:2px 0 2px 18px}
+hr{border:0;border-top:1px solid #e6e6e6;margin:36px 0}
+code{background:#f5f5f5;padding:2px 6px;border-radius:4px;font-size:16px}
+footer{border-top:1px solid #e6e6e6;margin-top:48px;padding-top:20px;font-family:-apple-system,sans-serif;font-size:14px;color:#666}
+.ds-demo{font-family:-apple-system,sans-serif;border:1px solid #e6e6e6;border-radius:10px;padding:18px;margin:18px 0 26px;background:#fbfbfb;font-size:15px;line-height:1.5}
+.ds-demo .lbl{font-size:12px;letter-spacing:.08em;text-transform:uppercase;color:#888;margin-bottom:12px}
+.swatches{display:flex;gap:10px;flex-wrap:wrap}.sw{flex:1;min-width:110px;border:1px solid #ddd;border-radius:8px;overflow:hidden;background:#fff}
+.sw i{display:block;height:44px}.sw span{display:block;padding:8px;font-size:13px}
+.btn{display:inline-block;padding:10px 18px;border-radius:8px;background:#222;color:#fff;font-weight:650;margin:4px 6px 4px 0}
+.btn.sec{background:#fff;color:#222;border:1px solid #222}.btn.dis{background:#e6e6e6;color:#888}.btn.focus{outline:3px solid #7aa7ff;outline-offset:2px}
+.chip{display:inline-block;border:1px solid #ddd;border-radius:999px;padding:4px 12px;margin:3px;background:#fff}
+.flow{display:flex;gap:8px;align-items:center;flex-wrap:wrap}.box{border:1px solid #ddd;background:#fff;border-radius:8px;padding:10px 14px}.box.dark{background:#222;color:#fff}
+.bar{height:14px;background:#222;border-radius:4px;margin:6px 0}.bar.light{background:#ddd}
+@media(max-width:640px){h1{font-size:32px}}</style></head><body><main>
+<div class="top"><a href="index.html">← Articles</a><span><strong>EN</strong> · <a href="../pt/artigos/design-system-nao-biblioteca.html">PT-BR</a></span></div>
+<h1>A design system is not a button library</h1>
+<p><em>It is the shared language that lets different teams ship the same product.</em></p>
+<p><img src="../img/thiago.svg" alt="Thiago Alessandro" style="width:36px;height:36px;border-radius:50%;object-fit:cover;vertical-align:middle;margin:0 8px 0 0"><strong>Thiago Alessandro · <time datetime="2026-01-22">Jan 22, 2026</time> · 4 min read</strong></p>
+<p><img src="../img/design-system-nao-biblioteca.svg" alt="Capa"></p>
+<blockquote><strong>TL;DR — Pyramid Principle</strong><br><strong>Conclusion:</strong> treat the design system as an internal product — language, patterns and governance — not as a folder of components<br><strong>Why:</strong> 1) a pretty button without tokens and patterns removes no decision; 2) without patterns, every team reinvents forms, errors and empty states; 3) adoption comes from solving journeys, not cataloguing pieces.</blockquote>
+<hr>
+<p>Every large company has seen this scene: three primary buttons, five shades of the same blue, and a form that behaves differently on every screen.</p><p>The common reaction is to build a component library. It helps — and it does not solve it. Without a shared language, the library only organizes the divergence.</p>
+<hr><h2>The common mistake</h2><p>The mistake is starting with inventory: catalog everything that exists, publish a beautiful page and wait for adoption. A component without an owner, a usage pattern and a contribution path becomes a museum piece: everyone admires it, nobody uses it.</p>
+<p><img src="../diagramas-visuais/design-system-nao-biblioteca-01.svg" alt="A design system is not a button library"></p>
+<hr><h2>How it works in practice</h2><p>Start with the journeys that repeat most — form, list, detail, checkout — and extract the pattern from them. Tokens first, components next, patterns on top, governance from day one: who decides, who contributes, how it versions.</p>
+<table><thead><tr><th>Layer</th><th>Answers</th><th>Example</th></tr></thead><tbody><tr><td>Tokens</td><td>how it looks</td><td>color, space, typography</td></tr><tr><td>Components</td><td>what it is made of</td><td>button, field, card</td></tr><tr><td>Patterns</td><td>how it is solved</td><td>form error, empty state</td></tr><tr><td>Governance</td><td>who decides</td><td>contribution, version, deprecation</td></tr></tbody></table>
+<p><img src="../diagramas-visuais/design-system-nao-biblioteca-02.svg" alt="A design system is not a button library"></p>
+<hr><h2>Practical situations</h2><p><strong>The new screen that took weeks.</strong> With form and list patterns ready, the conversation shifts from “how to draw it” to “what is the business rule” — time goes to the problem, not the piece.</p><p><strong>The rebrand that scared everyone.</strong> When color and typography live in tokens, changing the brand means changing the map, not hunting hex values across hundreds of files.</p><p><strong>The team that copy-pasted.</strong> Copying is a signal the official path is slow. A documented pattern with a copyable example beats silent copying.</p>
+<hr><h2>What it delivered</h2>
+<p><img src="../diagramas-visuais/design-system-nao-biblioteca-03.svg" alt="Checklist"></p>
+<p>The gain is not aesthetics: it is removed decisions. Every adopted pattern is a discussion the team does not repeat — and an inconsistency the customer never sees.</p>
+<hr><h2>Trade-offs, honestly</h2><table><thead><tr><th>Component library</th><th>Design system as product</th></tr></thead><tbody><tr><td>catalogues pieces</td><td>solves journeys</td></tr><tr><td>adoption by decree</td><td>adoption by usefulness</td></tr><tr><td>ages in silence</td><td>versions and deprecates in public</td></tr></tbody></table>
+<hr><h2>Before copying this</h2><ul><li>☐ Is there a named system owner?</li><li>☐ Are tokens the source of color/space/type?</li><li>☐ Do patterns cover the repeated journeys?</li><li>☐ Is contributing faster than copying?</li><li>☐ Does deprecation have a deadline and a path?</li></ul>
+<hr><h2>The rule I keep</h2><blockquote>A library organizes pieces.<br>A system removes decisions.</blockquote>
+<hr><h2>Runbook: apply it in your team</h2>
+<p><strong>Prerequisites</strong></p><ul><li>Named system owner</li><li>Versioned tokens and catalog</li><li>Contribution channel with response deadline</li></ul>
+<p><strong>Steps</strong></p><ol><li>Map where the pattern repeats today</li><li>Define contract, states and examples</li><li>Publish with version and changelog</li><li>Measure coverage, drift and speed</li><li>Deprecate the old path with a deadline</li></ol>
+<p><strong>Verify it works</strong></p><ul><li>New screens are born consistent without pixel review</li><li>Drift shows on a dashboard, not in complaints</li></ul>
+<p><strong>If it goes wrong — rollback</strong></p><ul><li>Keep the previous version published during migration</li><li>Roll back per screen if the new pattern misbehaves</li></ul>
+<hr><h2>Concepts</h2>
+<div class="ds-demo"><div class="lbl">Visual example — the layers of the system</div><div class="flow"><span class="box">Tokens<br><small>color · space · type</small></span>→<span class="box">Components<br><small>button · field · card</small></span>→<span class="box">Patterns<br><small>form · checkout</small></span>→<span class="box dark">Product<br><small>real journeys</small></span></div><p style="margin:14px 0 0">The library is only the second box. Without tokens, patterns and governance, it becomes a button museum.</p></div>
+<p><strong>Functional and perceptual patterns.</strong> Alla Kholmatova separates what a component does from how it looks and sounds. Governing both — behavior and perception — is what separates a system from a library.</p><p><strong>Atomic Design.</strong> Brad Frost organizes interfaces from atoms to pages. Useful as composition vocabulary; dangerous when it becomes a sacred folder structure.</p>
+<hr><h2>Lessons learned</h2>
+<p><strong>Good practices</strong></p><ul><li>Start with the repeated journey, not the inventory</li><li>Tokens before new components</li><li>A copyable example on every pattern page</li><li>Light, public governance from the start</li></ul>
+<p><strong>Common mistakes when applying</strong></p><ul><li>Cataloguing everything and calling it a system</li><li>Components without documented usage patterns</li><li>Adoption by decree, without solving real pain</li><li>No deprecation path: old pieces never die</li></ul>
+<hr><h2>References</h2><ul><li><a href="https://atomicdesign.bradfrost.com/">Brad Frost — Atomic Design</a></li><li><a href="https://www.smashingmagazine.com/printed-books/design-systems/">Alla Kholmatova — Design Systems (Smashing Magazine)</a></li><li><a href="https://www.w3.org/TR/WCAG22/">W3C — WCAG 2.2</a></li><li><a href="https://www.designtokens.org/">Design Tokens Community Group</a></li><li><a href="https://m3.material.io/">Material Design 3</a></li></ul>
+<p><em>Topic references — the experience and conclusions are mine.</em></p>
+<footer>Thiago Alessandro · thiago.alessandro@gmail.com · <a href="https://calendar.app.google/2dbU6kWQRWoRL78C8" target="_blank" rel="noopener">Schedule a chat</a></footer>
+</main></body></html>

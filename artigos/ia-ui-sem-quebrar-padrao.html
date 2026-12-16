@@ -1,0 +1,62 @@
+<!DOCTYPE html><html lang="en"><head><meta charset="utf-8"><meta http-equiv="Cache-Control" content="no-cache, no-store, must-revalidate"><meta name="viewport" content="width=device-width, initial-scale=1">
+<title>AI generating UI without breaking the pattern — Thiago Alessandro</title>
+<meta name="description" content="AI UI generation inside the design system: closed catalog, tokens and visual lint in CI.">
+<meta property="og:type" content="article"><meta property="article:published_time" content="2026-06-11"><meta property="og:title" content="AI generating UI without breaking the pattern"><meta property="og:image" content="https://talessandro.github.io/img/ia-ui-sem-quebrar-padrao.svg">
+<style>body{margin:0;background:#fff;color:#222;font-family:Georgia,serif;line-height:1.75;font-size:19px}
+main{max-width:680px;margin:0 auto;padding:48px 22px 72px}
+.top{display:flex;justify-content:space-between;font-family:-apple-system,sans-serif;font-size:14px;color:#666;border-bottom:1px solid #e6e6e6;padding-bottom:14px;margin-bottom:36px}
+.top a{color:#222;text-decoration:none}
+h1{font-family:-apple-system,sans-serif;font-weight:650;font-size:40px;line-height:1.15;letter-spacing:-.02em}
+h2{font-family:-apple-system,sans-serif;font-weight:650;font-size:24px;margin:40px 0 12px}
+p{margin:0 0 20px;text-align:justify;text-justify:inter-word}li{text-align:justify}img{width:100%;border-radius:6px;margin:8px 0 28px}
+table{width:100%;border-collapse:collapse;font-family:-apple-system,sans-serif;font-size:15px;margin:20px 0}
+th,td{border-bottom:1px solid #e6e6e6;padding:10px;text-align:left}th{font-weight:650}
+blockquote{border-left:3px solid #222;margin:28px 0;padding:2px 0 2px 18px}
+hr{border:0;border-top:1px solid #e6e6e6;margin:36px 0}
+code{background:#f5f5f5;padding:2px 6px;border-radius:4px;font-size:16px}
+footer{border-top:1px solid #e6e6e6;margin-top:48px;padding-top:20px;font-family:-apple-system,sans-serif;font-size:14px;color:#666}
+.ds-demo{font-family:-apple-system,sans-serif;border:1px solid #e6e6e6;border-radius:10px;padding:18px;margin:18px 0 26px;background:#fbfbfb;font-size:15px;line-height:1.5}
+.ds-demo .lbl{font-size:12px;letter-spacing:.08em;text-transform:uppercase;color:#888;margin-bottom:12px}
+.swatches{display:flex;gap:10px;flex-wrap:wrap}.sw{flex:1;min-width:110px;border:1px solid #ddd;border-radius:8px;overflow:hidden;background:#fff}
+.sw i{display:block;height:44px}.sw span{display:block;padding:8px;font-size:13px}
+.btn{display:inline-block;padding:10px 18px;border-radius:8px;background:#222;color:#fff;font-weight:650;margin:4px 6px 4px 0}
+.btn.sec{background:#fff;color:#222;border:1px solid #222}.btn.dis{background:#e6e6e6;color:#888}.btn.focus{outline:3px solid #7aa7ff;outline-offset:2px}
+.chip{display:inline-block;border:1px solid #ddd;border-radius:999px;padding:4px 12px;margin:3px;background:#fff}
+.flow{display:flex;gap:8px;align-items:center;flex-wrap:wrap}.box{border:1px solid #ddd;background:#fff;border-radius:8px;padding:10px 14px}.box.dark{background:#222;color:#fff}
+.bar{height:14px;background:#222;border-radius:4px;margin:6px 0}.bar.light{background:#ddd}
+@media(max-width:640px){h1{font-size:32px}}</style></head><body><main>
+<div class="top"><a href="index.html">← Articles</a><span><strong>EN</strong> · <a href="../pt/artigos/ia-ui-sem-quebrar-padrao.html">PT-BR</a></span></div>
+<h1>AI generating UI without breaking the pattern</h1>
+<p><em>AI composes with system pieces — it does not draw new pieces.</em></p>
+<p><img src="../img/thiago.svg" alt="Thiago Alessandro" style="width:36px;height:36px;border-radius:50%;object-fit:cover;vertical-align:middle;margin:0 8px 0 0"><strong>Thiago Alessandro · <time datetime="2026-06-11">Jun 11, 2026</time> · 4 min read</strong></p>
+<p><img src="../img/ia-ui-sem-quebrar-padrao.svg" alt="Capa"></p>
+<blockquote><strong>TL;DR — Pyramid Principle</strong><br><strong>Conclusion:</strong> give AI the system catalog as rails: it composes screens, CI rejects whatever leaves the pattern<br><strong>Why:</strong> 1) generating screens got cheap; keeping consistency became the bottleneck; 2) a closed catalog turns taste into a verifiable rule; 3) visual and accessibility lint catch drift before human review.</blockquote>
+<hr>
+<p>Asking AI for a screen takes seconds. Checking whether it respects spacing, contrast, states and form patterns takes the afternoon.</p><p>Without rails, every generated screen is a new variation of the same product — and the design system becomes a suggestion.</p>
+<hr><h2>The common mistake</h2><p>The mistake is letting AI draw freely and fixing it in review. Human review does not scale against cheap generation: either the rule lives in the catalog and CI, or it does not exist.</p>
+<p><img src="../diagramas-visuais/ia-ui-sem-quebrar-padrao-01.svg" alt="AI generating UI without breaking the pattern"></p>
+<hr><h2>How it works in practice</h2><p>AI receives tokens, components and patterns as a closed vocabulary, with composition examples. The output passes visual lint (off-token values, off-catalog components) and accessibility checks before a human looks at it.</p>
+<table><thead><tr><th>Layer</th><th>Rule</th><th>Who verifies</th></tr></thead><tbody><tr><td>Tokens</td><td>roles only, never loose values</td><td>visual lint</td></tr><tr><td>Components</td><td>published catalog only</td><td>CI</td></tr><tr><td>Patterns</td><td>system form/error/empty</td><td>human review</td></tr><tr><td>Accessibility</td><td>contrast, focus, labels</td><td>automated check</td></tr></tbody></table>
+<p><img src="../diagramas-visuais/ia-ui-sem-quebrar-padrao-02.svg" alt="AI generating UI without breaking the pattern"></p>
+<hr><h2>Practical situations</h2><p><strong>The screen generated in minutes.</strong> With a closed catalog, the screen was born consistent; review discussed business rules, not spacing.</p><p><strong>The invented blue.</strong> Lint flagged an off-token value before merge — the fix was swapping in the right role, not redesigning.</p><p><strong>The form without an error state.</strong> The form pattern in the vocabulary made AI include error, help and focus without anyone asking.</p>
+<hr><h2>What it delivered</h2>
+<p><img src="../diagramas-visuais/ia-ui-sem-quebrar-padrao-03.svg" alt="Checklist"></p>
+<p>Generation speed without paying in inconsistency: the system becomes the grammar, AI writes new sentences with it.</p>
+<hr><h2>Trade-offs, honestly</h2><table><thead><tr><th>Free AI + review</th><th>AI with catalog + CI</th></tr></thead><tbody><tr><td>consistency depends on human eyes</td><td>consistency is a verifiable rule</td></tr><tr><td>every screen, a variation</td><td>every screen, the same system</td></tr><tr><td>review becomes the bottleneck</td><td>review discusses product</td></tr></tbody></table>
+<hr><h2>Before copying this</h2><ul><li>☐ Does AI know current tokens and catalog?</li><li>☐ Does lint reject off-token values?</li><li>☐ Are error/empty patterns in the vocabulary?</li><li>☐ Is accessibility checked automatically?</li><li>☐ Do humans review product, not pixels?</li></ul>
+<hr><h2>The rule I keep</h2><blockquote>AI composes with the system.<br>New pieces are designed by the system.</blockquote>
+<hr><h2>Runbook: apply it in your team</h2>
+<p><strong>Prerequisites</strong></p><ul><li>Named system owner</li><li>Versioned tokens and catalog</li><li>Contribution channel with response deadline</li></ul>
+<p><strong>Steps</strong></p><ol><li>Map where the pattern repeats today</li><li>Define contract, states and examples</li><li>Publish with version and changelog</li><li>Measure coverage, drift and speed</li><li>Deprecate the old path with a deadline</li></ol>
+<p><strong>Verify it works</strong></p><ul><li>New screens are born consistent without pixel review</li><li>Drift shows on a dashboard, not in complaints</li></ul>
+<p><strong>If it goes wrong — rollback</strong></p><ul><li>Keep the previous version published during migration</li><li>Roll back per screen if the new pattern misbehaves</li></ul>
+<hr><h2>Concepts</h2>
+<div class="ds-demo"><div class="lbl">Visual example — AI generates inside the rails</div><div class="flow"><span class="box">Prompt</span>→<span class="box dark">Tokens + components<br><small>closed catalog</small></span>→<span class="box">Generated screen</span>→<span class="box">Visual lint + a11y<br><small>CI rejects off-pattern</small></span></div><p style="margin:14px 0 0">AI composes with system pieces; it does not draw new pieces. Anything outside the catalog fails CI.</p></div>
+<p><strong>Closed catalog as guardrail.</strong> Limiting the generation vocabulary — published tokens, components and patterns — turns consistency into a property of the input, not hope about the output.</p><p><strong>Visual lint.</strong> Automated rules over generated UI: off-token values, unknown components, insufficient contrast. It is contract testing applied to the interface.</p>
+<hr><h2>Lessons learned</h2>
+<p><strong>Good practices</strong></p><ul><li>Publish a catalog readable by machines and people</li><li>Composition examples next to each pattern</li><li>Visual and a11y lint before human review</li><li>Update the vocabulary with every system release</li></ul>
+<p><strong>Common mistakes when applying</strong></p><ul><li>AI drawing a new component per screen</li><li>Fixing consistency only in review</li><li>Stale catalog feeding generation</li><li>Accepting hardcoded values “just this once”</li></ul>
+<hr><h2>References</h2><ul><li><a href="https://atomicdesign.bradfrost.com/">Brad Frost — Atomic Design</a></li><li><a href="https://www.smashingmagazine.com/printed-books/design-systems/">Alla Kholmatova — Design Systems (Smashing Magazine)</a></li><li><a href="https://www.w3.org/TR/WCAG22/">W3C — WCAG 2.2</a></li><li><a href="https://www.designtokens.org/">Design Tokens Community Group</a></li><li><a href="https://m3.material.io/">Material Design 3</a></li></ul>
+<p><em>Topic references — the experience and conclusions are mine.</em></p>
+<footer>Thiago Alessandro · thiago.alessandro@gmail.com · <a href="https://calendar.app.google/2dbU6kWQRWoRL78C8" target="_blank" rel="noopener">Schedule a chat</a></footer>
+</main></body></html>

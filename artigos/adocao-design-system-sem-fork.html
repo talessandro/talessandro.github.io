@@ -1,0 +1,62 @@
+<!DOCTYPE html><html lang="en"><head><meta charset="utf-8"><meta http-equiv="Cache-Control" content="no-cache, no-store, must-revalidate"><meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Adoption without forking — Thiago Alessandro</title>
+<meta name="description" content="Design system adoption without forks: light contribution, fast response and frequent releases.">
+<meta property="og:type" content="article"><meta property="article:published_time" content="2026-08-13"><meta property="og:title" content="Adoption without forking"><meta property="og:image" content="https://talessandro.github.io/img/adocao-design-system-sem-fork.svg">
+<style>body{margin:0;background:#fff;color:#222;font-family:Georgia,serif;line-height:1.75;font-size:19px}
+main{max-width:680px;margin:0 auto;padding:48px 22px 72px}
+.top{display:flex;justify-content:space-between;font-family:-apple-system,sans-serif;font-size:14px;color:#666;border-bottom:1px solid #e6e6e6;padding-bottom:14px;margin-bottom:36px}
+.top a{color:#222;text-decoration:none}
+h1{font-family:-apple-system,sans-serif;font-weight:650;font-size:40px;line-height:1.15;letter-spacing:-.02em}
+h2{font-family:-apple-system,sans-serif;font-weight:650;font-size:24px;margin:40px 0 12px}
+p{margin:0 0 20px;text-align:justify;text-justify:inter-word}li{text-align:justify}img{width:100%;border-radius:6px;margin:8px 0 28px}
+table{width:100%;border-collapse:collapse;font-family:-apple-system,sans-serif;font-size:15px;margin:20px 0}
+th,td{border-bottom:1px solid #e6e6e6;padding:10px;text-align:left}th{font-weight:650}
+blockquote{border-left:3px solid #222;margin:28px 0;padding:2px 0 2px 18px}
+hr{border:0;border-top:1px solid #e6e6e6;margin:36px 0}
+code{background:#f5f5f5;padding:2px 6px;border-radius:4px;font-size:16px}
+footer{border-top:1px solid #e6e6e6;margin-top:48px;padding-top:20px;font-family:-apple-system,sans-serif;font-size:14px;color:#666}
+.ds-demo{font-family:-apple-system,sans-serif;border:1px solid #e6e6e6;border-radius:10px;padding:18px;margin:18px 0 26px;background:#fbfbfb;font-size:15px;line-height:1.5}
+.ds-demo .lbl{font-size:12px;letter-spacing:.08em;text-transform:uppercase;color:#888;margin-bottom:12px}
+.swatches{display:flex;gap:10px;flex-wrap:wrap}.sw{flex:1;min-width:110px;border:1px solid #ddd;border-radius:8px;overflow:hidden;background:#fff}
+.sw i{display:block;height:44px}.sw span{display:block;padding:8px;font-size:13px}
+.btn{display:inline-block;padding:10px 18px;border-radius:8px;background:#222;color:#fff;font-weight:650;margin:4px 6px 4px 0}
+.btn.sec{background:#fff;color:#222;border:1px solid #222}.btn.dis{background:#e6e6e6;color:#888}.btn.focus{outline:3px solid #7aa7ff;outline-offset:2px}
+.chip{display:inline-block;border:1px solid #ddd;border-radius:999px;padding:4px 12px;margin:3px;background:#fff}
+.flow{display:flex;gap:8px;align-items:center;flex-wrap:wrap}.box{border:1px solid #ddd;background:#fff;border-radius:8px;padding:10px 14px}.box.dark{background:#222;color:#fff}
+.bar{height:14px;background:#222;border-radius:4px;margin:6px 0}.bar.light{background:#ddd}
+@media(max-width:640px){h1{font-size:32px}}</style></head><body><main>
+<div class="top"><a href="index.html">← Articles</a><span><strong>EN</strong> · <a href="../pt/artigos/adocao-design-system-sem-fork.html">PT-BR</a></span></div>
+<h1>Adoption without forking</h1>
+<p><em>A fork is a symptom: the official path must be faster than copying.</em></p>
+<p><img src="../img/thiago.svg" alt="Thiago Alessandro" style="width:36px;height:36px;border-radius:50%;object-fit:cover;vertical-align:middle;margin:0 8px 0 0"><strong>Thiago Alessandro · <time datetime="2026-08-13">Aug 13, 2026</time> · 4 min read</strong></p>
+<p><img src="../img/adocao-design-system-sem-fork.svg" alt="Capa"></p>
+<blockquote><strong>TL;DR — Pyramid Principle</strong><br><strong>Conclusion:</strong> adoption is won with contribution speed — if copying is faster than proposing, the fork already won<br><strong>Why:</strong> 1) teams copy when the system is slow to respond; 2) a local variant today is permanent inconsistency tomorrow; 3) federated contribution scales better than a central bottleneck team.</blockquote>
+<hr>
+<p>The official component lacked the variant the team needed. The deadline was Friday. By Monday, a parallel button existed — and it never left.</p><p>Forking is rarely rebellion. It is almost always a queue: the official path took longer than the shortcut.</p>
+<hr><h2>The common mistake</h2><p>The mistake is treating adoption as communication: present the system, demand usage and blame whoever copies. Without response time, a contribution path and frequent releases, the decree loses to the deadline.</p>
+<p><img src="../diagramas-visuais/adocao-design-system-sem-fork-01.svg" alt="Adoption without forking"></p>
+<hr><h2>How it works in practice</h2><p>Federated contribution with central curation: short proposal, review with a deadline, variants are born in the system or with a date to enter it. Frequent releases and clear changelogs make upgrading easier than maintaining a copy.</p>
+<table><thead><tr><th>Signal</th><th>Likely cause</th><th>System response</th></tr></thead><tbody><tr><td>Copied component</td><td>missing variant</td><td>fast proposal or official variant</td></tr><tr><td>Token fork</td><td>theme does not cover the case</td><td>reviewed new semantic role</td></tr><tr><td>Stuck old version</td><td>upgrade is scary</td><td>changelog and assisted migration</td></tr></tbody></table>
+<p><img src="../diagramas-visuais/adocao-design-system-sem-fork-02.svg" alt="Adoption without forking"></p>
+<hr><h2>Practical situations</h2><p><strong>The variant that became standard.</strong> One team proposed the variant, it entered the system, and three other teams adopted it without knowing who asked.</p><p><strong>The fork that came back.</strong> With frequent releases and guided migration, maintaining the copy became more expensive than returning to official.</p><p><strong>The no that helped.</strong> Refusing a variant with a documented alternative avoided a duplicated piece without blocking the team.</p>
+<hr><h2>What it delivered</h2>
+<p><img src="../diagramas-visuais/adocao-design-system-sem-fork-03.svg" alt="Checklist"></p>
+<p>Adoption stops being a campaign and becomes a consequence: using the system is simply the shortest path to shipping.</p>
+<hr><h2>Trade-offs, honestly</h2><table><thead><tr><th>Adoption by decree</th><th>Adoption by speed</th></tr></thead><tbody><tr><td>copying is the shortcut</td><td>contributing is the shortcut</td></tr><tr><td>central team bottleneck</td><td>federated curation</td></tr><tr><td>permanent fork</td><td>versioned official variant</td></tr></tbody></table>
+<hr><h2>Before copying this</h2><ul><li>☐ Do proposals get answers in days, not months?</li><li>☐ Are releases frequent and predictable?</li><li>☐ Is upgrading easier than maintaining a copy?</li><li>☐ Do refusals come with documented alternatives?</li><li>☐ Is real usage measured, not assumed?</li></ul>
+<hr><h2>The rule I keep</h2><blockquote>If copying is faster than contributing,<br>the problem belongs to the system.</blockquote>
+<hr><h2>Runbook: apply it in your team</h2>
+<p><strong>Prerequisites</strong></p><ul><li>Named system owner</li><li>Versioned tokens and catalog</li><li>Contribution channel with response deadline</li></ul>
+<p><strong>Steps</strong></p><ol><li>Map where the pattern repeats today</li><li>Define contract, states and examples</li><li>Publish with version and changelog</li><li>Measure coverage, drift and speed</li><li>Deprecate the old path with a deadline</li></ol>
+<p><strong>Verify it works</strong></p><ul><li>New screens are born consistent without pixel review</li><li>Drift shows on a dashboard, not in complaints</li></ul>
+<p><strong>If it goes wrong — rollback</strong></p><ul><li>Keep the previous version published during migration</li><li>Roll back per screen if the new pattern misbehaves</li></ul>
+<hr><h2>Concepts</h2>
+<div class="ds-demo"><div class="lbl">Visual example — contribution without forking</div><div class="flow"><span class="box">Team needs<br><small>a new variant</small></span>→<span class="box">Proposal + short RFC</span>→<span class="box dark">System review<br><small>design + eng + a11y</small></span>→<span class="box">Versioned release</span></div><p style="margin:14px 0 0">A fork is a symptom: either the system does not respond, or contributing is slower than copying. The official path must be the fastest one.</p></div>
+<p><strong>Federated model.</strong> Product teams contribute, the system team curates: quality without a central bottleneck. The visual example shows the flow that must beat the fork on speed.</p><p><strong>Adoption as product.</strong> System consumers are internal customers: support, roadmap and usage metrics matter as much as beautiful components.</p>
+<hr><h2>Lessons learned</h2>
+<p><strong>Good practices</strong></p><ul><li>Public response deadline for proposals</li><li>Frequent releases with clear changelogs</li><li>Assisted migration for forked teams</li><li>Measure real usage per component and version</li></ul>
+<p><strong>Common mistakes when applying</strong></p><ul><li>Demanding adoption without answering proposals</li><li>Contribution review without a deadline</li><li>Rare, giant releases</li><li>Treating forks as indiscipline, not symptoms</li></ul>
+<hr><h2>References</h2><ul><li><a href="https://atomicdesign.bradfrost.com/">Brad Frost — Atomic Design</a></li><li><a href="https://www.smashingmagazine.com/printed-books/design-systems/">Alla Kholmatova — Design Systems (Smashing Magazine)</a></li><li><a href="https://www.w3.org/TR/WCAG22/">W3C — WCAG 2.2</a></li><li><a href="https://www.designtokens.org/">Design Tokens Community Group</a></li><li><a href="https://m3.material.io/">Material Design 3</a></li></ul>
+<p><em>Topic references — the experience and conclusions are mine.</em></p>
+<footer>Thiago Alessandro · thiago.alessandro@gmail.com · <a href="https://calendar.app.google/2dbU6kWQRWoRL78C8" target="_blank" rel="noopener">Schedule a chat</a></footer>
+</main></body></html>

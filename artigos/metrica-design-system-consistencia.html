@@ -1,0 +1,62 @@
+<!DOCTYPE html><html lang="en"><head><meta charset="utf-8"><meta http-equiv="Cache-Control" content="no-cache, no-store, must-revalidate"><meta name="viewport" content="width=device-width, initial-scale=1">
+<title>System metrics: consistency with speed — Thiago Alessandro</title>
+<meta name="description" content="Design system metrics: coverage, off-token values, speed and rework.">
+<meta property="og:type" content="article"><meta property="article:published_time" content="2026-10-15"><meta property="og:title" content="System metrics: consistency with speed"><meta property="og:image" content="https://talessandro.github.io/img/metrica-design-system-consistencia.svg">
+<style>body{margin:0;background:#fff;color:#222;font-family:Georgia,serif;line-height:1.75;font-size:19px}
+main{max-width:680px;margin:0 auto;padding:48px 22px 72px}
+.top{display:flex;justify-content:space-between;font-family:-apple-system,sans-serif;font-size:14px;color:#666;border-bottom:1px solid #e6e6e6;padding-bottom:14px;margin-bottom:36px}
+.top a{color:#222;text-decoration:none}
+h1{font-family:-apple-system,sans-serif;font-weight:650;font-size:40px;line-height:1.15;letter-spacing:-.02em}
+h2{font-family:-apple-system,sans-serif;font-weight:650;font-size:24px;margin:40px 0 12px}
+p{margin:0 0 20px;text-align:justify;text-justify:inter-word}li{text-align:justify}img{width:100%;border-radius:6px;margin:8px 0 28px}
+table{width:100%;border-collapse:collapse;font-family:-apple-system,sans-serif;font-size:15px;margin:20px 0}
+th,td{border-bottom:1px solid #e6e6e6;padding:10px;text-align:left}th{font-weight:650}
+blockquote{border-left:3px solid #222;margin:28px 0;padding:2px 0 2px 18px}
+hr{border:0;border-top:1px solid #e6e6e6;margin:36px 0}
+code{background:#f5f5f5;padding:2px 6px;border-radius:4px;font-size:16px}
+footer{border-top:1px solid #e6e6e6;margin-top:48px;padding-top:20px;font-family:-apple-system,sans-serif;font-size:14px;color:#666}
+.ds-demo{font-family:-apple-system,sans-serif;border:1px solid #e6e6e6;border-radius:10px;padding:18px;margin:18px 0 26px;background:#fbfbfb;font-size:15px;line-height:1.5}
+.ds-demo .lbl{font-size:12px;letter-spacing:.08em;text-transform:uppercase;color:#888;margin-bottom:12px}
+.swatches{display:flex;gap:10px;flex-wrap:wrap}.sw{flex:1;min-width:110px;border:1px solid #ddd;border-radius:8px;overflow:hidden;background:#fff}
+.sw i{display:block;height:44px}.sw span{display:block;padding:8px;font-size:13px}
+.btn{display:inline-block;padding:10px 18px;border-radius:8px;background:#222;color:#fff;font-weight:650;margin:4px 6px 4px 0}
+.btn.sec{background:#fff;color:#222;border:1px solid #222}.btn.dis{background:#e6e6e6;color:#888}.btn.focus{outline:3px solid #7aa7ff;outline-offset:2px}
+.chip{display:inline-block;border:1px solid #ddd;border-radius:999px;padding:4px 12px;margin:3px;background:#fff}
+.flow{display:flex;gap:8px;align-items:center;flex-wrap:wrap}.box{border:1px solid #ddd;background:#fff;border-radius:8px;padding:10px 14px}.box.dark{background:#222;color:#fff}
+.bar{height:14px;background:#222;border-radius:4px;margin:6px 0}.bar.light{background:#ddd}
+@media(max-width:640px){h1{font-size:32px}}</style></head><body><main>
+<div class="top"><a href="index.html">← Articles</a><span><strong>EN</strong> · <a href="../pt/artigos/metrica-design-system-consistencia.html">PT-BR</a></span></div>
+<h1>System metrics: consistency with speed</h1>
+<p><em>Coverage, drift and new-screen time — without turning the system into bureaucracy.</em></p>
+<p><img src="../img/thiago.svg" alt="Thiago Alessandro" style="width:36px;height:36px;border-radius:50%;object-fit:cover;vertical-align:middle;margin:0 8px 0 0"><strong>Thiago Alessandro · <time datetime="2026-10-15">Oct 15, 2026</time> · 4 min read</strong></p>
+<p><img src="../img/metrica-design-system-consistencia.svg" alt="Capa"></p>
+<blockquote><strong>TL;DR — Pyramid Principle</strong><br><strong>Conclusion:</strong> measure coverage, drift and speed together — consistency alone becomes bureaucracy, speed alone becomes rework<br><strong>Why:</strong> 1) what is not measured becomes opinion in priority meetings; 2) drift shows where the system fails to solve real pain; 3) speed proves value to whoever funds the system.</blockquote>
+<hr>
+<p>“Is the design system working?” Without numbers, the answer depends on who speaks loudest in the meeting.</p><p>With three simple measures, the conversation changes: where the system covers, where it is bypassed, and how much time it returns.</p>
+<hr><h2>The common mistake</h2><p>The mistake is measuring only how many components are published. A large catalog with low usage is cost, not result — and forced coverage without speed only pushes forks under the rug.</p>
+<p><img src="../diagramas-visuais/metrica-design-system-consistencia-01.svg" alt="System metrics: consistency with speed"></p>
+<hr><h2>How it works in practice</h2><p>A minimum dashboard: system component coverage on screens, drift (hardcoded values, parallel components, old versions) and speed (new-screen time and visual rework). Review drift as system backlog, not team blame.</p>
+<table><thead><tr><th>Metric</th><th>Question it answers</th><th>Typical action</th></tr></thead><tbody><tr><td>Coverage</td><td>is the system on the screens?</td><td>prioritize missing patterns</td></tr><tr><td>Drift</td><td>where is it bypassed?</td><td>variant, token or support</td></tr><tr><td>Speed</td><td>does it return time?</td><td>prove value and invest</td></tr><tr><td>Rework</td><td>what does consistency cost?</td><td>fix the pattern, not blame teams</td></tr></tbody></table>
+<p><img src="../diagramas-visuais/metrica-design-system-consistencia-02.svg" alt="System metrics: consistency with speed"></p>
+<hr><h2>Practical situations</h2><p><strong>The drift that was a request.</strong> Off-token values concentrated in one flow revealed a missing semantic role — it became a token, drift fell.</p><p><strong>The coverage that lied.</strong> A published, little-used component signaled the wrong pattern for the real journey; the redesign came from usage, not taste.</p><p><strong>The speed that funded it.</strong> Shorter new-screen time justified investing in the system without brand speeches.</p>
+<hr><h2>What it delivered</h2>
+<p><img src="../diagramas-visuais/metrica-design-system-consistencia-03.svg" alt="Checklist"></p>
+<p>The system earns a product conversation: investment follows evidence of usage, drift and returned time.</p>
+<hr><h2>Trade-offs, honestly</h2><table><thead><tr><th>Measuring catalog</th><th>Measuring usage and drift</th></tr></thead><tbody><tr><td>published components</td><td>covered screens</td></tr><tr><td>drift is blame</td><td>drift is backlog</td></tr><tr><td>value is a speech</td><td>value is returned time</td></tr></tbody></table>
+<hr><h2>Before copying this</h2><ul><li>☐ Is coverage measured on real screens?</li><li>☐ Does drift become system backlog?</li><li>☐ Is new-screen time tracked?</li><li>☐ Are old versions in use visible?</li><li>☐ Do metrics actually change priorities?</li></ul>
+<hr><h2>The rule I keep</h2><blockquote>Consistency without speed is bureaucracy.<br>Speed without consistency is rework.</blockquote>
+<hr><h2>Runbook: apply it in your team</h2>
+<p><strong>Prerequisites</strong></p><ul><li>Named system owner</li><li>Versioned tokens and catalog</li><li>Contribution channel with response deadline</li></ul>
+<p><strong>Steps</strong></p><ol><li>Map where the pattern repeats today</li><li>Define contract, states and examples</li><li>Publish with version and changelog</li><li>Measure coverage, drift and speed</li><li>Deprecate the old path with a deadline</li></ol>
+<p><strong>Verify it works</strong></p><ul><li>New screens are born consistent without pixel review</li><li>Drift shows on a dashboard, not in complaints</li></ul>
+<p><strong>If it goes wrong — rollback</strong></p><ul><li>Keep the previous version published during migration</li><li>Roll back per screen if the new pattern misbehaves</li></ul>
+<hr><h2>Concepts</h2>
+<div class="ds-demo"><div class="lbl">Visual example — the minimum system dashboard</div><div>System component coverage</div><div class="bar" style="width:82%"></div><div>Off-token hardcoded values</div><div class="bar light" style="width:18%"></div><div>New-screen time (before → after)</div><div class="bar" style="width:55%"></div><p style="margin:10px 0 0">Illustrative dashboard — measure your own numbers. Consistency without speed becomes bureaucracy; speed without consistency becomes rework.</p></div>
+<p><strong>Coverage and drift.</strong> Coverage says where the system arrived; drift says where it failed to solve. Together they draw the roadmap better than any wishlist — the visual dashboard above is the minimum viable version.</p><p><strong>Internal product metrics.</strong> A system with internal customers must prove value like a product: adoption, returned time and bypass cost.</p>
+<hr><h2>Lessons learned</h2>
+<p><strong>Good practices</strong></p><ul><li>Measure usage on screens, not in the catalog</li><li>Treat drift as system backlog</li><li>Track new-screen time</li><li>Publish the dashboard to consumers</li></ul>
+<p><strong>Common mistakes when applying</strong></p><ul><li>Counting published components as success</li><li>Forcing coverage without solving pain</li><li>Hiding old versions in use</li><li>Metrics that change no decision</li></ul>
+<hr><h2>References</h2><ul><li><a href="https://atomicdesign.bradfrost.com/">Brad Frost — Atomic Design</a></li><li><a href="https://www.smashingmagazine.com/printed-books/design-systems/">Alla Kholmatova — Design Systems (Smashing Magazine)</a></li><li><a href="https://www.w3.org/TR/WCAG22/">W3C — WCAG 2.2</a></li><li><a href="https://www.designtokens.org/">Design Tokens Community Group</a></li><li><a href="https://m3.material.io/">Material Design 3</a></li></ul>
+<p><em>Topic references — the experience and conclusions are mine.</em></p>
+<footer>Thiago Alessandro · thiago.alessandro@gmail.com · <a href="https://calendar.app.google/2dbU6kWQRWoRL78C8" target="_blank" rel="noopener">Schedule a chat</a></footer>
+</main></body></html>
