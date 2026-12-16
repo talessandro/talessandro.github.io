@@ -143,6 +143,17 @@ footer a{color:var(--acc)}
 .post img{width:150px;height:100px;object-fit:cover;border-radius:10px;flex:none}
 @media(max-width:640px){.post img{width:96px;height:72px}}
 .seeall{font-family:var(--sans);color:var(--acc);text-decoration:none;font-size:15px}
+.themes{display:grid;grid-template-columns:1fr 1fr;gap:0 36px;margin:8px 0 12px}
+.theme{display:flex;justify-content:space-between;align-items:baseline;gap:16px;border-top:1px solid var(--line);padding:14px 2px;text-decoration:none;color:inherit}
+.theme b{font-family:var(--sans);font-size:17px;font-weight:500}
+.theme span{font-family:var(--sans);font-size:13px;color:var(--mut);white-space:nowrap}
+.theme:hover b{color:var(--acc)}
+.latest-head{font-size:22px;margin:34px 0 4px}
+.seeall-wrap{margin:26px 0 8px}
+.seeall-btn{display:inline-block;font-family:var(--sans);font-size:15px;color:#fff;background:var(--ink);border-radius:999px;padding:12px 26px;text-decoration:none}
+.seeall-btn:hover{background:var(--acc)}
+@media(max-width:640px){.themes{grid-template-columns:1fr}}
+
 
 html,body{overflow-x:hidden;max-width:100%}
 img{max-width:100%}
@@ -244,22 +255,30 @@ img{max-width:100%}
 <div id="skillList"></div>
 </section>
 
-<section id="principios">
-<div class="kicker">How I work</div>
-<h2>Principles that became articles</h2>
-<div class="prins">
-<div><b><a href="artigos/guardrail.html" style="color:inherit;text-decoration:underline;text-underline-offset:3px">The guardrail is the rule, not the AI</a></b><span>Autonomy with a written limit and a human confirming writes.</span></div>
-<div><b><a href="artigos/metrica-norte.html" style="color:inherit;text-decoration:underline;text-underline-offset:3px">North-star metric down to cost</a></b><span>If it doesn't connect to revenue or cost, it's vanity.</span></div>
-<div><b><a href="artigos/autonomia-agente.html" style="color:inherit;text-decoration:underline;text-underline-offset:3px">Agent autonomy is defined per agent</a></b><span>Can, cannot, human confirms — before coding.</span></div>
-<div><b><a href="artigos/sem-heroi.html" style="color:inherit;text-decoration:underline;text-underline-offset:3px">If it only works with you, it's not a model</a></b><span>Team owns end to end, consultative management.</span></div>
-<div><b><a href="artigos/arquitetura-escrita.html" style="color:inherit;text-decoration:underline;text-underline-offset:3px">Architecture is a written decision</a></b><span>RFC/ADR, contract first, measured waves.</span></div>
-<div><b><a href="artigos/testes-agentes.html" style="color:inherit;text-decoration:underline;text-underline-offset:3px">With agents, unit tests are not enough</a></b><span>Risk-based coverage, contract tests and traceability as guardrails.</span></div>
-<div><b><a href="artigos/eval-antes.html" style="color:inherit;text-decoration:underline;text-underline-offset:3px">Eval before scaling a model</a></b><span>Cost, latency and accuracy decide — not hype.</span></div>
+<section id="articles">
+<div class="kicker">Articles · How I work</div>
+<h2>198 articles: principles, themes and practice</h2>
+<p class="lead">The principles I work by, written down. Browse by theme to see the breadth — or start with the latest.</p>
+<div class="themes">
+<a class="theme" href="artigos/index.html?cat=quality"><b>Quality & Testing</b><span>41 articles</span></a>
+<a class="theme" href="artigos/index.html?cat=architecture"><b>Architecture & systems</b><span>23 articles</span></a>
+<a class="theme" href="artigos/index.html?cat=career"><b>Career & seniority</b><span>24 articles</span></a>
+<a class="theme" href="artigos/index.html?cat=reinvent"><b>AWS re:Invent</b><span>24 articles</span></a>
+<a class="theme" href="artigos/index.html?cat=istqb"><b>ISTQB</b><span>15 articles</span></a>
+<a class="theme" href="artigos/index.html?cat=product"><b>Product & business</b><span>11 articles</span></a>
+<a class="theme" href="artigos/index.html?cat=evals"><b>Evals</b><span>11 articles</span></a>
+<a class="theme" href="artigos/index.html?cat=leadership"><b>Leadership & flow</b><span>10 articles</span></a>
+<a class="theme" href="artigos/index.html?cat=ai-architecture"><b>AI architecture</b><span>8 articles</span></a>
+<a class="theme" href="artigos/index.html?cat=ai"><b>AI in production</b><span>7 articles</span></a>
+<a class="theme" href="artigos/index.html?cat=ai-concepts"><b>AI concepts</b><span>6 articles</span></a>
+<a class="theme" href="artigos/index.html?cat=harness"><b>Harness</b><span>6 articles</span></a>
+<a class="theme" href="artigos/index.html?cat=models"><b>Models</b><span>6 articles</span></a>
+<a class="theme" href="artigos/index.html?cat=design-system"><b>Design System</b><span>6 articles</span></a>
 </div>
+<h3 class="latest-head">Latest articles</h3>
+<a class="post" href="artigos/piloto-automatico-julgamento.html" data-date="2026-12-16"><div><div class="tag">AI in production</div><h3>Software engineering in the autopilot era</h3><p>AI makes implementation cheap. Judgment, context and verification become the job — concepts from a talk, applied.</p><div class="meta">Thiago Alessandro · <time datetime="2026-12-16">Dec 16, 2026</time> · 5 min read</div></div><img src="img/piloto-automatico-julgamento.svg" alt=""></a><a class="post" href="artigos/review-gargalo.html" data-date="2026-12-15"><div><div class="tag">AI in production</div><h3>The factory is not the bottleneck. Review is.</h3><p>When generating code gets cheap, deciding becomes the constraint.</p><div class="meta">Thiago Alessandro · <time datetime="2026-12-15">Dec 15, 2026</time> · 4 min read</div></div><img src="img/review-gargalo.svg" alt=""></a><a class="post" href="artigos/modelos-escolher-por-eval.html" data-date="2026-12-14"><div><div class="tag">Models</div><h3>Choose the model by eval, not by leaderboard</h3><p>A December 2026 map of what to use when — frontier, balanced, small, voice and open — with the eval as the referee.</p><div class="meta">Thiago Alessandro · <time datetime="2026-12-14">Dec 14, 2026</time> · 4 min read</div></div><img src="img/modelos-escolher-por-eval.svg" alt=""></a>
+<p class="seeall-wrap"><a class="seeall-btn" href="artigos/index.html">See all 198 articles →</a></p>
 </section>
-
-
-<section id="articles"><div class="kicker">Articles</div><h2>Latest articles</h2><a class="post" href="artigos/piloto-automatico-julgamento.html" data-date="2026-12-16"><div><div class="tag">AI in production</div><h3>Software engineering in the autopilot era</h3><p>AI makes implementation cheap. Judgment, context and verification become the job — concepts from a talk, applied.</p><div class="meta">Thiago Alessandro · <time datetime="2026-12-16">Dec 16, 2026</time> · 5 min read</div></div><img src="img/piloto-automatico-julgamento.svg" alt=""></a><a class="post" href="artigos/review-gargalo.html" data-date="2026-12-15"><div><div class="tag">AI in production</div><h3>The factory is not the bottleneck. Review is.</h3><p>When generating code gets cheap, deciding becomes the constraint.</p><div class="meta">Thiago Alessandro · <time datetime="2026-12-15">Dec 15, 2026</time> · 4 min read</div></div><img src="img/review-gargalo.svg" alt=""></a><a class="post" href="artigos/modelos-escolher-por-eval.html" data-date="2026-12-14"><div><div class="tag">Models</div><h3>Choose the model by eval, not by leaderboard</h3><p>A December 2026 map of what to use when — frontier, balanced, small, voice and open — with the eval as the referee.</p><div class="meta">Thiago Alessandro · <time datetime="2026-12-14">Dec 14, 2026</time> · 4 min read</div></div><img src="img/modelos-escolher-por-eval.svg" alt=""></a></p></section>
 <footer>
 <span>Thiago Alessandro</span>
 <a href="mailto:thiago.alessandro@gmail.com">Email</a>

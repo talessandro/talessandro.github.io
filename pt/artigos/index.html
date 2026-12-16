@@ -38,5 +38,6 @@ document.querySelectorAll('[data-filter]').forEach(b=>b.onclick=()=>{activeCat=b
 subSel.onchange=()=>{activeSub=subSel.value;applyFilters()};
 document.querySelectorAll('[data-year]').forEach(b=>b.onclick=()=>{document.querySelectorAll('[data-year]').forEach(x=>x.classList.remove('active'));b.classList.add('active');activeYear=b.dataset.year;applyFilters()});
 document.getElementById('sort').onchange=e=>{const v=e.target.value;const items=[...document.querySelectorAll('.post')];items.sort((a,b)=>v==='title'?a.dataset.title.localeCompare(b.dataset.title):v==='oldest'?a.dataset.date.localeCompare(b.dataset.date):b.dataset.date.localeCompare(a.dataset.date));items.forEach(i=>list.appendChild(i))};
+const _cat=new URLSearchParams(location.search).get('cat');if(_cat&&document.querySelector('[data-filter="'+_cat+'"]')){activeCat=_cat;document.querySelectorAll('[data-filter]').forEach(x=>x.classList.toggle('active',x.dataset.filter===activeCat))}
 fillSubs();applyFilters();
 </script></body></html>
