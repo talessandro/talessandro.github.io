@@ -6,9 +6,9 @@
 <meta name="color-scheme" content="light">
 <link rel="icon" href="data:,">
 <title>Thiago Alessandro — Staff Engineer | Engenharia AI-native</title>
-<meta name="description" content="Staff Engineer: produtos 0→1, agentes em produção, plataformas em escala. Técnico, produto e liderança.">
+<meta name="description" content="Staff Engineer: produtos 0→1, agentes em produção, qualidade e testes, plataformas em escala. Técnico, produto, liderança e QA.">
 <meta property="og:title" content="Thiago Alessandro — Staff Engineer">
-<meta property="og:description" content="Engenharia AI-native, produtos 0→1 e plataformas em escala.">
+<meta property="og:description" content="Engenharia AI-native, produtos 0→1, estratégia de qualidade e plataformas em escala.">
 <meta property="og:image" content="https://talessandro.github.io/img/guardrail.webp">
 <style>
 *{box-sizing:border-box}
@@ -185,14 +185,14 @@ img{max-width:100%}
 <img src="../img/thiago.svg" alt="Foto de Thiago Alessandro">
 <span>
 <h1>Thiago Alessandro</h1>
-<span class="role">Staff Engineer · Tech Manager · Tech Product Manager</span>
+<span class="role">Staff Engineer · Tech Manager · Tech Product Manager · Qualidade &amp; Testes</span>
 <span class="hint">Toque no perfil para ver a trajetória por setor →</span>
 </span>
 </button>
-<p class="statement">Transformo engenharia e IA em <em>resultado de negócio medido</em> — produto novo, operação confiável e time que entrega sem depender de mim.</p>
+<p class="statement">Transformo engenharia e IA em <em>resultado de negócio medido</em> — produto novo, qualidade desde o início, operação confiável e time que entrega sem depender de mim.</p>
 <div class="three">
 <div><b>0→1</b><p>Constrói produto do zero e coloca IA em produção com custo medido.</p></div>
-<div><b>Escala</b><p>Já operou em escala nacional e ambiente regulado, sem parar a operação.</p></div>
+<div><b>Qualidade</b><p>Testes por risco, automação e IA em QA — prevenção de defeitos antes da produção.</p></div>
 <div><b>Times</b><p>Forma times e líderes — e o time entrega sem depender dele.</p></div>
 </div>
 <div class="contact">
@@ -210,26 +210,28 @@ img{max-width:100%}
 </section>
 
 <section id="frentes">
-<div class="kicker">Três frentes</div>
+<div class="kicker">Quatro frentes</div>
 <h2>O que eu faço, como decido, onde provei</h2>
 <p class="lead">Não é cartão superficial: cada frente abre com evidência e resultado.</p>
 <div class="tabs" role="tablist">
 <button class="on" data-tab="tec">Técnica</button>
 <button data-tab="prod">Produto</button>
 <button data-tab="lid">Liderança</button>
+<button data-tab="qa">Qualidade &amp; Testes</button>
 </div>
 <div id="panels"></div>
 </section>
 
 <section id="cases">
 <div class="kicker">Cases</div>
-<h2>Dez histórias, um padrão: decisão medida</h2>
+<h2>Onze histórias, um padrão: decisão medida</h2>
 <p class="lead">Toque num case para abrir problema, decisão, resultado e aprendizado. Filtre pela frente que te interessa.</p>
 <div class="filters">
 <button class="on" data-f="all">Todos</button>
 <button data-f="tec">Técnica / IA</button>
 <button data-f="prod">Produto</button>
 <button data-f="lid">Liderança</button>
+<button data-f="qa">Qualidade / QA</button>
 </div>
 <div id="caseList"></div>
 </section>
@@ -251,6 +253,7 @@ img{max-width:100%}
 <div><b><a href="artigos/autonomia-agente.html" style="color:inherit;text-decoration:underline;text-underline-offset:3px">Autonomia definida por agente</a></b><span>Pode, não pode, humano confirma — antes de codar.</span></div>
 <div><b><a href="artigos/sem-heroi.html" style="color:inherit;text-decoration:underline;text-underline-offset:3px">Se só funciona comigo, não é modelo</a></b><span>Time dono ponta a ponta, gestão consultiva.</span></div>
 <div><b><a href="artigos/arquitetura-escrita.html" style="color:inherit;text-decoration:underline;text-underline-offset:3px">Arquitetura é decisão escrita</a></b><span>RFC/ADR, contrato primeiro, onda medida.</span></div>
+<div><b><a href="artigos/testes-agentes.html" style="color:inherit;text-decoration:underline;text-underline-offset:3px">Com agentes, teste unitário não basta</a></b><span>Cobertura por risco, testes de contrato e rastreabilidade como guardrails.</span></div>
 <div><b><a href="artigos/eval-antes.html" style="color:inherit;text-decoration:underline;text-underline-offset:3px">Eval antes de escalar modelo</a></b><span>Custo, latência e assertividade decidem — não hype.</span></div>
 </div>
 </section>
@@ -271,7 +274,7 @@ img{max-width:100%}
 <button class="close" id="closeModal" aria-label="Fechar">✕</button>
 <img src="../img/thiago.svg" alt="Foto de Thiago Alessandro">
 <h3>Thiago Alessandro</h3>
-<p style="color:var(--mut);margin:0">Staff Engineer · Tech Manager · Tech Product Manager — produtos 0→1, IA em produção e liderança de engenharia.</p>
+<p style="color:var(--mut);margin:0">Staff Engineer · Tech Manager · Tech Product Manager — produtos 0→1, IA em produção, qualidade &amp; testes e liderança de engenharia.</p>
 <ul id="modalList"></ul>
 <p style="font-size:14px;color:var(--mut)">Formação em Sistemas de Informação e Processamento de Dados. Português nativo, inglês avançado, espanhol técnico.</p>
 </div>
@@ -285,7 +288,8 @@ var RESULTS=[
 ["~90%","completude na extração com LLM"],["-35%","custo da extração"],
 ["+30%","conversão em canal conversacional"],["-80%","custo de legado"],
 ["-90%","bugs e incidentes em rollout"],["-50%","fraude em banco digital"],
-["-50%","demanda de suporte"],["quase 2x","faturamento automático"]
+["-50%","demanda de suporte"],["quase 2x","faturamento automático"],
+["~90%","repositórios com automação de testes"],["80%","cobertura mínima de testes"]
 ];
 document.getElementById('resultsGrid').innerHTML=RESULTS.map(function(r){
  return '<div><b>'+r[0]+'</b><span>'+r[1]+'</span></div>'}).join('');
@@ -315,7 +319,16 @@ lid:{t:"Liderança — pessoas, fluxo e escala",
  "Time de geração distribuída construído do zero; processo de contratação redesenhado, com ofertas convertendo.",
  "Contratação em escala no varejo, com turnover baixo e meses sem nenhuma saída.",
  "Operating model de IA adotado por todo o time de prodtech (devs e PMs), inclusive por quem não reportava a ele."],
- chips:[["throughput","80%+"],["lead time","~-50%"],["cycle time de bugs","~-50%"],["bugs no rollout","-90%"]]}
+ chips:[["throughput","80%+"],["lead time","~-50%"],["cycle time de bugs","~-50%"],["bugs no rollout","-90%"]]},
+qa:{t:"Qualidade & Testes — estratégia, automação e IA em QA",
+ what:"Qualidade como sistema, não como etapa final: estratégia de testes por risco, shift-left, arquitetura de automação e IA aplicada a testes com revisão humana.",
+ decide:"<b>Como decido:</b> critérios de aceite, risco e criticidade definem a cobertura; testes determinísticos e rastreabilidade provam; IA gera e mantém testes dentro de guardrails, nunca como juíza de si mesma.",
+ ev:["Liderança de QA desde a origem da trajetória: Líder de QA, chapters de QA e times grandes de qualidade em ambientes regulados, com evidências auditáveis (SOX/LGPD).",
+ "Automação de testes como padrão de engenharia: web, mobile e serviços REST/SOAP (Selenium, Capybara, Cucumber/Gherkin, Appium, Rest Assured), com padrões reutilizáveis pelos analistas.",
+ "Automação em ~90% dos repositórios com cobertura mínima de 80%, mais modelo único de evidências em plataforma regulada de investimentos.",
+ "IA em testes hoje: squad de agentes com TDD, BDD, testes de integração e de contrato, verificações determinísticas e merge humano — entregas semanais.",
+ "Testes não funcionais: carga, performance e capacity planning para operações reguladas de alto pico."],
+ chips:[["automação de testes","~90% dos repos"],["cobertura mínima","80%"],["bugs","-50%"],["incidentes","~-95%"]]}
 };
 document.getElementById('panels').innerHTML=Object.keys(FRENTES).map(function(k,i){
  var f=FRENTES[k];
@@ -348,6 +361,11 @@ var CASES=[
  d:"Triagem, observabilidade, limites de WIP e fluxo antes de velocidade — ninguém foi pedido para correr mais.",
  r:"Incidentes <b>~-95%</b>, tempo de resolução de P1 <b>~-90%</b>, suporte <b>-50%</b>, throughput <b>80%+</b> e lead time <b>~-50%</b>.",
  l:"Não pedi para ninguém correr mais. Tirei o trabalho que não devia existir.",a:"fluxo"},
+{f:"qa",t:"Estratégia de qualidade que previne defeitos",s:"Liderança de QA · automação · IA em testes",big:"80%",
+ p:"Teste como etapa final: regressão manual, cobertura baixa e defeito descoberto tarde, em produção.",
+ d:"Estratégia por risco a partir de critérios de aceite e criticidade, shift-left com analistas, arquitetura de automação para web, mobile e serviços, e rastreabilidade do requisito até a resolução do defeito.",
+ r:"Automação em <b>~90%</b> dos repositórios com cobertura mínima de <b>80%</b>, bugs <b>-50%</b> em banco digital e redução de custos com automação de testes em saúde regulada. Hoje o mesmo sistema roda com agentes de IA: TDD, BDD, integração e contrato com merge humano.",
+ l:"Com agentes, teste unitário não basta — qualidade é o sistema que permite a velocidade existir.",a:"testes-agentes"},
 {f:"prod",t:"Produtos 0→1 em energia",s:"Energia · frentes novas de produto",big:"quase 2x",
  p:"Receita e retenção dependiam de operação manual, com inadimplência pressionando o negócio.",
  d:"Frentes 0→1 com métrica e rollout controlado: cobrança automática, carteira digital, indicação e inteligência de consumo freemium.",
@@ -418,18 +436,19 @@ var TRAJ=[
 ["Investimentos digitais","Squad e liderança técnica","App, cartão, evento online em escala e COE de performance em ambiente regulado."],
 ["E-commerce","Liderança técnica","Omnichannel, migração de plataforma e times LATAM."],
 ["Saúde regulada","Liderança de qualidade e engenharia","Time grande, SOX e automação como padrão."],
-["Qualidade de software","Origem em QA","A base do rigor de testes que aparece em todos os cases acima."]
+["Qualidade de software","Líder de QA e chapters de QA","Estratégia de testes por risco, arquitetura de automação e IA em testes — o rigor por trás de todos os cases acima."]
 ];
 document.getElementById('modalList').innerHTML=TRAJ.map(function(t){
  return '<li><b>'+t[0]+'</b> — '+t[1]+'. '+t[2]+'</li>'}).join('');
 
 var SKILLS=[
 ["IA em produção","Agentes e squads agênticas, spec-driven development, evals de custo/latência/assertividade, guardrails, governança de custo de token, RAG e pipelines de extração com LLM.",[0,1]],
-["Arquitetura e sistemas distribuídos","DDD, Clean Architecture, BFF, Outbox, eventos, APIs e contratos, idempotência, RFC/ADR, Node/TypeScript e React/React Native.",[4,5,7]],
-["Confiabilidade e qualidade","SLI/SLO, Golden Signals, gestão de incidentes, observabilidade, capacity planning, TDD/BDD/contrato, DORA e Flow Metrics, scorecard de dívida técnica.",[2,7]],
-["Produto e negócio","Value Stream, discovery, POC até decisão, feature flags e rollout, métrica norte, OKRs, Teoria das Restrições, Kanban/Scrum/KMM.",[3,5,6,8,9]],
-["Liderança e pessoas","Liderança de líderes, montagem de squads, contratação técnica, PDI e carreira, 1:1 e feedback, chapters e guildas, mentoria, headcount e orçamento.",[2,4]],
-["Cloud, segurança e conformidade","AWS/GCP, Kubernetes, Lambda, IaC, FinOps, DevSecOps, LGPD, SOX, gestão de fornecedores e risco.",[5,6,7]]
+["Qualidade & Testes","Estratégia de testes por risco, critérios de aceite e mapeamento de cobertura, massa de dados, rastreabilidade, Selenium/Capybara/Cucumber/Appium/Rest Assured, testes de carga e performance, testes gerados com IA com TDD/BDD/integração/contrato e revisão humana.",[3,1,2]],
+["Arquitetura e sistemas distribuídos","DDD, Clean Architecture, BFF, Outbox, eventos, APIs e contratos, idempotência, RFC/ADR, Node/TypeScript e React/React Native.",[5,6,8]],
+["Confiabilidade e qualidade","SLI/SLO, Golden Signals, gestão de incidentes, observabilidade, capacity planning, TDD/BDD/contrato, DORA e Flow Metrics, scorecard de dívida técnica.",[2,3,8]],
+["Produto e negócio","Value Stream, discovery, POC até decisão, feature flags e rollout, métrica norte, OKRs, Teoria das Restrições, Kanban/Scrum/KMM.",[4,6,7,9,10]],
+["Liderança e pessoas","Liderança de líderes, montagem de squads, contratação técnica, PDI e carreira, 1:1 e feedback, chapters e guildas, mentoria, headcount e orçamento.",[2,5]],
+["Cloud, segurança e conformidade","AWS/GCP, Kubernetes, Lambda, IaC, FinOps, DevSecOps, LGPD, SOX, gestão de fornecedores e risco.",[6,7,8]]
 ];
 document.getElementById('skillList').innerHTML=SKILLS.map(function(s){
  return '<div class="skill"><h3>'+s[0]+'</h3><p>'+s[1]+'</p><div class="proof">Provou em: '
