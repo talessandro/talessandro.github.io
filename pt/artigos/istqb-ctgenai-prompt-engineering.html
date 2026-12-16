@@ -1,0 +1,85 @@
+<!DOCTYPE html><html lang="pt-BR"><head><meta charset="utf-8"><meta http-equiv="Cache-Control" content="no-cache, no-store, must-revalidate"><meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Prompt engineering para testes: o coração da CT-GenAI (Capítulo 2) — Thiago Alessandro</title>
+<meta name="description" content="O capítulo de maior peso da CT-GenAI: prompts estruturados por tarefa de teste, avaliando a saída em vez de confiar nela.">
+<meta name="category" content="istqb">
+<meta property="og:type" content="article"><meta property="article:published_time" content="2026-05-13"><meta property="article:section" content="istqb"><meta property="og:title" content="Prompt engineering para testes: o coração da CT-GenAI (Capítulo 2)"><meta property="og:image" content="https://talessandro.github.io/img/istqb-ctgenai-prompt-engineering.svg">
+<style>body{margin:0;background:#fff;color:#222;font-family:Georgia,serif;line-height:1.75;font-size:19px}
+main{max-width:680px;margin:0 auto;padding:48px 22px 72px}
+.top{display:flex;justify-content:space-between;font-family:-apple-system,sans-serif;font-size:14px;color:#666;border-bottom:1px solid #e6e6e6;padding-bottom:14px;margin-bottom:36px}
+.top a{color:#222;text-decoration:none}
+h1{font-family:-apple-system,sans-serif;font-weight:650;font-size:40px;line-height:1.15;letter-spacing:-.02em}
+h2{font-family:-apple-system,sans-serif;font-weight:650;font-size:24px;margin:40px 0 12px}
+p{margin:0 0 20px;text-align:justify;text-justify:inter-word}li{text-align:justify}img{width:100%;border-radius:6px;margin:8px 0 28px}
+table{width:100%;border-collapse:collapse;font-family:-apple-system,sans-serif;font-size:15px;margin:20px 0}
+th,td{border-bottom:1px solid #e6e6e6;padding:10px;text-align:left}th{font-weight:650}
+blockquote{border-left:3px solid #222;margin:28px 0;padding:2px 0 2px 18px}
+hr{border:0;border-top:1px solid #e6e6e6;margin:36px 0}
+code{background:#f5f5f5;padding:2px 6px;border-radius:4px;font-size:16px}
+footer{border-top:1px solid #e6e6e6;margin-top:48px;padding-top:20px;font-family:-apple-system,sans-serif;font-size:14px;color:#666}</style></head><body><main data-category="istqb">
+<div class="top"><a href="index.html">← Artigos</a><span><a href="../../artigos/istqb-ctgenai-prompt-engineering.html">EN</a> · <strong>PT-BR</strong></span></div>
+<p style="font-family:-apple-system,sans-serif;font-size:14px;color:#666;margin-bottom:8px">Série ISTQB · CT-GenAI Capítulo 2 — Prompt engineering</p>
+<h1>Prompt engineering para testes: o coração da CT-GenAI (Capítulo 2)</h1>
+<p><em>O capítulo de maior peso da CT-GenAI: prompts estruturados por tarefa de teste, avaliando a saída em vez de confiar nela.</em></p>
+<p><img src="../../img/thiago.svg" alt="Thiago Alessandro" style="width:36px;height:36px;border-radius:50%;object-fit:cover;vertical-align:middle;margin:0 8px 0 0"><strong>Thiago Alessandro · <time datetime="2026-05-13">13 mai 2026</time> · 8 min de leitura</strong></p>
+<p><img src="../../img/istqb-ctgenai-prompt-engineering.svg" alt="Cover"></p>
+<blockquote><strong>TL;DR — Pyramid Principle</strong><br><strong>Conclusão:</strong> O Capítulo 2 é onde a CT-GenAI se ganha ou se perde: um bom prompt de teste é uma mini-especificação — papel, contexto, tarefa, restrições e formato de saída — e a saída é um rascunho para avaliar e refinar, nunca um oráculo. Prompt por tarefa de teste (análise, desenho, automação, monitoramento) vence um prompt genérico para tudo.<br><strong>Por quê:</strong> 1) 11 de 40 questões (27,5%) e 365 dos ~815 minutos de treino estão neste capítulo — o maior bloco da prova; 2) a maioria dos cenários alucinados nasce de contexto e restrições faltando, não do modelo; 3) avaliar e refinar são habilidades cobradas: o syllabus espera um loop, não um tiro único.</blockquote>
+<hr>
+<p>Este é o segundo artigo da <strong>série ISTQB</strong>, deliberadamente fora da ordem do syllabus: depois da abertura, vamos direto ao Capítulo 2 da CT-GenAI, o capítulo de maior peso da prova. O Capítulo 1 (introdução) vem em seguida na série; a base continua lá, mas o peso está aqui.</p><p>Prompt engineering para testes não é 'pedir com jeitinho'. É especificar trabalho para um colaborador probabilístico: o que produzir, a partir de quais fontes, sob quais regras, em qual formato — e depois conferir o que voltou.</p>
+
+<hr>
+<h2>Onde este capítulo cai na prova</h2>
+<p>O Capítulo 2 carrega <strong>11 questões de 40 (27,5%)</strong> e cerca de <strong>365 minutos</strong> do tempo oficial de treino — mais que os Capítulos 1, 4 e 5 somados. Numa prova de 46 pontos com corte de 30, este capítulo sozinho pode fornecer mais de um terço dos pontos para passar.</p><p>Espere questões sobre desenvolver prompts, técnicas por tarefa (análise de teste, desenho de teste, automação, monitoramento e relatórios) e avaliar e refinar saídas. Se o tempo de estudo é escasso, este é o último capítulo a cortar.</p>
+<hr>
+<h2>Conceitos explicados</h2>
+<table><thead><tr><th>Conceito</th><th>O que significa</th><th>Por que importa</th></tr></thead><tbody><tr><td><strong>Prompt como especificação</strong></td><td>Papel, contexto, tarefa, restrições e formato de saída, escritos explicitamente.</td><td>Pedidos vagos produzem texto plausível; pedidos especificados produzem artefatos verificáveis.</td></tr><tr><td><strong>Contexto é primo do oráculo</strong></td><td>Requisitos, regras e exemplos dados ao modelo limitam o que ele pode inventar.</td><td>Sem a regra de negócio no prompt, o modelo preenche a lacuna com a média da internet.</td></tr><tr><td><strong>Técnica por tarefa</strong></td><td>Prompts de análise extraem condições; de desenho enumeram cenários; de automação geram código com convenções; de monitoramento resumem sinais.</td><td>Um mega-prompt para tudo mistura objetivos e esconde qual parte falhou.</td></tr><tr><td><strong>Avaliar a saída</strong></td><td>Conferir cobertura, correção e redundância contra o requisito de origem.</td><td>Cenários gerados podem ser fluentes, duplicados e errados ao mesmo tempo.</td></tr><tr><td><strong>Refinar em loop</strong></td><td>Devolver o que faltou ou errou; iterar com o diff, não do zero.</td><td>O segundo prompt, informado pela primeira falha, é onde a qualidade realmente aparece.</td></tr></tbody></table>
+<p>O padrão para memorizar para a prova e para o trabalho: especificar, gerar, avaliar, refinar. Qualquer alternativa que trate a primeira saída como final costuma ser a errada.</p>
+<hr>
+<h2>Glossário de conceitos</h2>
+<p>Os termos deste capítulo em linguagem simples — com um exemplo de cada.</p>
+<table><thead><tr><th>Termo</th><th>Em linguagem simples</th><th>Exemplo prático</th></tr></thead><tbody><tr><td><strong>Prompt</strong></td><td>A instrução mais o contexto que você dá ao modelo.</td><td>'Dada esta regra de reembolso, liste cenários de borda numa tabela' é um prompt; 'teste reembolsos' é um desejo.</td></tr><tr><td><strong>Janela de contexto</strong></td><td>Quanto texto o modelo consegue considerar de uma vez.</td><td>Um requisito longo pode precisar de divisão para a regra relevante não diluir.</td></tr><tr><td><strong>Exemplo few-shot</strong></td><td>Mostrar um ou dois exemplos da saída desejada dentro do prompt.</td><td>Um cenário bem formado ensina o formato melhor que um parágrafo descrevendo.</td></tr><tr><td><strong>Chain of thought</strong></td><td>Pedir ao modelo para raciocinar passo a passo antes de responder.</td><td>Útil ao derivar condições de uma regra com exceções.</td></tr><tr><td><strong>Alucinação</strong></td><td>Saída confiante sem base nas fontes fornecidas.</td><td>Um cenário citando uma faixa de desconto que não existe no requisito.</td></tr><tr><td><strong>Temperatura</strong></td><td>Um botão de aleatoriedade da saída: menor é mais determinístico.</td><td>Para desenho de teste a partir de regra fixa, pouca aleatoriedade favorece repetibilidade.</td></tr></tbody></table>
+<hr>
+<h2>Exemplo claro e prático</h2>
+<p>Uma regra de reembolso diz: reembolso total em até 7 dias, parcial (menos uma taxa) até 30 dias, nenhum depois disso — com exceção para itens com defeito.</p>
+<ol><li>Especificar: papel (test designer), contexto (a regra literal), tarefa (cenários de borda), restrições (só regras declaradas; sinalizar ambiguidade em vez de inventar), formato (tabela: condição, entrada, esperado).</li><li>Gerar: o modelo devolve cenários para dia 7, dia 8, dia 30, dia 31 e a exceção do item com defeito.</li><li>Avaliar: conferir cada linha contra a regra; notar que 'parcial' nunca diz como a taxa é calculada — uma ambiguidade para levantar, não para preencher.</li><li>Refinar: pedir a borda que falta (exatamente na hora em que a janela fecha) e remover um cenário duplicado.</li></ol>
+<p><strong>O que muda:</strong> o modelo fez a enumeração; o testador manteve o oráculo. A ambiguidade virou pergunta ao produto, não resultado esperado inventado.</p>
+<hr>
+<h2>Passo a passo de estudo deste capítulo</h2>
+<ol><li><strong>Ler pelo loop:</strong> marque todo objetivo do syllabus que mencione desenvolver, avaliar ou refinar prompts.</li><li><strong>Montar um cartão de anatomia do prompt:</strong> papel, contexto, tarefa, restrições, formato — um exemplo de cada do seu trabalho.</li><li><strong>Praticar por tarefa:</strong> um prompt para análise, desenho, automação e monitoramento, na mesma feature.</li><li><strong>Treinar avaliação:</strong> pegue um conjunto de cenários gerado e cace duplicados, invenções e bordas faltando.</li><li><strong>Questões cronometradas:</strong> responda as questões do Capítulo 2 do sample exam e registre a qual passo do loop cada erro pertencia.</li></ol>
+<hr>
+<h2>Exercício de fixação (estilo prova)</h2>
+<p>Um conjunto de cenários gerado parece completo, mas inclui um resultado esperado que contradiz o requisito dado no prompt. Qual é o melhor próximo passo?</p>
+<ol><li>Aceitar — o modelo pode conhecer uma versão mais nova da regra</li><li>Avaliar a saída contra a fonte e refinar o prompt com a correção e a restrição de sinalizar conflitos</li><li>Aumentar a temperatura e regenerar até parecer certo</li><li>Apagar o cenário e seguir sem registrar o porquê</li></ol>
+<p><strong>Resposta comentada:</strong> Opção 2. O loop do syllabus é especificar → gerar → avaliar → refinar. O requisito no prompt é a referência; a contradição é um achado da avaliação, e o refinamento carrega a correção para a próxima saída melhorar em vez de repetir o erro.</p>
+<hr>
+<h2>Como aplicar no trabalho</h2>
+<p>Mantenha uma pequena biblioteca de prompts por tarefa, versionada junto dos ativos de teste: análise, desenho, automação, monitoramento. Cada entrada carrega seu template de contexto e seus modos de falha conhecidos.</p><p>Nas revisões, mostre o prompt ao lado do artefato gerado. Assim quem revisa julga a especificação, não só a fluência da saída.</p>
+<hr>
+<h2>Como medir impacto</h2>
+<p><em>Exemplo hipotético — ideias para medir este tema, não resultados reivindicados.</em></p>
+<ul><li><strong>Estudo:</strong> acerto nas questões do Capítulo 2 do simulado ao longo dos ciclos.</li><li><strong>Trabalho:</strong> proporção de cenários gerados mantidos após revisão, por versão do prompt.</li><li><strong>Qualidade:</strong> ambiguidades levantadas ao produto a partir da etapa de avaliação, por feature.</li></ul>
+<hr>
+<h2>Trade-offs, com honestidade</h2>
+<table><thead><tr><th>Mais estrutura no prompt</th><th>Mais liberdade para o modelo</th></tr></thead><tbody><tr><td>saída repetível e revisável</td><td>exploração mais ampla e surpreendente</td></tr><tr><td>risco: restringir demais esconde casos de borda</td><td>risco: invenção fluente, cenários duplicados</td></tr><tr><td>mais lento escrever o primeiro prompt</td><td>mais lento limpar a saída</td></tr></tbody></table>
+<p>Minha divisão: estrutura para tudo que vira ativo de teste; liberdade para exploração, com a saída tratada como hipótese a verificar. A prova recompensa saber em qual modo você está.</p>
+<hr>
+<h2>Checklist antes de avançar</h2>
+<ul><li>☐ Meu prompt declara papel, contexto, tarefa, restrições e formato?</li><li>☐ O requisito de origem está dentro do prompt, literal onde importa?</li><li>☐ Avaliei contra a fonte, não contra a plausibilidade?</li><li>☐ O refinamento carregou a correção, não só repetiu o pedido?</li><li>☐ O prompt está salvo junto do artefato que produziu?</li></ul>
+<hr>
+<h2>Runbook: aplicar no seu time</h2>
+<p><strong>Pré-requisitos</strong></p>
+<ul><li>O texto do requisito ou da regra, literal</li><li>Um formato de saída definido (tabela, lista, convenções de código)</li><li>Um revisor — humano — para a etapa de avaliação</li></ul>
+<p><strong>Passos</strong></p>
+<ol><li><strong>Especificar:</strong> escreva a anatomia do prompt; inclua a regra de ambiguidade ('sinalize, não invente').</li><li><strong>Gerar:</strong> uma tarefa por prompt; guarde a saída bruta.</li><li><strong>Avaliar:</strong> cobertura, correção, redundância — linha a linha contra a fonte.</li><li><strong>Refinar:</strong> envie o diff (faltando, errado, duplicado) como próximo prompt.</li><li><strong>Arquivar:</strong> salve prompt final + saída + notas de avaliação juntos.</li></ol>
+<p><strong>Verificar se funciona</strong></p>
+<ul><li>Cada cenário mantido rastreia para uma regra declarada</li><li>Ambiguidades viraram perguntas, não expectativas inventadas</li><li>Um colega reroda o prompt e obtém conjunto comparável</li></ul>
+<p><strong>Se der errado — rollback</strong></p>
+<ul><li>Se a qualidade cair, volte à versão anterior do prompt e compare o contexto.</li><li>Se invenções persistirem, encolha a tarefa e adicione um exemplo few-shot.</li><li>Se avaliar demorar mais que escrever à mão, a tarefa é errada para geração — pare e redesenhe.</li></ul>
+<hr>
+<h2>Lições aprendidas</h2>
+<ul><li><strong>O prompt é uma spec:</strong> trate com o mesmo cuidado de um caso de teste — ele é revisado, versionado e depurado.</li><li><strong>Avaliação é a habilidade:</strong> gerar é barato; saber o que está errado na saída é o trabalho.</li><li><strong>Peso primeiro:</strong> começar a série pelo capítulo mais pesado converteu tempo de estudo em pontos de prova mais rápido.</li></ul>
+<hr>
+<h2>Referências</h2>
+<ul><li><a href="https://istqb.org/certifications/gen-ai/">ISTQB CT-GenAI — página oficial da certificação (syllabus v1.1, sample exam, downloads)</a></li><li><a href="https://istqb.org/">ISTQB — site oficial (syllabus CT-AI v2.0 e Exam Structures &amp; Rules Tables)</a></li></ul>
+<p><em>Referências oficiais do ISTQB — syllabus e estrutura da prova vivem lá; o método de estudo e as conclusões são meus.</em></p>
+<footer>Thiago Alessandro · thiago.alessandro@gmail.com · <a href="https://calendar.app.google/2dbU6kWQRWoRL78C8" target="_blank" rel="noopener">Agendar papo</a></footer>
+</main></body></html>

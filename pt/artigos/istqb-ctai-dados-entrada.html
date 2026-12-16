@@ -1,0 +1,107 @@
+<!DOCTYPE html><html lang="pt-BR"><head><meta charset="utf-8"><meta http-equiv="Cache-Control" content="no-cache, no-store, must-revalidate"><meta name="viewport" content="width=device-width, initial-scale=1">
+<title>ISTQB CT-AI, capítulo 5: testar os dados de entrada antes de culpar o modelo — Thiago Alessandro</title>
+<meta name="description" content="O modelo aprende os dados que você entrega. O capítulo 5 do CT-AI ensina a testar esses dados — risco, viés, pipeline, representatividade e rótulos.">
+<meta property="og:type" content="article"><meta property="article:published_time" content="2026-07-15"><meta property="og:title" content="ISTQB CT-AI, capítulo 5: testar os dados de entrada antes de culpar o modelo"><meta property="og:image" content="https://talessandro.github.io/img/istqb-ctai-dados-entrada.svg">
+<style>body{margin:0;background:#fff;color:#222;font-family:Georgia,serif;line-height:1.75;font-size:19px}
+main{max-width:680px;margin:0 auto;padding:48px 22px 72px}
+.top{display:flex;justify-content:space-between;font-family:-apple-system,sans-serif;font-size:14px;color:#666;border-bottom:1px solid #e6e6e6;padding-bottom:14px;margin-bottom:36px}
+.top a{color:#222;text-decoration:none}
+h1{font-family:-apple-system,sans-serif;font-weight:650;font-size:40px;line-height:1.15;letter-spacing:-.02em}
+h2{font-family:-apple-system,sans-serif;font-weight:650;font-size:24px;margin:40px 0 12px}
+p{margin:0 0 20px;text-align:justify;text-justify:inter-word}li{text-align:justify}img{width:100%;border-radius:6px;margin:8px 0 28px}
+table{width:100%;border-collapse:collapse;font-family:-apple-system,sans-serif;font-size:15px;margin:20px 0}
+th,td{border-bottom:1px solid #e6e6e6;padding:10px;text-align:left}th{font-weight:650}
+blockquote{border-left:3px solid #222;margin:28px 0;padding:2px 0 2px 18px}
+hr{border:0;border-top:1px solid #e6e6e6;margin:36px 0}
+code{background:#f5f5f5;padding:2px 6px;border-radius:4px;font-size:16px}
+footer{border-top:1px solid #e6e6e6;margin-top:48px;padding-top:20px;font-family:-apple-system,sans-serif;font-size:14px;color:#666}</style></head><body><main>
+<div class="top"><a href="index.html">← Artigos</a><span><a href="../../artigos/istqb-ctai-dados-entrada.html">EN</a> · <strong>PT-BR</strong></span></div>
+<h1>ISTQB CT-AI, capítulo 5: testar os dados de entrada antes de culpar o modelo</h1>
+<p><em>O modelo aprende os dados que você entrega. O capítulo 5 do CT-AI ensina a testar esses dados — risco, viés, pipeline, representatividade e rótulos.</em></p>
+<p><img src="../../img/thiago.svg" alt="Thiago Alessandro" style="width:36px;height:36px;border-radius:50%;object-fit:cover;vertical-align:middle;margin:0 8px 0 0"><strong>Thiago Alessandro · <time datetime="2026-07-15">15 jul 2026</time> · 10 min de leitura</strong></p>
+<p><img src="../../img/istqb-ctai-dados-entrada.svg" alt="Capa"></p>
+<blockquote><strong>TL;DR — Pyramid Principle</strong><br><strong>Conclusão:</strong> a maioria das falhas de IA nasce antes do treinamento: em dados enviesados, não representativos ou mal rotulados. Testar dado de entrada não é preparação — é um nível de teste próprio, com riscos e evidências próprios.<br><strong>Por quê:</strong> 1) o modelo reproduz os padrões dos dados de treino, inclusive os errados; 2) defeito de dado é barato de pegar antes do treino e caro depois do lançamento; 3) a prova dá 6 das 40 questões a este capítulo, então o vocabulário de risco de dados paga duas vezes — na prova e no trabalho.</blockquote>
+<hr>
+<p>Esta é parte do meu estudo capítulo a capítulo da certificação ISTQB CT-AI (syllabus v2.0), a trilha sobre <strong>testar sistemas que usam IA</strong>. Tenho CTFL, o pré-requisito, e estou estudando em público: cada artigo traduz um capítulo do syllabus para linguagem simples, com glossário, exemplo prático e exercício de fixação. Sem promessa de aprovação, sem experiência inventada — notas de estudo com aplicação.</p>
+<p>O capítulo 5 é o que muitos times pulam. O modelo ganha a demo, o dado ganha um encolher de ombros. Mas quando o sistema se comporta mal em produção, o primeiro suspeito deveria ser aquilo de que ele aprendeu.</p>
+
+<hr>
+<h2>Onde este capítulo cai na prova</h2>
+<table><thead><tr><th>Item</th><th>CT-AI v2.0</th></tr></thead><tbody><tr><td>Capítulo</td><td>5 — Teste de dados de entrada</td></tr><tr><td>Questões</td><td>6 de 40 (15% da prova)</td></tr><tr><td>Tempo de treino sugerido</td><td>~180 minutos</td></tr><tr><td>Formato da prova</td><td>40 questões, 60 minutos, corte de 65%, pré-requisito CTFL</td></tr></tbody></table>
+
+<p>Seis questões é um bloco sólido: mais que os capítulos de características de qualidade e de desenvolvimento de ML somados. As questões tendem a ser de cenário — dada a descrição de um dataset, aponte o risco — então decorar definição não basta; é preciso reconhecer viés, vazamento e problema de rótulo dentro de uma história.</p>
+
+<hr>
+<h2>Conceitos, explicados</h2>
+<table><thead><tr><th>Conceito</th><th>O que significa</th><th>Por que importa</th></tr></thead><tbody><tr><td><strong>Risco de dado</strong></td><td>A chance de problemas nos dados (viés, lacunas, erros) virarem problema de comportamento do sistema.</td><td>Análise de risco em IA começa no dado, não no código.</td></tr><tr><td><strong>Viés nos dados</strong></td><td>Distorção sistemática: alguns grupos, regiões ou casos estão super ou sub-representados.</td><td>O modelo vai bem na média e mal para quem ficou de fora.</td></tr><tr><td><strong>Representatividade</strong></td><td>Dados de treino e de teste espelham a população e as condições reais de uso.</td><td>Conjunto de teste que não parece produção prova pouco.</td></tr><tr><td><strong>Qualidade do rótulo</strong></td><td>Correção e consistência das respostas esperadas ligadas aos exemplos.</td><td>Rótulo errado ensina comportamento errado — e corrompe a medição também.</td></tr><tr><td><strong>Teste do pipeline de dados</strong></td><td>Conferir coleta, limpeza, transformação e versionamento que produzem o dataset.</td><td>Um bug silencioso de transformação envenena todo treino seguinte.</td></tr><tr><td><strong>Separação treino/teste</strong></td><td>Manter dados de treino apartados dos de teste, sem vazamento entre eles.</td><td>Vazamento infla resultado: o modelo é avaliado no que já viu.</td></tr></tbody></table>
+
+<p>Repare a mudança em relação ao teste convencional: o “objeto de teste” aqui não é só software, é um dataset e o pipeline que o construiu. Requisito continua importando, mas o dado <em>é</em> parte da especificação que o modelo aprende.</p>
+
+<hr>
+<h2>Glossário de conceitos</h2>
+<p>Os termos que este capítulo usa, em linguagem simples — com um exemplo de cada um.</p>
+<table><thead><tr><th>Termo</th><th>Em linguagem simples</th><th>Exemplo prático</th></tr></thead><tbody><tr><td><strong>Dataset</strong></td><td>A coleção de exemplos usada para treinar ou testar um modelo.</td><td>Fotos com rótulos dizendo quais contêm um documento.</td></tr><tr><td><strong>Rótulo (label)</strong></td><td>A resposta esperada ligada a um exemplo.</td><td>“O total desta fatura é 1.250,00” escrito ao lado da imagem.</td></tr><tr><td><strong>Viés (bias)</strong></td><td>Inclinação sistemática nos dados, não ruído aleatório.</td><td>Só scans bem iluminados no treino; foto de celular falha em produção.</td></tr><tr><td><strong>Amostra representativa</strong></td><td>Amostra que parece o mundo real que o sistema vai enfrentar.</td><td>Documentos de teste de cada região e layout que o produto atende.</td></tr><tr><td><strong>Vazamento de dados (leakage)</strong></td><td>Informação do conjunto de teste escapando para o treino.</td><td>Os mesmos documentos de clientes nos dois conjuntos, inflando a acurácia.</td></tr><tr><td><strong>Pipeline</strong></td><td>A cadeia de passos que coleta, limpa e transforma o dado bruto.</td><td>Ingerir, deduplicar, anonimizar, dividir, versionar.</td></tr><tr><td><strong>Outlier</strong></td><td>Valor muito distante do resto — erro ou caso real raro.</td><td>Total de fatura mil vezes maior que os demais.</td></tr><tr><td><strong>Desbalanceamento de classes</strong></td><td>Uma categoria domina os exemplos.</td><td>99% “aprovado”, 1% “fraude” — o modelo aprende a sempre aprovar.</td></tr><tr><td><strong>Versionamento de dados</strong></td><td>Saber exatamente qual versão do dataset treinou qual modelo.</td><td>Reproduzir o modelo do mês passado para investigar uma reclamação.</td></tr><tr><td><strong>Ground truth</strong></td><td>A resposta de referência confiável usada para julgar o modelo.</td><td>Rótulos revisados por humanos no conjunto de avaliação.</td></tr></tbody></table>
+
+<hr>
+<h2>Exemplo claro e prático</h2>
+<p>Imagine uma funcionalidade que lê campos de um documento fotografado e preenche um formulário automaticamente.</p>
+<ol><li><strong>Mapeie o risco de dado primeiro:</strong> quais layouts, condições de luz, idiomas e qualidades de documento os usuários realmente vão enviar? Escreva essa lista antes de coletar qualquer coisa.</li><li><strong>Audite o dataset contra a lista:</strong> conte exemplos por layout e condição; confira a qualidade dos rótulos numa amostra revisada; procure duplicados e vazamento entre treino e teste.</li><li><strong>Teste o pipeline:</strong> passe entradas conhecidas pela coleta e transformação e verifique se nada é descartado, distorcido ou desanonimizado em silêncio.</li><li><strong>Decida com evidência:</strong> onde a cobertura é fina, colete mais dados ou estreite a promessa da funcionalidade — não deixe o modelo chutar no escuro.</li></ol>
+
+<p><strong>O que muda:</strong> a conversa sai de “o modelo é ruim” para “nossos dados ainda não cobrem o mundo real” — um problema com dono, orçamento e teste.</p>
+<hr>
+<h2>Passo a passo de estudo</h2>
+<ol><li><strong>Leia o capítulo uma vez pelo mapa:</strong> risco de dado, viés, pipeline, representatividade, rótulos. Marque todo termo que você não saberia explicar em voz alta.</li><li><strong>Monte seu glossário:</strong> reescreva cada termo com suas palavras e um exemplo de um sistema que você conhece. Se o exemplo não vem, você ainda não sabe o termo.</li><li><strong>Estude por cenários:</strong> para cada conceito, invente uma história de dataset dando errado e diga como detectaria. Questão de prova parece essas histórias.</li><li><strong>Conecte com os capítulos anteriores:</strong> ligue qualidade de dado às características de qualidade (capítulo 2) e ao workflow de ML (capítulo 3) — em que ponto do workflow vive cada teste de dado?</li><li><strong>Feche com questões:</strong> responda os itens do simulado oficial deste capítulo com tempo marcado e revise cada erro por conceito, não pela letra da resposta.</li></ol>
+
+<hr>
+<h2>Exercício de fixação (estilo prova)</h2>
+<p><strong>Um time treina um classificador de documentos só com scans limpos e de alta resolução. Em produção, usuários enviam fotos de celular e a acurácia desaba. Qual problema do capítulo 5 é esse, principalmente?</strong></p>
+<ol><li><strong>A)</strong> Vazamento de dados entre treino e teste</li><li><strong>B)</strong> Falta de representatividade dos dados de treino</li><li><strong>C)</strong> Overfitting causado por épocas de treino demais</li><li><strong>D)</strong> Defeito na arquitetura do modelo</li></ol>
+
+<blockquote><strong>Resposta comentada:</strong> <strong>B.</strong> Os dados de treino não representam as condições de uso, então resultado bom em scan não dizia nada sobre foto de celular. Vazamento (A) inflaria o resultado, não derrubaria em produção; overfitting (C) é problema de treino do modelo, do capítulo 6; arquitetura (D) não é problema de dado. A correção começa no dado: coletar e testar nas condições reais.</blockquote>
+<hr>
+<h2>Como aplicar no trabalho</h2>
+<p>No trabalho, este capítulo vira um hábito: <strong>antes de avaliar qualquer funcionalidade de IA, peça para ver os dados</strong>. Que população eles cobrem? Quem rotulou, com que concordância? O que foi excluído, e por quê? Como treino e teste são separados e versionados?</p>
+<p>Um movimento prático de QA é uma revisão curta de dados no mesmo ritual da revisão do plano de testes: cobertura por segmento, amostra de qualidade de rótulo, checagens do pipeline e lacunas conhecidas escritas como riscos com dono. Leva uma hora e previne a classe mais cara de surpresa em IA — descobrir depois do lançamento que o sistema nunca viu gente parecida com seus usuários.</p>
+
+<hr>
+<h2>Como medir impacto</h2>
+<p><em>Exemplo hipotético — ideias para medir este tema, não resultados alegados.</em></p>
+<ul><li><strong>Resultado:</strong> performance do modelo reportada por segmento (layout, região, condição), não só como média global.</li><li><strong>Qualidade / risco:</strong> defeitos de dado achados antes do treino versus depois do lançamento; taxa de erro de rótulo em amostras revisadas.</li><li><strong>Custo / esforço:</strong> horas de revisão de dados por release, comparadas ao retrabalho quando uma lacuna de dado escapa.</li></ul>
+
+<hr>
+<h2>Trade-offs, com honestidade</h2>
+<table><thead><tr><th>Mais teste de dados</th><th>Menos teste de dados</th></tr></thead><tbody><tr><td>lacunas e viés achados enquanto são baratos</td><td>primeira demo mais rápida, lançamento confiável mais lento</td></tr><tr><td>risco: paralisia de análise, coletar para sempre</td><td>risco: falha silenciosa para usuários sub-representados</td></tr><tr><td>evidência por segmento para decidir lançamento</td><td>um número global que ninguém consegue defender</td></tr></tbody></table>
+
+<p>Minha divisão: testar o dado em proporção ao dano de errar. Funcionalidade de sugestão pode aprender em produção com monitoramento; decisão sobre dinheiro ou acesso, não.</p>
+
+<hr>
+<h2>Checklist: antes de copiar isso</h2>
+<ul><li>☐ O dataset cobre as condições reais de uso, por segmento?</li><li>☐ A qualidade dos rótulos foi amostrada e revisada por um segundo par de olhos?</li><li>☐ Treino e teste estão separados, com vazamento checado?</li><li>☐ O pipeline é testado e o dataset, versionado?</li><li>☐ Lacunas de dado conhecidas estão escritas como riscos com dono?</li></ul>
+
+<hr>
+<h2>A regra que eu mantenho</h2>
+<blockquote>O modelo é um espelho.<br>Teste o que ele está refletindo.</blockquote>
+<hr>
+<h2>Runbook: aplique no seu time</h2>
+<p><strong>Pré-requisitos</strong></p>
+<ul><li>Acesso ao dataset (ou amostra representativa) e à sua documentação</li><li>Lista das condições reais de uso: segmentos, regiões, dispositivos, layouts</li><li>Um lugar para registrar riscos de dado ao lado do plano de testes</li></ul>
+
+<p><strong>Passos</strong></p>
+<ol><li><strong>Liste os segmentos:</strong> para quem e para o quê o sistema precisa funcionar, em termos de produção.</li><li><strong>Conte a cobertura:</strong> exemplos por segmento em treino e teste; sinalize fatias finas ou ausentes.</li><li><strong>Amostre os rótulos:</strong> revise uma fatia à mão; meça a discordância e corrija o guia de rotulagem, não só os rótulos.</li><li><strong>Confira a separação:</strong> duplicados e quase-duplicados entre treino/teste; verifique a lógica de divisão.</li><li><strong>Teste o pipeline:</strong> entradas conhecidas entram, dataset esperado sai; versione o que você testou.</li></ol>
+
+<p><strong>Verifique se funciona</strong></p>
+<ul><li>Lacunas de cobertura listadas com donos e datas</li><li>Discordância de rótulo medida, não presumida como zero</li><li>Reexecutar o pipeline reproduz a mesma versão do dataset</li></ul>
+
+<p><strong>Se der errado — rollback</strong></p>
+<ul><li>Se um defeito de dado escapar: congele a versão do modelo, identifique os segmentos afetados e volte ao par modelo/dataset anterior.</li><li>Coloque a fatia ruim de dados em quarentena para o próximo treino não reaprender o defeito.</li><li>Adicione o caso que escapou ao conjunto de avaliação antes de retreinar.</li></ul>
+
+<hr>
+<h2>Lições aprendidas</h2>
+<ul><li><strong>Acurácia média esconde pessoas:</strong> sempre pergunte “acurado para quem, em que condições?”</li><li><strong>Rótulo é requisito:</strong> guia de rotulagem merece a mesma revisão que uma especificação.</li><li><strong>Defeito de dado compõe juros:</strong> cada retreino em dado ruim reensina o mesmo erro.</li></ul>
+
+<hr>
+<h2>Referências</h2>
+<ul><li><a href="https://istqb.org/">ISTQB — site oficial, certificações e downloads</a></li><li><a href="https://istqb.org/certifications/gen-ai/">ISTQB CT-GenAI — página oficial da certificação</a></li></ul>
+<p><em>Referências oficiais do ISTQB — syllabus, simulados oficiais e estrutura da prova. O método de estudo e as conclusões são meus.</em></p>
+<footer>Thiago Alessandro · thiago.alessandro@gmail.com · <a href="https://calendar.app.google/2dbU6kWQRWoRL78C8" target="_blank" rel="noopener">Agendar papo</a></footer>
+</main></body></html>

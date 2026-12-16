@@ -1,0 +1,84 @@
+<!DOCTYPE html><html lang="pt-BR"><head><meta charset="utf-8"><meta http-equiv="Cache-Control" content="no-cache, no-store, must-revalidate"><meta name="viewport" content="width=device-width, initial-scale=1">
+<title>ISTQB CT-AI, capítulo 2: características de qualidade para sistemas de IA — Thiago Alessandro</title>
+<meta name="description" content="Capítulo 2 do CT-AI v2.0: características de qualidade da ISO/IEC 25059, segurança e critérios de aceitação — 3 das 40 questões, capítulo pequeno, distinções afiadas.">
+<meta property="og:type" content="article"><meta property="article:published_time" content="2026-06-24"><meta property="og:title" content="ISTQB CT-AI, capítulo 2: características de qualidade para sistemas de IA"><meta property="og:image" content="https://talessandro.github.io/img/istqb-ctai-caracteristicas-qualidade.svg">
+<style>body{margin:0;background:#fff;color:#222;font-family:Georgia,serif;line-height:1.75;font-size:19px}
+main{max-width:680px;margin:0 auto;padding:48px 22px 72px}
+.top{display:flex;justify-content:space-between;font-family:-apple-system,sans-serif;font-size:14px;color:#666;border-bottom:1px solid #e6e6e6;padding-bottom:14px;margin-bottom:36px}
+.top a{color:#222;text-decoration:none}
+h1{font-family:-apple-system,sans-serif;font-weight:650;font-size:40px;line-height:1.15;letter-spacing:-.02em}
+h2{font-family:-apple-system,sans-serif;font-weight:650;font-size:24px;margin:40px 0 12px}
+p{margin:0 0 20px;text-align:justify;text-justify:inter-word}li{text-align:justify}img{width:100%;border-radius:6px;margin:8px 0 28px}
+table{width:100%;border-collapse:collapse;font-family:-apple-system,sans-serif;font-size:15px;margin:20px 0}
+th,td{border-bottom:1px solid #e6e6e6;padding:10px;text-align:left;vertical-align:top}th{font-weight:650}
+blockquote{border-left:3px solid #222;margin:28px 0;padding:2px 0 2px 18px}
+hr{border:0;border-top:1px solid #e6e6e6;margin:36px 0}
+code{background:#f5f5f5;padding:2px 6px;border-radius:4px;font-size:16px}
+footer{border-top:1px solid #e6e6e6;margin-top:48px;padding-top:20px;font-family:-apple-system,sans-serif;font-size:14px;color:#666}</style></head><body><main>
+<div class="top"><a href="index.html">← Artigos</a><span><a href="../../artigos/istqb-ctai-caracteristicas-qualidade.html">EN</a> · <strong>PT-BR</strong></span></div>
+<h1>ISTQB CT-AI, capítulo 2: características de qualidade para sistemas de IA</h1>
+<p><em>Capítulo 2 do CT-AI v2.0: características de qualidade da ISO/IEC 25059, segurança e critérios de aceitação — 3 das 40 questões, capítulo pequeno, distinções afiadas.</em></p>
+<p><img src="../../img/thiago.svg" alt="Thiago Alessandro" style="width:36px;height:36px;border-radius:50%;object-fit:cover;vertical-align:middle;margin:0 8px 0 0"><strong>Thiago Alessandro · <time datetime="2026-06-24">24 jun 2026</time> · 6 min de leitura</strong></p>
+<p><img src="../../img/istqb-ctai-caracteristicas-qualidade.svg" alt="Capa"></p>
+<blockquote><strong>TL;DR — Pyramid Principle</strong><br><strong>Conclusão:</strong> para um sistema de IA, “qualidade” precisa ser nomeada antes de poder ser testada: as características de qualidade adaptadas para IA — com segurança e critérios de aceitação explícitos — transformam “o modelo parece bom” numa afirmação checável.<br><strong>Por quê:</strong> 1) comportamento probabilístico não tem uma única saída correta, então qualidade precisa de características e limiares, não de impressão; 2) o capítulo ancora isso na ISO/IEC 25059, a extensão do modelo de qualidade para sistemas de IA; 3) são só 3 questões, mas elas destravam todos os capítulos seguintes — os critérios de aceitação definidos aqui são contra o que teste de dados e de modelo serão julgados.</blockquote>
+<hr>
+<p>Este artigo faz parte de uma série de estudo das certificações de IA do ISTQB, capítulo a capítulo: o que o syllabus oficial pede, traduzido para linguagem simples, com glossário, exemplo prático e exercício de fixação. Tenho CTFL, pré-requisito das duas trilhas — isto é preparação, não promessa de aprovação.</p>
+<p>Este é o capítulo 2 do syllabus ISTQB CT-AI (v2.0): características de qualidade para IA. É o capítulo substantivo mais curto — cerca de 45 minutos de treino oficial — e faz um trabalho só: definir o que “bom” significa para um sistema cujo comportamento é aprendido, antes de os capítulos 3 a 7 ensinarem como testar se ele é bom.</p>
+<hr>
+<h2>Onde este capítulo cai na prova</h2>
+<table><thead><tr><th>Item</th><th>Valor</th></tr></thead><tbody><tr><td>Certificação</td><td>CT-AI v2.0 (testar sistemas baseados em IA)</td></tr><tr><td>Capítulo</td><td>2 — Características de qualidade para IA</td></tr><tr><td>Questões</td><td>3 de 40 (7,5%)</td></tr><tr><td>Tempo oficial de treino</td><td>~45 min</td></tr><tr><td>Prova</td><td>40 questões, 60 min (+25% para não-nativos), corte de 65%</td></tr><tr><td>Pré-requisito</td><td>CTFL</td></tr></tbody></table>
+<p>Peso baixo, alavanca alta: 3 questões não decidem a prova sozinhas, mas confundir característica de qualidade com técnica de teste — ou segurança (safety) com segurança da informação (security) — é exatamente o tipo de distinção que este capítulo examina. Aprenda o modelo e reuse em tudo.</p>
+<hr>
+<h2>Conceitos, explicados</h2>
+<table><thead><tr><th>Conceito</th><th>O que significa</th><th>Por que importa</th></tr></thead><tbody><tr><td><strong>Modelo de qualidade para IA (ISO/IEC 25059)</strong></td><td>A extensão do modelo clássico de qualidade de software com características que importam especificamente para sistemas de IA.</td><td>Dá a testador, produto e donos de risco um vocabulário compartilhado para “bom”.</td></tr><tr><td><strong>Adequação funcional, adaptada</strong></td><td>Se o modelo faz a tarefa pretendida bem o bastante, medido estatisticamente sobre dados representativos.</td><td>Acurácia sozinha não é adequação; a medida certa depende do custo de cada tipo de erro.</td></tr><tr><td><strong>Robustez</strong></td><td>O comportamento continua aceitável sob variação, ruído e entradas diferentes dos dados de treino.</td><td>Usuário real não envia entrada do conjunto de treino; a qualidade precisa sobreviver à diferença.</td></tr><tr><td><strong>Explicabilidade / transparência</strong></td><td>O sistema consegue prestar contas do comportamento no grau que o contexto exige.</td><td>Quando uma decisão afeta pessoas, “o modelo disse” não é resultado de teste aceitável.</td></tr><tr><td><strong>Equidade / controle de viés</strong></td><td>A qualidade não degrada sistematicamente para grupos ou classes de entrada específicos.</td><td>Qualidade média pode esconder dano concentrado; características forçam a visão por fatia.</td></tr><tr><td><strong>Segurança (safety)</strong></td><td>O sistema não causa dano inaceitável, inclusive por saída errada mas confiante.</td><td>Safety transforma piores casos em objetivos de teste, não em anedotas.</td></tr><tr><td><strong>Critérios de aceitação</strong></td><td>Limiares acordados por característica, definidos antes do teste, que decidem passar ou falhar.</td><td>Sem eles, todo resultado é discutível; com eles, o teste de modelo do capítulo 6 tem veredito.</td></tr></tbody></table>
+<p>A disciplina deste capítulo: cada característica precisa de medida e limiar acordados antes. Característica sem critério de aceitação é desejo; critério sem característica é número procurando motivo.</p>
+<hr>
+<h2>Glossário de conceitos</h2>
+<p>Os termos que este capítulo usa, em linguagem simples — com um exemplo de cada um.</p>
+<table><thead><tr><th>Termo</th><th>Em linguagem simples</th><th>Exemplo prático</th></tr></thead><tbody><tr><td><strong>Característica de qualidade</strong></td><td>Um aspecto nomeado da qualidade que pode ser avaliado.</td><td>Robustez: a qualidade se mantém quando a entrada vem com ruído.</td></tr><tr><td><strong>ISO/IEC 25059</strong></td><td>A norma que estende o modelo de qualidade de software para sistemas de IA.</td><td>A referência que o syllabus usa para nomear características de qualidade de IA.</td></tr><tr><td><strong>Critério de aceitação</strong></td><td>O limiar que decide se uma característica está boa o bastante.</td><td>A qualidade de extração de campos precisa ficar acima da barra acordada na amostra separada.</td></tr><tr><td><strong>Safety</strong></td><td>Ausência de dano inaceitável causado pelo sistema.</td><td>Uma extração errada e confiante precisa ser pega antes de disparar um pagamento.</td></tr><tr><td><strong>Security</strong></td><td>Proteção contra acesso ou manipulação não autorizados — vizinha de safety, não a mesma coisa.</td><td>Só usuários autorizados podem chamar o endpoint do modelo.</td></tr><tr><td><strong>Robustez</strong></td><td>Qualidade estável sob variação e perturbação.</td><td>Documentos escaneados tortos ainda extraem de forma aceitável.</td></tr><tr><td><strong>Explicabilidade</strong></td><td>Até onde o sistema consegue justificar uma saída.</td><td>A extração mostra de qual região do documento cada campo veio.</td></tr><tr><td><strong>Viés</strong></td><td>Desvio sistemático de comportamento a favor ou contra certas entradas ou grupos.</td><td>Qualidade alta no geral, mas ruim para um tipo de documento.</td></tr></tbody></table>
+<hr>
+<h2>Um exemplo claro e prático</h2>
+<p>Imagine uma funcionalidade que extrai campos de documentos com um modelo aprendido, alimentando um fluxo de aprovação.</p>
+<ol><li>Nomeie as características que importam aqui: adequação funcional da extração, robustez à qualidade do scan, equidade entre tipos de documento, safety onde um campo errado move dinheiro.</li><li>Anexe uma medida a cada uma: qualidade numa amostra representativa separada, fatiada por tipo de documento e condição de scan.</li><li>Acorde os critérios de aceitação antes de testar: o limiar por característica e o que acontece abaixo dele — bloquear, alertar ou rotear para revisão humana.</li><li>Teste contra os critérios e reporte por característica, para uma média forte não esconder uma fatia reprovada.</li></ol>
+<p><strong>O que muda:</strong> a conversa de release muda de “o modelo parece preciso” para “estas características bateram o critério, esta fatia não, aqui está a decisão”. Isso é o capítulo em ação.</p>
+<hr>
+<h2>Passo a passo de estudo</h2>
+<ol><li>Leia o capítulo 2 do syllabus oficial do CT-AI v2.0 e liste as características de qualidade de IA de memória.</li><li>Para cada característica, escreva uma medida e um exemplo de critério de aceitação.</li><li>Treine os pares confundíveis: safety versus security, característica versus técnica de teste, média versus fatia.</li><li>Pegue uma funcionalidade de IA fictícia e escreva o perfil de qualidade dela: características, medidas, limiares, dono.</li><li>Responda às questões da prova de exemplo oficial deste capítulo; com só 3 questões, cada erro é uma lacuna de vocabulário a fechar.</li></ol>
+<hr>
+<h2>Exercício de fixação (estilo prova)</h2>
+<p>Um modelo mostra qualidade geral forte de extração, mas a qualidade desaba para um tipo de documento, e nenhum limiar foi acordado antes do teste. Quais falhas do capítulo 2 estão presentes?</p>
+<ul><li>A) Falta de critérios de aceitação e julgamento pela média em vez de fatias por característica</li><li>B) Framework errado e hardware insuficiente</li><li>C) Narrow IA usada onde general IA era exigida</li><li>D) Prompt não encadeado</li></ul>
+<p><strong>Resposta comentada:</strong> A. O capítulo 2 exige características avaliadas contra critérios de aceitação acordados antes; média escondendo fatia reprovada viola a visão de equidade/robustez. Hardware e frameworks (B) são preocupação de stack do capítulo 1, e prompts (D) são do CT-GenAI.</p>
+<hr>
+<h2>Como aplicar no trabalho</h2>
+<ul><li>Adicione um perfil de qualidade ao seu plano de teste de IA: característica, medida, limiar, dono — uma linha cada.</li><li>Recuse “bom o bastante” sem número acordado antes da rodada de teste, não negociado depois dela.</li><li>Sempre reporte qualidade fatiada pelas classes que podem concentrar dano.</li><li>Trate piores casos de safety como objetivos de teste explícitos, com critério próprio.</li></ul>
+<hr>
+<h2>Como medir impacto</h2>
+<p><em>Exemplo hipotético — ideias para medir este tema, não resultados afirmados.</em></p>
+<ul><li>Resultado: proporção das funcionalidades de IA com critérios de aceitação acordados por característica antes do teste começar.</li><li>Qualidade / risco: fatias reprovadas achadas pelo reporte por característica que a média teria escondido.</li><li>Custo / esforço: discussões de release encurtadas porque a regra do veredito foi acordada antes.</li></ul>
+<hr>
+<h2>Trade-offs, com honestidade</h2>
+<table><thead><tr><th>Um número de acurácia</th><th>Perfil de características</th></tr></thead><tbody><tr><td>simples de comunicar</td><td>mostra onde a qualidade realmente falha</td></tr><tr><td>risco: médias escondem dano concentrado</td><td>risco: mais medidas para acordar e manter</td></tr><tr><td>veredito rápido</td><td>veredito defensável</td></tr></tbody></table>
+<p>Minha divisão: um número de manchete para comunicar, o perfil completo de características para decidir. Se os dois discordarem, o perfil vence — é para isso que ele existe.</p>
+<hr>
+<h2>Checklist: antes de avançar</h2>
+<ul><li>☐ Consigo listar as características de qualidade de IA e o que cada uma protege?</li><li>☐ Sei o que a ISO/IEC 25059 estende, e por que IA precisou da extensão?</li><li>☐ Consigo separar safety de security numa frase cada?</li><li>☐ Consigo escrever um critério de aceitação com medida, limiar e consequência?</li><li>☐ Reporto qualidade em fatias, não só em médias?</li></ul>
+<hr>
+<h2>Runbook: aplicar no seu time</h2>
+<p><strong>Pré-requisitos</strong></p>
+<ul><li>Uma funcionalidade de IA com dono de risco nomeado</li><li>Dados de avaliação representativos, ou plano explícito para obtê-los</li><li>Acordo de que limiares são definidos antes do teste</li></ul>
+<p><strong>Passos</strong></p>
+<ol><li>Selecione as características que importam para esta funcionalidade e justifique cada uma numa linha.</li><li>Defina medida e critério de aceitação por característica.</li><li>Avalie em dados representativos, fatiado pelas classes relevantes.</li><li>Reporte por característica contra os critérios; decida bloquear, alertar ou revisão humana por falha.</li><li>Registre o perfil onde a próxima versão do modelo será julgada contra ele.</li></ol>
+<p><strong>Verificar se funciona</strong></p>
+<ul><li>Toda característica selecionada tem medida, limiar e consequência</li><li>Fatias que podem concentrar dano foram reportadas separadamente</li><li>A decisão de release cita critérios, não impressões</li></ul>
+<p><strong>Se der errado — rollback</strong></p>
+<ul><li>Se os critérios foram definidos depois de ver os resultados, descarte o veredito e reacorde às cegas.</li><li>Se uma fatia reprova em safety, roteie essa classe para revisão humana até consertar.</li><li>Se o dado de avaliação não é representativo, diga isso e trate os resultados como provisórios.</li></ul>
+<hr>
+<h2>Lições aprendidas</h2>
+<ul><li>Qualidade para IA é um perfil de características, não uma nota única.</li><li>Critérios de aceitação acordados antes são o que torna o teste de modelo decidível.</li><li>Safety e security são vizinhas, não sinônimos — a prova e o produto se importam.</li></ul>
+<hr>
+<h2>Referências</h2>
+<ul><li><a href="https://istqb.org/certifications/certified-tester-ai-testing-ct-ai/">ISTQB CT-AI v2.0 — página oficial da certificação (syllabus, downloads)</a></li><li><a href="https://istqb.org/">ISTQB — site oficial</a></li></ul>
+<p><em>Referências oficiais do ISTQB — o syllabus é a fonte da verdade sobre o que cai na prova; a aplicação de estudo e as conclusões são minhas.</em></p>
+<footer>Thiago Alessandro · thiago.alessandro@gmail.com · <a href="https://calendar.app.google/2dbU6kWQRWoRL78C8" target="_blank" rel="noopener">Agendar uma conversa</a></footer>
+</main></body></html>

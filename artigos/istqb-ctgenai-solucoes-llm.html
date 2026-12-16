@@ -1,0 +1,85 @@
+<!DOCTYPE html><html lang="en"><head><meta charset="utf-8"><meta http-equiv="Cache-Control" content="no-cache, no-store, must-revalidate"><meta name="viewport" content="width=device-width, initial-scale=1">
+<title>LLM-based solutions for testing: RAG, agents and LLMOps (CT-GenAI Chapter 4) — Thiago Alessandro</title>
+<meta name="description" content="When a prompt is not enough: architectures that ground, act and operate — and how a tester judges each one.">
+<meta name="category" content="istqb">
+<meta property="og:type" content="article"><meta property="article:published_time" content="2026-06-03"><meta property="article:section" content="istqb"><meta property="og:title" content="LLM-based solutions for testing: RAG, agents and LLMOps (CT-GenAI Chapter 4)"><meta property="og:image" content="https://talessandro.github.io/img/istqb-ctgenai-solucoes-llm.svg">
+<style>body{margin:0;background:#fff;color:#222;font-family:Georgia,serif;line-height:1.75;font-size:19px}
+main{max-width:680px;margin:0 auto;padding:48px 22px 72px}
+.top{display:flex;justify-content:space-between;font-family:-apple-system,sans-serif;font-size:14px;color:#666;border-bottom:1px solid #e6e6e6;padding-bottom:14px;margin-bottom:36px}
+.top a{color:#222;text-decoration:none}
+h1{font-family:-apple-system,sans-serif;font-weight:650;font-size:40px;line-height:1.15;letter-spacing:-.02em}
+h2{font-family:-apple-system,sans-serif;font-weight:650;font-size:24px;margin:40px 0 12px}
+p{margin:0 0 20px;text-align:justify;text-justify:inter-word}li{text-align:justify}img{width:100%;border-radius:6px;margin:8px 0 28px}
+table{width:100%;border-collapse:collapse;font-family:-apple-system,sans-serif;font-size:15px;margin:20px 0}
+th,td{border-bottom:1px solid #e6e6e6;padding:10px;text-align:left}th{font-weight:650}
+blockquote{border-left:3px solid #222;margin:28px 0;padding:2px 0 2px 18px}
+hr{border:0;border-top:1px solid #e6e6e6;margin:36px 0}
+code{background:#f5f5f5;padding:2px 6px;border-radius:4px;font-size:16px}
+footer{border-top:1px solid #e6e6e6;margin-top:48px;padding-top:20px;font-family:-apple-system,sans-serif;font-size:14px;color:#666}</style></head><body><main data-category="istqb">
+<div class="top"><a href="index.html">← Articles</a><span><strong>EN</strong> · <a href="../pt/artigos/istqb-ctgenai-solucoes-llm.html">PT-BR</a></span></div>
+<p style="font-family:-apple-system,sans-serif;font-size:14px;color:#666;margin-bottom:8px">ISTQB series · CT-GenAI Chapter 4 — LLM-based solutions</p>
+<h1>LLM-based solutions for testing: RAG, agents and LLMOps (CT-GenAI Chapter 4)</h1>
+<p><em>When a prompt is not enough: architectures that ground, act and operate — and how a tester judges each one.</em></p>
+<p><img src="../img/thiago.svg" alt="Thiago Alessandro" style="width:36px;height:36px;border-radius:50%;object-fit:cover;vertical-align:middle;margin:0 8px 0 0"><strong>Thiago Alessandro · <time datetime="2026-06-03">Jun 3, 2026</time> · 8 min read</strong></p>
+<p><img src="../img/istqb-ctgenai-solucoes-llm.svg" alt="Cover"></p>
+<blockquote><strong>TL;DR — Pyramid Principle</strong><br><strong>Conclusion:</strong> Chapter 4 moves from prompting a model to building solutions around it: RAG grounds answers in your documents, agents chain tools in a loop, fine-tuning adapts behavior, and LLMOps keeps the whole thing observable. The tester's question changes from 'is this output good?' to 'is this system trustworthy, repeatedly?'<br><strong>Why:</strong> 1) 5 of 40 questions and about 110 training minutes — smaller weight, but the chapter that connects CT-GenAI to real tooling decisions; 2) architecture choices are risk choices: each pattern mitigates one Chapter 3 risk and introduces another; 3) exam questions test matching problem to pattern — retrieval for grounding, agents for multi-step work, fine-tuning for stable behavior.</blockquote>
+<hr>
+<p>Fifth article of the <strong>ISTQB series</strong>: Chapter 4 of CT-GenAI, LLM-based solutions for testing. Chapters 1–3 covered the model, the prompt and the risks; now the syllabus asks what you build when a single prompt stops being enough.</p><p>A test assistant that answers from your requirement base, an agent that runs checks and files defects, a pipeline that evaluates generated scenarios nightly — these are systems, with architecture and operations. Testing them, and trusting them, is this chapter.</p>
+
+<hr>
+<h2>Where this falls in the exam</h2>
+<p>Chapter 4 carries <strong>5 questions of 40</strong> and about <strong>110 minutes</strong> of official training. Do not let the smaller weight fool you into skipping it: its concepts — RAG, agents, fine-tuning, LLMOps — are the vocabulary of every vendor pitch and internal proposal a QA lead will judge.</p><p>Study by matching: given a testing problem, which architecture fits, what does it cost to operate, and how would you evaluate it? That is the question shape.</p>
+<hr>
+<h2>Concepts, explained</h2>
+<table><thead><tr><th>Concept</th><th>What it means</th><th>Why it matters</th></tr></thead><tbody><tr><td><strong>RAG (retrieval-augmented generation)</strong></td><td>Retrieve relevant chunks from your documents and ground the model's answer in them.</td><td>Directly mitigates hallucination for questions your own base can answer — if retrieval finds the right chunk.</td></tr><tr><td><strong>Agents</strong></td><td>An LLM in a loop with tools: plan, act, observe, repeat until done or stopped.</td><td>Multi-step test tasks become possible; so do multi-step mistakes without checkpoints.</td></tr><tr><td><strong>Fine-tuning</strong></td><td>Further training a model on your examples to stabilize style or behavior.</td><td>Worth it for repeated, narrow behavior; wasteful for knowledge that changes — that is RAG's job.</td></tr><tr><td><strong>LLMOps</strong></td><td>Operating LLM solutions: versioning prompts and models, evaluating outputs, monitoring cost and quality.</td><td>Without it, a model update silently changes your test assistant's behavior.</td></tr><tr><td><strong>Evaluation (evals)</strong></td><td>Known cases with expected judgments, run repeatedly to compare versions.</td><td>The oracle problem returns as a dataset: curated cases decide whether the solution improved.</td></tr></tbody></table>
+<p>Each pattern answers a different failure: RAG for 'it invented', agents for 'it cannot act', fine-tuning for 'it will not behave consistently', LLMOps for 'it changed and nobody noticed'.</p>
+<hr>
+<h2>Glossary of concepts</h2>
+<p>The terms of this chapter, in plain language — with an example of each.</p>
+<table><thead><tr><th>Term</th><th>In plain language</th><th>Practical example</th></tr></thead><tbody><tr><td><strong>RAG</strong></td><td>Retrieval-augmented generation: fetch first, then generate grounded in what was fetched.</td><td>Answering 'what does the refund rule say?' from the actual requirement base.</td></tr><tr><td><strong>Embedding</strong></td><td>A numeric representation of text meaning, used to find similar chunks.</td><td>The search that finds the refund paragraph when you ask about 'money back'.</td></tr><tr><td><strong>Agent</strong></td><td>A model loop with tools and a goal, acting step by step.</td><td>An assistant that runs the failing test, reads the log and drafts the defect.</td></tr><tr><td><strong>Fine-tuning</strong></td><td>Extra training on curated examples to shape behavior.</td><td>Teaching the assistant your defect-report format until it stops drifting.</td></tr><tr><td><strong>LLMOps</strong></td><td>The operations discipline for LLM systems: versions, evals, monitoring.</td><td>Pinning prompt and model versions so results are reproducible.</td></tr><tr><td><strong>Eval set</strong></td><td>Curated cases with expected outcomes, used to judge the solution.</td><td>Fifty requirement questions with known answers, run on every change.</td></tr></tbody></table>
+<hr>
+<h2>A clear, practical example</h2>
+<p>A team wants a test assistant that answers questions about requirements and drafts scenarios grounded in them.</p>
+<ol><li>Ground: index the requirement base; answers must cite the retrieved chunk they came from.</li><li>Evaluate: build an eval set of questions with known answers; measure how often citations actually support the answer.</li><li>Act, carefully: let the assistant draft scenarios, but keep promotion into the suite a human decision.</li><li>Operate: version prompt, model and index together; rerun evals on every change and watch cost per answer.</li></ol>
+<p><strong>What changes:</strong> the assistant stopped being a demo and became a system with evidence: grounded answers, measured quality, and a human gate where it matters.</p>
+<hr>
+<h2>Step by step: how to study this chapter</h2>
+<ol><li><strong>Match problem to pattern:</strong> write five testing problems and assign RAG, agent, fine-tuning or plain prompt to each.</li><li><strong>Draw one architecture:</strong> boxes for retrieval, model, tools, eval and human gate — label where each Chapter 3 risk is contained.</li><li><strong>Contrast RAG vs fine-tuning</strong> in two columns: knowledge that changes vs behavior that must stabilize.</li><li><strong>List LLMOps duties</strong> and attach one metric to each (quality, cost, latency, drift).</li><li><strong>Answer Chapter 4 sample questions</strong> and note any miss where the wrong pattern was chosen.</li></ol>
+<hr>
+<h2>Fixation exercise (exam style)</h2>
+<p>Requirements change weekly, and the test assistant must answer from the current version. Which approach fits best?</p>
+<ol><li>Fine-tune the model weekly on the new requirements</li><li>RAG over the versioned requirement base, with citations</li><li>A larger context window with every document pasted in</li><li>An agent that browses and summarizes whatever it finds</li></ol>
+<p><strong>Commented answer:</strong> Option 2. Changing knowledge is retrieval's job: update the index, keep citations for verification. Fine-tuning bakes knowledge into weights — slow to update and hard to audit — while pasting everything does not scale and browsing without grounding reintroduces hallucination.</p>
+<hr>
+<h2>How to apply it at work</h2>
+<p>Judge proposals with three questions: where does grounding come from, where is the human gate, and what eval proves it works? A solution that cannot answer is a demo.</p><p>Start with retrieval over your own test assets — requirements, defect history, test cases. It is the pattern with the clearest payoff and the most checkable output: citations.</p>
+<hr>
+<h2>How to measure impact</h2>
+<p><em>Hypothetical example — ideas for measuring this theme, not claimed results.</em></p>
+<ul><li><strong>Study:</strong> Chapter 4 sample-question accuracy, especially pattern-matching items.</li><li><strong>Work:</strong> eval-set pass rate and citation accuracy of the assistant, per version.</li><li><strong>Quality:</strong> cost and latency per answered question, trended against quality.</li></ul>
+<hr>
+<h2>Trade-offs, honestly</h2>
+<table><thead><tr><th>Build the solution (RAG / agents)</th><th>Stay with prompts and people</th></tr></thead><tbody><tr><td>grounded, repeatable, scalable assistance</td><td>zero operations burden</td></tr><tr><td>risk: index staleness, agent loops, silent model changes</td><td>risk: inconsistency between testers, knowledge stays in heads</td></tr><tr><td>upfront architecture and eval cost</td><td>cost paid per use, in review time</td></tr></tbody></table>
+<p>Chapter 4's judgment call: build when the task repeats and grounding matters; prompt when it is occasional. Either way, the eval set is not optional — it is how you know.</p>
+<hr>
+<h2>Checklist before moving on</h2>
+<ul><li>☐ Does every answer cite its source chunk?</li><li>☐ Is there an eval set that runs on every change?</li><li>☐ Are prompt, model and index versioned together?</li><li>☐ Is the human gate placed where artifacts enter the suite?</li><li>☐ Do we know cost and latency per use?</li></ul>
+<hr>
+<h2>Runbook: apply it in your team</h2>
+<p><strong>Prerequisites</strong></p>
+<ul><li>A document base worth grounding in (requirements, test assets)</li><li>An eval set with known answers</li><li>A named owner for versions and monitoring</li></ul>
+<p><strong>Steps</strong></p>
+<ol><li><strong>Index:</strong> chunk and embed the base; keep document versions.</li><li><strong>Ground:</strong> require citations in every generated answer.</li><li><strong>Evaluate:</strong> run the eval set; record quality, cost, latency.</li><li><strong>Gate:</strong> human approval before generated artifacts enter the suite.</li><li><strong>Operate:</strong> version everything; rerun evals on model, prompt or index changes.</li></ol>
+<p><strong>Verify it works</strong></p>
+<ul><li>Citations support the answers they are attached to</li><li>Eval results are comparable across versions</li><li>A stale index is detected, not silently served</li></ul>
+<p><strong>If it goes wrong — rollback</strong></p>
+<ul><li>If eval quality drops after a change, revert to the previous version bundle.</li><li>If agents loop or act out of scope, cut tool permissions first, debug second.</li><li>If grounding cannot be verified, fall back to plain prompts with pasted sources.</li></ul>
+<hr>
+<h2>Lessons learned</h2>
+<ul><li><strong>Architecture is risk placement:</strong> each pattern moves the failure somewhere you can watch it.</li><li><strong>Evals are the oracle:</strong> curated cases turn 'seems better' into evidence.</li><li><strong>Operate or it rots:</strong> an unversioned assistant changes behavior without asking.</li></ul>
+<hr>
+<h2>References</h2>
+<ul><li><a href="https://istqb.org/certifications/gen-ai/">ISTQB CT-GenAI — official certification page (syllabus v1.1, sample exam, downloads)</a></li><li><a href="https://istqb.org/">ISTQB — official site (CT-AI v2.0 syllabus and Exam Structures &amp; Rules Tables)</a></li></ul>
+<p><em>Official ISTQB references — syllabus and exam structure live there; the study method and conclusions are mine.</em></p>
+<footer>Thiago Alessandro · thiago.alessandro@gmail.com · <a href="https://calendar.app.google/2dbU6kWQRWoRL78C8" target="_blank" rel="noopener">Schedule a chat</a></footer>
+</main></body></html>

@@ -1,0 +1,84 @@
+<!DOCTYPE html><html lang="en"><head><meta charset="utf-8"><meta http-equiv="Cache-Control" content="no-cache, no-store, must-revalidate"><meta name="viewport" content="width=device-width, initial-scale=1">
+<title>ISTQB CT-AI, chapter 1: introduction to AI for testers — Thiago Alessandro</title>
+<meta name="description" content="Chapter 1 of CT-AI v2.0: AI versus conventional systems, narrow to super AI, hardware, frameworks and regulation — 6 of 40 exam questions.">
+<meta property="og:type" content="article"><meta property="article:published_time" content="2026-06-17"><meta property="og:title" content="ISTQB CT-AI, chapter 1: introduction to AI for testers"><meta property="og:image" content="https://talessandro.github.io/img/istqb-ctai-intro.svg">
+<style>body{margin:0;background:#fff;color:#222;font-family:Georgia,serif;line-height:1.75;font-size:19px}
+main{max-width:680px;margin:0 auto;padding:48px 22px 72px}
+.top{display:flex;justify-content:space-between;font-family:-apple-system,sans-serif;font-size:14px;color:#666;border-bottom:1px solid #e6e6e6;padding-bottom:14px;margin-bottom:36px}
+.top a{color:#222;text-decoration:none}
+h1{font-family:-apple-system,sans-serif;font-weight:650;font-size:40px;line-height:1.15;letter-spacing:-.02em}
+h2{font-family:-apple-system,sans-serif;font-weight:650;font-size:24px;margin:40px 0 12px}
+p{margin:0 0 20px;text-align:justify;text-justify:inter-word}li{text-align:justify}img{width:100%;border-radius:6px;margin:8px 0 28px}
+table{width:100%;border-collapse:collapse;font-family:-apple-system,sans-serif;font-size:15px;margin:20px 0}
+th,td{border-bottom:1px solid #e6e6e6;padding:10px;text-align:left;vertical-align:top}th{font-weight:650}
+blockquote{border-left:3px solid #222;margin:28px 0;padding:2px 0 2px 18px}
+hr{border:0;border-top:1px solid #e6e6e6;margin:36px 0}
+code{background:#f5f5f5;padding:2px 6px;border-radius:4px;font-size:16px}
+footer{border-top:1px solid #e6e6e6;margin-top:48px;padding-top:20px;font-family:-apple-system,sans-serif;font-size:14px;color:#666}</style></head><body><main>
+<div class="top"><a href="index.html">← Articles</a><span><strong>EN</strong> · <a href="../pt/artigos/istqb-ctai-intro.html">PT-BR</a></span></div>
+<h1>ISTQB CT-AI, chapter 1: introduction to AI for testers</h1>
+<p><em>Chapter 1 of CT-AI v2.0: AI versus conventional systems, narrow to super AI, hardware, frameworks and regulation — 6 of 40 exam questions.</em></p>
+<p><img src="../img/thiago.svg" alt="Thiago Alessandro" style="width:36px;height:36px;border-radius:50%;object-fit:cover;vertical-align:middle;margin:0 8px 0 0"><strong>Thiago Alessandro · <time datetime="2026-06-17">Jun 17, 2026</time> · 7 min read</strong></p>
+<p><img src="../img/istqb-ctai-intro.svg" alt="Cover"></p>
+<blockquote><strong>TL;DR — Pyramid Principle</strong><br><strong>Conclusion:</strong> an AI system is not a conventional system with a smarter if: its behavior is learned from data, probabilistic and changeable — and that single difference rewrites what testing must prove.<br><strong>Why:</strong> 1) CT-AI is the opposite track to CT-GenAI: not using AI to test, but testing systems that use AI; 2) chapter 1 builds the vocabulary every later chapter spends — narrow/general/super AI, hardware, frameworks, regulation; 3) with 6 questions, confusing AI behavior with deterministic behavior is an expensive misunderstanding.</blockquote>
+<hr>
+<p>This article is part of a study series on the ISTQB AI certifications, chapter by chapter: what the official syllabus asks, translated into plain language, with a glossary, a practical example and a fixation exercise. I hold CTFL, the prerequisite for both tracks — this is preparation, not a promise of passing.</p>
+<p>This is chapter 1 of the ISTQB CT-AI syllabus (v2.0): introduction to AI. The v2.0 syllabus has 7 chapters and focuses on testing AI-based systems, including machine learning and generative AI systems; the “using AI for testing” content moved to CT-GenAI. Chapter 1 sets the ground: what makes an AI system different, and why a tester should care before any technique appears.</p>
+<hr>
+<h2>Where this chapter sits in the exam</h2>
+<table><thead><tr><th>Item</th><th>Value</th></tr></thead><tbody><tr><td>Certification</td><td>CT-AI v2.0 (testing AI-based systems)</td></tr><tr><td>Chapter</td><td>1 — Introduction to AI</td></tr><tr><td>Questions</td><td>6 of 40 (15%)</td></tr><tr><td>Official training time</td><td>~120 min</td></tr><tr><td>Exam</td><td>40 questions, 60 min (+25% for non-native speakers), pass mark 65%</td></tr><tr><td>Prerequisite</td><td>CTFL</td></tr></tbody></table>
+<p>A foundation chapter with real weight: 6 questions reward precise distinctions — AI versus conventional, narrow versus general versus super AI, where hardware and frameworks fit, and why regulation exists. Learn the contrasts, not just the definitions.</p>
+<hr>
+<h2>Concepts, explained</h2>
+<table><thead><tr><th>Concept</th><th>What it means</th><th>Why it matters</th></tr></thead><tbody><tr><td><strong>AI vs conventional systems</strong></td><td>Conventional software follows explicit rules; AI systems infer behavior from data and examples.</td><td>The test oracle changes: expected output is often a distribution or a quality threshold, not one exact value.</td></tr><tr><td><strong>Narrow, general, super AI</strong></td><td>Narrow AI does one task; general AI would match human breadth; super AI would exceed it. Today’s systems are narrow.</td><td>Exam traps inflate capability; testing scope must match the narrow task actually deployed.</td></tr><tr><td><strong>Probabilistic behavior</strong></td><td>The same input can produce different outputs, and quality is statistical.</td><td>One passing run proves little; testing needs samples, repetitions and acceptance criteria.</td></tr><tr><td><strong>AI hardware</strong></td><td>Specialized processors accelerate training and inference beyond general-purpose CPUs.</td><td>Performance, cost and latency testing depend on where the model runs, not only on code.</td></tr><tr><td><strong>Frameworks and platforms</strong></td><td>Libraries and platforms provide model building, training and deployment blocks.</td><td>The tester inherits their defaults and limits; knowing the stack tells you where defects can hide.</td></tr><tr><td><strong>Regulation and standards</strong></td><td>Rules and standards frame safety, transparency, data use and accountability for AI systems.</td><td>Compliance becomes a testable requirement, with evidence — not a legal footnote after release.</td></tr></tbody></table>
+<p>The chapter’s message in one line: behavior learned from data cannot be tested as if it were behavior written in rules. Everything later — quality characteristics, ML, data and model testing — is a consequence.</p>
+<hr>
+<h2>Glossary of concepts</h2>
+<p>The terms this chapter uses, in plain language — with an example of each.</p>
+<table><thead><tr><th>Term</th><th>In plain language</th><th>Practical example</th></tr></thead><tbody><tr><td><strong>AI-based system</strong></td><td>Software whose behavior comes substantially from a learned model.</td><td>A document classifier that learned categories from labeled examples.</td></tr><tr><td><strong>Narrow AI</strong></td><td>AI built for one specific task.</td><td>A model that only extracts fields from invoices.</td></tr><tr><td><strong>General / super AI</strong></td><td>Hypothetical AI with human-level breadth, or beyond it.</td><td>Useful as exam contrast; not what your product ships today.</td></tr><tr><td><strong>Model</strong></td><td>The learned artifact that maps inputs to outputs.</td><td>The trained classifier inside the document feature.</td></tr><tr><td><strong>Training / inference</strong></td><td>Training learns from data; inference uses the learned model on new input.</td><td>Train on past documents; infer on the one the user just uploaded.</td></tr><tr><td><strong>Framework</strong></td><td>Reusable building blocks for creating and running models.</td><td>The library the team uses to train and serve the classifier.</td></tr><tr><td><strong>Deterministic</strong></td><td>Same input, same output, every time.</td><td>A tax calculation rule — contrast with a probabilistic classifier.</td></tr><tr><td><strong>Regulation</strong></td><td>External rules the system must satisfy, with evidence.</td><td>Data-protection duties that constrain what training data may contain.</td></tr></tbody></table>
+<hr>
+<h2>A clear, practical example</h2>
+<p>Imagine two features that both “read a document”: one applies fixed layout rules, the other uses a learned model to extract fields.</p>
+<ol><li>Name the difference: the rule-based feature fails where layouts change; the model-based one fails where data differs from what it learned.</li><li>Ask the chapter 1 questions: which task is narrow, what data taught it, where does inference run, which framework serves it?</li><li>Check the external frame: what regulation and data duties apply to the documents being processed?</li><li>Write the testing consequence: exact expected values for the rules; sampled quality criteria for the model.</li></ol>
+<p><strong>What changes:</strong> the tester stops asking only “is the output correct?” and starts asking “correct how often, on what data, under which rules?” — the question the rest of CT-AI teaches to answer.</p>
+<hr>
+<h2>Step-by-step study plan</h2>
+<ol><li>Read chapter 1 of the official CT-AI v2.0 syllabus and build a two-column contrast: conventional versus AI-based.</li><li>Define narrow, general and super AI in one sentence each, with a present-day example only for narrow.</li><li>Map one fictional AI feature end to end: data, training, model, inference, hardware, framework.</li><li>List which regulatory concerns apply to that feature and what evidence a tester could produce.</li><li>Answer the official sample-exam questions for this chapter and log misses by contrast confused.</li></ol>
+<hr>
+<h2>Fixation exercise (exam style)</h2>
+<p>A team tests a learned document classifier by running each test case once and expecting one exact output, as they did for rule-based software. What is the core chapter 1 mistake?</p>
+<ul><li>A) The framework was chosen before testing</li><li>B) Treating probabilistic, learned behavior as deterministic rule-based behavior</li><li>C) Using narrow AI instead of general AI</li><li>D) Running inference on specialized hardware</li></ul>
+<p><strong>Commented answer:</strong> B. AI behavior is learned from data and probabilistic; a single exact-output check cannot prove quality. Frameworks (A) and hardware (D) are normal parts of the stack, and narrow AI (C) is what real systems are.</p>
+<hr>
+<h2>How to apply it at work</h2>
+<ul><li>In your next test plan for an AI feature, write the conventional-versus-AI contrast explicitly.</li><li>Identify the narrow task, the training data source and the inference environment before designing cases.</li><li>Ask which regulation applies and turn each duty into a checkable test objective.</li><li>Replace single exact expectations with sampled criteria wherever output is probabilistic.</li></ul>
+<hr>
+<h2>How to measure impact</h2>
+<p><em>Hypothetical example — ideas for measuring this theme, not claimed results.</em></p>
+<ul><li>Result: share of AI features in scope with the chapter 1 questions answered in the test plan.</li><li>Quality / risk: defects traced to data or model behavior that rule-style testing would have missed.</li><li>Cost / effort: time spent re-running single cases versus sampled evaluation, compared honestly.</li></ul>
+<hr>
+<h2>Trade-offs, honestly</h2>
+<table><thead><tr><th>Treat AI as conventional</th><th>Treat AI as learned</th></tr></thead><tbody><tr><td>familiar exact assertions</td><td>sampled, statistical criteria</td></tr><tr><td>risk: false confidence from one green run</td><td>risk: more setup, data and repetitions</td></tr><tr><td>fast to write</td><td>proves something about real behavior</td></tr></tbody></table>
+<p>My split: keep exact assertions for the conventional shell around the model — APIs, formats, permissions — and statistical criteria for the learned core. The boundary between the two is the chapter 1 skill.</p>
+<hr>
+<h2>Checklist: before you move on</h2>
+<ul><li>☐ Can I contrast AI-based and conventional systems without notes?</li><li>☐ Can I define narrow, general and super AI and place today’s systems correctly?</li><li>☐ Do I know why hardware and frameworks matter to a tester?</li><li>☐ Can I name regulatory concerns and the evidence testing can produce?</li><li>☐ Do I know why one exact-output run proves little for a model?</li></ul>
+<hr>
+<h2>Runbook: apply it in your team</h2>
+<p><strong>Prerequisites</strong></p>
+<ul><li>One AI feature to analyze, real or fictional</li><li>Access to whoever can answer data, model and deployment questions</li><li>The official syllabus chapter open beside you</li></ul>
+<p><strong>Steps</strong></p>
+<ol><li>Describe the narrow task in one sentence.</li><li>Map data, training, model, inference, hardware and framework.</li><li>List applicable regulation and the evidence each duty needs.</li><li>Split test objectives: exact for the conventional shell, statistical for the learned core.</li><li>Record open questions as risks, not assumptions.</li></ol>
+<p><strong>Verify it works</strong></p>
+<ul><li>Every chapter 1 question has an answer or an explicit open risk</li><li>Test objectives match the probabilistic nature of the core</li><li>Regulatory duties appear as checkable objectives, not prose</li></ul>
+<p><strong>If it goes wrong — rollback</strong></p>
+<ul><li>If the feature turns out rule-based, drop statistical criteria and test the rules exactly.</li><li>If data or model access is missing, escalate the blind spot instead of faking coverage.</li><li>Revisit the map when the model or data changes — the system you tested changed too.</li></ul>
+<hr>
+<h2>Lessons learned</h2>
+<ul><li>Learned behavior changes the oracle: quality becomes a threshold over samples.</li><li>Narrow AI is the reality to test; general and super AI are contrasts, not scope.</li><li>Regulation is a source of test objectives, not an afterthought.</li></ul>
+<hr>
+<h2>References</h2>
+<ul><li><a href="https://istqb.org/certifications/certified-tester-ai-testing-ct-ai/">ISTQB CT-AI v2.0 — official certification page (syllabus, downloads)</a></li><li><a href="https://istqb.org/">ISTQB — official site</a></li></ul>
+<p><em>Official ISTQB references — the syllabus is the source of truth for what the exam covers; the study application and conclusions are mine.</em></p>
+<footer>Thiago Alessandro · thiago.alessandro@gmail.com · <a href="https://calendar.app.google/2dbU6kWQRWoRL78C8" target="_blank" rel="noopener">Schedule a chat</a></footer>
+</main></body></html>

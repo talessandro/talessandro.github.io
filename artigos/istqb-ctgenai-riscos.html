@@ -1,0 +1,85 @@
+<!DOCTYPE html><html lang="en"><head><meta charset="utf-8"><meta http-equiv="Cache-Control" content="no-cache, no-store, must-revalidate"><meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Managing GenAI risks in testing (CT-GenAI Chapter 3) — Thiago Alessandro</title>
+<meta name="description" content="Hallucination, reasoning errors, bias, privacy and regulation: the risk chapter that keeps prompt speed honest.">
+<meta name="category" content="istqb">
+<meta property="og:type" content="article"><meta property="article:published_time" content="2026-05-27"><meta property="article:section" content="istqb"><meta property="og:title" content="Managing GenAI risks in testing (CT-GenAI Chapter 3)"><meta property="og:image" content="https://talessandro.github.io/img/istqb-ctgenai-riscos.svg">
+<style>body{margin:0;background:#fff;color:#222;font-family:Georgia,serif;line-height:1.75;font-size:19px}
+main{max-width:680px;margin:0 auto;padding:48px 22px 72px}
+.top{display:flex;justify-content:space-between;font-family:-apple-system,sans-serif;font-size:14px;color:#666;border-bottom:1px solid #e6e6e6;padding-bottom:14px;margin-bottom:36px}
+.top a{color:#222;text-decoration:none}
+h1{font-family:-apple-system,sans-serif;font-weight:650;font-size:40px;line-height:1.15;letter-spacing:-.02em}
+h2{font-family:-apple-system,sans-serif;font-weight:650;font-size:24px;margin:40px 0 12px}
+p{margin:0 0 20px;text-align:justify;text-justify:inter-word}li{text-align:justify}img{width:100%;border-radius:6px;margin:8px 0 28px}
+table{width:100%;border-collapse:collapse;font-family:-apple-system,sans-serif;font-size:15px;margin:20px 0}
+th,td{border-bottom:1px solid #e6e6e6;padding:10px;text-align:left}th{font-weight:650}
+blockquote{border-left:3px solid #222;margin:28px 0;padding:2px 0 2px 18px}
+hr{border:0;border-top:1px solid #e6e6e6;margin:36px 0}
+code{background:#f5f5f5;padding:2px 6px;border-radius:4px;font-size:16px}
+footer{border-top:1px solid #e6e6e6;margin-top:48px;padding-top:20px;font-family:-apple-system,sans-serif;font-size:14px;color:#666}</style></head><body><main data-category="istqb">
+<div class="top"><a href="index.html">← Articles</a><span><strong>EN</strong> · <a href="../pt/artigos/istqb-ctgenai-riscos.html">PT-BR</a></span></div>
+<p style="font-family:-apple-system,sans-serif;font-size:14px;color:#666;margin-bottom:8px">ISTQB series · CT-GenAI Chapter 3 — Managing risks</p>
+<h1>Managing GenAI risks in testing (CT-GenAI Chapter 3)</h1>
+<p><em>Hallucination, reasoning errors, bias, privacy and regulation: the risk chapter that keeps prompt speed honest.</em></p>
+<p><img src="../img/thiago.svg" alt="Thiago Alessandro" style="width:36px;height:36px;border-radius:50%;object-fit:cover;vertical-align:middle;margin:0 8px 0 0"><strong>Thiago Alessandro · <time datetime="2026-05-27">May 27, 2026</time> · 8 min read</strong></p>
+<p><img src="../img/istqb-ctgenai-riscos.svg" alt="Cover"></p>
+<blockquote><strong>TL;DR — Pyramid Principle</strong><br><strong>Conclusion:</strong> Chapter 3 is the brake pedal of CT-GenAI: hallucination, reasoning errors, bias, privacy exposure and regulatory duties are managed risks, not surprises — each one gets identification, mitigation and a human checkpoint before generated artifacts touch the product.<br><strong>Why:</strong> 1) 10 of 40 questions (25%) and about 160 training minutes — the second-heaviest chapter, right after prompt engineering; 2) together Chapters 2 and 3 are over half the exam: speed and its guardrails; 3) privacy and regulation questions reward concrete habits (data minimization, LGPD awareness), not slogans.</blockquote>
+<hr>
+<p>Fourth article of the <strong>ISTQB series</strong>: Chapter 3 of CT-GenAI, managing risks. If Chapter 2 taught us to generate fast, this chapter teaches what can go wrong while doing it — and what a tester does about each failure mode before it reaches users.</p><p>The stance is neither fear nor dismissal. Generative AI in testing has named risks with known mitigations; the professional move is a risk register for your own test process, reviewed like any other.</p>
+
+<hr>
+<h2>Where this falls in the exam</h2>
+<p>Chapter 3 carries <strong>10 questions of 40 (25%)</strong> and about <strong>160 minutes</strong> of official training. Combined with Chapter 2, that is 21 of 40 questions — studying the pair well is the shortest path to a comfortable margin over the 65% cut.</p><p>Expect scenario questions: given a situation (sensitive data in a prompt, invented expected results, biased scenario sets), pick the mitigation the syllabus prescribes.</p>
+<hr>
+<h2>Concepts, explained</h2>
+<table><thead><tr><th>Concept</th><th>What it means</th><th>Why it matters</th></tr></thead><tbody><tr><td><strong>Hallucination</strong></td><td>Confident, fluent output ungrounded in the provided sources.</td><td>Invented rules become invented tests; evaluation against the source is the mitigation.</td></tr><tr><td><strong>Reasoning errors</strong></td><td>Plausible steps, wrong conclusion — especially with exceptions and boundaries.</td><td>Boundary scenarios derived by the model need human recomputation at the edges.</td></tr><tr><td><strong>Bias</strong></td><td>Training-data patterns skew scenarios toward some users, names, regions or behaviors.</td><td>A scenario set can be large and still systematically miss a population.</td></tr><tr><td><strong>Privacy and data protection</strong></td><td>Prompts can leak personal or confidential data to external services.</td><td>LGPD duties do not pause because the tool is convenient; minimize and anonymize.</td></tr><tr><td><strong>Regulation and accountability</strong></td><td>Rules on AI use, transparency and responsibility for generated artifacts.</td><td>Someone named owns the artifact — 'the model wrote it' is not an owner.</td></tr><tr><td><strong>Energy and cost</strong></td><td>Large models consume significant compute per call.</td><td>Routing small tasks to smaller models is a risk and cost decision, not only a budget one.</td></tr></tbody></table>
+<p>Notice the shape: each risk pairs a failure mode with a tester-owned mitigation. Exam options that outsource the mitigation to the model itself are usually wrong.</p>
+<hr>
+<h2>Glossary of concepts</h2>
+<p>The terms of this chapter, in plain language — with an example of each.</p>
+<table><thead><tr><th>Term</th><th>In plain language</th><th>Practical example</th></tr></thead><tbody><tr><td><strong>Hallucination</strong></td><td>Invented content presented as fact.</td><td>A scenario citing a fee waiver that the requirement never mentions.</td></tr><tr><td><strong>Bias</strong></td><td>Systematic skew in what the model produces.</td><td>Generated user personas that never include elderly users or low-end devices.</td></tr><tr><td><strong>Data minimization</strong></td><td>Sending only the data the task actually needs.</td><td>Pasting the rule, not the production database extract, into the prompt.</td></tr><tr><td><strong>Anonymization</strong></td><td>Removing or masking identifying details before use.</td><td>Replacing real customer names and document numbers with synthetic ones.</td></tr><tr><td><strong>Guardrail</strong></td><td>A check or constraint that contains a known failure mode.</td><td>'Flag ambiguity, do not invent' inside the prompt, plus human review after.</td></tr><tr><td><strong>Risk register</strong></td><td>A living list of risks, mitigations and owners for the process.</td><td>One row per GenAI risk in your test process, reviewed each release.</td></tr></tbody></table>
+<hr>
+<h2>A clear, practical example</h2>
+<p>A tester pastes a production failure log — with real customer identifiers — into a GenAI tool to summarize the incident pattern.</p>
+<ol><li>Identify: the prompt carries personal data to an external service; that is a privacy risk before it is a convenience.</li><li>Mitigate: strip identifiers, keep only error codes and timestamps, or use an approved internal route.</li><li>Verify: summarize the sanitized log and check the pattern against the raw counts you already trust.</li><li>Record: add the incident to the risk register with the mitigation as the new default for log summarization.</li></ol>
+<p><strong>What changes:</strong> the summary still got written, but the data exposure did not happen — and the next tester inherits a rule, not a warning tale.</p>
+<hr>
+<h2>Step by step: how to study this chapter</h2>
+<ol><li><strong>Build the risk table:</strong> risk, example, mitigation, owner — one row per syllabus risk, in your words.</li><li><strong>Pair with Chapter 2:</strong> for each prompt technique, name the risk it creates and the checkpoint that contains it.</li><li><strong>Privacy drill:</strong> take three real prompts from your work and mark what should have been minimized.</li><li><strong>Bias drill:</strong> inspect a generated scenario set for who is missing.</li><li><strong>Scenario questions:</strong> answer Chapter 3 sample items and classify each miss by risk type.</li></ol>
+<hr>
+<h2>Fixation exercise (exam style)</h2>
+<p>A team generates test data with an LLM by pasting real customer records as examples. What is the primary risk and mitigation?</p>
+<ol><li>Hallucination; ask the model to double-check itself</li><li>Privacy exposure; minimize and anonymize before prompting, using synthetic examples</li><li>Bias; generate a larger sample from the same records</li><li>Energy cost; switch to a larger model for accuracy</li></ol>
+<p><strong>Commented answer:</strong> Option 2. Real customer records in a prompt are a data-protection problem first — under LGPD-style duties the mitigation is minimization and anonymization, with synthetic examples replacing real ones. Self-checking by the model does not mitigate exposure that already happened.</p>
+<hr>
+<h2>How to apply it at work</h2>
+<p>Keep a one-page GenAI risk register for the test process: hallucination checkpoint, privacy rule for prompts, bias review of scenario sets, named owner per generated artifact.</p><p>Make the privacy rule mechanical: a short pre-prompt checklist (identifiers? secrets? production data?) that takes seconds and prevents the expensive mistake.</p>
+<hr>
+<h2>How to measure impact</h2>
+<p><em>Hypothetical example — ideas for measuring this theme, not claimed results.</em></p>
+<ul><li><strong>Study:</strong> Chapter 3 sample-question accuracy by risk type.</li><li><strong>Work:</strong> prompts reviewed against the privacy checklist per week; violations caught before sending.</li><li><strong>Quality:</strong> generated artifacts rejected at evaluation for hallucination or bias, trended over time.</li></ul>
+<hr>
+<h2>Trade-offs, honestly</h2>
+<table><thead><tr><th>Strict guardrails</th><th>Light-touch use</th></tr></thead><tbody><tr><td>privacy and correctness protected by process</td><td>maximum drafting speed</td></tr><tr><td>risk: friction pushes use underground, unreviewed</td><td>risk: one leak or invented oracle reaches production</td></tr><tr><td>slower first weeks, faster audits</td><td>fast now, expensive incident later</td></tr></tbody></table>
+<p>The syllabus position, and mine: guardrails proportional to data sensitivity and artifact criticality. A brainstorm prompt and a production-data prompt are not the same risk, and should not share the same process.</p>
+<hr>
+<h2>Checklist before moving on</h2>
+<ul><li>☐ Is there a named owner for each generated artifact?</li><li>☐ Did the prompt pass the privacy check (identifiers, secrets, production data)?</li><li>☐ Was the output evaluated against sources for hallucination?</li><li>☐ Did someone check who is missing from the scenario set?</li><li>☐ Is the risk register updated with what we learned?</li></ul>
+<hr>
+<h2>Runbook: apply it in your team</h2>
+<p><strong>Prerequisites</strong></p>
+<ul><li>A GenAI risk register for the test process</li><li>A pre-prompt privacy checklist the team agreed on</li><li>Synthetic data examples to replace real records</li></ul>
+<p><strong>Steps</strong></p>
+<ol><li><strong>Identify:</strong> name the risk before the prompt, not after the incident.</li><li><strong>Minimize:</strong> strip identifiers and secrets; substitute synthetic examples.</li><li><strong>Generate:</strong> with guardrail constraints inside the prompt.</li><li><strong>Evaluate:</strong> hallucination, reasoning and bias checks by a human.</li><li><strong>Record:</strong> log findings and update the register.</li></ol>
+<p><strong>Verify it works</strong></p>
+<ul><li>No personal data left the approved boundary</li><li>Rejected artifacts have a recorded reason</li><li>The register changed because of this cycle's findings</li></ul>
+<p><strong>If it goes wrong — rollback</strong></p>
+<ul><li>If data was exposed, stop, report through the normal incident channel, and rotate anything secret that leaked.</li><li>If hallucinations keep passing review, add a second evaluator for critical artifacts.</li><li>If guardrails are being bypassed, simplify them — a skipped heavy process protects nothing.</li></ul>
+<hr>
+<h2>Lessons learned</h2>
+<ul><li><strong>Risks are named, not vibes:</strong> hallucination, bias, privacy — each has a mitigation a tester owns.</li><li><strong>Privacy is pre-prompt:</strong> after sending, mitigation is incident response.</li><li><strong>Speed needs its pair:</strong> Chapters 2 and 3 together are the exam — and the job.</li></ul>
+<hr>
+<h2>References</h2>
+<ul><li><a href="https://istqb.org/certifications/gen-ai/">ISTQB CT-GenAI — official certification page (syllabus v1.1, sample exam, downloads)</a></li><li><a href="https://istqb.org/">ISTQB — official site (CT-AI v2.0 syllabus and Exam Structures &amp; Rules Tables)</a></li></ul>
+<p><em>Official ISTQB references — syllabus and exam structure live there; the study method and conclusions are mine.</em></p>
+<footer>Thiago Alessandro · thiago.alessandro@gmail.com · <a href="https://calendar.app.google/2dbU6kWQRWoRL78C8" target="_blank" rel="noopener">Schedule a chat</a></footer>
+</main></body></html>

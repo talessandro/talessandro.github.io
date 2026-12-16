@@ -1,0 +1,84 @@
+<!DOCTYPE html><html lang="en"><head><meta charset="utf-8"><meta http-equiv="Cache-Control" content="no-cache, no-store, must-revalidate"><meta name="viewport" content="width=device-width, initial-scale=1">
+<title>ISTQB CT-AI, chapter 2: quality characteristics for AI systems — Thiago Alessandro</title>
+<meta name="description" content="Chapter 2 of CT-AI v2.0: ISO/IEC 25059 quality characteristics, safety and acceptance criteria — 3 of 40 exam questions, small chapter, sharp distinctions.">
+<meta property="og:type" content="article"><meta property="article:published_time" content="2026-06-24"><meta property="og:title" content="ISTQB CT-AI, chapter 2: quality characteristics for AI systems"><meta property="og:image" content="https://talessandro.github.io/img/istqb-ctai-caracteristicas-qualidade.svg">
+<style>body{margin:0;background:#fff;color:#222;font-family:Georgia,serif;line-height:1.75;font-size:19px}
+main{max-width:680px;margin:0 auto;padding:48px 22px 72px}
+.top{display:flex;justify-content:space-between;font-family:-apple-system,sans-serif;font-size:14px;color:#666;border-bottom:1px solid #e6e6e6;padding-bottom:14px;margin-bottom:36px}
+.top a{color:#222;text-decoration:none}
+h1{font-family:-apple-system,sans-serif;font-weight:650;font-size:40px;line-height:1.15;letter-spacing:-.02em}
+h2{font-family:-apple-system,sans-serif;font-weight:650;font-size:24px;margin:40px 0 12px}
+p{margin:0 0 20px;text-align:justify;text-justify:inter-word}li{text-align:justify}img{width:100%;border-radius:6px;margin:8px 0 28px}
+table{width:100%;border-collapse:collapse;font-family:-apple-system,sans-serif;font-size:15px;margin:20px 0}
+th,td{border-bottom:1px solid #e6e6e6;padding:10px;text-align:left;vertical-align:top}th{font-weight:650}
+blockquote{border-left:3px solid #222;margin:28px 0;padding:2px 0 2px 18px}
+hr{border:0;border-top:1px solid #e6e6e6;margin:36px 0}
+code{background:#f5f5f5;padding:2px 6px;border-radius:4px;font-size:16px}
+footer{border-top:1px solid #e6e6e6;margin-top:48px;padding-top:20px;font-family:-apple-system,sans-serif;font-size:14px;color:#666}</style></head><body><main>
+<div class="top"><a href="index.html">← Articles</a><span><strong>EN</strong> · <a href="../pt/artigos/istqb-ctai-caracteristicas-qualidade.html">PT-BR</a></span></div>
+<h1>ISTQB CT-AI, chapter 2: quality characteristics for AI systems</h1>
+<p><em>Chapter 2 of CT-AI v2.0: ISO/IEC 25059 quality characteristics, safety and acceptance criteria — 3 of 40 exam questions, small chapter, sharp distinctions.</em></p>
+<p><img src="../img/thiago.svg" alt="Thiago Alessandro" style="width:36px;height:36px;border-radius:50%;object-fit:cover;vertical-align:middle;margin:0 8px 0 0"><strong>Thiago Alessandro · <time datetime="2026-06-24">Jun 24, 2026</time> · 6 min read</strong></p>
+<p><img src="../img/istqb-ctai-caracteristicas-qualidade.svg" alt="Cover"></p>
+<blockquote><strong>TL;DR — Pyramid Principle</strong><br><strong>Conclusion:</strong> for an AI system, “quality” must be named before it can be tested: the quality characteristics adapted for AI — with safety and explicit acceptance criteria — turn “the model seems good” into a checkable claim.<br><strong>Why:</strong> 1) probabilistic behavior has no single correct output, so quality needs characteristics and thresholds, not vibes; 2) the chapter anchors this in ISO/IEC 25059, the quality model extension for AI systems; 3) only 3 questions, but they gate every later chapter — acceptance criteria defined here are what data and model testing will be judged against.</blockquote>
+<hr>
+<p>This article is part of a study series on the ISTQB AI certifications, chapter by chapter: what the official syllabus asks, translated into plain language, with a glossary, a practical example and a fixation exercise. I hold CTFL, the prerequisite for both tracks — this is preparation, not a promise of passing.</p>
+<p>This is chapter 2 of the ISTQB CT-AI syllabus (v2.0): quality characteristics for AI. It is the shortest substantive chapter — about 45 minutes of official training — and it does one job: define what “good” means for a system whose behavior is learned, before chapters 3 to 7 teach how to test whether it is good.</p>
+<hr>
+<h2>Where this chapter sits in the exam</h2>
+<table><thead><tr><th>Item</th><th>Value</th></tr></thead><tbody><tr><td>Certification</td><td>CT-AI v2.0 (testing AI-based systems)</td></tr><tr><td>Chapter</td><td>2 — Quality characteristics for AI</td></tr><tr><td>Questions</td><td>3 of 40 (7.5%)</td></tr><tr><td>Official training time</td><td>~45 min</td></tr><tr><td>Exam</td><td>40 questions, 60 min (+25% for non-native speakers), pass mark 65%</td></tr><tr><td>Prerequisite</td><td>CTFL</td></tr></tbody></table>
+<p>Low weight, high leverage: 3 questions will not decide the exam alone, but confusing a quality characteristic with a test technique — or safety with security — is exactly the kind of distinction this chapter examines. Learn the model, then reuse it everywhere.</p>
+<hr>
+<h2>Concepts, explained</h2>
+<table><thead><tr><th>Concept</th><th>What it means</th><th>Why it matters</th></tr></thead><tbody><tr><td><strong>Quality model for AI (ISO/IEC 25059)</strong></td><td>The extension of the classic software quality model with characteristics that matter specifically for AI systems.</td><td>It gives tester, product and risk owners one shared vocabulary for “good”.</td></tr><tr><td><strong>Functional suitability, adapted</strong></td><td>Whether the model does the intended task well enough, measured statistically over representative data.</td><td>Accuracy alone is not suitability; the right measure depends on the cost of each error type.</td></tr><tr><td><strong>Robustness</strong></td><td>Behavior stays acceptable under variation, noise and inputs unlike the training data.</td><td>Real users do not send training-set inputs; quality must survive the difference.</td></tr><tr><td><strong>Explainability / transparency</strong></td><td>The system can account for its behavior to the degree its context requires.</td><td>When a decision affects people, “the model said so” is not an acceptable test result.</td></tr><tr><td><strong>Fairness / bias control</strong></td><td>Quality does not systematically degrade for particular groups or input classes.</td><td>Average quality can hide concentrated harm; characteristics force the slice view.</td></tr><tr><td><strong>Safety</strong></td><td>The system does not cause unacceptable harm, including through wrong-but-confident output.</td><td>Safety turns worst cases into test objectives, not anecdotes.</td></tr><tr><td><strong>Acceptance criteria</strong></td><td>Agreed thresholds per characteristic, defined before testing, that decide pass or fail.</td><td>Without them, every result is arguable; with them, chapter 6 model testing has a verdict.</td></tr></tbody></table>
+<p>The discipline of this chapter: each characteristic needs a measure and a threshold agreed in advance. A characteristic without acceptance criteria is a wish; criteria without a characteristic are numbers looking for a reason.</p>
+<hr>
+<h2>Glossary of concepts</h2>
+<p>The terms this chapter uses, in plain language — with an example of each.</p>
+<table><thead><tr><th>Term</th><th>In plain language</th><th>Practical example</th></tr></thead><tbody><tr><td><strong>Quality characteristic</strong></td><td>A named aspect of quality that can be evaluated.</td><td>Robustness: quality holds when inputs get noisy.</td></tr><tr><td><strong>ISO/IEC 25059</strong></td><td>The standard extending the software quality model for AI systems.</td><td>The reference the syllabus uses to name AI quality characteristics.</td></tr><tr><td><strong>Acceptance criterion</strong></td><td>The threshold that decides whether a characteristic is good enough.</td><td>Field-extraction quality must stay above the agreed bar on the held-out sample.</td></tr><tr><td><strong>Safety</strong></td><td>Freedom from unacceptable harm caused by the system.</td><td>A confident wrong extraction must be caught before it triggers a payment.</td></tr><tr><td><strong>Security</strong></td><td>Protection against unauthorized access or manipulation — related to safety, not the same.</td><td>Only authorized users can call the model endpoint.</td></tr><tr><td><strong>Robustness</strong></td><td>Stable quality under variation and disturbance.</td><td>Scanned documents with skew still extract acceptably.</td></tr><tr><td><strong>Explainability</strong></td><td>How far the system can justify an output.</td><td>The extraction shows which region of the document each field came from.</td></tr><tr><td><strong>Bias</strong></td><td>Systematic skew in behavior toward or against some inputs or groups.</td><td>Quality is high overall but poor for one document type.</td></tr></tbody></table>
+<hr>
+<h2>A clear, practical example</h2>
+<p>Imagine a feature that extracts fields from documents with a learned model, feeding a downstream approval flow.</p>
+<ol><li>Name the characteristics that matter here: functional suitability of extraction, robustness to scan quality, fairness across document types, safety where a wrong field moves money.</li><li>Attach a measure to each: quality on a representative held-out sample, sliced by document type and scan condition.</li><li>Agree acceptance criteria before testing: the threshold per characteristic, and what happens below it — block, warn, or route to human review.</li><li>Test against the criteria and report per characteristic, so a strong average cannot hide a failing slice.</li></ol>
+<p><strong>What changes:</strong> the release conversation changes from “the model looks accurate” to “these characteristics met their criteria, this slice did not, here is the decision”. That is the chapter in action.</p>
+<hr>
+<h2>Step-by-step study plan</h2>
+<ol><li>Read chapter 2 of the official CT-AI v2.0 syllabus and list the AI quality characteristics from memory.</li><li>For each characteristic, write one measure and one example acceptance criterion.</li><li>Drill the confusable pairs: safety versus security, characteristic versus test technique, average versus slice.</li><li>Take one fictional AI feature and write its quality profile: characteristics, measures, thresholds, owner.</li><li>Answer the official sample-exam questions for this chapter; with only 3 questions, every miss is a vocabulary gap to close.</li></ol>
+<hr>
+<h2>Fixation exercise (exam style)</h2>
+<p>A model shows strong overall extraction quality, but quality collapses for one document type, and no threshold was agreed before testing. Which chapter 2 failures are present?</p>
+<ul><li>A) Missing acceptance criteria, and judging by average instead of per-characteristic slices</li><li>B) Wrong framework and insufficient hardware</li><li>C) Narrow AI used where general AI was required</li><li>D) Prompt not chained</li></ul>
+<p><strong>Commented answer:</strong> A. Chapter 2 requires characteristics evaluated against acceptance criteria agreed in advance; an average hiding a failing slice violates the fairness/robustness view. Hardware and frameworks (B) are chapter 1 stack concerns, and prompts (D) belong to CT-GenAI.</p>
+<hr>
+<h2>How to apply it at work</h2>
+<ul><li>Add a quality profile to your AI test plan: characteristic, measure, threshold, owner — one row each.</li><li>Refuse “good enough” without a number agreed before the test run, not negotiated after it.</li><li>Always report quality sliced by the classes that could concentrate harm.</li><li>Treat safety worst cases as explicit test objectives with their own criteria.</li></ul>
+<hr>
+<h2>How to measure impact</h2>
+<p><em>Hypothetical example — ideas for measuring this theme, not claimed results.</em></p>
+<ul><li>Result: share of AI features with agreed acceptance criteria per characteristic before testing starts.</li><li>Quality / risk: failing slices found by characteristic-based reporting that averages would have hidden.</li><li>Cost / effort: release discussions shortened because the verdict rule was agreed in advance.</li></ul>
+<hr>
+<h2>Trade-offs, honestly</h2>
+<table><thead><tr><th>One accuracy number</th><th>Characteristic profile</th></tr></thead><tbody><tr><td>simple to communicate</td><td>shows where quality actually fails</td></tr><tr><td>risk: averages hide concentrated harm</td><td>risk: more measures to agree and maintain</td></tr><tr><td>fast verdict</td><td>defensible verdict</td></tr></tbody></table>
+<p>My split: one headline number for communication, the full characteristic profile for the decision. If the two disagree, the profile wins — that is what it is for.</p>
+<hr>
+<h2>Checklist: before you move on</h2>
+<ul><li>☐ Can I list the AI quality characteristics and what each one protects?</li><li>☐ Do I know what ISO/IEC 25059 extends, and why AI needed the extension?</li><li>☐ Can I separate safety from security in one sentence each?</li><li>☐ Can I write an acceptance criterion with measure, threshold and consequence?</li><li>☐ Do I report quality in slices, not only averages?</li></ul>
+<hr>
+<h2>Runbook: apply it in your team</h2>
+<p><strong>Prerequisites</strong></p>
+<ul><li>One AI feature with a named risk owner</li><li>Representative evaluation data, or an explicit plan to get it</li><li>Agreement that thresholds are set before testing</li></ul>
+<p><strong>Steps</strong></p>
+<ol><li>Select the characteristics that matter for this feature and justify each in one line.</li><li>Define measure and acceptance criterion per characteristic.</li><li>Evaluate on representative data, sliced by relevant classes.</li><li>Report per characteristic against criteria; decide block, warn or human review per failure.</li><li>Record the profile where the next model version will be judged against it.</li></ol>
+<p><strong>Verify it works</strong></p>
+<ul><li>Every selected characteristic has measure, threshold and consequence</li><li>Slices that could concentrate harm were reported separately</li><li>The release decision cites criteria, not impressions</li></ul>
+<p><strong>If it goes wrong — rollback</strong></p>
+<ul><li>If criteria were set after seeing results, discard the verdict and re-agree them blind.</li><li>If a slice fails safety, route that class to human review until fixed.</li><li>If evaluation data is unrepresentative, say so and treat results as provisional.</li></ul>
+<hr>
+<h2>Lessons learned</h2>
+<ul><li>Quality for AI is a profile of characteristics, not a single score.</li><li>Acceptance criteria agreed in advance are what make model testing decidable.</li><li>Safety and security are neighbors, not synonyms — the exam and the product both care.</li></ul>
+<hr>
+<h2>References</h2>
+<ul><li><a href="https://istqb.org/certifications/certified-tester-ai-testing-ct-ai/">ISTQB CT-AI v2.0 — official certification page (syllabus, downloads)</a></li><li><a href="https://istqb.org/">ISTQB — official site</a></li></ul>
+<p><em>Official ISTQB references — the syllabus is the source of truth for what the exam covers; the study application and conclusions are mine.</em></p>
+<footer>Thiago Alessandro · thiago.alessandro@gmail.com · <a href="https://calendar.app.google/2dbU6kWQRWoRL78C8" target="_blank" rel="noopener">Schedule a chat</a></footer>
+</main></body></html>

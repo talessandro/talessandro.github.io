@@ -1,0 +1,84 @@
+<!DOCTYPE html><html lang="en"><head><meta charset="utf-8"><meta http-equiv="Cache-Control" content="no-cache, no-store, must-revalidate"><meta name="viewport" content="width=device-width, initial-scale=1">
+<title>ISTQB CT-AI, chapter 3: machine learning, the biggest chapter — Thiago Alessandro</title>
+<meta name="description" content="Chapter 3 of CT-AI v2.0: forms of ML, workflow, data, precision/recall/F1, neural networks and coverage, RAG and fine-tuning — 7 of 40 questions.">
+<meta property="og:type" content="article"><meta property="article:published_time" content="2026-07-01"><meta property="og:title" content="ISTQB CT-AI, chapter 3: machine learning, the biggest chapter"><meta property="og:image" content="https://talessandro.github.io/img/istqb-ctai-machine-learning.svg">
+<style>body{margin:0;background:#fff;color:#222;font-family:Georgia,serif;line-height:1.75;font-size:19px}
+main{max-width:680px;margin:0 auto;padding:48px 22px 72px}
+.top{display:flex;justify-content:space-between;font-family:-apple-system,sans-serif;font-size:14px;color:#666;border-bottom:1px solid #e6e6e6;padding-bottom:14px;margin-bottom:36px}
+.top a{color:#222;text-decoration:none}
+h1{font-family:-apple-system,sans-serif;font-weight:650;font-size:40px;line-height:1.15;letter-spacing:-.02em}
+h2{font-family:-apple-system,sans-serif;font-weight:650;font-size:24px;margin:40px 0 12px}
+p{margin:0 0 20px;text-align:justify;text-justify:inter-word}li{text-align:justify}img{width:100%;border-radius:6px;margin:8px 0 28px}
+table{width:100%;border-collapse:collapse;font-family:-apple-system,sans-serif;font-size:15px;margin:20px 0}
+th,td{border-bottom:1px solid #e6e6e6;padding:10px;text-align:left;vertical-align:top}th{font-weight:650}
+blockquote{border-left:3px solid #222;margin:28px 0;padding:2px 0 2px 18px}
+hr{border:0;border-top:1px solid #e6e6e6;margin:36px 0}
+code{background:#f5f5f5;padding:2px 6px;border-radius:4px;font-size:16px}
+footer{border-top:1px solid #e6e6e6;margin-top:48px;padding-top:20px;font-family:-apple-system,sans-serif;font-size:14px;color:#666}</style></head><body><main>
+<div class="top"><a href="index.html">← Articles</a><span><strong>EN</strong> · <a href="../pt/artigos/istqb-ctai-machine-learning.html">PT-BR</a></span></div>
+<h1>ISTQB CT-AI, chapter 3: machine learning, the biggest chapter</h1>
+<p><em>Chapter 3 of CT-AI v2.0: forms of ML, workflow, data, precision/recall/F1, neural networks and coverage, RAG and fine-tuning — 7 of 40 questions.</em></p>
+<p><img src="../img/thiago.svg" alt="Thiago Alessandro" style="width:36px;height:36px;border-radius:50%;object-fit:cover;vertical-align:middle;margin:0 8px 0 0"><strong>Thiago Alessandro · <time datetime="2026-07-01">Jul 1, 2026</time> · 8 min read</strong></p>
+<p><img src="../img/istqb-ctai-machine-learning.svg" alt="Cover"></p>
+<blockquote><strong>TL;DR — Pyramid Principle</strong><br><strong>Conclusion:</strong> machine learning is programming by example: data teaches a model, metrics judge it, and the tester’s job is to know which form of ML, which data and which metric make the judgment honest.<br><strong>Why:</strong> 1) at ~375 minutes this is the largest chapter of CT-AI, and its 7 questions span forms of ML, workflow, data and metrics; 2) precision, recall and F1 are where testers most often fool themselves with a single accuracy number; 3) neural-network coverage, RAG and fine-tuning connect classic ML to the generative systems the later chapters test.</blockquote>
+<hr>
+<p>This article is part of a study series on the ISTQB AI certifications, chapter by chapter: what the official syllabus asks, translated into plain language, with a glossary, a practical example and a fixation exercise. I hold CTFL, the prerequisite for both tracks — this is preparation, not a promise of passing.</p>
+<p>This is chapter 3 of the ISTQB CT-AI syllabus (v2.0): machine learning. After chapter 1 defined AI systems and chapter 2 defined quality, this chapter opens the machine: how models learn, what data they learn from, and how their quality is measured — the foundation for input-data testing (chapter 5) and model testing (chapter 6).</p>
+<hr>
+<h2>Where this chapter sits in the exam</h2>
+<table><thead><tr><th>Item</th><th>Value</th></tr></thead><tbody><tr><td>Certification</td><td>CT-AI v2.0 (testing AI-based systems)</td></tr><tr><td>Chapter</td><td>3 — Machine learning</td></tr><tr><td>Questions</td><td>7 of 40 (17.5%)</td></tr><tr><td>Official training time</td><td>~375 min (largest chapter)</td></tr><tr><td>Exam</td><td>40 questions, 60 min (+25% for non-native speakers), pass mark 65%</td></tr><tr><td>Prerequisite</td><td>CTFL</td></tr></tbody></table>
+<p>Breadth is the challenge: forms of ML, the ML workflow, data, metrics, neural networks and coverage, plus RAG and fine-tuning. Study it as one pipeline — data in, model trained, metrics judged — and hang every term on that pipeline.</p>
+<hr>
+<h2>Concepts, explained</h2>
+<table><thead><tr><th>Concept</th><th>What it means</th><th>Why it matters</th></tr></thead><tbody><tr><td><strong>Forms of ML</strong></td><td>Supervised learning from labeled examples, unsupervised finding structure, reinforcement learning from reward.</td><td>Each form fails differently and is tested differently; naming the form is the first test decision.</td></tr><tr><td><strong>ML workflow</strong></td><td>Problem framing, data collection and preparation, training, evaluation, deployment, monitoring — iterative, not linear.</td><td>Defects enter at every stage; testing only the final model misses data and framing defects.</td></tr><tr><td><strong>Data as specification</strong></td><td>Training data implicitly specifies behavior: its coverage, labels and biases become the model’s.</td><td>If the data does not represent production, no metric computed on it can promise production quality.</td></tr><tr><td><strong>Precision, recall, F1</strong></td><td>Precision: of what the model flagged, how much was right. Recall: of what existed, how much it found. F1 balances both.</td><td>Accuracy hides the error trade-off; these metrics expose which mistake you are buying.</td></tr><tr><td><strong>Neural networks and coverage</strong></td><td>Layered networks learn representations; coverage notions ask how much of the network tests actually exercised.</td><td>Classic code coverage does not transfer directly; the syllabus treats neuron coverage as its own idea.</td></tr><tr><td><strong>RAG and fine-tuning</strong></td><td>Retrieval-augmented generation grounds answers in retrieved documents; fine-tuning further trains a model on specific data.</td><td>Both change behavior after base training — each needs its own evaluation, not inherited trust.</td></tr></tbody></table>
+<p>Hold the pipeline in mind: form of ML decides what data means, data decides what the model can learn, metrics decide what you may claim. A tester who can walk that chain can challenge any ML quality claim.</p>
+<hr>
+<h2>Glossary of concepts</h2>
+<p>The terms this chapter uses, in plain language — with an example of each.</p>
+<table><thead><tr><th>Term</th><th>In plain language</th><th>Practical example</th></tr></thead><tbody><tr><td><strong>Supervised learning</strong></td><td>Learning from examples with known answers (labels).</td><td>Documents labeled by type teach a classifier.</td></tr><tr><td><strong>Unsupervised learning</strong></td><td>Finding structure in unlabeled data.</td><td>Grouping documents into clusters nobody named in advance.</td></tr><tr><td><strong>Reinforcement learning</strong></td><td>Learning by trial, guided by reward.</td><td>An agent learns a sequence of actions that maximizes a score.</td></tr><tr><td><strong>Label</strong></td><td>The known correct answer attached to a training example.</td><td>“Invoice” attached to a document image.</td></tr><tr><td><strong>Training / test data</strong></td><td>Data used to teach versus data held back to judge honestly.</td><td>Judge on documents the model never trained on.</td></tr><tr><td><strong>Precision</strong></td><td>Share of positive predictions that were correct.</td><td>Of flagged documents, how many truly were invoices.</td></tr><tr><td><strong>Recall</strong></td><td>Share of real positives the model found.</td><td>Of all real invoices, how many it flagged.</td></tr><tr><td><strong>F1 score</strong></td><td>Harmonic balance of precision and recall in one number.</td><td>Useful when both error types matter; still report the pair.</td></tr><tr><td><strong>Overfitting</strong></td><td>Memorizing training data instead of learning the pattern.</td><td>Perfect on training documents, poor on new ones.</td></tr><tr><td><strong>RAG</strong></td><td>Retrieving relevant documents to ground a generated answer.</td><td>Answer cites the retrieved policy text instead of improvising.</td></tr><tr><td><strong>Fine-tuning</strong></td><td>Further training a pre-trained model on specific data.</td><td>Adapting a general model to a document domain.</td></tr></tbody></table>
+<hr>
+<h2>A clear, practical example</h2>
+<p>Imagine a classifier that flags documents needing urgent review, trained on labeled historical documents.</p>
+<ol><li>Name the form and the data: supervised learning; check label quality and whether historical documents represent what arrives today.</li><li>Split honestly: train on one portion, judge on held-out documents the model never saw.</li><li>Choose metrics by error cost: missing an urgent document (recall) versus flooding reviewers with false alarms (precision); report F1 only beside the pair.</li><li>Decide with chapter 2 criteria: thresholds agreed in advance, sliced by document type, before anyone calls it good.</li></ol>
+<p><strong>What changes:</strong> “the model is accurate” becomes a defensible sentence: this precision, this recall, on this held-out data, against these criteria. That is the difference between ML enthusiasm and ML testing.</p>
+<hr>
+<h2>Step-by-step study plan</h2>
+<ol><li>Read chapter 3 of the official CT-AI v2.0 syllabus in pipeline order: forms, workflow, data, metrics, networks, RAG/fine-tuning.</li><li>Compute precision, recall and F1 by hand from a small confusion matrix until the trade-off is intuitive.</li><li>For each form of ML, write one example, one typical defect and one testing consequence.</li><li>Explain neuron coverage in plain language and why code coverage is not the same claim.</li><li>Answer the official sample-exam questions for this chapter and log misses by pipeline stage.</li></ol>
+<hr>
+<h2>Fixation exercise (exam style)</h2>
+<p>A flagging model reports very high accuracy, yet reviewers complain urgent documents slip through. Which metric most directly exposes the complaint?</p>
+<ul><li>A) Precision</li><li>B) Recall</li><li>C) Training time</li><li>D) Neuron coverage</li></ul>
+<p><strong>Commented answer:</strong> B. Recall measures how many of the real positives were found; missed urgent documents are recall failures that accuracy can hide when positives are rare. Precision (A) measures false alarms among flags — the opposite complaint.</p>
+<hr>
+<h2>How to apply it at work</h2>
+<ul><li>Ask every ML quality claim three questions: which data, held out how, which metric pair?</li><li>Report precision and recall together, sliced by the classes that carry risk.</li><li>Check label quality and representativeness before debating model architecture.</li><li>Treat RAG grounding and fine-tuning as behavior changes needing fresh evaluation.</li></ul>
+<hr>
+<h2>How to measure impact</h2>
+<p><em>Hypothetical example — ideas for measuring this theme, not claimed results.</em></p>
+<ul><li>Result: share of ML evaluations reporting precision/recall on held-out, representative data.</li><li>Quality / risk: error types found per slice that a single accuracy number would have hidden.</li><li>Cost / effort: reviewer load from false alarms versus escapes from misses, tracked as a pair.</li></ul>
+<hr>
+<h2>Trade-offs, honestly</h2>
+<table><thead><tr><th>Optimize precision</th><th>Optimize recall</th></tr></thead><tbody><tr><td>fewer false alarms, calmer reviewers</td><td>fewer missed positives, safer net</td></tr><tr><td>risk: real cases slip through</td><td>risk: alert fatigue, review bottleneck</td></tr><tr><td>threshold stricter</td><td>threshold looser</td></tr></tbody></table>
+<p>There is no metric-free lunch: the threshold chooses which error you buy. The tester’s contribution is making that choice explicit, measured and agreed — chapter 2 criteria applied to chapter 3 metrics.</p>
+<hr>
+<h2>Checklist: before you move on</h2>
+<ul><li>☐ Can I distinguish supervised, unsupervised and reinforcement learning with examples?</li><li>☐ Can I walk the ML workflow and name a defect source per stage?</li><li>☐ Can I compute and interpret precision, recall and F1 from a confusion matrix?</li><li>☐ Do I know why held-out, representative data is non-negotiable?</li><li>☐ Can I explain neuron coverage, RAG and fine-tuning in plain language?</li></ul>
+<hr>
+<h2>Runbook: apply it in your team</h2>
+<p><strong>Prerequisites</strong></p>
+<ul><li>Labeled evaluation data the model did not train on</li><li>Agreed acceptance criteria per metric (chapter 2)</li><li>Access to whoever owns data and labels</li></ul>
+<p><strong>Steps</strong></p>
+<ol><li>Name the form of ML and the decision the model supports.</li><li>Audit data: representativeness, label quality, leakage between train and test.</li><li>Evaluate precision, recall and F1 on held-out data, sliced by risk classes.</li><li>Probe robustness: variation, noise and inputs unlike training data.</li><li>Report against criteria with the error trade-off stated explicitly.</li></ol>
+<p><strong>Verify it works</strong></p>
+<ul><li>Metrics computed on held-out, representative data — never training data</li><li>Precision and recall reported as a pair, with slices</li><li>The threshold choice and its error cost are documented</li></ul>
+<p><strong>If it goes wrong — rollback</strong></p>
+<ul><li>If leakage is found, discard the evaluation and rebuild the split.</li><li>If a slice fails criteria, route it to human review or restrict scope.</li><li>If data drifts from production, re-evaluate before trusting old metrics.</li></ul>
+<hr>
+<h2>Lessons learned</h2>
+<ul><li>Data is the specification: its flaws become model behavior.</li><li>Accuracy is the metric most likely to flatter; precision/recall tell the truth as a pair.</li><li>RAG and fine-tuning are new behavior, and new behavior needs new evidence.</li></ul>
+<hr>
+<h2>References</h2>
+<ul><li><a href="https://istqb.org/certifications/certified-tester-ai-testing-ct-ai/">ISTQB CT-AI v2.0 — official certification page (syllabus, downloads)</a></li><li><a href="https://istqb.org/">ISTQB — official site</a></li></ul>
+<p><em>Official ISTQB references — the syllabus is the source of truth for what the exam covers; the study application and conclusions are mine.</em></p>
+<footer>Thiago Alessandro · thiago.alessandro@gmail.com · <a href="https://calendar.app.google/2dbU6kWQRWoRL78C8" target="_blank" rel="noopener">Schedule a chat</a></footer>
+</main></body></html>

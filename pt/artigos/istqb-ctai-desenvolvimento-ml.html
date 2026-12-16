@@ -1,0 +1,107 @@
+<!DOCTYPE html><html lang="pt-BR"><head><meta charset="utf-8"><meta http-equiv="Cache-Control" content="no-cache, no-store, must-revalidate"><meta name="viewport" content="width=device-width, initial-scale=1">
+<title>ISTQB CT-AI, capítulo 7: teste do desenvolvimento de ML — capítulo pequeno, lições caras — Thiago Alessandro</title>
+<meta name="description" content="Só 2 questões na prova, mas os riscos que ele nomeia — caos de experimento, irreprodutibilidade, surpresa de implantação — são os que queimam times de verdade.">
+<meta property="og:type" content="article"><meta property="article:published_time" content="2026-07-29"><meta property="og:title" content="ISTQB CT-AI, capítulo 7: teste do desenvolvimento de ML — capítulo pequeno, lições caras"><meta property="og:image" content="https://talessandro.github.io/img/istqb-ctai-desenvolvimento-ml.svg">
+<style>body{margin:0;background:#fff;color:#222;font-family:Georgia,serif;line-height:1.75;font-size:19px}
+main{max-width:680px;margin:0 auto;padding:48px 22px 72px}
+.top{display:flex;justify-content:space-between;font-family:-apple-system,sans-serif;font-size:14px;color:#666;border-bottom:1px solid #e6e6e6;padding-bottom:14px;margin-bottom:36px}
+.top a{color:#222;text-decoration:none}
+h1{font-family:-apple-system,sans-serif;font-weight:650;font-size:40px;line-height:1.15;letter-spacing:-.02em}
+h2{font-family:-apple-system,sans-serif;font-weight:650;font-size:24px;margin:40px 0 12px}
+p{margin:0 0 20px;text-align:justify;text-justify:inter-word}li{text-align:justify}img{width:100%;border-radius:6px;margin:8px 0 28px}
+table{width:100%;border-collapse:collapse;font-family:-apple-system,sans-serif;font-size:15px;margin:20px 0}
+th,td{border-bottom:1px solid #e6e6e6;padding:10px;text-align:left}th{font-weight:650}
+blockquote{border-left:3px solid #222;margin:28px 0;padding:2px 0 2px 18px}
+hr{border:0;border-top:1px solid #e6e6e6;margin:36px 0}
+code{background:#f5f5f5;padding:2px 6px;border-radius:4px;font-size:16px}
+footer{border-top:1px solid #e6e6e6;margin-top:48px;padding-top:20px;font-family:-apple-system,sans-serif;font-size:14px;color:#666}</style></head><body><main>
+<div class="top"><a href="index.html">← Artigos</a><span><a href="../../artigos/istqb-ctai-desenvolvimento-ml.html">EN</a> · <strong>PT-BR</strong></span></div>
+<h1>ISTQB CT-AI, capítulo 7: teste do desenvolvimento de ML — capítulo pequeno, lições caras</h1>
+<p><em>Só 2 questões na prova, mas os riscos que ele nomeia — caos de experimento, irreprodutibilidade, surpresa de implantação — são os que queimam times de verdade.</em></p>
+<p><img src="../../img/thiago.svg" alt="Thiago Alessandro" style="width:36px;height:36px;border-radius:50%;object-fit:cover;vertical-align:middle;margin:0 8px 0 0"><strong>Thiago Alessandro · <time datetime="2026-07-29">29 jul 2026</time> · 10 min de leitura</strong></p>
+<p><img src="../../img/istqb-ctai-desenvolvimento-ml.svg" alt="Capa"></p>
+<blockquote><strong>TL;DR — Pyramid Principle</strong><br><strong>Conclusão:</strong> o capítulo 7 é o mais curto do CT-AI e o mais fácil de subestimar: testar como o ML é desenvolvido e implantado, não só o que ele prediz. Duas questões na prova; uma categoria inteira de incidentes de produção no trabalho.<br><strong>Por quê:</strong> 1) modelo bom desenvolvido sem disciplina não pode ser reproduzido, auditado nem revertido com segurança; 2) implantação é onde a premissa de laboratório encontra infraestrutura, latência e custo reais; 3) a prova recompensa reconhecer riscos de desenvolvimento e implantação num cenário — barato de aprender, caro de viver.</blockquote>
+<hr>
+<p>Continuando meu estudo capítulo a capítulo do ISTQB CT-AI (v2.0), a certificação sobre <strong>testar sistemas que usam IA</strong> (CTFL é o pré-requisito). Depois de dados de entrada (capítulo 5) e do modelo em si (capítulo 6), o capítulo 7 fecha o syllabus com o processo de desenvolvimento e implantação em volta do modelo.</p>
+<p>É um capítulo de 30 minutos com 2 questões. Meu conselho honesto de estudo: não superinvista para a prova — mas não pule para o trabalho. Este é o capítulo sobre tudo que acontece entre “funciona no meu notebook” e “funciona para os usuários, todo dia, e a gente prova qual versão está rodando”.</p>
+
+<hr>
+<h2>Onde este capítulo cai na prova</h2>
+<table><thead><tr><th>Item</th><th>CT-AI v2.0</th></tr></thead><tbody><tr><td>Capítulo</td><td>7 — Teste do desenvolvimento de ML</td></tr><tr><td>Questões</td><td>2 de 40 (5% da prova)</td></tr><tr><td>Tempo de treino sugerido</td><td>~30 minutos</td></tr><tr><td>Formato da prova</td><td>40 questões, 60 minutos, corte de 65%, pré-requisito CTFL</td></tr></tbody></table>
+
+<p>Duas questões significa: aprenda o vocabulário de riscos, conecte com os capítulos 3 (workflow de ML), 5 (dados) e 6 (modelo), e siga em frente. O retorno do tempo de estudo é baixo para a prova e alto para seu próximo release de modelo — planeje de acordo.</p>
+
+<hr>
+<h2>Conceitos, explicados</h2>
+<table><thead><tr><th>Conceito</th><th>O que significa</th><th>Por que importa</th></tr></thead><tbody><tr><td><strong>Risco de desenvolvimento</strong></td><td>O que pode dar errado construindo ML: objetivo confuso, caos de experimento, versões de dado e código sem rastreio.</td><td>Resultado irreprodutível não pode ser testado, auditado nem confiado.</td></tr><tr><td><strong>Gestão de experimentos</strong></td><td>Registrar hipótese, parâmetros, versões de dados e resultados de cada treino.</td><td>“Qual execução produziu este modelo?” precisa ter resposta.</td></tr><tr><td><strong>Reprodutibilidade</strong></td><td>Reconstruir o mesmo modelo a partir dos mesmos dados, código e configuração.</td><td>Sem isso, toda investigação de bug começa do zero.</td></tr><tr><td><strong>Teste de implantação</strong></td><td>Verificar o modelo no ambiente real de serving: integração, latência, carga, fallback.</td><td>Acurácia de laboratório não diz nada sobre timeout em produção.</td></tr><tr><td><strong>Monitoramento e feedback</strong></td><td>Vigiar entradas, saídas e resultados depois do release, devolvendo falhas ao desenvolvimento.</td><td>Implantação é o começo do próximo ciclo de teste (drift, capítulo 6).</td></tr><tr><td><strong>Governança e rastreabilidade</strong></td><td>Saber quem aprovou o quê, qual dado treinou qual modelo e onde ele roda.</td><td>Contexto regulado faz essas perguntas com auditor presente.</td></tr></tbody></table>
+
+<p>O padrão: desenvolvimento de ML é experimental por natureza, então testar aqui significa colocar cercas em volta da experimentação — versionamento, gates e monitoramento — sem fingir que é software determinístico convencional.</p>
+
+<hr>
+<h2>Glossário de conceitos</h2>
+<p>Os termos que este capítulo usa, em linguagem simples — com um exemplo de cada um.</p>
+<table><thead><tr><th>Termo</th><th>Em linguagem simples</th><th>Exemplo prático</th></tr></thead><tbody><tr><td><strong>Experimento em notebook</strong></td><td>Análise exploratória em notebook interativo; rápida, informal, difícil de reproduzir.</td><td>Ótimo para descoberta, perigoso como único registro de um modelo.</td></tr><tr><td><strong>Hiperparâmetro</strong></td><td>Configuração escolhida antes do treino que molda como o modelo aprende.</td><td>Taxa de aprendizado e número de épocas são exemplos clássicos.</td></tr><tr><td><strong>Registro de modelos (registry)</strong></td><td>Catálogo de versões de modelo, com dados, métricas e status de aprovação.</td><td>Onde “o modelo em produção” para de ser folclore.</td></tr><tr><td><strong>Serving</strong></td><td>Rodar o modelo para responder requisições reais em produção.</td><td>Uma API que classifica documentos conforme usuários fazem upload.</td></tr><tr><td><strong>Implantação sombra (shadow)</strong></td><td>Rodar o modelo novo em tráfego real sem mostrar as respostas dele.</td><td>Comparar comportamento com segurança antes de alguém depender dele.</td></tr><tr><td><strong>Release canário</strong></td><td>Expor uma fatia pequena de usuários primeiro, expandindo se as métricas segurarem.</td><td>Cinco por cento do tráfego, dashboards abertos, rollback pronto.</td></tr><tr><td><strong>Fallback</strong></td><td>Comportamento seguro quando o modelo está lento, fora do ar ou inseguro.</td><td>Rotear para fila humana em vez de chutar.</td></tr><tr><td><strong>Pipeline de ML</strong></td><td>Cadeia automatizada de dado a modelo treinado, avaliado e implantável.</td><td>Retreinar vira um botão com gates, não uma semana heroica.</td></tr><tr><td><strong>Rastreabilidade</strong></td><td>Ligar versão do modelo a versão do dado, do código e da decisão.</td><td>Responder “por que ele decidiu isso?” meses depois.</td></tr><tr><td><strong>Dívida técnica em ML</strong></td><td>Atalhos em dado, código e processo que cobram juros em forma de incidente.</td><td>Experimento sem rastreio é dívida com data de vencimento.</td></tr></tbody></table>
+
+<hr>
+<h2>Exemplo claro e prático</h2>
+<p>Imagine um time que construiu um modelo promissor em notebooks e agora precisa colocá-lo na frente dos usuários.</p>
+<ol><li><strong>Congele o experimento:</strong> registre versão dos dados, código, hiperparâmetros e métricas num registry; verifique se uma reexecução limpa reproduz o modelo dentro da tolerância.</li><li><strong>Teste o caminho de serving:</strong> integração com entradas reais, latência sob carga, comportamento com requisições malformadas ou grandes demais, e o fallback quando o modelo dá timeout.</li><li><strong>Implante em sombra, depois canário:</strong> compare saídas em tráfego real em silêncio, depois exponha uma fatia pequena com monitoramento de drift e resultados (capítulo 6).</li><li><strong>Feche o loop:</strong> falhas e casos de baixa confiança voltam como dados rotulados e novos casos de teste para a próxima iteração.</li></ol>
+
+<p><strong>O que muda:</strong> o modelo para de ser um arquivo que alguém produziu uma vez e vira produto versionado, com gates, evidência e caminho de volta.</p>
+<hr>
+<h2>Passo a passo de estudo</h2>
+<ol><li><strong>Leia de uma vez:</strong> 30 minutos, listando cada risco de desenvolvimento e implantação que o capítulo nomeia.</li><li><strong>Ligue cada risco a uma cerca:</strong> risco → prática que controla (versionamento, registry, sombra, canário, monitoramento, fallback).</li><li><strong>Conecte o syllabus:</strong> workflow (capítulo 3) → dados (5) → modelo (6) → desenvolvimento/implantação (7). Cenário de prova adora cruzar essas fronteiras.</li><li><strong>Estratégia das duas questões:</strong> se o cenário menciona notebook, irreprodutibilidade ou surpresa de implantação, pense capítulo 7 antes de puxar técnica de modelo.</li><li><strong>Aplique uma vez no trabalho:</strong> audite a rastreabilidade de um modelo real — você consegue nomear dado, código e aprovação dele? Essa resposta é o capítulo, vivido.</li></ol>
+
+<hr>
+<h2>Exercício de fixação (estilo prova)</h2>
+<p><strong>Um cientista de dados entrega um arquivo de modelo com boa performance, mas ninguém sabe dizer qual versão de dados ou parâmetros o produziu, e reexecutar o notebook dá resultados diferentes. Qual risco do capítulo 7 é esse?</strong></p>
+<ol><li><strong>A)</strong> Drift de conceito em produção</li><li><strong>B)</strong> Falta de reprodutibilidade e rastreabilidade de experimento no desenvolvimento</li><li><strong>C)</strong> Vulnerabilidade adversarial do modelo</li><li><strong>D)</strong> Desbalanceamento de classes nos dados de treino</li></ol>
+
+<blockquote><strong>Resposta comentada:</strong> <strong>B.</strong> A falha está no processo de desenvolvimento: experimento sem rastreio torna o modelo irreprodutível e inauditável, por melhores que pareçam as métricas. Drift (A) acontece depois da implantação, ao longo do tempo; fraqueza adversarial (C) e desbalanceamento (D) são problemas de modelo/dado dos capítulos 6 e 5 — e nenhum dos dois pode sequer ser investigado direito até o modelo poder ser reproduzido.</blockquote>
+<hr>
+<h2>Como aplicar no trabalho</h2>
+<p>No trabalho, este capítulo dá ao QA um assento no desenho do processo de ML: definição de pronto de um modelo inclui entrada no registry, checagem de reprodutibilidade, testes de serving, comportamento de fallback e monitoramento — não só um print de métricas.</p>
+<p>Ele também reformula teste de implantação: latência, custo por requisição, comportamento sob carga e modos degradados são características de qualidade do sistema de IA, testáveis antes de os usuários descobrirem. Modelo acurado e inalcançável continua sendo defeito.</p>
+
+<hr>
+<h2>Como medir impacto</h2>
+<p><em>Exemplo hipotético — ideias para medir este tema, não resultados alegados.</em></p>
+<ul><li><strong>Resultado:</strong> percentual de modelos em produção com rastreabilidade completa (dado, código, parâmetros, aprovação).</li><li><strong>Qualidade / risco:</strong> incidentes de implantação rastreados até irreprodutibilidade ou caminho de serving não testado; tempo de rollback.</li><li><strong>Custo / esforço:</strong> tempo para reproduzir e investigar uma reclamação sobre o modelo, antes e depois da disciplina de registry.</li></ul>
+
+<hr>
+<h2>Trade-offs, com honestidade</h2>
+<table><thead><tr><th>Mais disciplina de processo</th><th>Menos disciplina de processo</th></tr></thead><tbody><tr><td>modelos reproduzíveis, auditáveis e prontos para rollback</td><td>experimentos rápidos, releases frágeis</td></tr><tr><td>risco: burocracia freando a exploração</td><td>risco: ninguém reconstrói o modelo que importa</td></tr><tr><td>gates onde o dano é alto</td><td>velocidade onde o dano é baixo</td></tr></tbody></table>
+
+<p>Minha divisão: exploração continua livre em notebook; tudo que cruza para produção cruza a cerca — registry, reprodutibilidade, testes de serving, monitoramento. Liberdade para experimentar, disciplina para entregar.</p>
+
+<hr>
+<h2>Checklist: antes de copiar isso</h2>
+<ul><li>☐ Todo modelo em produção consegue nomear seu dado, código e parâmetros?</li><li>☐ Uma reexecução limpa reproduz o modelo?</li><li>☐ Latência, carga e fallback foram testados no ambiente de serving?</li><li>☐ Sombra/canário antes da exposição total, com monitoramento?</li><li>☐ Falhas de produção voltam como casos de teste?</li></ul>
+
+<hr>
+<h2>A regra que eu mantenho</h2>
+<blockquote>Experimente livremente.<br>Entregue com trilha de papel.</blockquote>
+<hr>
+<h2>Runbook: aplique no seu time</h2>
+<p><strong>Pré-requisitos</strong></p>
+<ul><li>Registro de modelos (até planilha disciplinada vence folclore)</li><li>Dados e código versionados para tudo que vai para produção</li><li>Ambiente de serving perto o bastante de produção para testar com honestidade</li></ul>
+
+<p><strong>Passos</strong></p>
+<ol><li><strong>Registre o experimento:</strong> hipótese, versão dos dados, código, hiperparâmetros, métricas.</li><li><strong>Verifique a reprodutibilidade:</strong> reexecução limpa, compare métricas dentro da tolerância combinada.</li><li><strong>Teste o serving:</strong> integração, latência, carga, entradas malformadas, timeout e fallback.</li><li><strong>Sombra, depois canário:</strong> comparação silenciosa em tráfego real, fatia pequena exposta, dashboards abertos.</li><li><strong>Monitore e devolva:</strong> drift, resultados e falhas viram dados e testes para a próxima versão.</li></ol>
+
+<p><strong>Verifique se funciona</strong></p>
+<ul><li>Entrada no registry completa antes de aprovar a implantação</li><li>Rollback ensaiado: versão anterior servindo de novo em minutos</li><li>Caminho de fallback exercitado, não só documentado</li></ul>
+
+<p><strong>Se der errado — rollback</strong></p>
+<ul><li>Reverta o serving para a versão anterior registrada do modelo.</li><li>Se o defeito é de processo (mudança sem rastreio), congele implantações até restaurar a rastreabilidade.</li><li>Registre o incidente contra a versão do modelo para o próximo gate checar isso.</li></ul>
+
+<hr>
+<h2>Lições aprendidas</h2>
+<ul><li><strong>Capítulo pequeno, incidentes grandes:</strong> peso na prova e peso em produção são escalas diferentes.</li><li><strong>Reprodutibilidade é um teste:</strong> se você não reconstrói, não pode afirmar que testou.</li><li><strong>Implantação é característica de qualidade:</strong> latência, fallback e custo pertencem aos critérios de aceite.</li></ul>
+
+<hr>
+<h2>Referências</h2>
+<ul><li><a href="https://istqb.org/">ISTQB — site oficial, certificações e downloads</a></li><li><a href="https://istqb.org/certifications/gen-ai/">ISTQB CT-GenAI — página oficial da certificação</a></li></ul>
+<p><em>Referências oficiais do ISTQB — syllabus, simulados oficiais e estrutura da prova. O método de estudo e as conclusões são meus.</em></p>
+<footer>Thiago Alessandro · thiago.alessandro@gmail.com · <a href="https://calendar.app.google/2dbU6kWQRWoRL78C8" target="_blank" rel="noopener">Agendar papo</a></footer>
+</main></body></html>

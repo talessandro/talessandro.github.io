@@ -1,0 +1,87 @@
+<!DOCTYPE html><html lang="pt-BR"><head><meta charset="utf-8"><meta http-equiv="Cache-Control" content="no-cache, no-store, must-revalidate"><meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Tenho CTFL. E agora: CT-GenAI ou CT-AI? — Thiago Alessandro</title>
+<meta name="description" content="O ISTQB tem duas trilhas de IA que respondem perguntas opostas — com o CTFL na mão, a ordem certa depende do seu próximo problema, não do hype.">
+<meta name="category" content="istqb">
+<meta property="og:type" content="article"><meta property="article:published_time" content="2026-05-06"><meta property="article:section" content="istqb"><meta property="og:title" content="Tenho CTFL. E agora: CT-GenAI ou CT-AI?"><meta property="og:image" content="https://talessandro.github.io/img/istqb-ctfl-ctgenai-ctai.svg">
+<style>body{margin:0;background:#fff;color:#222;font-family:Georgia,serif;line-height:1.75;font-size:19px}
+main{max-width:680px;margin:0 auto;padding:48px 22px 72px}
+.top{display:flex;justify-content:space-between;font-family:-apple-system,sans-serif;font-size:14px;color:#666;border-bottom:1px solid #e6e6e6;padding-bottom:14px;margin-bottom:36px}
+.top a{color:#222;text-decoration:none}
+h1{font-family:-apple-system,sans-serif;font-weight:650;font-size:40px;line-height:1.15;letter-spacing:-.02em}
+h2{font-family:-apple-system,sans-serif;font-weight:650;font-size:24px;margin:40px 0 12px}
+p{margin:0 0 20px;text-align:justify;text-justify:inter-word}li{text-align:justify}img{width:100%;border-radius:6px;margin:8px 0 28px}
+table{width:100%;border-collapse:collapse;font-family:-apple-system,sans-serif;font-size:15px;margin:20px 0}
+th,td{border-bottom:1px solid #e6e6e6;padding:10px;text-align:left}th{font-weight:650}
+blockquote{border-left:3px solid #222;margin:28px 0;padding:2px 0 2px 18px}
+hr{border:0;border-top:1px solid #e6e6e6;margin:36px 0}
+code{background:#f5f5f5;padding:2px 6px;border-radius:4px;font-size:16px}
+footer{border-top:1px solid #e6e6e6;margin-top:48px;padding-top:20px;font-family:-apple-system,sans-serif;font-size:14px;color:#666}</style></head><body><main data-category="istqb">
+<div class="top"><a href="index.html">← Artigos</a><span><a href="../../artigos/istqb-ctfl-ctgenai-ctai.html">EN</a> · <strong>PT-BR</strong></span></div>
+<p style="font-family:-apple-system,sans-serif;font-size:14px;color:#666;margin-bottom:8px">Série ISTQB · Abertura — CT-GenAI + CT-AI</p>
+<h1>Tenho CTFL. E agora: CT-GenAI ou CT-AI?</h1>
+<p><em>O ISTQB tem duas trilhas de IA que respondem perguntas opostas — com o CTFL na mão, a ordem certa depende do seu próximo problema, não do hype.</em></p>
+<p><img src="../../img/thiago.svg" alt="Thiago Alessandro" style="width:36px;height:36px;border-radius:50%;object-fit:cover;vertical-align:middle;margin:0 8px 0 0"><strong>Thiago Alessandro · <time datetime="2026-05-06">6 mai 2026</time> · 7 min de leitura</strong></p>
+<p><img src="../../img/istqb-ctfl-ctgenai-ctai.svg" alt="Cover"></p>
+<blockquote><strong>TL;DR — Pyramid Principle</strong><br><strong>Conclusão:</strong> As duas certificações de IA do ISTQB respondem perguntas opostas. A CT-GenAI ensina a usar IA generativa no trabalho de testar; a CT-AI ensina a testar sistemas que usam IA. Eu tenho o CTFL, pré-requisito das duas, então a escolha é de sequência: CT-GenAI primeiro para velocidade e cobertura no dia a dia, CT-AI primeiro quando o trabalho é provar que um produto com IA está certo. Esta série ISTQB estuda as duas, capítulo a capítulo, começando pelo capítulo de maior peso.<br><strong>Por quê:</strong> 1) as trilhas são complementares, não substitutas — a CT-AI v2.0 inclusive moveu o conteúdo de 'usar IA para testar' para a CT-GenAI; 2) o peso na prova diz onde o tempo de estudo rende: prompt engineering e riscos dominam a CT-GenAI; 3) os dois certificados são vitalícios e exigem CTFL, então a decisão é reversível — a ordem importa mais que a escolha.</blockquote>
+<hr>
+<p>Eu tenho o CTFL do ISTQB, que é o pré-requisito das duas trilhas de IA. Isso remove a primeira barreira e deixa uma pergunta melhor: qual problema eu quero resolver primeiro?</p><p>Este é o artigo de abertura de uma <strong>série ISTQB</strong> dedicada neste site — um bloco próprio, separado dos demais artigos de qualidade. O método é estudo capítulo a capítulo: cada artigo traduz um capítulo do syllabus para linguagem simples, com glossário, exemplo prático, exercício de fixação e como aplicar no trabalho. Sem promessa de aprovação, sem inventar experiência de exame — só estudo estruturado, em público.</p>
+<div class="video-embed" style="position:relative;aspect-ratio:16/9;margin:1.2em 0;background:#000"><iframe src="https://www.youtube-nocookie.com/embed/NFZdBILtK58?rel=0" title="CT-GenAI vs CT-AI comparadas — QA Revolution" loading="lazy" allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture; web-share" allowfullscreen referrerpolicy="strict-origin-when-cross-origin" style="position:absolute;inset:0;width:100%;height:100%;border:0"></iframe></div>
+<p><strong>Assista ao comparativo</strong> — vídeo do QA Revolution (terceiro, não é material oficial do ISTQB); o plano de estudo e as conclusões aqui são meus.<br><a href="https://www.youtube.com/watch?v=NFZdBILtK58" target="_blank" rel="noopener">Assistir no YouTube</a></p>
+<p><strong>Crédito de inspiração:</strong> esta série também foi inspirada por um post do Sidney Galeote sobre CT-GenAI que eu tinha salvo — a ideia de estudar a trilha capítulo a capítulo é o que levo daqui; nenhum texto foi copiado.<br><a href="https://www.linkedin.com/posts/galeote_testedesoftware-istqb-iagenerativa-activity-7535693538739515393-tUJB" target="_blank" rel="noopener">Post do Sidney Galeote no LinkedIn</a></p>
+<hr>
+<h2>Onde este capítulo cai na prova</h2>
+<p>As duas provas têm <strong>40 questões em 60 minutos</strong> (com tempo extra para não-nativos onde as regras concedem) e <strong>corte de 65%</strong>. A CT-GenAI soma 46 pontos com corte de 30; o syllabus é a v1.1 (27/04/2026), cinco capítulos, cerca de 815 minutos de treino oficial. A CT-AI está na v2.0 (17/04/2026), sete capítulos, cerca de 1.170 minutos.</p><p>Onde o peso está importa para planejar: na CT-GenAI, o Capítulo 2 (prompt engineering, 11 questões) e o Capítulo 3 (riscos, 10) são mais da metade da prova — por isso esta série vai ao Capítulo 2 logo depois desta abertura. Na CT-AI, teste de modelo (Capítulo 6, 9 questões) lidera, seguido de machine learning e testar sistemas de IA (7 cada). Os dois certificados são vitalícios.</p>
+<hr>
+<h2>Conceitos explicados</h2>
+<table><thead><tr><th>Conceito</th><th>O que significa</th><th>Por que importa</th></tr></thead><tbody><tr><td><strong>CT-GenAI: usar IA para testar</strong></td><td>IA generativa como ferramenta dentro do processo de teste: análise, desenho, automação, monitoramento.</td><td>Retorno imediato no dia a dia — rascunhar cenários, explorar casos de borda, resumir falhas.</td></tr><tr><td><strong>CT-AI: testar sistemas de IA</strong></td><td>Qualidade de produtos construídos sobre machine learning e LLMs: dados, modelo, drift, comportamento adversarial.</td><td>Necessária quando o próprio produto decide — o problema do oráculo vira estatístico, não determinístico.</td></tr><tr><td><strong>CTFL como piso</strong></td><td>As duas trilhas pressupõem vocabulário e processo de testes do nível foundation.</td><td>Sem ele, termos como nível de teste ou oráculo flutuam sem âncora.</td></tr><tr><td><strong>Syllabus como contrato</strong></td><td>O syllabus oficial define exatamente o que a prova pode cobrar, capítulo a capítulo.</td><td>Estudar fora dele é exploração; estudar dentro dele é preparação.</td></tr><tr><td><strong>Sequência pelo problema</strong></td><td>Ordenar as trilhas pelo próximo problema real, não pela moda.</td><td>Time afogado em escopo de regressão precisa primeiro dos hábitos da CT-GenAI; time lançando feature com IA precisa primeiro da evidência da CT-AI.</td></tr></tbody></table>
+<p>Repare que a divisão é sobre o objeto do trabalho: numa trilha a IA é o instrumento, na outra a IA é o espécime. Confundir as duas é como times acabam gerando casos de teste para um modelo que ninguém validou.</p>
+<hr>
+<h2>Glossário de conceitos</h2>
+<p>Os termos deste capítulo em linguagem simples — com um exemplo de cada.</p>
+<table><thead><tr><th>Termo</th><th>Em linguagem simples</th><th>Exemplo prático</th></tr></thead><tbody><tr><td><strong>CTFL</strong></td><td>A certificação foundation do ISTQB; o ingresso para as duas trilhas de IA.</td><td>Ter o CTFL significa que posso fazer qualquer uma das provas sem etapa prévia.</td></tr><tr><td><strong>Syllabus</strong></td><td>A ementa oficial que define o que cada capítulo cobre e o que a prova pode cobrar.</td><td>O Capítulo 2 da CT-GenAI é prompt engineering — isso é fato do syllabus, não opinião.</td></tr><tr><td><strong>Oráculo</strong></td><td>Como saber qual é o resultado esperado.</td><td>Para uma regra de desconto, o oráculo é a regra; para um modelo que extrai campos de documento, é uma amostra rotulada.</td></tr><tr><td><strong>Drift</strong></td><td>O comportamento do sistema muda com o tempo conforme dados ou uso mudam.</td><td>Um classificador preciso no lançamento passa a errar num formato novo de documento.</td></tr><tr><td><strong>Red teaming</strong></td><td>Atacar o sistema de propósito para achar falhas antes do usuário.</td><td>Induzir um assistente de suporte a revelar instruções que ele nunca deveria mostrar.</td></tr><tr><td><strong>Sample exam</strong></td><td>O simulado oficial publicado junto do syllabus.</td><td>Use para calibrar o tempo: 40 questões, 60 minutos, sem pausar.</td></tr></tbody></table>
+<hr>
+<h2>Exemplo claro e prático</h2>
+<p>Imagine uma funcionalidade que extrai campos de um documento com LLM, e um time sem saber qual trilha ajuda.</p>
+<ol><li>Lente CT-AI: numa amostra rotulada de documentos, com que frequência os campos críticos estão certos — e qual taxa de erro é aceitável?</li><li>Lente CT-GenAI: um LLM consegue rascunhar cenários de borda a partir do requisito — scan borrado, campo faltando, página duplicada?</li><li>A suíte nasce da segunda lente; a decisão de lançar vem da primeira.</li><li>Separe as duas conversas no ritual do time: construir teste não é a mesma reunião que provar qualidade.</li></ol>
+<p><strong>O que muda:</strong> a pergunta da certificação deixa de ser abstrata — cada trilha mapeia para uma decisão diferente que o time já toma toda semana.</p>
+<hr>
+<h2>Passo a passo de estudo deste capítulo</h2>
+<ol><li><strong>Mapear antes de ler:</strong> imprima os sumários dos dois syllabi e marque o peso de cada capítulo (questões por capítulo).</li><li><strong>Decidir a ordem:</strong> escreva seu próximo problema real em uma frase; escolha a trilha que ataca esse problema.</li><li><strong>Começar pelo peso:</strong> na CT-GenAI, comece pelo Capítulo 2 (prompt engineering), depois o Capítulo 3 (riscos).</li><li><strong>Um capítulo por ciclo:</strong> leitura, glossário com suas palavras, um exercício de fixação, uma aplicação no trabalho.</li><li><strong>Calibrar com o sample exam</strong> no meio e de novo no fim, cronometrado, sem consulta.</li></ol>
+<hr>
+<h2>Exercício de fixação (estilo prova)</h2>
+<p>Seu time usa um LLM para gerar casos de teste e quer reduzir cenários alucinados. Qual trilha e capítulos cobrem isso?</p>
+<ol><li>CT-AI, Capítulos 5 e 6 (dados de entrada e teste de modelo)</li><li>CT-GenAI, Capítulo 2 (prompt engineering) e Capítulo 3 (riscos)</li><li>CT-AI, Capítulo 1 (introdução à IA)</li><li>Nenhuma — alucinação está fora do escopo do ISTQB</li></ol>
+<p><strong>Resposta comentada:</strong> Opção 2. Usar IA generativa dentro do processo de teste é território da CT-GenAI: prompts melhores (Capítulo 2) reduzem cenários inventados, e a gestão de riscos (Capítulo 3) cobre alucinação explicitamente. A CT-AI se aplicaria se o produto testado fosse o próprio sistema de IA.</p>
+<hr>
+<h2>Como aplicar no trabalho</h2>
+<p>Trate a série como um diário de estudo com gêmeo no trabalho: cada capítulo termina com uma prática testada num item real do backlog — um padrão de prompt, um checklist de riscos, uma amostra rotulada.</p><p>Compartilhe o glossário com o time. Metade do atrito em torno de IA em testes é vocabulário: quando 'oráculo' e 'drift' significam a mesma coisa para todos, as revisões encurtam.</p>
+<hr>
+<h2>Como medir impacto</h2>
+<p><em>Exemplo hipotético — ideias para medir este tema, não resultados reivindicados.</em></p>
+<ul><li><strong>Estudo:</strong> nota do simulado por capítulo antes e depois de cada ciclo de estudo.</li><li><strong>Trabalho:</strong> tempo para rascunhar um conjunto de cenários de uma feature nova, com e sem a técnica do capítulo.</li><li><strong>Qualidade:</strong> defeitos escapados por release na área onde a técnica foi aplicada.</li></ul>
+<hr>
+<h2>Trade-offs, com honestidade</h2>
+<table><thead><tr><th>CT-GenAI primeiro</th><th>CT-AI primeiro</th></tr></thead><tbody><tr><td>ganhos rápidos e visíveis no teste do dia a dia</td><td>entendimento mais profundo de modelo e dados</td></tr><tr><td>risco: gerar mais testes para um produto não validado</td><td>risco: retorno lento se o seu produto tem pouca IA</td></tr><tr><td>syllabus mais leve (5 capítulos)</td><td>syllabus mais pesado (7 capítulos, mais ML)</td></tr></tbody></table>
+<p>Minha ordem: abertura, depois o Capítulo 2 da CT-GenAI — o de maior peso — porque qualidade de prompt é a habilidade que uso todo dia, e o capítulo de riscos logo em seguida mantém essa velocidade honesta. A CT-AI vem quando o espécime, não o instrumento, for o problema.</p>
+<hr>
+<h2>Checklist antes de avançar</h2>
+<ul><li>☐ Tenho o CTFL (ou uma data para tirar)?</li><li>☐ Consigo dizer meu próximo problema em uma frase?</li><li>☐ Baixei os dois syllabi e os sample exams do istqb.org?</li><li>☐ Minha ordem de estudo está escrita, capítulo a capítulo?</li><li>☐ Cada ciclo de estudo termina com uma aplicação no trabalho?</li></ul>
+<hr>
+<h2>Runbook: aplicar no seu time</h2>
+<p><strong>Pré-requisitos</strong></p>
+<ul><li>Certificado CTFL (pré-requisito das duas trilhas)</li><li>Os dois syllabi oficiais e sample exams do istqb.org</li><li>Um caderno ou arquivo para o glossário com suas palavras</li></ul>
+<p><strong>Passos</strong></p>
+<ol><li><strong>Mapear:</strong> liste os capítulos com peso em questões da trilha escolhida.</li><li><strong>Ordenar:</strong> capítulo de maior peso primeiro, riscos em segundo, o resto na ordem do syllabus.</li><li><strong>Ciclo:</strong> por capítulo — leitura, glossário, exercício, aplicação no trabalho.</li><li><strong>Calibrar:</strong> sample exam cronometrado no meio; replaneje os capítulos fracos.</li><li><strong>Fechar:</strong> sample exam final cronometrado; agende a prova real só com margem confortável.</li></ol>
+<p><strong>Verificar se funciona</strong></p>
+<ul><li>Você explica o propósito de cada capítulo sem abrir o syllabus</li><li>Os erros do simulado se concentram em capítulos nomeados, não em tudo</li><li>Pelo menos uma técnica por capítulo foi testada no trabalho</li></ul>
+<p><strong>Se der errado — rollback</strong></p>
+<ul><li>Se a nota travar, volte um capítulo e reconstrua o glossário antes de avançar.</li><li>Se a aplicação no trabalho for impossível neste ciclo, encolha para um único item do backlog — não pule.</li><li>Se a outra trilha virar urgência, troque a ordem; a base do CTFL se aproveita.</li></ul>
+<hr>
+<h2>Lições aprendidas</h2>
+<ul><li><strong>Perguntas opostas:</strong> 'usar IA para testar' e 'testar IA' são ofícios diferentes; nomear qual você está fazendo evita erro de categoria.</li><li><strong>Peso é plano de estudo:</strong> o número de questões por capítulo é o syllabus dizendo onde o tempo rende.</li><li><strong>Estudar em público, com honestidade:</strong> uma série força articulação; ela não fabrica experiência que eu não tenho.</li></ul>
+<hr>
+<h2>Referências</h2>
+<ul><li><a href="https://istqb.org/certifications/gen-ai/">ISTQB CT-GenAI — página oficial da certificação (syllabus v1.1, sample exam, downloads)</a></li><li><a href="https://istqb.org/">ISTQB — site oficial (syllabus CT-AI v2.0 e Exam Structures &amp; Rules Tables)</a></li><li><a href="https://www.youtube.com/watch?v=NFZdBILtK58">CT-GenAI vs CT-AI comparadas — QA Revolution (vídeo, terceiro)</a></li><li><a href="https://www.linkedin.com/posts/galeote_testedesoftware-istqb-iagenerativa-activity-7535693538739515393-tUJB">Sidney Galeote — post sobre CT-GenAI (crédito de inspiração)</a></li></ul>
+<p><em>Referências oficiais do ISTQB — syllabus e estrutura da prova vivem lá; o método de estudo e as conclusões são meus.</em></p>
+<footer>Thiago Alessandro · thiago.alessandro@gmail.com · <a href="https://calendar.app.google/2dbU6kWQRWoRL78C8" target="_blank" rel="noopener">Agendar papo</a></footer>
+</main></body></html>

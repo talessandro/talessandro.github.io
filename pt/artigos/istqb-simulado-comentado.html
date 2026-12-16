@@ -1,0 +1,107 @@
+<!DOCTYPE html><html lang="pt-BR"><head><meta charset="utf-8"><meta http-equiv="Cache-Control" content="no-cache, no-store, must-revalidate"><meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Certificações de IA do ISTQB: como usar o simulado oficial sem se enganar — Thiago Alessandro</title>
+<meta name="description" content="40 questões, 60 minutos, 65% para passar. O simulado oficial é instrumento de diagnóstico — se você revisar por conceito em vez de decorar resposta.">
+<meta property="og:type" content="article"><meta property="article:published_time" content="2026-08-05"><meta property="og:title" content="Certificações de IA do ISTQB: como usar o simulado oficial sem se enganar"><meta property="og:image" content="https://talessandro.github.io/img/istqb-simulado-comentado.svg">
+<style>body{margin:0;background:#fff;color:#222;font-family:Georgia,serif;line-height:1.75;font-size:19px}
+main{max-width:680px;margin:0 auto;padding:48px 22px 72px}
+.top{display:flex;justify-content:space-between;font-family:-apple-system,sans-serif;font-size:14px;color:#666;border-bottom:1px solid #e6e6e6;padding-bottom:14px;margin-bottom:36px}
+.top a{color:#222;text-decoration:none}
+h1{font-family:-apple-system,sans-serif;font-weight:650;font-size:40px;line-height:1.15;letter-spacing:-.02em}
+h2{font-family:-apple-system,sans-serif;font-weight:650;font-size:24px;margin:40px 0 12px}
+p{margin:0 0 20px;text-align:justify;text-justify:inter-word}li{text-align:justify}img{width:100%;border-radius:6px;margin:8px 0 28px}
+table{width:100%;border-collapse:collapse;font-family:-apple-system,sans-serif;font-size:15px;margin:20px 0}
+th,td{border-bottom:1px solid #e6e6e6;padding:10px;text-align:left}th{font-weight:650}
+blockquote{border-left:3px solid #222;margin:28px 0;padding:2px 0 2px 18px}
+hr{border:0;border-top:1px solid #e6e6e6;margin:36px 0}
+code{background:#f5f5f5;padding:2px 6px;border-radius:4px;font-size:16px}
+footer{border-top:1px solid #e6e6e6;margin-top:48px;padding-top:20px;font-family:-apple-system,sans-serif;font-size:14px;color:#666}</style></head><body><main>
+<div class="top"><a href="index.html">← Artigos</a><span><a href="../../artigos/istqb-simulado-comentado.html">EN</a> · <strong>PT-BR</strong></span></div>
+<h1>Certificações de IA do ISTQB: como usar o simulado oficial sem se enganar</h1>
+<p><em>40 questões, 60 minutos, 65% para passar. O simulado oficial é instrumento de diagnóstico — se você revisar por conceito em vez de decorar resposta.</em></p>
+<p><img src="../../img/thiago.svg" alt="Thiago Alessandro" style="width:36px;height:36px;border-radius:50%;object-fit:cover;vertical-align:middle;margin:0 8px 0 0"><strong>Thiago Alessandro · <time datetime="2026-08-05">5 ago 2026</time> · 9 min de leitura</strong></p>
+<p><img src="../../img/istqb-simulado-comentado.svg" alt="Capa"></p>
+<blockquote><strong>TL;DR — Pyramid Principle</strong><br><strong>Conclusão:</strong> simulado só ajuda se mudar o que você estuda depois. Feito com tempo, pontuado por capítulo e revisado por conceito, o simulado oficial mostra exatamente onde mora o risco restante; feito de qualquer jeito, só fabrica confiança.<br><strong>Por quê:</strong> 1) CT-GenAI e CT-AI são 40 questões em 60 minutos com corte de 65%, então ritmo é uma habilidade própria; 2) os pesos por capítulo são desiguais, então a nota global esconde onde você está fraco de verdade; 3) revisar erros por conceito transforma um simulado em plano de estudo.</blockquote>
+<hr>
+<p>Este artigo fecha a fase de estudo da minha série ISTQB de IA — CT-GenAI (usar IA generativa para testar) e CT-AI (testar sistemas de IA), ambas exigindo CTFL. Depois dos artigos capítulo a capítulo, este é sobre o ensaio: o simulado oficial que o ISTQB publica para cada certificação.</p>
+<p>Não estou compartilhando questões do simulado nem prometendo aprovação. Isto é método: como rodar o simulado, como ler o resultado e como transformar erros na última e melhor semana de estudo.</p>
+
+<hr>
+<h2>Onde este capítulo cai na prova</h2>
+<table><thead><tr><th>Item</th><th>CT-GenAI</th><th>CT-AI</th></tr></thead><tbody><tr><td>Questões / tempo</td><td>40 questões, 60 minutos (+25% para não-nativos)</td><td>40 questões, 60 minutos</td></tr><tr><td>Pontuação</td><td>46 pontos, aprovação com 30 (65%)</td><td>Corte de 65%</td></tr><tr><td>Capítulos mais pesados</td><td>Cap. 2 Prompt engineering (11), Cap. 3 Riscos (10)</td><td>Cap. 6 Teste de modelo (9), Cap. 3 ML e Cap. 4 Testar IA (7 cada)</td></tr><tr><td>Pré-requisito / validade</td><td>CTFL / vitalícia</td><td>CTFL / vitalícia</td></tr></tbody></table>
+
+<p>Noventa segundos por questão, em média — e questão de cenário come mais. A regra de ritmo que decorre: responda o que sabe, marque o que não sabe e nunca deixe uma questão gastar o tempo de outra. Peso também importa: errar num capítulo de 9 questões é um sinal diferente de errar num de 2.</p>
+
+<hr>
+<h2>Conceitos, explicados</h2>
+<table><thead><tr><th>Conceito</th><th>O que significa</th><th>Por que importa</th></tr></thead><tbody><tr><td><strong>Simulado como diagnóstico</strong></td><td>O simulado oficial espelha formato e dificuldade; o valor dele é localizar fraqueza, não prever a nota exata.</td><td>Trate o resultado como mapa, não como veredito.</td></tr><tr><td><strong>Condições cronometradas</strong></td><td>Simular o relógio real, incluindo marcar e voltar às questões difíceis.</td><td>Prática sem tempo treina conhecimento; com tempo, treina a prova.</td></tr><tr><td><strong>Pontuação por capítulo</strong></td><td>Quebrar o resultado por capítulo do syllabus e seu peso.</td><td>Um 70% global pode esconder um capítulo reprovado que carrega 9 questões.</td></tr><tr><td><strong>Revisão por conceito</strong></td><td>Para cada erro, nomear o conceito e por que a certa é certa — e as distratoras, erradas.</td><td>Decorar letra expira; entender conceito transfere.</td></tr><tr><td><strong>Análise de distratoras</strong></td><td>Alternativas erradas costumam codificar uma confusão específica (drift vs overfitting, vazamento vs viés).</td><td>A prova testa discriminação entre vizinhos.</td></tr><tr><td><strong>Critério de prontidão</strong></td><td>Decidir antes qual resultado de simulado significa “agendar a prova”.</td><td>Sem critério, ansiedade ou excesso de confiança decide por você.</td></tr></tbody></table>
+
+<p>A armadilha comum é repetição: fazer o mesmo simulado até a nota subir. Isso mede memória do simulado, não prontidão para questões inéditas. Uma rodada limpa e cronometrada, revisada a fundo, vence cinco familiares.</p>
+
+<hr>
+<h2>Glossário de conceitos</h2>
+<p>Os termos que este capítulo usa, em linguagem simples — com um exemplo de cada um.</p>
+<table><thead><tr><th>Termo</th><th>Em linguagem simples</th><th>Exemplo prático</th></tr></thead><tbody><tr><td><strong>Simulado oficial (sample exam)</strong></td><td>A prova de prática oficial publicada pelo ISTQB para cada certificação.</td><td>Baixado do istqb.org junto com o syllabus.</td></tr><tr><td><strong>Corte (pass mark)</strong></td><td>Nota mínima para passar — 65% nas duas trilhas de IA.</td><td>CT-GenAI: 30 de 46 pontos.</td></tr><tr><td><strong>Marcar questão (flagging)</strong></td><td>Sinalizar uma questão para revisitar depois de responder o resto.</td><td>Protege ponto fácil de questão difícil.</td></tr><tr><td><strong>Distratora</strong></td><td>Alternativa errada desenhada para atrair um mal-entendido específico.</td><td>“Overfitting” oferecido quando o cenário descreve drift.</td></tr><tr><td><strong>Peso do capítulo</strong></td><td>Quantas questões um capítulo contribui para a prova.</td><td>Teste de modelo: 9 de 40 no CT-AI.</td></tr><tr><td><strong>Orçamento de tempo</strong></td><td>Minutos planejados por questão, com reserva para revisão.</td><td>90 segundos em média; marque tudo que passar de dois minutos.</td></tr><tr><td><strong>Registro de erros (error log)</strong></td><td>Sua lista de erros classificados por conceito e causa.</td><td>Lacuna de conhecimento, leitura errada ou ritmo — cada um tem correção diferente.</td></tr><tr><td><strong>Revisão espaçada</strong></td><td>Revisitar conceitos fracos ao longo dos dias, não numa sessão de véspera.</td><td>Passagens curtas diárias pelo registro de erros.</td></tr><tr><td><strong>Prontidão</strong></td><td>Confiança baseada em evidência: nota cronometrada com margem, capítulos pesados reparados.</td><td>Não é sensação — é critério cumprido.</td></tr></tbody></table>
+
+<hr>
+<h2>Exemplo claro e prático</h2>
+<p>Imagine que você terminou de estudar o CT-AI e faz o simulado oficial num sábado de manhã.</p>
+<ol><li><strong>Rode limpo:</strong> 40 questões, 60 minutos no relógio, sem consulta, marcando as difíceis em vez de brigar com elas.</li><li><strong>Pontue por capítulo:</strong> total primeiro, depois por capítulo contra o peso dele — onde os pontos perdidos se concentraram?</li><li><strong>Revise cada erro por conceito:</strong> escreva o conceito, a confusão que a distratora explorou e a regra de uma linha que discrimina os dois.</li><li><strong>Planeje a semana de reparo:</strong> reestude só os conceitos fracos, refaça exercícios dos capítulos relacionados e defina o critério de prontidão para agendar a prova real.</li></ol>
+
+<p><strong>O que muda:</strong> o simulado para de ser nota e vira diagnóstico com plano de tratamento — que é o único uso honesto de um simulado.</p>
+<hr>
+<h2>Passo a passo de estudo</h2>
+<ol><li><strong>Capítulos primeiro, simulado depois:</strong> simulado feito cedo demais só mede que você ainda não estudou.</li><li><strong>Uma rodada limpa e cronometrada:</strong> condições reais, marcação permitida, sem pausar o relógio para o café.</li><li><strong>Monte o registro de erros:</strong> conceito, causa (conhecimento, leitura, ritmo) e regra discriminante, para cada erro e cada chute que acertou.</li><li><strong>Repare por peso:</strong> capítulos pesados e fracos primeiro — uma hora num capítulo de 9 questões compra mais que uma hora num de 2.</li><li><strong>Decida por critério:</strong> agende a prova quando uma rodada cronometrada passar do corte com margem e nenhum capítulo pesado ficar abaixo dele.</li></ol>
+
+<hr>
+<h2>Exercício de fixação (estilo prova)</h2>
+<p><strong>Seu simulado cronometrado fica acima do corte no total, mas você errou a maioria das questões do capítulo mais pesado. Qual o melhor próximo passo?</strong></p>
+<ol><li><strong>A)</strong> Agendar a prova imediatamente — o que conta é o total</li><li><strong>B)</strong> Refazer o mesmo simulado até o total subir mais</li><li><strong>C)</strong> Reestudar os conceitos daquele capítulo e reparar as confusões específicas do seu registro de erros</li><li><strong>D)</strong> Estudar só os capítulos mais leves para coletar pontos fáceis</li></ol>
+
+<blockquote><strong>Resposta comentada:</strong> <strong>C.</strong> O total esconde risco concentrado: o capítulo mais pesado vai contribuir com mais questões de novo, com cenários inéditos. Refazer o mesmo simulado (B) mede memória, não prontidão. Agendar agora (A) aposta que a prova real será mais gentil que seu diagnóstico. Capítulos leves (D) não compensam um buraco em capítulo pesado.</blockquote>
+<hr>
+<h2>Como aplicar no trabalho</h2>
+<p>O método transfere direto para o trabalho: qualquer ensaio — game day, avaliação de release candidate, revisão back-to-back de modelo — só paga se as falhas forem classificadas e reparadas, não só contadas.</p>
+<p>Para a prática de QA especificamente, o hábito do registro de erros é ouro: classificar defeitos escapados por causa (conhecimento, leitura errada de requisito, ritmo sob prazo) transforma retrospectiva de sessão de culpa em plano de estudo do time.</p>
+
+<hr>
+<h2>Como medir impacto</h2>
+<p><em>Exemplo hipotético — ideias para medir este tema, não resultados alegados.</em></p>
+<ul><li><strong>Resultado:</strong> nota de simulado cronometrado com margem acima de 65%, e notas por capítulo sem capítulo pesado abaixo do corte.</li><li><strong>Qualidade / risco:</strong> registro de erros encolhendo por conceito ao longo das sessões; chutes que acertaram contados como erro.</li><li><strong>Custo / esforço:</strong> horas de estudo alocadas por peso de capítulo, não por conforto.</li></ul>
+
+<hr>
+<h2>Trade-offs, com honestidade</h2>
+<table><thead><tr><th>Mais simulados</th><th>Revisão mais profunda de um</th></tr></thead><tbody><tr><td>familiaridade com formato e ritmo</td><td>conceitos reparados, confusões nomeadas</td></tr><tr><td>risco: decorar o simulado, inflar a confiança</td><td>risco: menos treino de ritmo se a revisão comer todo o tempo</td></tr><tr><td>bom para a mecânica da prova</td><td>bom para conhecimento de verdade</td></tr></tbody></table>
+
+<p>Minha divisão: uma rodada limpa e cronometrada por certificação, revisada até esgotar; segunda rodada só depois da semana de reparo, tratada como medição nova — e resposta lembrada conto como evidência nenhuma.</p>
+
+<hr>
+<h2>Checklist: antes de copiar isso</h2>
+<ul><li>☐ Simulado feito cronometrado, sem consulta, com marcação?</li><li>☐ Nota quebrada por capítulo e peso?</li><li>☐ Cada erro e chute certo no registro, por conceito?</li><li>☐ Estudo de reparo alocado primeiro aos capítulos pesados e fracos?</li><li>☐ Critério de prontidão escrito antes de agendar?</li></ul>
+
+<hr>
+<h2>A regra que eu mantenho</h2>
+<blockquote>Simulado é diagnóstico.<br>Revisão é o tratamento.</blockquote>
+<hr>
+<h2>Runbook: aplique no seu time</h2>
+<p><strong>Pré-requisitos</strong></p>
+<ul><li>Simulado oficial e syllabus do istqb.org</li><li>Um cronômetro e 60 minutos sem interrupção</li><li>Documento de registro de erros pronto antes de começar</li></ul>
+
+<p><strong>Passos</strong></p>
+<ol><li><strong>Prepare:</strong> capítulos estudados, glossário montado, critério de prontidão escrito.</li><li><strong>Rode:</strong> 40 questões, 60 minutos, marque e siga.</li><li><strong>Pontue:</strong> total e por capítulo, ponderado.</li><li><strong>Revise:</strong> conceito, confusão e regra discriminante de cada erro.</li><li><strong>Repare e decida:</strong> reestude capítulos pesados e fracos; agende quando o critério for cumprido.</li></ol>
+
+<p><strong>Verifique se funciona</strong></p>
+<ul><li>Ritmo segurou: nenhuma questão consumiu o tempo de outra</li><li>Registro de erros completo, incluindo chutes certos</li><li>Capítulos fracos têm plano de reparo com data</li></ul>
+
+<p><strong>Se der errado — rollback</strong></p>
+<ul><li>Se o simulado for mal: não agende em pânico nem em negação — estenda o estudo pelo registro de erros, não relendo tudo.</li><li>Se o ritmo falhou mas o conhecimento segurou, treine disciplina de marcação com conjuntos curtos cronometrados.</li><li>Se um capítulo pesado falhou, volte ao artigo e exercícios dele antes de qualquer simulado novo.</li></ul>
+
+<hr>
+<h2>Lições aprendidas</h2>
+<ul><li><strong>A nota total mente com educação:</strong> leitura por capítulo, ponderada, diz a verdade.</li><li><strong>Distratora é currículo:</strong> cada alternativa errada nomeia uma confusão que vale reparar.</li><li><strong>Confiança precisa de critério:</strong> decida o que “pronto” significa antes de a sensação votar.</li></ul>
+
+<hr>
+<h2>Referências</h2>
+<ul><li><a href="https://istqb.org/">ISTQB — site oficial, certificações e downloads</a></li><li><a href="https://istqb.org/certifications/gen-ai/">ISTQB CT-GenAI — página oficial da certificação</a></li></ul>
+<p><em>Referências oficiais do ISTQB — syllabus, simulados oficiais e estrutura da prova. O método de estudo e as conclusões são meus.</em></p>
+<footer>Thiago Alessandro · thiago.alessandro@gmail.com · <a href="https://calendar.app.google/2dbU6kWQRWoRL78C8" target="_blank" rel="noopener">Agendar papo</a></footer>
+</main></body></html>

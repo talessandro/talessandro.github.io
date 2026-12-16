@@ -1,0 +1,84 @@
+<!DOCTYPE html><html lang="pt-BR"><head><meta charset="utf-8"><meta http-equiv="Cache-Control" content="no-cache, no-store, must-revalidate"><meta name="viewport" content="width=device-width, initial-scale=1">
+<title>ISTQB CT-AI, capítulo 1: introdução à IA para testadores — Thiago Alessandro</title>
+<meta name="description" content="Capítulo 1 do CT-AI v2.0: IA versus sistemas convencionais, de narrow a super IA, hardware, frameworks e regulação — 6 das 40 questões da prova.">
+<meta property="og:type" content="article"><meta property="article:published_time" content="2026-06-17"><meta property="og:title" content="ISTQB CT-AI, capítulo 1: introdução à IA para testadores"><meta property="og:image" content="https://talessandro.github.io/img/istqb-ctai-intro.svg">
+<style>body{margin:0;background:#fff;color:#222;font-family:Georgia,serif;line-height:1.75;font-size:19px}
+main{max-width:680px;margin:0 auto;padding:48px 22px 72px}
+.top{display:flex;justify-content:space-between;font-family:-apple-system,sans-serif;font-size:14px;color:#666;border-bottom:1px solid #e6e6e6;padding-bottom:14px;margin-bottom:36px}
+.top a{color:#222;text-decoration:none}
+h1{font-family:-apple-system,sans-serif;font-weight:650;font-size:40px;line-height:1.15;letter-spacing:-.02em}
+h2{font-family:-apple-system,sans-serif;font-weight:650;font-size:24px;margin:40px 0 12px}
+p{margin:0 0 20px;text-align:justify;text-justify:inter-word}li{text-align:justify}img{width:100%;border-radius:6px;margin:8px 0 28px}
+table{width:100%;border-collapse:collapse;font-family:-apple-system,sans-serif;font-size:15px;margin:20px 0}
+th,td{border-bottom:1px solid #e6e6e6;padding:10px;text-align:left;vertical-align:top}th{font-weight:650}
+blockquote{border-left:3px solid #222;margin:28px 0;padding:2px 0 2px 18px}
+hr{border:0;border-top:1px solid #e6e6e6;margin:36px 0}
+code{background:#f5f5f5;padding:2px 6px;border-radius:4px;font-size:16px}
+footer{border-top:1px solid #e6e6e6;margin-top:48px;padding-top:20px;font-family:-apple-system,sans-serif;font-size:14px;color:#666}</style></head><body><main>
+<div class="top"><a href="index.html">← Artigos</a><span><a href="../../artigos/istqb-ctai-intro.html">EN</a> · <strong>PT-BR</strong></span></div>
+<h1>ISTQB CT-AI, capítulo 1: introdução à IA para testadores</h1>
+<p><em>Capítulo 1 do CT-AI v2.0: IA versus sistemas convencionais, de narrow a super IA, hardware, frameworks e regulação — 6 das 40 questões da prova.</em></p>
+<p><img src="../../img/thiago.svg" alt="Thiago Alessandro" style="width:36px;height:36px;border-radius:50%;object-fit:cover;vertical-align:middle;margin:0 8px 0 0"><strong>Thiago Alessandro · <time datetime="2026-06-17">17 jun 2026</time> · 7 min de leitura</strong></p>
+<p><img src="../../img/istqb-ctai-intro.svg" alt="Capa"></p>
+<blockquote><strong>TL;DR — Pyramid Principle</strong><br><strong>Conclusão:</strong> um sistema de IA não é um sistema convencional com um “se” mais esperto: o comportamento é aprendido de dados, probabilístico e mutável — e essa única diferença reescreve o que o teste precisa provar.<br><strong>Por quê:</strong> 1) o CT-AI é a trilha oposta ao CT-GenAI: não usar IA para testar, e sim testar sistemas que usam IA; 2) o capítulo 1 constrói o vocabulário que todos os capítulos seguintes gastam — narrow/general/super IA, hardware, frameworks, regulação; 3) com 6 questões, confundir comportamento de IA com comportamento determinístico é um mal-entendido caro.</blockquote>
+<hr>
+<p>Este artigo faz parte de uma série de estudo das certificações de IA do ISTQB, capítulo a capítulo: o que o syllabus oficial pede, traduzido para linguagem simples, com glossário, exemplo prático e exercício de fixação. Tenho CTFL, pré-requisito das duas trilhas — isto é preparação, não promessa de aprovação.</p>
+<p>Este é o capítulo 1 do syllabus ISTQB CT-AI (v2.0): introdução à IA. O syllabus v2.0 tem 7 capítulos e foca em testar sistemas baseados em IA, incluindo machine learning e IA generativa; o conteúdo de “usar IA para testar” foi para o CT-GenAI. O capítulo 1 prepara o terreno: o que torna um sistema de IA diferente, e por que o testador deve se importar antes de qualquer técnica aparecer.</p>
+<hr>
+<h2>Onde este capítulo cai na prova</h2>
+<table><thead><tr><th>Item</th><th>Valor</th></tr></thead><tbody><tr><td>Certificação</td><td>CT-AI v2.0 (testar sistemas baseados em IA)</td></tr><tr><td>Capítulo</td><td>1 — Introdução à IA</td></tr><tr><td>Questões</td><td>6 de 40 (15%)</td></tr><tr><td>Tempo oficial de treino</td><td>~120 min</td></tr><tr><td>Prova</td><td>40 questões, 60 min (+25% para não-nativos), corte de 65%</td></tr><tr><td>Pré-requisito</td><td>CTFL</td></tr></tbody></table>
+<p>Capítulo de fundação com peso real: 6 questões recompensam distinções precisas — IA versus convencional, narrow versus general versus super IA, onde hardware e frameworks entram, e por que regulação existe. Aprenda os contrastes, não só as definições.</p>
+<hr>
+<h2>Conceitos, explicados</h2>
+<table><thead><tr><th>Conceito</th><th>O que significa</th><th>Por que importa</th></tr></thead><tbody><tr><td><strong>IA vs sistemas convencionais</strong></td><td>Software convencional segue regras explícitas; sistemas de IA inferem comportamento de dados e exemplos.</td><td>O oráculo de teste muda: a saída esperada costuma ser uma distribuição ou um limiar de qualidade, não um valor exato.</td></tr><tr><td><strong>Narrow, general, super IA</strong></td><td>Narrow IA faz uma tarefa; general IA igualaria a amplitude humana; super IA passaria dela. Os sistemas de hoje são narrow.</td><td>Pegadinhas da prova inflam a capacidade; o escopo de teste deve casar com a tarefa narrow realmente implantada.</td></tr><tr><td><strong>Comportamento probabilístico</strong></td><td>A mesma entrada pode gerar saídas diferentes, e a qualidade é estatística.</td><td>Uma execução que passa prova pouco; o teste precisa de amostras, repetições e critério de aceitação.</td></tr><tr><td><strong>Hardware de IA</strong></td><td>Processadores especializados aceleram treino e inferência além de CPUs de propósito geral.</td><td>Teste de performance, custo e latência depende de onde o modelo roda, não só do código.</td></tr><tr><td><strong>Frameworks e plataformas</strong></td><td>Bibliotecas e plataformas oferecem blocos de construção, treino e implantação de modelos.</td><td>O testador herda padrões e limites deles; conhecer a stack diz onde defeitos podem se esconder.</td></tr><tr><td><strong>Regulação e normas</strong></td><td>Regras e normas enquadram segurança, transparência, uso de dados e responsabilidade em sistemas de IA.</td><td>Conformidade vira requisito testável, com evidência — não nota de rodapé jurídica após o lançamento.</td></tr></tbody></table>
+<p>A mensagem do capítulo numa frase: comportamento aprendido de dados não pode ser testado como se fosse comportamento escrito em regras. Tudo o que vem depois — características de qualidade, ML, teste de dados e de modelo — é consequência.</p>
+<hr>
+<h2>Glossário de conceitos</h2>
+<p>Os termos que este capítulo usa, em linguagem simples — com um exemplo de cada um.</p>
+<table><thead><tr><th>Termo</th><th>Em linguagem simples</th><th>Exemplo prático</th></tr></thead><tbody><tr><td><strong>Sistema baseado em IA</strong></td><td>Software cujo comportamento vem, em boa parte, de um modelo aprendido.</td><td>Um classificador de documentos que aprendeu categorias de exemplos rotulados.</td></tr><tr><td><strong>Narrow IA</strong></td><td>IA construída para uma tarefa específica.</td><td>Um modelo que só extrai campos de faturas.</td></tr><tr><td><strong>General / super IA</strong></td><td>IA hipotética com amplitude humana, ou além dela.</td><td>Útil como contraste de prova; não é o que seu produto entrega hoje.</td></tr><tr><td><strong>Modelo</strong></td><td>O artefato aprendido que mapeia entradas para saídas.</td><td>O classificador treinado dentro da funcionalidade de documentos.</td></tr><tr><td><strong>Treino / inferência</strong></td><td>Treino aprende dos dados; inferência usa o modelo aprendido em entrada nova.</td><td>Treinar em documentos passados; inferir no que o usuário acabou de enviar.</td></tr><tr><td><strong>Framework</strong></td><td>Blocos reutilizáveis para criar e rodar modelos.</td><td>A biblioteca que o time usa para treinar e servir o classificador.</td></tr><tr><td><strong>Determinístico</strong></td><td>Mesma entrada, mesma saída, sempre.</td><td>Uma regra de cálculo de imposto — contraste com um classificador probabilístico.</td></tr><tr><td><strong>Regulação</strong></td><td>Regras externas que o sistema precisa satisfazer, com evidência.</td><td>Deveres de proteção de dados que limitam o que o dado de treino pode conter.</td></tr></tbody></table>
+<hr>
+<h2>Um exemplo claro e prático</h2>
+<p>Imagine duas funcionalidades que “leem um documento”: uma aplica regras fixas de layout, a outra usa um modelo aprendido para extrair campos.</p>
+<ol><li>Nomeie a diferença: a funcionalidade de regras falha onde o layout muda; a de modelo falha onde o dado difere do que ela aprendeu.</li><li>Faça as perguntas do capítulo 1: qual é a tarefa narrow, que dado a ensinou, onde roda a inferência, qual framework a serve?</li><li>Confira o enquadramento externo: que regulação e deveres de dados valem para os documentos processados?</li><li>Escreva a consequência para o teste: valores exatos esperados para as regras; critério de qualidade amostrado para o modelo.</li></ol>
+<p><strong>O que muda:</strong> o testador para de perguntar só “a saída está certa?” e começa a perguntar “certa com que frequência, em que dados, sob quais regras?” — a pergunta que o resto do CT-AI ensina a responder.</p>
+<hr>
+<h2>Passo a passo de estudo</h2>
+<ol><li>Leia o capítulo 1 do syllabus oficial do CT-AI v2.0 e monte um contraste em duas colunas: convencional versus baseado em IA.</li><li>Defina narrow, general e super IA numa frase cada, com exemplo atual só para narrow.</li><li>Mapeie uma funcionalidade de IA fictícia de ponta a ponta: dados, treino, modelo, inferência, hardware, framework.</li><li>Liste quais preocupações regulatórias valem para essa funcionalidade e que evidência um testador poderia produzir.</li><li>Responda às questões da prova de exemplo oficial deste capítulo e registre os erros pelo contraste confundido.</li></ol>
+<hr>
+<h2>Exercício de fixação (estilo prova)</h2>
+<p>Um time testa um classificador de documentos aprendido rodando cada caso uma vez e esperando uma saída exata, como fazia com software de regras. Qual é o erro central do capítulo 1?</p>
+<ul><li>A) O framework foi escolhido antes do teste</li><li>B) Tratar comportamento probabilístico e aprendido como comportamento determinístico de regras</li><li>C) Usar narrow IA em vez de general IA</li><li>D) Rodar inferência em hardware especializado</li></ul>
+<p><strong>Resposta comentada:</strong> B. Comportamento de IA é aprendido de dados e probabilístico; uma checagem única de saída exata não prova qualidade. Frameworks (A) e hardware (D) são partes normais da stack, e narrow IA (C) é o que sistemas reais são.</p>
+<hr>
+<h2>Como aplicar no trabalho</h2>
+<ul><li>No seu próximo plano de teste de uma funcionalidade de IA, escreva o contraste convencional versus IA explicitamente.</li><li>Identifique a tarefa narrow, a fonte dos dados de treino e o ambiente de inferência antes de desenhar casos.</li><li>Pergunte qual regulação vale e transforme cada dever em objetivo de teste checável.</li><li>Troque expectativas exatas únicas por critério amostrado onde a saída é probabilística.</li></ul>
+<hr>
+<h2>Como medir impacto</h2>
+<p><em>Exemplo hipotético — ideias para medir este tema, não resultados afirmados.</em></p>
+<ul><li>Resultado: proporção das funcionalidades de IA em escopo com as perguntas do capítulo 1 respondidas no plano de teste.</li><li>Qualidade / risco: defeitos ligados a dado ou comportamento de modelo que teste estilo-regra teria perdido.</li><li>Custo / esforço: tempo gasto rerodando casos únicos versus avaliação amostrada, comparado com honestidade.</li></ul>
+<hr>
+<h2>Trade-offs, com honestidade</h2>
+<table><thead><tr><th>Tratar IA como convencional</th><th>Tratar IA como aprendida</th></tr></thead><tbody><tr><td>asserções exatas familiares</td><td>critério amostrado e estatístico</td></tr><tr><td>risco: falsa confiança de uma execução verde</td><td>risco: mais preparo, dados e repetições</td></tr><tr><td>rápido de escrever</td><td>prova algo sobre o comportamento real</td></tr></tbody></table>
+<p>Minha divisão: asserções exatas para a casca convencional em volta do modelo — APIs, formatos, permissões — e critério estatístico para o núcleo aprendido. A fronteira entre os dois é a habilidade do capítulo 1.</p>
+<hr>
+<h2>Checklist: antes de avançar</h2>
+<ul><li>☐ Consigo contrastar sistemas baseados em IA e convencionais sem consultar?</li><li>☐ Consigo definir narrow, general e super IA e posicionar os sistemas de hoje corretamente?</li><li>☐ Sei por que hardware e frameworks importam para um testador?</li><li>☐ Consigo nomear preocupações regulatórias e a evidência que o teste pode produzir?</li><li>☐ Sei por que uma execução de saída exata prova pouco para um modelo?</li></ul>
+<hr>
+<h2>Runbook: aplicar no seu time</h2>
+<p><strong>Pré-requisitos</strong></p>
+<ul><li>Uma funcionalidade de IA para analisar, real ou fictícia</li><li>Acesso a quem responde perguntas de dados, modelo e implantação</li><li>O capítulo oficial do syllabus aberto ao lado</li></ul>
+<p><strong>Passos</strong></p>
+<ol><li>Descreva a tarefa narrow numa frase.</li><li>Mapeie dados, treino, modelo, inferência, hardware e framework.</li><li>Liste a regulação aplicável e a evidência que cada dever precisa.</li><li>Separe os objetivos de teste: exatos para a casca convencional, estatísticos para o núcleo aprendido.</li><li>Registre perguntas abertas como riscos, não como premissas.</li></ol>
+<p><strong>Verificar se funciona</strong></p>
+<ul><li>Toda pergunta do capítulo 1 tem resposta ou risco aberto explícito</li><li>Objetivos de teste casam com a natureza probabilística do núcleo</li><li>Deveres regulatórios aparecem como objetivos checáveis, não como prosa</li></ul>
+<p><strong>Se der errado — rollback</strong></p>
+<ul><li>Se a funcionalidade for de regras, abandone o critério estatístico e teste as regras exatamente.</li><li>Se faltar acesso a dados ou modelo, escale o ponto cego em vez de fingir cobertura.</li><li>Revisite o mapa quando modelo ou dados mudarem — o sistema que você testou mudou também.</li></ul>
+<hr>
+<h2>Lições aprendidas</h2>
+<ul><li>Comportamento aprendido muda o oráculo: qualidade vira limiar sobre amostras.</li><li>Narrow IA é a realidade a testar; general e super IA são contrastes, não escopo.</li><li>Regulação é fonte de objetivos de teste, não pensamento tardio.</li></ul>
+<hr>
+<h2>Referências</h2>
+<ul><li><a href="https://istqb.org/certifications/certified-tester-ai-testing-ct-ai/">ISTQB CT-AI v2.0 — página oficial da certificação (syllabus, downloads)</a></li><li><a href="https://istqb.org/">ISTQB — site oficial</a></li></ul>
+<p><em>Referências oficiais do ISTQB — o syllabus é a fonte da verdade sobre o que cai na prova; a aplicação de estudo e as conclusões são minhas.</em></p>
+<footer>Thiago Alessandro · thiago.alessandro@gmail.com · <a href="https://calendar.app.google/2dbU6kWQRWoRL78C8" target="_blank" rel="noopener">Agendar uma conversa</a></footer>
+</main></body></html>

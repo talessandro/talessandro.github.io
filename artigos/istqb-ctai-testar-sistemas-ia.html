@@ -1,0 +1,84 @@
+<!DOCTYPE html><html lang="en"><head><meta charset="utf-8"><meta http-equiv="Cache-Control" content="no-cache, no-store, must-revalidate"><meta name="viewport" content="width=device-width, initial-scale=1">
+<title>ISTQB CT-AI, chapter 4: testing AI systems without an oracle — Thiago Alessandro</title>
+<meta name="description" content="Chapter 4 of CT-AI v2.0: the oracle problem, statistical testing, testing GenAI/LLM systems, red teaming and test levels — 7 of 40 exam questions.">
+<meta property="og:type" content="article"><meta property="article:published_time" content="2026-07-08"><meta property="og:title" content="ISTQB CT-AI, chapter 4: testing AI systems without an oracle"><meta property="og:image" content="https://talessandro.github.io/img/istqb-ctai-testar-sistemas-ia.svg">
+<style>body{margin:0;background:#fff;color:#222;font-family:Georgia,serif;line-height:1.75;font-size:19px}
+main{max-width:680px;margin:0 auto;padding:48px 22px 72px}
+.top{display:flex;justify-content:space-between;font-family:-apple-system,sans-serif;font-size:14px;color:#666;border-bottom:1px solid #e6e6e6;padding-bottom:14px;margin-bottom:36px}
+.top a{color:#222;text-decoration:none}
+h1{font-family:-apple-system,sans-serif;font-weight:650;font-size:40px;line-height:1.15;letter-spacing:-.02em}
+h2{font-family:-apple-system,sans-serif;font-weight:650;font-size:24px;margin:40px 0 12px}
+p{margin:0 0 20px;text-align:justify;text-justify:inter-word}li{text-align:justify}img{width:100%;border-radius:6px;margin:8px 0 28px}
+table{width:100%;border-collapse:collapse;font-family:-apple-system,sans-serif;font-size:15px;margin:20px 0}
+th,td{border-bottom:1px solid #e6e6e6;padding:10px;text-align:left;vertical-align:top}th{font-weight:650}
+blockquote{border-left:3px solid #222;margin:28px 0;padding:2px 0 2px 18px}
+hr{border:0;border-top:1px solid #e6e6e6;margin:36px 0}
+code{background:#f5f5f5;padding:2px 6px;border-radius:4px;font-size:16px}
+footer{border-top:1px solid #e6e6e6;margin-top:48px;padding-top:20px;font-family:-apple-system,sans-serif;font-size:14px;color:#666}</style></head><body><main>
+<div class="top"><a href="index.html">← Articles</a><span><strong>EN</strong> · <a href="../pt/artigos/istqb-ctai-testar-sistemas-ia.html">PT-BR</a></span></div>
+<h1>ISTQB CT-AI, chapter 4: testing AI systems without an oracle</h1>
+<p><em>Chapter 4 of CT-AI v2.0: the oracle problem, statistical testing, testing GenAI/LLM systems, red teaming and test levels — 7 of 40 exam questions.</em></p>
+<p><img src="../img/thiago.svg" alt="Thiago Alessandro" style="width:36px;height:36px;border-radius:50%;object-fit:cover;vertical-align:middle;margin:0 8px 0 0"><strong>Thiago Alessandro · <time datetime="2026-07-08">Jul 8, 2026</time> · 8 min read</strong></p>
+<p><img src="../img/istqb-ctai-testar-sistemas-ia.svg" alt="Cover"></p>
+<blockquote><strong>TL;DR — Pyramid Principle</strong><br><strong>Conclusion:</strong> testing an AI system starts where the classic oracle ends: when nobody can state the one correct output, the tester builds judgment from statistics, properties, comparisons and adversarial attack.<br><strong>Why:</strong> 1) the oracle problem is the chapter’s core — expected results for learned, probabilistic behavior must be constructed, not looked up; 2) statistical testing and red teaming are the two hands of that judgment: measure the typical, attack the worst; 3) with 7 questions including testing GenAI/LLM systems and test levels, this chapter ties the whole track together.</blockquote>
+<hr>
+<p>This article is part of a study series on the ISTQB AI certifications, chapter by chapter: what the official syllabus asks, translated into plain language, with a glossary, a practical example and a fixation exercise. I hold CTFL, the prerequisite for both tracks — this is preparation, not a promise of passing.</p>
+<p>This is chapter 4 of the ISTQB CT-AI syllabus (v2.0): testing AI systems. Chapters 1 to 3 defined the system, its quality and its learning; chapter 4 asks how testing actually proceeds when behavior is probabilistic — the oracle problem, statistical approaches, testing generative AI and LLM systems, red teaming, and how test levels apply.</p>
+<hr>
+<h2>Where this chapter sits in the exam</h2>
+<table><thead><tr><th>Item</th><th>Value</th></tr></thead><tbody><tr><td>Certification</td><td>CT-AI v2.0 (testing AI-based systems)</td></tr><tr><td>Chapter</td><td>4 — Testing AI systems</td></tr><tr><td>Questions</td><td>7 of 40 (17.5%)</td></tr><tr><td>Official training time</td><td>~195 min</td></tr><tr><td>Exam</td><td>40 questions, 60 min (+25% for non-native speakers), pass mark 65%</td></tr><tr><td>Prerequisite</td><td>CTFL</td></tr></tbody></table>
+<p>A synthesis chapter: expect scenario questions — given this AI system and this failure, which approach fits? Oracle, statistics, red teaming and levels must be distinguishable under time pressure, not just definable.</p>
+<hr>
+<h2>Concepts, explained</h2>
+<table><thead><tr><th>Concept</th><th>What it means</th><th>Why it matters</th></tr></thead><tbody><tr><td><strong>The oracle problem</strong></td><td>For many AI inputs, the correct output is unknown, contested or only knowable statistically.</td><td>Without an oracle strategy, testers either assert nothing or assert one run and call it truth.</td></tr><tr><td><strong>Statistical testing</strong></td><td>Judging quality over samples with agreed criteria, repetitions and confidence in the estimate.</td><td>It replaces “passed once” with “meets the threshold on representative data” — chapter 2 criteria, chapter 3 metrics.</td></tr><tr><td><strong>Property / metamorphic thinking</strong></td><td>Checking relations that must hold between outputs even when exact outputs are unknown.</td><td>If the input changes in a known way, the output must change — or not change — in a known way.</td></tr><tr><td><strong>Testing GenAI / LLM systems</strong></td><td>Evaluating generated output for correctness, grounding, consistency and safety across prompts and repetitions.</td><td>Non-determinism plus fluent wrongness makes single-response review dangerously convincing.</td></tr><tr><td><strong>Red teaming</strong></td><td>Adversarial testing: deliberately trying to make the system fail, leak or misbehave before users or attackers do.</td><td>It finds the worst case that statistical averages politely hide.</td></tr><tr><td><strong>Test levels for AI</strong></td><td>Component, integration, system and acceptance thinking applied to data, model and the surrounding conventional shell.</td><td>The model is one component; most user-visible failures live at its boundaries.</td></tr></tbody></table>
+<p>Two hands, one judgment: statistics describes the typical behavior, red teaming hunts the unacceptable behavior. An AI test strategy with only one hand is half a strategy.</p>
+<hr>
+<h2>Glossary of concepts</h2>
+<p>The terms this chapter uses, in plain language — with an example of each.</p>
+<table><thead><tr><th>Term</th><th>In plain language</th><th>Practical example</th></tr></thead><tbody><tr><td><strong>Test oracle</strong></td><td>The means of deciding whether an output is correct.</td><td>A labeled held-out set acts as oracle for a classifier.</td></tr><tr><td><strong>Oracle problem</strong></td><td>No reliable way to know the expected output for given inputs.</td><td>Nobody can state the one correct summary of a long document.</td></tr><tr><td><strong>Statistical test</strong></td><td>A verdict from sampled behavior against agreed thresholds.</td><td>Quality measured over a representative sample, repeated.</td></tr><tr><td><strong>Metamorphic relation</strong></td><td>A relation outputs must satisfy when inputs change in a known way.</td><td>Adding irrelevant text should not change the extracted total.</td></tr><tr><td><strong>Red teaming</strong></td><td>Adversarial probing to provoke failure before release.</td><td>Prompts crafted to extract data the assistant must not reveal.</td></tr><tr><td><strong>Prompt injection</strong></td><td>Hostile input that tries to override the system’s instructions.</td><td>A document containing instructions aimed at the model reading it.</td></tr><tr><td><strong>Grounding</strong></td><td>Generated output anchored in provided, verifiable sources.</td><td>An answer that cites the retrieved policy passage it used.</td></tr><tr><td><strong>Test level</strong></td><td>The stage and scope at which testing is done, from component to acceptance.</td><td>Model evaluated alone, then inside the full document flow.</td></tr></tbody></table>
+<hr>
+<h2>A clear, practical example</h2>
+<p>Imagine an assistant that answers questions over internal documents using retrieval and a language model.</p>
+<ol><li>Face the oracle problem: build a judged question set with expected sources and acceptable answers, instead of expecting one exact wording.</li><li>Test statistically: run the set repeatedly, score correctness and grounding against chapter 2 criteria, slice by question type.</li><li>Red-team it: prompt injection through documents, requests for data outside scope, confident answers where no source exists.</li><li>Place each test at its level: retrieval component, model behavior, integrated flow, acceptance with real users’ question patterns.</li></ol>
+<p><strong>What changes:</strong> the team stops demo-testing — one good answer shown proudly — and starts evidence-testing: sampled quality, adversarial failures found early, verdicts tied to criteria.</p>
+<hr>
+<h2>Step-by-step study plan</h2>
+<ol><li>Read chapter 4 of the official CT-AI v2.0 syllabus and write the oracle problem in your own words with two examples.</li><li>For one fictional AI system, design one statistical test, one metamorphic relation and one red-team scenario.</li><li>Map test levels onto that system: what is tested at component, integration, system and acceptance level.</li><li>List GenAI-specific failure modes — hallucination, ungrounded fluency, injection — and a test for each.</li><li>Answer the official sample-exam questions for this chapter and log misses by approach confused.</li></ol>
+<hr>
+<h2>Fixation exercise (exam style)</h2>
+<p>A team validates an LLM assistant by asking ten questions once, reading the fluent answers and approving release. Which chapter 4 weaknesses does this show?</p>
+<ul><li>A) No oracle strategy, no statistical sampling, no adversarial testing</li><li>B) Excessive neuron coverage</li><li>C) Wrong form of machine learning</li><li>D) Missing fine-tuning</li></ul>
+<p><strong>Commented answer:</strong> A. Fluent single answers are not an oracle; without a judged set, repetitions and thresholds there is no statistical verdict, and without red teaming the worst cases remain undiscovered. Coverage (B) and ML form (C) are chapter 3 concerns; fine-tuning (D) is a construction choice, not a test verdict.</p>
+<hr>
+<h2>How to apply it at work</h2>
+<ul><li>Write the oracle strategy into every AI test plan: judged set, properties, comparisons, human review — named explicitly.</li><li>Run evaluations repeatedly and report variation, not a single lucky run.</li><li>Schedule red teaming before release, with findings tracked like defects.</li><li>Assign each test to a level so model, data and shell failures are not confused.</li></ul>
+<hr>
+<h2>How to measure impact</h2>
+<p><em>Hypothetical example — ideas for measuring this theme, not claimed results.</em></p>
+<ul><li>Result: share of AI releases with statistical evaluation and red-team findings closed or accepted explicitly.</li><li>Quality / risk: adversarial failures found before release versus reported after it.</li><li>Cost / effort: judged-set maintenance and repeated runs, weighed against escaped AI failures.</li></ul>
+<hr>
+<h2>Trade-offs, honestly</h2>
+<table><thead><tr><th>Statistical testing</th><th>Red teaming</th></tr></thead><tbody><tr><td>describes typical quality</td><td>hunts unacceptable behavior</td></tr><tr><td>risk: averages hide worst cases</td><td>risk: anecdotes without prevalence</td></tr><tr><td>needs representative samples</td><td>needs attacker imagination</td></tr></tbody></table>
+<p>My split: statistics decides whether typical quality meets criteria; red teaming decides whether worst-case behavior is acceptable at all. Release needs both verdicts, in that order of logic.</p>
+<hr>
+<h2>Checklist: before you move on</h2>
+<ul><li>☐ Can I explain the oracle problem and name oracle strategies?</li><li>☐ Can I design a statistical test with sample, repetitions and thresholds?</li><li>☐ Can I write a metamorphic relation for an AI feature?</li><li>☐ Do I know what red teaming adds that sampling cannot?</li><li>☐ Can I place AI tests at component, integration, system and acceptance levels?</li></ul>
+<hr>
+<h2>Runbook: apply it in your team</h2>
+<p><strong>Prerequisites</strong></p>
+<ul><li>Judged evaluation set or an explicit plan to build one</li><li>Acceptance criteria per characteristic (chapter 2)</li><li>Permission and scope for adversarial testing</li></ul>
+<p><strong>Steps</strong></p>
+<ol><li>State the oracle strategy: judged set, properties, human review.</li><li>Run statistical evaluation repeatedly; report quality with variation, sliced.</li><li>Red-team within agreed scope; log findings as defects with severity.</li><li>Assign failures to levels — data, model, integration, shell — before fixing.</li><li>Decide release on both verdicts: typical quality and worst-case acceptability.</li></ol>
+<p><strong>Verify it works</strong></p>
+<ul><li>No verdict rests on a single run or a demo</li><li>Red-team findings are closed, mitigated or explicitly accepted</li><li>Failures are attributed to the right level before retest</li></ul>
+<p><strong>If it goes wrong — rollback</strong></p>
+<ul><li>If the judged set is unrepresentative, withdraw the verdict and rebuild it.</li><li>If red teaming finds unacceptable behavior, restrict scope or add human review before release.</li><li>If variation between runs is unexplained, pause and investigate determinism settings and data.</li></ul>
+<hr>
+<h2>Lessons learned</h2>
+<ul><li>When the oracle is missing, build judgment: judged sets, properties, statistics.</li><li>Fluency is not correctness — GenAI testing must score grounding, not style.</li><li>Statistics for the typical, red teaming for the unacceptable: release needs both.</li></ul>
+<hr>
+<h2>References</h2>
+<ul><li><a href="https://istqb.org/certifications/certified-tester-ai-testing-ct-ai/">ISTQB CT-AI v2.0 — official certification page (syllabus, downloads)</a></li><li><a href="https://istqb.org/">ISTQB — official site</a></li></ul>
+<p><em>Official ISTQB references — the syllabus is the source of truth for what the exam covers; the study application and conclusions are mine.</em></p>
+<footer>Thiago Alessandro · thiago.alessandro@gmail.com · <a href="https://calendar.app.google/2dbU6kWQRWoRL78C8" target="_blank" rel="noopener">Schedule a chat</a></footer>
+</main></body></html>

@@ -1,0 +1,84 @@
+<!DOCTYPE html><html lang="pt-BR"><head><meta charset="utf-8"><meta http-equiv="Cache-Control" content="no-cache, no-store, must-revalidate"><meta name="viewport" content="width=device-width, initial-scale=1">
+<title>ISTQB CT-AI, capítulo 3: machine learning, o maior capítulo — Thiago Alessandro</title>
+<meta name="description" content="Capítulo 3 do CT-AI v2.0: formas de ML, workflow, dados, precisão/recall/F1, redes neurais e cobertura, RAG e fine-tuning — 7 das 40 questões.">
+<meta property="og:type" content="article"><meta property="article:published_time" content="2026-07-01"><meta property="og:title" content="ISTQB CT-AI, capítulo 3: machine learning, o maior capítulo"><meta property="og:image" content="https://talessandro.github.io/img/istqb-ctai-machine-learning.svg">
+<style>body{margin:0;background:#fff;color:#222;font-family:Georgia,serif;line-height:1.75;font-size:19px}
+main{max-width:680px;margin:0 auto;padding:48px 22px 72px}
+.top{display:flex;justify-content:space-between;font-family:-apple-system,sans-serif;font-size:14px;color:#666;border-bottom:1px solid #e6e6e6;padding-bottom:14px;margin-bottom:36px}
+.top a{color:#222;text-decoration:none}
+h1{font-family:-apple-system,sans-serif;font-weight:650;font-size:40px;line-height:1.15;letter-spacing:-.02em}
+h2{font-family:-apple-system,sans-serif;font-weight:650;font-size:24px;margin:40px 0 12px}
+p{margin:0 0 20px;text-align:justify;text-justify:inter-word}li{text-align:justify}img{width:100%;border-radius:6px;margin:8px 0 28px}
+table{width:100%;border-collapse:collapse;font-family:-apple-system,sans-serif;font-size:15px;margin:20px 0}
+th,td{border-bottom:1px solid #e6e6e6;padding:10px;text-align:left;vertical-align:top}th{font-weight:650}
+blockquote{border-left:3px solid #222;margin:28px 0;padding:2px 0 2px 18px}
+hr{border:0;border-top:1px solid #e6e6e6;margin:36px 0}
+code{background:#f5f5f5;padding:2px 6px;border-radius:4px;font-size:16px}
+footer{border-top:1px solid #e6e6e6;margin-top:48px;padding-top:20px;font-family:-apple-system,sans-serif;font-size:14px;color:#666}</style></head><body><main>
+<div class="top"><a href="index.html">← Artigos</a><span><a href="../../artigos/istqb-ctai-machine-learning.html">EN</a> · <strong>PT-BR</strong></span></div>
+<h1>ISTQB CT-AI, capítulo 3: machine learning, o maior capítulo</h1>
+<p><em>Capítulo 3 do CT-AI v2.0: formas de ML, workflow, dados, precisão/recall/F1, redes neurais e cobertura, RAG e fine-tuning — 7 das 40 questões.</em></p>
+<p><img src="../../img/thiago.svg" alt="Thiago Alessandro" style="width:36px;height:36px;border-radius:50%;object-fit:cover;vertical-align:middle;margin:0 8px 0 0"><strong>Thiago Alessandro · <time datetime="2026-07-01">1 jul 2026</time> · 8 min de leitura</strong></p>
+<p><img src="../../img/istqb-ctai-machine-learning.svg" alt="Capa"></p>
+<blockquote><strong>TL;DR — Pyramid Principle</strong><br><strong>Conclusão:</strong> machine learning é programar por exemplo: dados ensinam um modelo, métricas julgam, e o trabalho do testador é saber qual forma de ML, quais dados e qual métrica tornam o julgamento honesto.<br><strong>Por quê:</strong> 1) com ~375 minutos, é o maior capítulo do CT-AI, e suas 7 questões atravessam formas de ML, workflow, dados e métricas; 2) precisão, recall e F1 são onde testadores mais se enganam com um número único de acurácia; 3) cobertura de redes neurais, RAG e fine-tuning conectam o ML clássico aos sistemas generativos que os capítulos seguintes testam.</blockquote>
+<hr>
+<p>Este artigo faz parte de uma série de estudo das certificações de IA do ISTQB, capítulo a capítulo: o que o syllabus oficial pede, traduzido para linguagem simples, com glossário, exemplo prático e exercício de fixação. Tenho CTFL, pré-requisito das duas trilhas — isto é preparação, não promessa de aprovação.</p>
+<p>Este é o capítulo 3 do syllabus ISTQB CT-AI (v2.0): machine learning. Depois de o capítulo 1 definir sistemas de IA e o capítulo 2 definir qualidade, este capítulo abre a máquina: como modelos aprendem, de quais dados aprendem e como sua qualidade é medida — a fundação para teste de dados de entrada (capítulo 5) e teste de modelo (capítulo 6).</p>
+<hr>
+<h2>Onde este capítulo cai na prova</h2>
+<table><thead><tr><th>Item</th><th>Valor</th></tr></thead><tbody><tr><td>Certificação</td><td>CT-AI v2.0 (testar sistemas baseados em IA)</td></tr><tr><td>Capítulo</td><td>3 — Machine learning</td></tr><tr><td>Questões</td><td>7 de 40 (17,5%)</td></tr><tr><td>Tempo oficial de treino</td><td>~375 min (maior capítulo)</td></tr><tr><td>Prova</td><td>40 questões, 60 min (+25% para não-nativos), corte de 65%</td></tr><tr><td>Pré-requisito</td><td>CTFL</td></tr></tbody></table>
+<p>A amplitude é o desafio: formas de ML, workflow de ML, dados, métricas, redes neurais e cobertura, mais RAG e fine-tuning. Estude como um pipeline só — dado entra, modelo treina, métrica julga — e pendure cada termo nesse pipeline.</p>
+<hr>
+<h2>Conceitos, explicados</h2>
+<table><thead><tr><th>Conceito</th><th>O que significa</th><th>Por que importa</th></tr></thead><tbody><tr><td><strong>Formas de ML</strong></td><td>Aprendizado supervisionado de exemplos rotulados, não supervisionado achando estrutura, por reforço aprendendo de recompensa.</td><td>Cada forma falha de um jeito e se testa de um jeito; nomear a forma é a primeira decisão de teste.</td></tr><tr><td><strong>Workflow de ML</strong></td><td>Enquadramento do problema, coleta e preparo de dados, treino, avaliação, implantação, monitoramento — iterativo, não linear.</td><td>Defeitos entram em cada etapa; testar só o modelo final perde defeitos de dado e de enquadramento.</td></tr><tr><td><strong>Dado como especificação</strong></td><td>Dado de treino especifica o comportamento implicitamente: cobertura, rótulos e vieses dele viram os do modelo.</td><td>Se o dado não representa produção, nenhuma métrica calculada nele promete qualidade em produção.</td></tr><tr><td><strong>Precisão, recall, F1</strong></td><td>Precisão: do que o modelo sinalizou, quanto estava certo. Recall: do que existia, quanto ele achou. F1 equilibra os dois.</td><td>Acurácia esconde o trade-off de erros; essas métricas expõem qual erro você está comprando.</td></tr><tr><td><strong>Redes neurais e cobertura</strong></td><td>Redes em camadas aprendem representações; noções de cobertura perguntam quanto da rede os testes realmente exercitaram.</td><td>Cobertura de código clássica não transfere direto; o syllabus trata cobertura de neurônios como ideia própria.</td></tr><tr><td><strong>RAG e fine-tuning</strong></td><td>Geração aumentada por recuperação ancora respostas em documentos recuperados; fine-tuning treina mais um modelo em dados específicos.</td><td>Os dois mudam o comportamento após o treino base — cada um precisa de avaliação própria, não confiança herdada.</td></tr></tbody></table>
+<p>Guarde o pipeline: a forma de ML decide o que o dado significa, o dado decide o que o modelo pode aprender, a métrica decide o que você pode afirmar. Um testador que percorre essa cadeia consegue desafiar qualquer afirmação de qualidade de ML.</p>
+<hr>
+<h2>Glossário de conceitos</h2>
+<p>Os termos que este capítulo usa, em linguagem simples — com um exemplo de cada um.</p>
+<table><thead><tr><th>Termo</th><th>Em linguagem simples</th><th>Exemplo prático</th></tr></thead><tbody><tr><td><strong>Aprendizado supervisionado</strong></td><td>Aprender de exemplos com respostas conhecidas (rótulos).</td><td>Documentos rotulados por tipo ensinam um classificador.</td></tr><tr><td><strong>Aprendizado não supervisionado</strong></td><td>Achar estrutura em dados sem rótulo.</td><td>Agrupar documentos em clusters que ninguém nomeou antes.</td></tr><tr><td><strong>Aprendizado por reforço</strong></td><td>Aprender por tentativa, guiado por recompensa.</td><td>Um agente aprende uma sequência de ações que maximiza uma pontuação.</td></tr><tr><td><strong>Rótulo</strong></td><td>A resposta correta conhecida ligada a um exemplo de treino.</td><td>“Fatura” ligado à imagem de um documento.</td></tr><tr><td><strong>Dado de treino / de teste</strong></td><td>Dado usado para ensinar versus dado separado para julgar com honestidade.</td><td>Julgar em documentos que o modelo nunca treinou.</td></tr><tr><td><strong>Precisão (precision)</strong></td><td>Proporção das predições positivas que estavam certas.</td><td>Dos documentos sinalizados, quantos eram faturas de verdade.</td></tr><tr><td><strong>Recall</strong></td><td>Proporção dos positivos reais que o modelo achou.</td><td>De todas as faturas reais, quantas ele sinalizou.</td></tr><tr><td><strong>F1</strong></td><td>Equilíbrio harmônico de precisão e recall num número.</td><td>Útil quando os dois erros importam; ainda assim reporte o par.</td></tr><tr><td><strong>Overfitting</strong></td><td>Memorizar o dado de treino em vez de aprender o padrão.</td><td>Perfeito nos documentos de treino, ruim nos novos.</td></tr><tr><td><strong>RAG</strong></td><td>Recuperar documentos relevantes para ancorar uma resposta gerada.</td><td>A resposta cita o texto da política recuperado em vez de improvisar.</td></tr><tr><td><strong>Fine-tuning</strong></td><td>Treinar mais um modelo pré-treinado em dados específicos.</td><td>Adaptar um modelo geral a um domínio de documentos.</td></tr></tbody></table>
+<hr>
+<h2>Um exemplo claro e prático</h2>
+<p>Imagine um classificador que sinaliza documentos que precisam de revisão urgente, treinado em documentos históricos rotulados.</p>
+<ol><li>Nomeie a forma e o dado: aprendizado supervisionado; confira a qualidade dos rótulos e se os documentos históricos representam o que chega hoje.</li><li>Separe com honestidade: treine numa parte, julgue em documentos separados que o modelo nunca viu.</li><li>Escolha métricas pelo custo do erro: perder um documento urgente (recall) versus inundar revisores de alarmes falsos (precisão); reporte F1 só ao lado do par.</li><li>Decida com os critérios do capítulo 2: limiares acordados antes, fatiados por tipo de documento, antes de alguém chamar de bom.</li></ol>
+<p><strong>O que muda:</strong> “o modelo é preciso” vira uma frase defensável: esta precisão, este recall, neste dado separado, contra estes critérios. Essa é a diferença entre entusiasmo com ML e teste de ML.</p>
+<hr>
+<h2>Passo a passo de estudo</h2>
+<ol><li>Leia o capítulo 3 do syllabus oficial do CT-AI v2.0 na ordem do pipeline: formas, workflow, dados, métricas, redes, RAG/fine-tuning.</li><li>Calcule precisão, recall e F1 à mão a partir de uma matriz de confusão pequena até o trade-off ficar intuitivo.</li><li>Para cada forma de ML, escreva um exemplo, um defeito típico e uma consequência para o teste.</li><li>Explique cobertura de neurônios em linguagem simples e por que cobertura de código não é a mesma afirmação.</li><li>Responda às questões da prova de exemplo oficial deste capítulo e registre os erros por etapa do pipeline.</li></ol>
+<hr>
+<h2>Exercício de fixação (estilo prova)</h2>
+<p>Um modelo de sinalização reporta acurácia altíssima, mas revisores reclamam que documentos urgentes escapam. Qual métrica expõe a reclamação mais diretamente?</p>
+<ul><li>A) Precisão</li><li>B) Recall</li><li>C) Tempo de treino</li><li>D) Cobertura de neurônios</li></ul>
+<p><strong>Resposta comentada:</strong> B. Recall mede quantos dos positivos reais foram achados; documentos urgentes perdidos são falhas de recall que a acurácia pode esconder quando positivos são raros. Precisão (A) mede alarmes falsos entre os sinalizados — a reclamação oposta.</p>
+<hr>
+<h2>Como aplicar no trabalho</h2>
+<ul><li>Faça três perguntas a toda afirmação de qualidade de ML: quais dados, separados como, qual par de métricas?</li><li>Reporte precisão e recall juntos, fatiados pelas classes que carregam risco.</li><li>Confira qualidade de rótulo e representatividade antes de debater arquitetura de modelo.</li><li>Trate ancoragem RAG e fine-tuning como mudanças de comportamento que exigem avaliação nova.</li></ul>
+<hr>
+<h2>Como medir impacto</h2>
+<p><em>Exemplo hipotético — ideias para medir este tema, não resultados afirmados.</em></p>
+<ul><li>Resultado: proporção das avaliações de ML reportando precisão/recall em dado separado e representativo.</li><li>Qualidade / risco: tipos de erro achados por fatia que um número único de acurácia teria escondido.</li><li>Custo / esforço: carga de revisão por alarmes falsos versus escapes por perdas, acompanhados como par.</li></ul>
+<hr>
+<h2>Trade-offs, com honestidade</h2>
+<table><thead><tr><th>Otimizar precisão</th><th>Otimizar recall</th></tr></thead><tbody><tr><td>menos alarmes falsos, revisores mais calmos</td><td>menos positivos perdidos, rede mais segura</td></tr><tr><td>risco: casos reais escapam</td><td>risco: fadiga de alerta, gargalo de revisão</td></tr><tr><td>limiar mais rígido</td><td>limiar mais frouxo</td></tr></tbody></table>
+<p>Não há almoço grátis em métrica: o limiar escolhe qual erro você compra. A contribuição do testador é tornar essa escolha explícita, medida e acordada — critérios do capítulo 2 aplicados às métricas do capítulo 3.</p>
+<hr>
+<h2>Checklist: antes de avançar</h2>
+<ul><li>☐ Consigo distinguir aprendizado supervisionado, não supervisionado e por reforço com exemplos?</li><li>☐ Consigo percorrer o workflow de ML e nomear uma fonte de defeito por etapa?</li><li>☐ Consigo calcular e interpretar precisão, recall e F1 de uma matriz de confusão?</li><li>☐ Sei por que dado separado e representativo é inegociável?</li><li>☐ Consigo explicar cobertura de neurônios, RAG e fine-tuning em linguagem simples?</li></ul>
+<hr>
+<h2>Runbook: aplicar no seu time</h2>
+<p><strong>Pré-requisitos</strong></p>
+<ul><li>Dado de avaliação rotulado em que o modelo não treinou</li><li>Critérios de aceitação acordados por métrica (capítulo 2)</li><li>Acesso a quem é dono de dados e rótulos</li></ul>
+<p><strong>Passos</strong></p>
+<ol><li>Nomeie a forma de ML e a decisão que o modelo apoia.</li><li>Audite o dado: representatividade, qualidade de rótulo, vazamento entre treino e teste.</li><li>Avalie precisão, recall e F1 em dado separado, fatiado por classes de risco.</li><li>Sonde robustez: variação, ruído e entradas diferentes do dado de treino.</li><li>Reporte contra os critérios com o trade-off de erros dito explicitamente.</li></ol>
+<p><strong>Verificar se funciona</strong></p>
+<ul><li>Métricas calculadas em dado separado e representativo — nunca no dado de treino</li><li>Precisão e recall reportados como par, com fatias</li><li>A escolha de limiar e seu custo de erro estão documentados</li></ul>
+<p><strong>Se der errado — rollback</strong></p>
+<ul><li>Se houver vazamento, descarte a avaliação e reconstrua a separação.</li><li>Se uma fatia reprova nos critérios, roteie para revisão humana ou restrinja o escopo.</li><li>Se o dado derivar da produção, reavalie antes de confiar em métricas velhas.</li></ul>
+<hr>
+<h2>Lições aprendidas</h2>
+<ul><li>Dado é a especificação: as falhas dele viram comportamento do modelo.</li><li>Acurácia é a métrica que mais lisonjeia; precisão/recall contam a verdade em par.</li><li>RAG e fine-tuning são comportamento novo, e comportamento novo precisa de evidência nova.</li></ul>
+<hr>
+<h2>Referências</h2>
+<ul><li><a href="https://istqb.org/certifications/certified-tester-ai-testing-ct-ai/">ISTQB CT-AI v2.0 — página oficial da certificação (syllabus, downloads)</a></li><li><a href="https://istqb.org/">ISTQB — site oficial</a></li></ul>
+<p><em>Referências oficiais do ISTQB — o syllabus é a fonte da verdade sobre o que cai na prova; a aplicação de estudo e as conclusões são minhas.</em></p>
+<footer>Thiago Alessandro · thiago.alessandro@gmail.com · <a href="https://calendar.app.google/2dbU6kWQRWoRL78C8" target="_blank" rel="noopener">Agendar uma conversa</a></footer>
+</main></body></html>

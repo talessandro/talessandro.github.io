@@ -1,0 +1,84 @@
+<!DOCTYPE html><html lang="pt-BR"><head><meta charset="utf-8"><meta http-equiv="Cache-Control" content="no-cache, no-store, must-revalidate"><meta name="viewport" content="width=device-width, initial-scale=1">
+<title>ISTQB CT-AI, capítulo 4: testar sistemas de IA sem oráculo — Thiago Alessandro</title>
+<meta name="description" content="Capítulo 4 do CT-AI v2.0: problema do oráculo, teste estatístico, testar sistemas GenAI/LLM, red teaming e níveis de teste — 7 das 40 questões.">
+<meta property="og:type" content="article"><meta property="article:published_time" content="2026-07-08"><meta property="og:title" content="ISTQB CT-AI, capítulo 4: testar sistemas de IA sem oráculo"><meta property="og:image" content="https://talessandro.github.io/img/istqb-ctai-testar-sistemas-ia.svg">
+<style>body{margin:0;background:#fff;color:#222;font-family:Georgia,serif;line-height:1.75;font-size:19px}
+main{max-width:680px;margin:0 auto;padding:48px 22px 72px}
+.top{display:flex;justify-content:space-between;font-family:-apple-system,sans-serif;font-size:14px;color:#666;border-bottom:1px solid #e6e6e6;padding-bottom:14px;margin-bottom:36px}
+.top a{color:#222;text-decoration:none}
+h1{font-family:-apple-system,sans-serif;font-weight:650;font-size:40px;line-height:1.15;letter-spacing:-.02em}
+h2{font-family:-apple-system,sans-serif;font-weight:650;font-size:24px;margin:40px 0 12px}
+p{margin:0 0 20px;text-align:justify;text-justify:inter-word}li{text-align:justify}img{width:100%;border-radius:6px;margin:8px 0 28px}
+table{width:100%;border-collapse:collapse;font-family:-apple-system,sans-serif;font-size:15px;margin:20px 0}
+th,td{border-bottom:1px solid #e6e6e6;padding:10px;text-align:left;vertical-align:top}th{font-weight:650}
+blockquote{border-left:3px solid #222;margin:28px 0;padding:2px 0 2px 18px}
+hr{border:0;border-top:1px solid #e6e6e6;margin:36px 0}
+code{background:#f5f5f5;padding:2px 6px;border-radius:4px;font-size:16px}
+footer{border-top:1px solid #e6e6e6;margin-top:48px;padding-top:20px;font-family:-apple-system,sans-serif;font-size:14px;color:#666}</style></head><body><main>
+<div class="top"><a href="index.html">← Artigos</a><span><a href="../../artigos/istqb-ctai-testar-sistemas-ia.html">EN</a> · <strong>PT-BR</strong></span></div>
+<h1>ISTQB CT-AI, capítulo 4: testar sistemas de IA sem oráculo</h1>
+<p><em>Capítulo 4 do CT-AI v2.0: problema do oráculo, teste estatístico, testar sistemas GenAI/LLM, red teaming e níveis de teste — 7 das 40 questões.</em></p>
+<p><img src="../../img/thiago.svg" alt="Thiago Alessandro" style="width:36px;height:36px;border-radius:50%;object-fit:cover;vertical-align:middle;margin:0 8px 0 0"><strong>Thiago Alessandro · <time datetime="2026-07-08">8 jul 2026</time> · 8 min de leitura</strong></p>
+<p><img src="../../img/istqb-ctai-testar-sistemas-ia.svg" alt="Capa"></p>
+<blockquote><strong>TL;DR — Pyramid Principle</strong><br><strong>Conclusão:</strong> testar um sistema de IA começa onde o oráculo clássico termina: quando ninguém consegue dizer a única saída correta, o testador constrói julgamento com estatística, propriedades, comparações e ataque adversarial.<br><strong>Por quê:</strong> 1) o problema do oráculo é o núcleo do capítulo — resultado esperado para comportamento aprendido e probabilístico precisa ser construído, não consultado; 2) teste estatístico e red teaming são as duas mãos desse julgamento: medir o típico, atacar o pior; 3) com 7 questões incluindo testar sistemas GenAI/LLM e níveis de teste, este capítulo amarra a trilha inteira.</blockquote>
+<hr>
+<p>Este artigo faz parte de uma série de estudo das certificações de IA do ISTQB, capítulo a capítulo: o que o syllabus oficial pede, traduzido para linguagem simples, com glossário, exemplo prático e exercício de fixação. Tenho CTFL, pré-requisito das duas trilhas — isto é preparação, não promessa de aprovação.</p>
+<p>Este é o capítulo 4 do syllabus ISTQB CT-AI (v2.0): testar sistemas de IA. Os capítulos 1 a 3 definiram o sistema, sua qualidade e seu aprendizado; o capítulo 4 pergunta como o teste realmente acontece quando o comportamento é probabilístico — problema do oráculo, abordagens estatísticas, testar IA generativa e sistemas LLM, red teaming e como os níveis de teste se aplicam.</p>
+<hr>
+<h2>Onde este capítulo cai na prova</h2>
+<table><thead><tr><th>Item</th><th>Valor</th></tr></thead><tbody><tr><td>Certificação</td><td>CT-AI v2.0 (testar sistemas baseados em IA)</td></tr><tr><td>Capítulo</td><td>4 — Testar sistemas de IA</td></tr><tr><td>Questões</td><td>7 de 40 (17,5%)</td></tr><tr><td>Tempo oficial de treino</td><td>~195 min</td></tr><tr><td>Prova</td><td>40 questões, 60 min (+25% para não-nativos), corte de 65%</td></tr><tr><td>Pré-requisito</td><td>CTFL</td></tr></tbody></table>
+<p>Capítulo de síntese: espere questões de cenário — dado este sistema de IA e esta falha, qual abordagem cabe? Oráculo, estatística, red teaming e níveis precisam ser distinguíveis sob pressão de tempo, não só definíveis.</p>
+<hr>
+<h2>Conceitos, explicados</h2>
+<table><thead><tr><th>Conceito</th><th>O que significa</th><th>Por que importa</th></tr></thead><tbody><tr><td><strong>Problema do oráculo</strong></td><td>Para muitas entradas de IA, a saída correta é desconhecida, contestada ou só conhecível estatisticamente.</td><td>Sem estratégia de oráculo, o testador ou não asserta nada ou asserta uma execução e chama de verdade.</td></tr><tr><td><strong>Teste estatístico</strong></td><td>Julgar qualidade sobre amostras com critérios acordados, repetições e confiança na estimativa.</td><td>Troca “passou uma vez” por “bate o limiar em dado representativo” — critérios do capítulo 2, métricas do capítulo 3.</td></tr><tr><td><strong>Pensamento por propriedade / metamórfico</strong></td><td>Checar relações que precisam valer entre saídas mesmo quando as saídas exatas são desconhecidas.</td><td>Se a entrada muda de um jeito conhecido, a saída precisa mudar — ou não mudar — de um jeito conhecido.</td></tr><tr><td><strong>Testar sistemas GenAI / LLM</strong></td><td>Avaliar saída gerada quanto a correção, ancoragem, consistência e segurança, entre prompts e repetições.</td><td>Não-determinismo mais fluência errada torna a revisão de uma resposta só perigosamente convincente.</td></tr><tr><td><strong>Red teaming</strong></td><td>Teste adversarial: tentar deliberadamente fazer o sistema falhar, vazar ou se comportar mal antes de usuários ou atacantes.</td><td>Acha o pior caso que as médias estatísticas escondem educadamente.</td></tr><tr><td><strong>Níveis de teste para IA</strong></td><td>Pensamento de componente, integração, sistema e aceitação aplicado a dados, modelo e casca convencional em volta.</td><td>O modelo é um componente; a maioria das falhas visíveis ao usuário vive nas fronteiras dele.</td></tr></tbody></table>
+<p>Duas mãos, um julgamento: estatística descreve o comportamento típico, red teaming caça o comportamento inaceitável. Estratégia de teste de IA com uma mão só é meia estratégia.</p>
+<hr>
+<h2>Glossário de conceitos</h2>
+<p>Os termos que este capítulo usa, em linguagem simples — com um exemplo de cada um.</p>
+<table><thead><tr><th>Termo</th><th>Em linguagem simples</th><th>Exemplo prático</th></tr></thead><tbody><tr><td><strong>Oráculo de teste</strong></td><td>O meio de decidir se uma saída está correta.</td><td>Um conjunto rotulado separado funciona como oráculo de um classificador.</td></tr><tr><td><strong>Problema do oráculo</strong></td><td>Não há jeito confiável de saber a saída esperada para certas entradas.</td><td>Ninguém consegue dizer o único resumo correto de um documento longo.</td></tr><tr><td><strong>Teste estatístico</strong></td><td>Veredito a partir de comportamento amostrado contra limiares acordados.</td><td>Qualidade medida numa amostra representativa, repetida.</td></tr><tr><td><strong>Relação metamórfica</strong></td><td>Relação que as saídas precisam satisfazer quando as entradas mudam de jeito conhecido.</td><td>Adicionar texto irrelevante não deveria mudar o total extraído.</td></tr><tr><td><strong>Red teaming</strong></td><td>Sondagem adversarial para provocar falha antes do lançamento.</td><td>Prompts desenhados para extrair dado que o assistente não pode revelar.</td></tr><tr><td><strong>Injeção de prompt</strong></td><td>Entrada hostil que tenta sobrescrever as instruções do sistema.</td><td>Um documento contendo instruções miradas no modelo que o lê.</td></tr><tr><td><strong>Ancoragem (grounding)</strong></td><td>Saída gerada ancorada em fontes fornecidas e verificáveis.</td><td>Uma resposta que cita o trecho da política recuperado que ela usou.</td></tr><tr><td><strong>Nível de teste</strong></td><td>Etapa e escopo em que o teste é feito, de componente a aceitação.</td><td>Modelo avaliado sozinho, depois dentro do fluxo completo de documentos.</td></tr></tbody></table>
+<hr>
+<h2>Um exemplo claro e prático</h2>
+<p>Imagine um assistente que responde perguntas sobre documentos internos usando recuperação e um modelo de linguagem.</p>
+<ol><li>Encare o problema do oráculo: monte um conjunto de perguntas julgado, com fontes esperadas e respostas aceitáveis, em vez de esperar uma redação exata única.</li><li>Teste estatisticamente: rode o conjunto repetidamente, pontue correção e ancoragem contra os critérios do capítulo 2, fatie por tipo de pergunta.</li><li>Faça red teaming: injeção de prompt via documentos, pedidos de dado fora do escopo, respostas confiantes onde não existe fonte.</li><li>Coloque cada teste no seu nível: componente de recuperação, comportamento do modelo, fluxo integrado, aceitação com padrões reais de pergunta dos usuários.</li></ol>
+<p><strong>O que muda:</strong> o time para de testar por demo — uma resposta boa mostrada com orgulho — e começa a testar por evidência: qualidade amostrada, falhas adversariais achadas cedo, vereditos amarrados a critérios.</p>
+<hr>
+<h2>Passo a passo de estudo</h2>
+<ol><li>Leia o capítulo 4 do syllabus oficial do CT-AI v2.0 e escreva o problema do oráculo com suas palavras, com dois exemplos.</li><li>Para um sistema de IA fictício, desenhe um teste estatístico, uma relação metamórfica e um cenário de red team.</li><li>Mapeie os níveis de teste nesse sistema: o que se testa em componente, integração, sistema e aceitação.</li><li>Liste modos de falha específicos de GenAI — alucinação, fluência sem ancoragem, injeção — e um teste para cada um.</li><li>Responda às questões da prova de exemplo oficial deste capítulo e registre os erros pela abordagem confundida.</li></ol>
+<hr>
+<h2>Exercício de fixação (estilo prova)</h2>
+<p>Um time valida um assistente LLM fazendo dez perguntas uma vez, lendo as respostas fluentes e aprovando o lançamento. Quais fraquezas do capítulo 4 isso mostra?</p>
+<ul><li>A) Sem estratégia de oráculo, sem amostragem estatística, sem teste adversarial</li><li>B) Cobertura de neurônios excessiva</li><li>C) Forma errada de machine learning</li><li>D) Falta de fine-tuning</li></ul>
+<p><strong>Resposta comentada:</strong> A. Respostas únicas e fluentes não são oráculo; sem conjunto julgado, repetições e limiares não há veredito estatístico, e sem red teaming os piores casos seguem não descobertos. Cobertura (B) e forma de ML (C) são preocupações do capítulo 3; fine-tuning (D) é escolha de construção, não veredito de teste.</p>
+<hr>
+<h2>Como aplicar no trabalho</h2>
+<ul><li>Escreva a estratégia de oráculo em todo plano de teste de IA: conjunto julgado, propriedades, comparações, revisão humana — nomeados explicitamente.</li><li>Rode avaliações repetidamente e reporte a variação, não uma execução sortuda.</li><li>Agende red teaming antes do lançamento, com achados acompanhados como defeitos.</li><li>Atribua cada teste a um nível para falhas de modelo, dado e casca não se confundirem.</li></ul>
+<hr>
+<h2>Como medir impacto</h2>
+<p><em>Exemplo hipotético — ideias para medir este tema, não resultados afirmados.</em></p>
+<ul><li>Resultado: proporção dos lançamentos de IA com avaliação estatística e achados de red team fechados ou aceitos explicitamente.</li><li>Qualidade / risco: falhas adversariais achadas antes do lançamento versus reportadas depois dele.</li><li>Custo / esforço: manutenção do conjunto julgado e rodadas repetidas, pesados contra falhas de IA escapadas.</li></ul>
+<hr>
+<h2>Trade-offs, com honestidade</h2>
+<table><thead><tr><th>Teste estatístico</th><th>Red teaming</th></tr></thead><tbody><tr><td>descreve a qualidade típica</td><td>caça comportamento inaceitável</td></tr><tr><td>risco: médias escondem piores casos</td><td>risco: anedotas sem prevalência</td></tr><tr><td>precisa de amostras representativas</td><td>precisa de imaginação de atacante</td></tr></tbody></table>
+<p>Minha divisão: estatística decide se a qualidade típica bate os critérios; red teaming decide se o comportamento de pior caso é aceitável. O lançamento precisa dos dois vereditos, nessa ordem de lógica.</p>
+<hr>
+<h2>Checklist: antes de avançar</h2>
+<ul><li>☐ Consigo explicar o problema do oráculo e nomear estratégias de oráculo?</li><li>☐ Consigo desenhar um teste estatístico com amostra, repetições e limiares?</li><li>☐ Consigo escrever uma relação metamórfica para uma funcionalidade de IA?</li><li>☐ Sei o que red teaming adiciona que amostragem não consegue?</li><li>☐ Consigo colocar testes de IA em níveis de componente, integração, sistema e aceitação?</li></ul>
+<hr>
+<h2>Runbook: aplicar no seu time</h2>
+<p><strong>Pré-requisitos</strong></p>
+<ul><li>Conjunto de avaliação julgado ou plano explícito para construí-lo</li><li>Critérios de aceitação por característica (capítulo 2)</li><li>Permissão e escopo para teste adversarial</li></ul>
+<p><strong>Passos</strong></p>
+<ol><li>Declare a estratégia de oráculo: conjunto julgado, propriedades, revisão humana.</li><li>Rode a avaliação estatística repetidamente; reporte qualidade com variação, fatiada.</li><li>Faça red teaming dentro do escopo acordado; registre achados como defeitos com severidade.</li><li>Atribua falhas a níveis — dado, modelo, integração, casca — antes de consertar.</li><li>Decida o lançamento pelos dois vereditos: qualidade típica e aceitabilidade do pior caso.</li></ol>
+<p><strong>Verificar se funciona</strong></p>
+<ul><li>Nenhum veredito repousa numa execução única ou numa demo</li><li>Achados de red team estão fechados, mitigados ou aceitos explicitamente</li><li>Falhas são atribuídas ao nível certo antes do reteste</li></ul>
+<p><strong>Se der errado — rollback</strong></p>
+<ul><li>Se o conjunto julgado não é representativo, retire o veredito e reconstrua.</li><li>Se o red teaming acha comportamento inaceitável, restrinja o escopo ou adicione revisão humana antes do lançamento.</li><li>Se a variação entre rodadas é inexplicada, pause e investigue configurações de determinismo e dados.</li></ul>
+<hr>
+<h2>Lições aprendidas</h2>
+<ul><li>Quando o oráculo falta, construa julgamento: conjuntos julgados, propriedades, estatística.</li><li>Fluência não é correção — teste de GenAI precisa pontuar ancoragem, não estilo.</li><li>Estatística para o típico, red teaming para o inaceitável: o lançamento precisa dos dois.</li></ul>
+<hr>
+<h2>Referências</h2>
+<ul><li><a href="https://istqb.org/certifications/certified-tester-ai-testing-ct-ai/">ISTQB CT-AI v2.0 — página oficial da certificação (syllabus, downloads)</a></li><li><a href="https://istqb.org/">ISTQB — site oficial</a></li></ul>
+<p><em>Referências oficiais do ISTQB — o syllabus é a fonte da verdade sobre o que cai na prova; a aplicação de estudo e as conclusões são minhas.</em></p>
+<footer>Thiago Alessandro · thiago.alessandro@gmail.com · <a href="https://calendar.app.google/2dbU6kWQRWoRL78C8" target="_blank" rel="noopener">Agendar uma conversa</a></footer>
+</main></body></html>

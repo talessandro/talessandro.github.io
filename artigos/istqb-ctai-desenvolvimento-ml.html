@@ -1,0 +1,107 @@
+<!DOCTYPE html><html lang="en"><head><meta charset="utf-8"><meta http-equiv="Cache-Control" content="no-cache, no-store, must-revalidate"><meta name="viewport" content="width=device-width, initial-scale=1">
+<title>ISTQB CT-AI, chapter 7: testing ML development — small chapter, expensive lessons — Thiago Alessandro</title>
+<meta name="description" content="Only 2 exam questions, but the risks it names — experiment chaos, irreproducibility, deployment surprises — are the ones that burn real teams.">
+<meta property="og:type" content="article"><meta property="article:published_time" content="2026-07-29"><meta property="og:title" content="ISTQB CT-AI, chapter 7: testing ML development — small chapter, expensive lessons"><meta property="og:image" content="https://talessandro.github.io/img/istqb-ctai-desenvolvimento-ml.svg">
+<style>body{margin:0;background:#fff;color:#222;font-family:Georgia,serif;line-height:1.75;font-size:19px}
+main{max-width:680px;margin:0 auto;padding:48px 22px 72px}
+.top{display:flex;justify-content:space-between;font-family:-apple-system,sans-serif;font-size:14px;color:#666;border-bottom:1px solid #e6e6e6;padding-bottom:14px;margin-bottom:36px}
+.top a{color:#222;text-decoration:none}
+h1{font-family:-apple-system,sans-serif;font-weight:650;font-size:40px;line-height:1.15;letter-spacing:-.02em}
+h2{font-family:-apple-system,sans-serif;font-weight:650;font-size:24px;margin:40px 0 12px}
+p{margin:0 0 20px;text-align:justify;text-justify:inter-word}li{text-align:justify}img{width:100%;border-radius:6px;margin:8px 0 28px}
+table{width:100%;border-collapse:collapse;font-family:-apple-system,sans-serif;font-size:15px;margin:20px 0}
+th,td{border-bottom:1px solid #e6e6e6;padding:10px;text-align:left}th{font-weight:650}
+blockquote{border-left:3px solid #222;margin:28px 0;padding:2px 0 2px 18px}
+hr{border:0;border-top:1px solid #e6e6e6;margin:36px 0}
+code{background:#f5f5f5;padding:2px 6px;border-radius:4px;font-size:16px}
+footer{border-top:1px solid #e6e6e6;margin-top:48px;padding-top:20px;font-family:-apple-system,sans-serif;font-size:14px;color:#666}</style></head><body><main>
+<div class="top"><a href="index.html">← Articles</a><span><strong>EN</strong> · <a href="../pt/artigos/istqb-ctai-desenvolvimento-ml.html">PT-BR</a></span></div>
+<h1>ISTQB CT-AI, chapter 7: testing ML development — small chapter, expensive lessons</h1>
+<p><em>Only 2 exam questions, but the risks it names — experiment chaos, irreproducibility, deployment surprises — are the ones that burn real teams.</em></p>
+<p><img src="../img/thiago.svg" alt="Thiago Alessandro" style="width:36px;height:36px;border-radius:50%;object-fit:cover;vertical-align:middle;margin:0 8px 0 0"><strong>Thiago Alessandro · <time datetime="2026-07-29">Jul 29, 2026</time> · 9 min read</strong></p>
+<p><img src="../img/istqb-ctai-desenvolvimento-ml.svg" alt="Cover"></p>
+<blockquote><strong>TL;DR — Pyramid Principle</strong><br><strong>Conclusion:</strong> chapter 7 is the shortest in CT-AI and the easiest to underestimate: testing how ML is developed and deployed, not only what it predicts. Two questions in the exam; a whole category of production incidents at work.<br><strong>Why:</strong> 1) a good model developed without discipline cannot be reproduced, audited or safely rolled back; 2) deployment is where lab assumptions meet real infrastructure, latency and cost; 3) the exam rewards recognizing development and deployment risks in a scenario, which is cheap to learn and expensive to live.</blockquote>
+<hr>
+<p>Continuing my chapter-by-chapter study of ISTQB CT-AI (v2.0), the certification about <strong>testing systems that use AI</strong> (CTFL is the prerequisite). After input data (chapter 5) and the model itself (chapter 6), chapter 7 closes the syllabus with the development and deployment process around the model.</p>
+<p>It is a 30-minute chapter with 2 questions. My honest study advice: do not over-invest for the exam — but do not skip it for work. This is the chapter about everything that happens between “it works in my notebook” and “it works for users, every day, and we can prove which version is running”.</p>
+
+<hr>
+<h2>Where this falls in the exam</h2>
+<table><thead><tr><th>Item</th><th>CT-AI v2.0</th></tr></thead><tbody><tr><td>Chapter</td><td>7 — Testing ML development</td></tr><tr><td>Questions</td><td>2 of 40 (5% of the exam)</td></tr><tr><td>Suggested training time</td><td>~30 minutes</td></tr><tr><td>Exam format</td><td>40 questions, 60 minutes, pass mark 65%, CTFL prerequisite</td></tr></tbody></table>
+
+<p>Two questions means: learn the risk vocabulary, connect it to chapters 3 (ML workflow), 5 (data) and 6 (model), and move on. The return on study time is low for the exam and high for your next model release — plan accordingly.</p>
+
+<hr>
+<h2>Concepts, explained</h2>
+<table><thead><tr><th>Concept</th><th>What it means</th><th>Why it matters</th></tr></thead><tbody><tr><td><strong>Development risk</strong></td><td>What can go wrong while building ML: unclear objectives, experiment chaos, untracked data and code versions.</td><td>Irreproducible results cannot be tested, audited or trusted.</td></tr><tr><td><strong>Experiment management</strong></td><td>Recording hypotheses, parameters, data versions and results for every training run.</td><td>“Which run produced this model?” must have an answer.</td></tr><tr><td><strong>Reproducibility</strong></td><td>Rebuilding the same model from the same data, code and configuration.</td><td>Without it, every bug investigation starts from zero.</td></tr><tr><td><strong>Deployment testing</strong></td><td>Verifying the model in its real serving environment: integration, latency, load, fallback.</td><td>Lab accuracy says nothing about timeouts in production.</td></tr><tr><td><strong>Monitoring and feedback</strong></td><td>Watching inputs, outputs and outcomes after release, feeding failures back into development.</td><td>Deployment is the start of the next test cycle (drift, chapter 6).</td></tr><tr><td><strong>Governance and traceability</strong></td><td>Knowing who approved what, which data trained which model, and where it runs.</td><td>Regulated contexts ask these questions with auditors present.</td></tr></tbody></table>
+
+<p>The pattern: ML development is experimental by nature, so testing here means putting fences around experimentation — versioning, gates and monitoring — without pretending it is conventional deterministic software.</p>
+
+<hr>
+<h2>Glossary of concepts</h2>
+<p>The terms this chapter uses, in plain language — with an example of each.</p>
+<table><thead><tr><th>Term</th><th>In plain language</th><th>Practical example</th></tr></thead><tbody><tr><td><strong>Notebook experiment</strong></td><td>Exploratory analysis in an interactive notebook; fast, informal, hard to reproduce.</td><td>Great for discovery, dangerous as the only record of a model.</td></tr><tr><td><strong>Hyperparameter</strong></td><td>A configuration chosen before training that shapes how the model learns.</td><td>Learning rate and number of epochs are classic examples.</td></tr><tr><td><strong>Model registry</strong></td><td>The catalog of model versions, with their data, metrics and approval status.</td><td>Where “the model in production” stops being folklore.</td></tr><tr><td><strong>Serving</strong></td><td>Running the model to answer real requests in production.</td><td>An API that classifies documents as users upload them.</td></tr><tr><td><strong>Shadow deployment</strong></td><td>Running the new model on real traffic without showing its answers.</td><td>Compare behavior safely before anyone depends on it.</td></tr><tr><td><strong>Canary release</strong></td><td>Exposing a small slice of users first, expanding if metrics hold.</td><td>Five percent of traffic, dashboards open, rollback ready.</td></tr><tr><td><strong>Fallback</strong></td><td>The safe behavior when the model is slow, down or unsure.</td><td>Route to a human queue instead of guessing.</td></tr><tr><td><strong>ML pipeline</strong></td><td>Automated chain from data to trained, evaluated, deployable model.</td><td>Retraining becomes a button with gates, not a heroic week.</td></tr><tr><td><strong>Traceability</strong></td><td>Linking model version to data version, code version and decision.</td><td>Answering “why did it decide this?” months later.</td></tr><tr><td><strong>Technical debt in ML</strong></td><td>Shortcuts in data, code and process that charge interest as incidents.</td><td>Untracked experiments are debt with a due date.</td></tr></tbody></table>
+
+<hr>
+<h2>A clear, practical example</h2>
+<p>Imagine a team that built a promising model in notebooks and now must put it in front of users.</p>
+<ol><li><strong>Freeze the experiment:</strong> record data version, code, hyperparameters and metrics in a registry; verify a clean rerun reproduces the model within tolerance.</li><li><strong>Test the serving path:</strong> integration with real inputs, latency under load, behavior on malformed or oversized requests, and the fallback when the model times out.</li><li><strong>Deploy in shadow, then canary:</strong> compare outputs on real traffic silently, then expose a small slice with drift and outcome monitoring (chapter 6).</li><li><strong>Close the loop:</strong> failures and low-confidence cases flow back as labeled data and new test cases for the next iteration.</li></ol>
+
+<p><strong>What changes:</strong> the model stops being a file someone produced once and becomes a versioned product with gates, evidence and a way back.</p>
+<hr>
+<h2>How to study this, step by step</h2>
+<ol><li><strong>Read it in one sitting:</strong> 30 minutes, listing every development and deployment risk the chapter names.</li><li><strong>Attach each risk to a fence:</strong> risk → practice that controls it (versioning, registry, shadow, canary, monitoring, fallback).</li><li><strong>Connect the syllabus:</strong> workflow (chapter 3) → data (5) → model (6) → development/deployment (7). Exam scenarios love crossing these borders.</li><li><strong>Two-question strategy:</strong> if a scenario mentions notebooks, irreproducibility or deployment surprise, think chapter 7 before reaching for model techniques.</li><li><strong>Apply once at work:</strong> audit one real model’s traceability — can you name its data, code and approval? That answer is the chapter, lived.</li></ol>
+
+<hr>
+<h2>Fixation exercise (exam style)</h2>
+<p><strong>A data scientist delivers a model file that performs well, but nobody can say which data version or parameters produced it, and rerunning the notebook gives different results. Which chapter-7 risk is this?</strong></p>
+<ol><li><strong>A)</strong> Concept drift in production</li><li><strong>B)</strong> Lack of reproducibility and experiment traceability in development</li><li><strong>C)</strong> Adversarial vulnerability of the model</li><li><strong>D)</strong> Class imbalance in the training data</li></ol>
+
+<blockquote><strong>Commented answer:</strong> <strong>B.</strong> The failure is in the development process: untracked experiments make the model irreproducible and unauditable, however good its metrics look. Drift (A) happens after deployment over time; adversarial weakness (C) and imbalance (D) are model/data problems from chapters 6 and 5 — and neither can even be investigated properly until the model can be reproduced.</blockquote>
+<hr>
+<h2>How to apply it at work</h2>
+<p>At work, this chapter gives QA a seat in ML process design: definition of done for a model includes registry entry, reproducibility check, serving tests, fallback behavior and monitoring — not only a metrics screenshot.</p>
+<p>It also reframes deployment testing: latency, cost per request, behavior under load and degraded modes are quality characteristics of the AI system, testable before users discover them. A model that is accurate and unreachable is still a defect.</p>
+
+<hr>
+<h2>How to measure impact</h2>
+<p><em>Hypothetical example — ideas for measuring this theme, not claimed results.</em></p>
+<ul><li><strong>Result:</strong> percentage of production models with full traceability (data, code, parameters, approval).</li><li><strong>Quality / risk:</strong> deployment incidents traced to irreproducibility or untested serving paths; rollback time.</li><li><strong>Cost / effort:</strong> time to reproduce and investigate a model complaint, before and after registry discipline.</li></ul>
+
+<hr>
+<h2>Trade-offs, honestly</h2>
+<table><thead><tr><th>More process discipline</th><th>Less process discipline</th></tr></thead><tbody><tr><td>reproducible, auditable, rollback-ready models</td><td>fast experiments, fragile releases</td></tr><tr><td>risk: bureaucracy slowing exploration</td><td>risk: nobody can rebuild the model that matters</td></tr><tr><td>gates where harm is high</td><td>speed where harm is low</td></tr></tbody></table>
+
+<p>My split: exploration stays free in notebooks; anything crossing into production crosses the fence — registry, reproducibility, serving tests, monitoring. Freedom to experiment, discipline to ship.</p>
+
+<hr>
+<h2>Checklist: before copying this</h2>
+<ul><li>☐ Can every production model name its data, code and parameters?</li><li>☐ Is a clean rerun able to reproduce the model?</li><li>☐ Were latency, load and fallback tested in the serving environment?</li><li>☐ Shadow/canary before full exposure, with monitoring?</li><li>☐ Do production failures flow back as test cases?</li></ul>
+
+<hr>
+<h2>The rule I keep</h2>
+<blockquote>Experiment freely.<br>Ship with a paper trail.</blockquote>
+<hr>
+<h2>Runbook: apply it in your team</h2>
+<p><strong>Prerequisites</strong></p>
+<ul><li>Model registry (even a disciplined spreadsheet beats folklore)</li><li>Versioned data and code for anything heading to production</li><li>Serving environment close enough to production to test honestly</li></ul>
+
+<p><strong>Steps</strong></p>
+<ol><li><strong>Register the experiment:</strong> hypothesis, data version, code, hyperparameters, metrics.</li><li><strong>Verify reproducibility:</strong> clean rerun, compare metrics within agreed tolerance.</li><li><strong>Test serving:</strong> integration, latency, load, malformed inputs, timeout and fallback.</li><li><strong>Shadow, then canary:</strong> silent comparison on real traffic, small exposed slice, dashboards open.</li><li><strong>Monitor and feed back:</strong> drift, outcomes and failures become data and tests for the next version.</li></ol>
+
+<p><strong>Verify it works</strong></p>
+<ul><li>Registry entry complete before deployment is approved</li><li>Rollback rehearsed: previous version serving again in minutes</li><li>Fallback path exercised, not just documented</li></ul>
+
+<p><strong>If it goes wrong — rollback</strong></p>
+<ul><li>Roll back serving to the previous registered model version.</li><li>If the defect is process (untracked change), freeze deployments until traceability is restored.</li><li>Record the incident against the model version so the next gate checks for it.</li></ul>
+
+<hr>
+<h2>Lessons learned</h2>
+<ul><li><strong>Small chapter, big incidents:</strong> exam weight and production weight are different scales.</li><li><strong>Reproducibility is a test:</strong> if you cannot rebuild it, you cannot claim you tested it.</li><li><strong>Deployment is a quality characteristic:</strong> latency, fallback and cost belong in acceptance criteria.</li></ul>
+
+<hr>
+<h2>References</h2>
+<ul><li><a href="https://istqb.org/">ISTQB — official site, certifications and downloads</a></li><li><a href="https://istqb.org/certifications/gen-ai/">ISTQB CT-GenAI — official certification page</a></li></ul>
+<p><em>Official ISTQB references — syllabus, sample exams and exam structure. The study method and conclusions are mine.</em></p>
+<footer>Thiago Alessandro · thiago.alessandro@gmail.com · <a href="https://calendar.app.google/2dbU6kWQRWoRL78C8" target="_blank" rel="noopener">Schedule a chat</a></footer>
+</main></body></html>

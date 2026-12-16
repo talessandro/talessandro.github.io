@@ -1,0 +1,107 @@
+<!DOCTYPE html><html lang="pt-BR"><head><meta charset="utf-8"><meta http-equiv="Cache-Control" content="no-cache, no-store, must-revalidate"><meta name="viewport" content="width=device-width, initial-scale=1">
+<title>ISTQB CT-AI, capítulo 6: teste de modelo — o capítulo mais pesado da prova — Thiago Alessandro</title>
+<meta name="description" content="Performance funcional, teste adversarial e metamórfico, drift, overfitting, A/B e back-to-back: como provar que um modelo merece produção.">
+<meta property="og:type" content="article"><meta property="article:published_time" content="2026-07-22"><meta property="og:title" content="ISTQB CT-AI, capítulo 6: teste de modelo — o capítulo mais pesado da prova"><meta property="og:image" content="https://talessandro.github.io/img/istqb-ctai-teste-modelo.svg">
+<style>body{margin:0;background:#fff;color:#222;font-family:Georgia,serif;line-height:1.75;font-size:19px}
+main{max-width:680px;margin:0 auto;padding:48px 22px 72px}
+.top{display:flex;justify-content:space-between;font-family:-apple-system,sans-serif;font-size:14px;color:#666;border-bottom:1px solid #e6e6e6;padding-bottom:14px;margin-bottom:36px}
+.top a{color:#222;text-decoration:none}
+h1{font-family:-apple-system,sans-serif;font-weight:650;font-size:40px;line-height:1.15;letter-spacing:-.02em}
+h2{font-family:-apple-system,sans-serif;font-weight:650;font-size:24px;margin:40px 0 12px}
+p{margin:0 0 20px;text-align:justify;text-justify:inter-word}li{text-align:justify}img{width:100%;border-radius:6px;margin:8px 0 28px}
+table{width:100%;border-collapse:collapse;font-family:-apple-system,sans-serif;font-size:15px;margin:20px 0}
+th,td{border-bottom:1px solid #e6e6e6;padding:10px;text-align:left}th{font-weight:650}
+blockquote{border-left:3px solid #222;margin:28px 0;padding:2px 0 2px 18px}
+hr{border:0;border-top:1px solid #e6e6e6;margin:36px 0}
+code{background:#f5f5f5;padding:2px 6px;border-radius:4px;font-size:16px}
+footer{border-top:1px solid #e6e6e6;margin-top:48px;padding-top:20px;font-family:-apple-system,sans-serif;font-size:14px;color:#666}</style></head><body><main>
+<div class="top"><a href="index.html">← Artigos</a><span><a href="../../artigos/istqb-ctai-teste-modelo.html">EN</a> · <strong>PT-BR</strong></span></div>
+<h1>ISTQB CT-AI, capítulo 6: teste de modelo — o capítulo mais pesado da prova</h1>
+<p><em>Performance funcional, teste adversarial e metamórfico, drift, overfitting, A/B e back-to-back: como provar que um modelo merece produção.</em></p>
+<p><img src="../../img/thiago.svg" alt="Thiago Alessandro" style="width:36px;height:36px;border-radius:50%;object-fit:cover;vertical-align:middle;margin:0 8px 0 0"><strong>Thiago Alessandro · <time datetime="2026-07-22">22 jul 2026</time> · 10 min de leitura</strong></p>
+<p><img src="../../img/istqb-ctai-teste-modelo.svg" alt="Capa"></p>
+<blockquote><strong>TL;DR — Pyramid Principle</strong><br><strong>Conclusão:</strong> o capítulo 6 é onde o CT-AI para de descrever IA e começa a julgá-la: o modelo performa, resiste a ataque, continua estável quando o mundo muda e supera a versão anterior? É também o maior bloco da prova — 9 de 40 questões.<br><strong>Por quê:</strong> 1) um modelo pode gabaritar o conjunto de teste e ainda falhar com usuários, atacantes ou os dados do mês que vem; 2) cada técnica deste capítulo cobre um modo de falha diferente, e a prova confere se você sabe escolher a certa; 3) no trabalho, este capítulo é a caixa de ferramentas da decisão de lançamento.</blockquote>
+<hr>
+<p>Continuando meu estudo capítulo a capítulo do ISTQB CT-AI (v2.0) — a certificação sobre <strong>testar sistemas que usam IA</strong>, com CTFL como pré-requisito. O capítulo 5 testou os dados de entrada; este testa o modelo treinado em si.</p>
+<p>Se for estudar um capítulo a fundo, que seja este. Ele concentra as técnicas que separam teste de IA de teste convencional: não existe uma única saída esperada para assertar, então você testa propriedades, distribuições e comparações.</p>
+
+<hr>
+<h2>Onde este capítulo cai na prova</h2>
+<table><thead><tr><th>Item</th><th>CT-AI v2.0</th></tr></thead><tbody><tr><td>Capítulo</td><td>6 — Teste de modelo</td></tr><tr><td>Questões</td><td>9 de 40 (22,5% — o maior bloco)</td></tr><tr><td>Tempo de treino sugerido</td><td>~225 minutos</td></tr><tr><td>Formato da prova</td><td>40 questões, 60 minutos, corte de 65%, pré-requisito CTFL</td></tr></tbody></table>
+
+<p>Quase um quarto da prova mora aqui. Espere questões de cenário: “o modelo degrada depois de três meses em produção — qual fenômeno é esse e qual teste teria pego?” Saber o propósito de cada técnica, e o que ela não prova, é o jogo inteiro.</p>
+
+<hr>
+<h2>Conceitos, explicados</h2>
+<table><thead><tr><th>Conceito</th><th>O que significa</th><th>Por que importa</th></tr></thead><tbody><tr><td><strong>Teste de performance funcional</strong></td><td>Medir métricas de acerto num conjunto de teste representativo, por segmento e classe.</td><td>A evidência base: bom o bastante, para quem, onde falha.</td></tr><tr><td><strong>Teste adversarial</strong></td><td>Entradas deliberadamente construídas para enganar ou quebrar o modelo.</td><td>Atacante e caso de borda não leem seu plano de testes.</td></tr><tr><td><strong>Teste metamórfico</strong></td><td>Conferir relações entre saídas quando as entradas mudam de forma conhecida, sem oráculo perfeito.</td><td>Quando não dá para dizer a resposta certa, ainda dá para dizer como as respostas devem se relacionar.</td></tr><tr><td><strong>Drift de conceito</strong></td><td>O mundo real muda, e os padrões de ontem param de casar com os dados de hoje.</td><td>Modelo é produto perecível; performance tem data de validade.</td></tr><tr><td><strong>Overfitting</strong></td><td>O modelo memoriza os dados de treino em vez de aprender padrões gerais.</td><td>Ótimo no laboratório, decepcionante com usuário real.</td></tr><tr><td><strong>Teste A/B e back-to-back</strong></td><td>Comparar duas versões — ao vivo com tráfego dividido (A/B) ou lado a lado nas mesmas entradas (back-to-back).</td><td>“Melhor” precisa de comparação, não de opinião.</td></tr></tbody></table>
+
+<p>O fio que conecta tudo: modelo é probabilístico e perecível. Então teste de modelo troca asserção única por métricas, propriedades, ataques e comparações — repetidos ao longo do tempo, não uma vez antes do lançamento.</p>
+
+<hr>
+<h2>Glossário de conceitos</h2>
+<p>Os termos que este capítulo usa, em linguagem simples — com um exemplo de cada um.</p>
+<table><thead><tr><th>Termo</th><th>Em linguagem simples</th><th>Exemplo prático</th></tr></thead><tbody><tr><td><strong>Oráculo</strong></td><td>Como você sabe o resultado esperado de um teste.</td><td>Rótulos revisados por humanos são o oráculo do conjunto de avaliação.</td></tr><tr><td><strong>Acurácia / precisão / recall</strong></td><td>Formas diferentes de contar acertos e erros; cada uma esconde uma falha diferente.</td><td>Acurácia alta com recall péssimo significa que o caso raro e importante escapa.</td></tr><tr><td><strong>Exemplo adversarial</strong></td><td>Entrada construída para fazer o modelo errar, muitas vezes com mudança mínima.</td><td>Imagem de documento levemente alterada classificada como outro tipo.</td></tr><tr><td><strong>Relação metamórfica</strong></td><td>Regra que liga saídas de entradas relacionadas.</td><td>Traduzir um pedido não deveria mudar a classificação de intenção dele.</td></tr><tr><td><strong>Drift</strong></td><td>Mudança gradual nos dados ou na relação entre dado e resposta.</td><td>A linguagem dos usuários muda; o classificador do ano passado degrada aos poucos.</td></tr><tr><td><strong>Overfitting / underfitting</strong></td><td>Memorizar o treino versus aprender pouco demais dele.</td><td>Overfit: perfeito no treino, fraco em produção.</td></tr><tr><td><strong>Back-to-back</strong></td><td>Rodar modelo antigo e novo nas mesmas entradas e comparar as saídas.</td><td>Cada discordância vira item de revisão antes do release.</td></tr><tr><td><strong>Teste A/B</strong></td><td>Dividir tráfego real entre versões e comparar resultados.</td><td>Metade dos usuários recebe o modelo novo; conversão e reclamação decidem.</td></tr><tr><td><strong>Robustez</strong></td><td>Comportamento estável sob ruído, variação e ataque.</td><td>Mesma resposta para foto reta ou levemente torta.</td></tr><tr><td><strong>Score de confiança</strong></td><td>A estimativa do próprio modelo de quão certo ele está.</td><td>Casos de baixa confiança vão para um humano em vez de decisão automática.</td></tr></tbody></table>
+
+<hr>
+<h2>Exemplo claro e prático</h2>
+<p>Imagine uma nova versão de um classificador de tickets de suporte que roteia mensagens para o time certo.</p>
+<ol><li><strong>Meça a performance funcional:</strong> rode o conjunto de avaliação rotulado; reporte precisão e recall por categoria, não uma acurácia global — a categoria rara e urgente é a que mais importa.</li><li><strong>Ataque o modelo:</strong> casos adversariais e de robustez — erros de digitação, idiomas misturados, logs colados, tentativas de manipular o roteamento — e confira se ele degrada com elegância, com baixa confiança em vez de erro confiante.</li><li><strong>Compare back-to-back:</strong> modelo antigo e novo nas mesmas entradas parecidas com produção; revise cada discordância e classifique quem está certo.</li><li><strong>Lance como experimento:</strong> A/B com fatia pequena de tráfego, monitoramento de drift em entradas e resultados, e limiar de rollback combinado antes.</li></ol>
+
+<p><strong>O que muda:</strong> “o modelo novo é melhor” para de ser afirmação de demo e vira quatro tipos de evidência: métricas, ataques sobrevividos, discordâncias revisadas, resultado ao vivo vigiado.</p>
+<hr>
+<h2>Passo a passo de estudo</h2>
+<ol><li><strong>Mapeie técnica para modo de falha:</strong> uma linha cada — o que quebra, qual técnica pega, o que ela não prova. Essa tabela é sua cola de prova (na cabeça).</li><li><strong>Aprenda as métricas de verdade:</strong> precisão, recall e o trade-off entre elas, com um exemplo de matriz de confusão calculado à mão uma vez.</li><li><strong>Treine questão de cenário:</strong> degradação ao longo do tempo, mudança mínima de entrada virando a saída, nenhum oráculo disponível — nomeie o fenômeno e a técnica antes de olhar as alternativas.</li><li><strong>Contraste as comparações:</strong> back-to-back (mesmas entradas, offline) versus A/B (tráfego real, online) versus performance pura (contra rótulos).</li><li><strong>Questões oficiais com tempo:</strong> itens do simulado oficial deste capítulo com relógio, revisando erros por modo de falha.</li></ol>
+
+<hr>
+<h2>Exercício de fixação (estilo prova)</h2>
+<p><strong>A acurácia de um modelo era forte no lançamento, mas cai de forma constante nos meses seguintes conforme o comportamento dos usuários muda. Qual fenômeno é esse, e qual a resposta adequada?</strong></p>
+<ol><li><strong>A)</strong> Overfitting; reduzir a complexidade do modelo</li><li><strong>B)</strong> Drift de conceito; monitorar performance e retreinar com dados recentes</li><li><strong>C)</strong> Vazamento de dados; reconstruir o conjunto de teste</li><li><strong>D)</strong> Ataque adversarial; adicionar apenas validação de entrada</li></ol>
+
+<blockquote><strong>Resposta comentada:</strong> <strong>B.</strong> O mundo se afastou dos dados de treino — drift de conceito. A resposta é monitoramento mais retreino com dados recentes e representativos, repetindo os mesmos testes de modelo. Overfitting (A) aparece de imediato em dado novo, não como decaimento lento; vazamento (C) infla resultado de laboratório; nada no cenário sugere atacante (D).</blockquote>
+<hr>
+<h2>Como aplicar no trabalho</h2>
+<p>No trabalho, o capítulo 6 vira seu checklist de lançamento para qualquer mudança de modelo: performance por segmento, casos adversariais e de robustez, revisão de discordâncias back-to-back, rollout gradual com monitoramento de drift.</p>
+<p>Ele também muda a conversa de QA com ciência de dados: em vez de “testar o modelo”, vocês combinam <strong>critérios de aceite como métricas com limiares</strong> — quais categorias, qual recall mínimo, que confiança roteia para humano, que nível de drift dispara retreino. Esse combinado, escrito antes de o treino terminar, é a entrega de verdade.</p>
+
+<hr>
+<h2>Como medir impacto</h2>
+<p><em>Exemplo hipotético — ideias para medir este tema, não resultados alegados.</em></p>
+<ul><li><strong>Resultado:</strong> tendência de precisão/recall por categoria depois do lançamento, e taxa de discordância entre versões do modelo.</li><li><strong>Qualidade / risco:</strong> casos adversariais sobrevividos; tempo entre o drift começar e ser detectado.</li><li><strong>Custo / esforço:</strong> volume de revisão humana vindo do roteamento por baixa confiança, versus custo de erro evitado.</li></ul>
+
+<hr>
+<h2>Trade-offs, com honestidade</h2>
+<table><thead><tr><th>Mais teste de modelo</th><th>Menos teste de modelo</th></tr></thead><tbody><tr><td>decisão de lançamento com quatro tipos de evidência</td><td>release mais rápido, evidência de uma métrica só</td></tr><tr><td>risco: conjunto de avaliação virar o novo alvo de overfitting</td><td>risco: drift e ataque descobertos pelos usuários</td></tr><tr><td>limiares de rollback combinados antes da emoção</td><td>rollback debatido durante o incidente</td></tr></tbody></table>
+
+<p>Minha divisão: nunca pular performance por segmento e revisão back-to-back; escalar profundidade adversarial e duração do A/B conforme o dano de uma resposta errada.</p>
+
+<hr>
+<h2>Checklist: antes de copiar isso</h2>
+<ul><li>☐ Performance reportada por segmento e classe, com limiares combinados?</li><li>☐ Casos adversariais e de robustez na suíte, não só caminho feliz?</li><li>☐ Discordâncias back-to-back revisadas antes do release?</li><li>☐ Monitoramento de drift e gatilho de retreino definidos?</li><li>☐ Limiar de rollback escrito antes do rollout?</li></ul>
+
+<hr>
+<h2>A regra que eu mantenho</h2>
+<blockquote>Modelo é perecível.<br>Teste como quem sabe que vence.</blockquote>
+<hr>
+<h2>Runbook: aplique no seu time</h2>
+<p><strong>Pré-requisitos</strong></p>
+<ul><li>Conjunto de avaliação rotulado, representativo e versionado (capítulo 5)</li><li>Versão anterior do modelo disponível para comparação back-to-back</li><li>Monitoramento de entradas, saídas e resultados em produção</li></ul>
+
+<p><strong>Passos</strong></p>
+<ol><li><strong>Baseline:</strong> performance funcional por segmento/classe contra os limiares combinados.</li><li><strong>Ataque:</strong> casos adversariais, de robustez e metamórficos; registre erros confiantes separadamente.</li><li><strong>Compare:</strong> back-to-back contra a versão atual; revise discordâncias com oráculo humano.</li><li><strong>Rollout gradual:</strong> fatia A/B ou canário com dashboards de drift abertos.</li><li><strong>Decida:</strong> expandir, segurar ou reverter pelos limiares pré-combinados — não por sensação.</li></ol>
+
+<p><strong>Verifique se funciona</strong></p>
+<ul><li>Métricas se sustentam por segmento, não só no global</li><li>Taxa de erro confiante dentro do limite combinado</li><li>Alertas de drift disparam num ensaio com dados deslocados</li></ul>
+
+<p><strong>Se der errado — rollback</strong></p>
+<ul><li>Reverta para a versão anterior do modelo quando os limiares quebrarem; continue coletando as entradas que falham.</li><li>Roteie casos de baixa confiança ou do segmento afetado para humanos enquanto investiga.</li><li>Adicione os casos que escaparam aos conjuntos de avaliação e adversarial antes da próxima tentativa.</li></ul>
+
+<hr>
+<h2>Lições aprendidas</h2>
+<ul><li><strong>Uma métrica só é esconderijo:</strong> números por segmento e por classe, ou não aconteceu.</li><li><strong>Sem oráculo, ainda testável:</strong> relações metamórficas e comparações carregam o peso que asserção não carrega.</li><li><strong>Lançamento é fase de teste:</strong> o drift torna produção parte do plano de testes, permanentemente.</li></ul>
+
+<hr>
+<h2>Referências</h2>
+<ul><li><a href="https://istqb.org/">ISTQB — site oficial, certificações e downloads</a></li><li><a href="https://istqb.org/certifications/gen-ai/">ISTQB CT-GenAI — página oficial da certificação</a></li></ul>
+<p><em>Referências oficiais do ISTQB — syllabus, simulados oficiais e estrutura da prova. O método de estudo e as conclusões são meus.</em></p>
+<footer>Thiago Alessandro · thiago.alessandro@gmail.com · <a href="https://calendar.app.google/2dbU6kWQRWoRL78C8" target="_blank" rel="noopener">Agendar papo</a></footer>
+</main></body></html>

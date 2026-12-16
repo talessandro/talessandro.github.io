@@ -1,0 +1,85 @@
+<!DOCTYPE html><html lang="pt-BR"><head><meta charset="utf-8"><meta http-equiv="Cache-Control" content="no-cache, no-store, must-revalidate"><meta name="viewport" content="width=device-width, initial-scale=1">
+<title>IA generativa para testes, sem hype (CT-GenAI, Capítulo 1) — Thiago Alessandro</title>
+<meta name="description" content="O que um LLM realmente é, onde a IA generativa encaixa no processo de teste e os princípios que mantêm seu uso honesto.">
+<meta name="category" content="istqb">
+<meta property="og:type" content="article"><meta property="article:published_time" content="2026-05-20"><meta property="article:section" content="istqb"><meta property="og:title" content="IA generativa para testes, sem hype (CT-GenAI, Capítulo 1)"><meta property="og:image" content="https://talessandro.github.io/img/istqb-ctgenai-intro.svg">
+<style>body{margin:0;background:#fff;color:#222;font-family:Georgia,serif;line-height:1.75;font-size:19px}
+main{max-width:680px;margin:0 auto;padding:48px 22px 72px}
+.top{display:flex;justify-content:space-between;font-family:-apple-system,sans-serif;font-size:14px;color:#666;border-bottom:1px solid #e6e6e6;padding-bottom:14px;margin-bottom:36px}
+.top a{color:#222;text-decoration:none}
+h1{font-family:-apple-system,sans-serif;font-weight:650;font-size:40px;line-height:1.15;letter-spacing:-.02em}
+h2{font-family:-apple-system,sans-serif;font-weight:650;font-size:24px;margin:40px 0 12px}
+p{margin:0 0 20px;text-align:justify;text-justify:inter-word}li{text-align:justify}img{width:100%;border-radius:6px;margin:8px 0 28px}
+table{width:100%;border-collapse:collapse;font-family:-apple-system,sans-serif;font-size:15px;margin:20px 0}
+th,td{border-bottom:1px solid #e6e6e6;padding:10px;text-align:left}th{font-weight:650}
+blockquote{border-left:3px solid #222;margin:28px 0;padding:2px 0 2px 18px}
+hr{border:0;border-top:1px solid #e6e6e6;margin:36px 0}
+code{background:#f5f5f5;padding:2px 6px;border-radius:4px;font-size:16px}
+footer{border-top:1px solid #e6e6e6;margin-top:48px;padding-top:20px;font-family:-apple-system,sans-serif;font-size:14px;color:#666}</style></head><body><main data-category="istqb">
+<div class="top"><a href="index.html">← Artigos</a><span><a href="../../artigos/istqb-ctgenai-intro.html">EN</a> · <strong>PT-BR</strong></span></div>
+<p style="font-family:-apple-system,sans-serif;font-size:14px;color:#666;margin-bottom:8px">Série ISTQB · CT-GenAI Capítulo 1 — Introdução</p>
+<h1>IA generativa para testes, sem hype (CT-GenAI, Capítulo 1)</h1>
+<p><em>O que um LLM realmente é, onde a IA generativa encaixa no processo de teste e os princípios que mantêm seu uso honesto.</em></p>
+<p><img src="../../img/thiago.svg" alt="Thiago Alessandro" style="width:36px;height:36px;border-radius:50%;object-fit:cover;vertical-align:middle;margin:0 8px 0 0"><strong>Thiago Alessandro · <time datetime="2026-05-20">20 mai 2026</time> · 7 min de leitura</strong></p>
+<p><img src="../../img/istqb-ctgenai-intro.svg" alt="Cover"></p>
+<blockquote><strong>TL;DR — Pyramid Principle</strong><br><strong>Conclusão:</strong> O Capítulo 1 define o modelo mental de toda a trilha CT-GenAI: um LLM prevê texto plausível a partir de padrões, ele não conhece o seu produto — então a IA generativa acelera rascunho e exploração dentro do processo de teste enquanto o testador mantém o oráculo, o julgamento de risco e a decisão final.<br><strong>Por quê:</strong> 1) 7 de 40 questões e cerca de 100 minutos de treino — capítulo de base, mais leve que prompt engineering e riscos; 2) todos os capítulos seguintes pressupõem este vocabulário: LLM, multimodal, princípios de uso; 3) a armadilha comum da prova é exagerar: alternativas que prometem autonomia ou correção do modelo costumam estar erradas.</blockquote>
+<hr>
+<p>Terceiro artigo da <strong>série ISTQB</strong>, agora de volta ao Capítulo 1 da CT-GenAI: a introdução. Começamos pelo Capítulo 2 por causa do peso na prova; este capítulo explica por que o peso está onde está — a ferramenta é poderosa justamente por ser probabilística, e perigosa pelo mesmo motivo.</p><p>IA generativa em testes se entende melhor como um acelerador de rascunho com problema de fluência: produz texto que lê como conhecimento. O Capítulo 1 ensina o espectro da IA, fundamentos de LLM, entrada multimodal e os princípios para usar tudo isso sem entregar o julgamento.</p>
+
+<hr>
+<h2>Onde este capítulo cai na prova</h2>
+<p>O Capítulo 1 carrega <strong>7 questões de 40</strong> e cerca de <strong>100 minutos</strong> de treino oficial. Não é o capítulo mais pesado, mas é a camada de vocabulário: termos definidos aqui — LLM, token, multimodal, princípio de uso — reaparecem nos capítulos de prompt, riscos e arquitetura.</p><p>Estude por precisão, não por profundidade. A prova verifica se você sabe posicionar a IA generativa dentro do processo de teste e declarar seus limites, não se sabe treinar um modelo.</p>
+<hr>
+<h2>Conceitos explicados</h2>
+<table><thead><tr><th>Conceito</th><th>O que significa</th><th>Por que importa</th></tr></thead><tbody><tr><td><strong>Espectro da IA</strong></td><td>De sistemas baseados em regras a machine learning a modelos generativos que criam conteúdo novo.</td><td>Saber onde a GenAI está evita pedir a ela garantias determinísticas que ela não pode dar.</td></tr><tr><td><strong>Fundamentos de LLM</strong></td><td>Um large language model prevê o próximo token a partir de padrões aprendidos nos dados de treino.</td><td>A previsão explica a fluência e a alucinação — mesmo mecanismo.</td></tr><tr><td><strong>Multimodal</strong></td><td>Modelos que também recebem imagem, áudio ou documento como entrada, não só texto.</td><td>Um print de uma falha ou um documento escaneado vira entrada de teste, não só prompt.</td></tr><tr><td><strong>Onde encaixa em testes</strong></td><td>Análise, desenho, apoio à automação, relatórios — tarefas de rascunho e exploração.</td><td>Encaixa onde um humano revisa; não encaixa como oráculo final.</td></tr><tr><td><strong>Princípios de uso</strong></td><td>Supervisão humana, ancoragem em fontes, transparência sobre artefatos gerados por IA.</td><td>Esses princípios são a ponte para o Capítulo 3 (riscos) — a prova adora a conexão.</td></tr></tbody></table>
+<p>Segure uma frase e o capítulo se organiza: o modelo prevê texto; o testador é dono da verdade. Todo princípio de uso é corolário.</p>
+<hr>
+<h2>Glossário de conceitos</h2>
+<p>Os termos deste capítulo em linguagem simples — com um exemplo de cada.</p>
+<table><thead><tr><th>Termo</th><th>Em linguagem simples</th><th>Exemplo prático</th></tr></thead><tbody><tr><td><strong>LLM</strong></td><td>Large language model: treinado em texto vasto para prever o que vem a seguir.</td><td>Peça cenários e ele prevê como listas de cenários costumam ser — para a sua regra só se você deu a regra.</td></tr><tr><td><strong>Token</strong></td><td>Um pedaço de texto que o modelo processa; aproximadamente um fragmento de palavra.</td><td>Requisitos longos consomem tokens; custo e limite de contexto são contados neles.</td></tr><tr><td><strong>Dados de treino</strong></td><td>Os exemplos dos quais o modelo aprendeu padrões, antes de qualquer prompt seu.</td><td>Explica respostas genéricas: a média dos dados de treino fala primeiro.</td></tr><tr><td><strong>Multimodal</strong></td><td>Trabalhar com mais que texto: imagem, áudio, documento.</td><td>Enviar o print de uma falha e perguntar o que mudou na tela.</td></tr><tr><td><strong>Grounding (ancoragem)</strong></td><td>Ancorar a saída em fontes fornecidas em vez da memória do modelo.</td><td>Colar o requisito no prompt é a ancoragem mais simples.</td></tr><tr><td><strong>Human in the loop</strong></td><td>Uma pessoa revisa e decide antes de o artefato ser usado.</td><td>Cenários gerados entram na suíte só depois de um testador aprovar.</td></tr></tbody></table>
+<hr>
+<h2>Exemplo claro e prático</h2>
+<p>Um time quer ajuda para explorar um novo fluxo de checkout antes de escrever testes formais.</p>
+<ol><li>Ancorar: colar a descrição do fluxo e as regras de negócio; declarar o que está fora de escopo.</li><li>Explorar: pedir modos de falha que um usuário pode encontrar — interrupções, retentativas, submissões duplicadas.</li><li>Separar: o testador marca cada sugestão como risco real, já coberto ou inventado.</li><li>Promover: só os riscos reais viram casos de teste desenhados, com resultados esperados vindos das regras — não do modelo.</li></ol>
+<p><strong>O que muda:</strong> a exploração ficou mais ampla e rápida, enquanto o oráculo nunca saiu das mãos humanas. Essa divisão é o Capítulo 1 numa cena.</p>
+<hr>
+<h2>Passo a passo de estudo deste capítulo</h2>
+<ol><li><strong>Desenhar o espectro:</strong> baseado em regras, ML, generativo — um exemplo de teste de cada, de memória.</li><li><strong>Explicar o LLM em duas frases</strong> para um colega; se faltar 'prevê', refaça.</li><li><strong>Mapear o processo de teste:</strong> para cada atividade, marque 'rascunhar com GenAI' ou 'só humano' e justifique.</li><li><strong>Listar os princípios de uso</strong> e anexar um hábito de trabalho a cada um.</li><li><strong>Responder as questões do Capítulo 1</strong> do sample exam e sinalizar erros por exagero sobre o modelo.</li></ol>
+<hr>
+<h2>Exercício de fixação (estilo prova)</h2>
+<p>Qual afirmação descreve melhor a saída de um LLM numa tarefa de teste?</p>
+<ol><li>Ele recupera fatos verificados sobre o seu produto do treinamento</li><li>Ele prevê texto plausível a partir de padrões e do contexto fornecido, exigindo avaliação humana</li><li>Ele executa o processo de teste de forma autônoma depois do prompt</li><li>Ele garante cobertura do requisito que recebeu</li></ol>
+<p><strong>Resposta comentada:</strong> Opção 2. Previsão a partir de padrões mais contexto é a definição do Capítulo 1, e avaliação humana é o princípio de uso que decorre dela. As outras opções exageram recuperação, autonomia ou garantias — a armadilha clássica deste capítulo.</p>
+<hr>
+<h2>Como aplicar no trabalho</h2>
+<p>Use GenAI onde o gargalo é rascunho: primeiras versões de listas de cenários, brainstorm de modos de falha, resumos de logs longos. Mantenha decisões de desenho, resultados esperados e aceitação de risco humanos.</p><p>Rotule artefatos gerados por IA no repositório ou na ferramenta de testes. Transparência é princípio de uso, e quem revisar depois merece saber o que foi rascunhado por modelo.</p>
+<hr>
+<h2>Como medir impacto</h2>
+<p><em>Exemplo hipotético — ideias para medir este tema, não resultados reivindicados.</em></p>
+<ul><li><strong>Estudo:</strong> acerto nas questões do Capítulo 1 do simulado, especialmente definições.</li><li><strong>Trabalho:</strong> tempo da descrição da feature ao primeiro rascunho de cenários revisado.</li><li><strong>Qualidade:</strong> proporção de sugestões do modelo promovidas a casos reais depois da separação.</li></ul>
+<hr>
+<h2>Trade-offs, com honestidade</h2>
+<table><thead><tr><th>Exploração mais ampla com GenAI</th><th>Desenho mais estreito, só humano</th></tr></thead><tbody><tr><td>mais modos de falha considerados cedo</td><td>cada cenário ancorado por construção</td></tr><tr><td>risco: riscos inventados consomem tempo de revisão</td><td>risco: pontos cegos que ninguém levantou</td></tr><tr><td>primeiro rascunho rápido</td><td>começo mais lento, artefato mais limpo</td></tr></tbody></table>
+<p>A resposta do Capítulo 1 é sequência, não escolha: explore amplo com o modelo, depois desenhe estreito com as regras. Os princípios de uso existem para manter essa sequência honesta.</p>
+<hr>
+<h2>Checklist antes de avançar</h2>
+<ul><li>☐ Consigo explicar 'prevê texto' sem dizer 'entende'?</li><li>☐ Ancorei o prompt no requisito de verdade?</li><li>☐ Um humano revisa antes de qualquer coisa virar ativo de teste?</li><li>☐ Artefatos gerados por IA estão rotulados como tal?</li><li>☐ Sei quais atividades de teste não vou delegar?</li></ul>
+<hr>
+<h2>Runbook: aplicar no seu time</h2>
+<p><strong>Pré-requisitos</strong></p>
+<ul><li>A descrição da feature e as regras de negócio</li><li>Um lugar para rotular e guardar artefatos rascunhados por IA</li><li>Acordo sobre quais atividades ficam só humanas</li></ul>
+<p><strong>Passos</strong></p>
+<ol><li><strong>Ancorar:</strong> forneça fontes e limites de escopo no prompt.</li><li><strong>Rascunhar:</strong> gere material de exploração para uma atividade por vez.</li><li><strong>Separar:</strong> risco real, coberto, inventado — o testador decide.</li><li><strong>Promover:</strong> reescreva os sobreviventes como casos desenhados com expectativas baseadas nas regras.</li><li><strong>Rotular:</strong> marque a origem de cada artefato antes de entrar na suíte.</li></ol>
+<p><strong>Verificar se funciona</strong></p>
+<ul><li>Nenhum resultado esperado veio só do modelo</li><li>Sugestões inventadas foram descartadas e contadas, não mantidas em silêncio</li><li>Quem revisa consegue dizer o que o modelo rascunhou</li></ul>
+<p><strong>Se der errado — rollback</strong></p>
+<ul><li>Se os rascunhos enganarem mais que ajudarem, restrinja a GenAI a tarefas de resumo.</li><li>Se ancorar for impossível (sem texto-fonte), não gere cenários — busque o requisito primeiro.</li><li>Se o rótulo for pulado sob pressão de tempo, pause a promoção até registrar a origem.</li></ul>
+<hr>
+<h2>Lições aprendidas</h2>
+<ul><li><strong>Fluência não é conhecimento:</strong> o ponto inteiro do capítulo em cinco palavras.</li><li><strong>Vocabulário compõe:</strong> termos precisos aqui aceleram o estudo dos Capítulos 2 e 3.</li><li><strong>Princípios antes de ferramentas:</strong> supervisão, ancoragem e transparência sobrevivem a qualquer modelo específico.</li></ul>
+<hr>
+<h2>Referências</h2>
+<ul><li><a href="https://istqb.org/certifications/gen-ai/">ISTQB CT-GenAI — página oficial da certificação (syllabus v1.1, sample exam, downloads)</a></li><li><a href="https://istqb.org/">ISTQB — site oficial (syllabus CT-AI v2.0 e Exam Structures &amp; Rules Tables)</a></li></ul>
+<p><em>Referências oficiais do ISTQB — syllabus e estrutura da prova vivem lá; o método de estudo e as conclusões são meus.</em></p>
+<footer>Thiago Alessandro · thiago.alessandro@gmail.com · <a href="https://calendar.app.google/2dbU6kWQRWoRL78C8" target="_blank" rel="noopener">Agendar papo</a></footer>
+</main></body></html>

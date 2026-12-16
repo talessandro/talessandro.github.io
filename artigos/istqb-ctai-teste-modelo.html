@@ -1,0 +1,107 @@
+<!DOCTYPE html><html lang="en"><head><meta charset="utf-8"><meta http-equiv="Cache-Control" content="no-cache, no-store, must-revalidate"><meta name="viewport" content="width=device-width, initial-scale=1">
+<title>ISTQB CT-AI, chapter 6: testing the model — the heaviest chapter in the exam — Thiago Alessandro</title>
+<meta name="description" content="Functional performance, adversarial and metamorphic testing, drift, overfitting, A/B and back-to-back: how to prove a model deserves production.">
+<meta property="og:type" content="article"><meta property="article:published_time" content="2026-07-22"><meta property="og:title" content="ISTQB CT-AI, chapter 6: testing the model — the heaviest chapter in the exam"><meta property="og:image" content="https://talessandro.github.io/img/istqb-ctai-teste-modelo.svg">
+<style>body{margin:0;background:#fff;color:#222;font-family:Georgia,serif;line-height:1.75;font-size:19px}
+main{max-width:680px;margin:0 auto;padding:48px 22px 72px}
+.top{display:flex;justify-content:space-between;font-family:-apple-system,sans-serif;font-size:14px;color:#666;border-bottom:1px solid #e6e6e6;padding-bottom:14px;margin-bottom:36px}
+.top a{color:#222;text-decoration:none}
+h1{font-family:-apple-system,sans-serif;font-weight:650;font-size:40px;line-height:1.15;letter-spacing:-.02em}
+h2{font-family:-apple-system,sans-serif;font-weight:650;font-size:24px;margin:40px 0 12px}
+p{margin:0 0 20px;text-align:justify;text-justify:inter-word}li{text-align:justify}img{width:100%;border-radius:6px;margin:8px 0 28px}
+table{width:100%;border-collapse:collapse;font-family:-apple-system,sans-serif;font-size:15px;margin:20px 0}
+th,td{border-bottom:1px solid #e6e6e6;padding:10px;text-align:left}th{font-weight:650}
+blockquote{border-left:3px solid #222;margin:28px 0;padding:2px 0 2px 18px}
+hr{border:0;border-top:1px solid #e6e6e6;margin:36px 0}
+code{background:#f5f5f5;padding:2px 6px;border-radius:4px;font-size:16px}
+footer{border-top:1px solid #e6e6e6;margin-top:48px;padding-top:20px;font-family:-apple-system,sans-serif;font-size:14px;color:#666}</style></head><body><main>
+<div class="top"><a href="index.html">← Articles</a><span><strong>EN</strong> · <a href="../pt/artigos/istqb-ctai-teste-modelo.html">PT-BR</a></span></div>
+<h1>ISTQB CT-AI, chapter 6: testing the model — the heaviest chapter in the exam</h1>
+<p><em>Functional performance, adversarial and metamorphic testing, drift, overfitting, A/B and back-to-back: how to prove a model deserves production.</em></p>
+<p><img src="../img/thiago.svg" alt="Thiago Alessandro" style="width:36px;height:36px;border-radius:50%;object-fit:cover;vertical-align:middle;margin:0 8px 0 0"><strong>Thiago Alessandro · <time datetime="2026-07-22">Jul 22, 2026</time> · 9 min read</strong></p>
+<p><img src="../img/istqb-ctai-teste-modelo.svg" alt="Cover"></p>
+<blockquote><strong>TL;DR — Pyramid Principle</strong><br><strong>Conclusion:</strong> chapter 6 is where CT-AI stops describing AI and starts judging it: does the model perform, resist attacks, stay stable as the world changes, and beat the previous version? It is also the largest exam block — 9 of 40 questions.<br><strong>Why:</strong> 1) a model can ace its test set and still fail users, attackers or next month’s data; 2) each technique in this chapter covers a different failure mode, and the exam checks you can pick the right one; 3) at work, this chapter is the launch-decision toolkit.</blockquote>
+<hr>
+<p>Continuing my chapter-by-chapter study of ISTQB CT-AI (v2.0) — the certification about <strong>testing systems that use AI</strong>, with CTFL as prerequisite. Chapter 5 tested the input data; this one tests the trained model itself.</p>
+<p>If you study only one chapter deeply, make it this one. It concentrates the techniques that distinguish AI testing from conventional testing: there is no single expected output to assert, so you test properties, distributions and comparisons instead.</p>
+
+<hr>
+<h2>Where this falls in the exam</h2>
+<table><thead><tr><th>Item</th><th>CT-AI v2.0</th></tr></thead><tbody><tr><td>Chapter</td><td>6 — Model testing</td></tr><tr><td>Questions</td><td>9 of 40 (22.5% — the largest block)</td></tr><tr><td>Suggested training time</td><td>~225 minutes</td></tr><tr><td>Exam format</td><td>40 questions, 60 minutes, pass mark 65%, CTFL prerequisite</td></tr></tbody></table>
+
+<p>Nearly a quarter of the exam lives here. Expect scenario questions: “the model degrades after three months in production — which phenomenon and which test would have caught it?” Knowing each technique’s purpose, and what it cannot prove, is the whole game.</p>
+
+<hr>
+<h2>Concepts, explained</h2>
+<table><thead><tr><th>Concept</th><th>What it means</th><th>Why it matters</th></tr></thead><tbody><tr><td><strong>Functional performance testing</strong></td><td>Measuring accuracy-like metrics on a representative test set, per segment and class.</td><td>The baseline evidence: good enough, for whom, where it fails.</td></tr><tr><td><strong>Adversarial testing</strong></td><td>Deliberately crafted inputs that try to fool or break the model.</td><td>Attackers and edge cases do not read your test plan.</td></tr><tr><td><strong>Metamorphic testing</strong></td><td>Checking relations between outputs when inputs change in known ways, without a perfect oracle.</td><td>When you cannot say the right answer, you can still say how answers must relate.</td></tr><tr><td><strong>Concept drift</strong></td><td>The real world changes, so yesterday’s patterns stop matching today’s data.</td><td>A model is a perishable good; performance has an expiry date.</td></tr><tr><td><strong>Overfitting</strong></td><td>The model memorizes training data instead of learning general patterns.</td><td>Great in the lab, disappointing with real users.</td></tr><tr><td><strong>A/B and back-to-back testing</strong></td><td>Comparing two versions — live with split traffic (A/B) or side by side on the same inputs (back-to-back).</td><td>“Better” needs a comparison, not an opinion.</td></tr></tbody></table>
+
+<p>The thread connecting them: a model is probabilistic and perishable. So model testing replaces single assertions with metrics, properties, attacks and comparisons — repeated over time, not once before launch.</p>
+
+<hr>
+<h2>Glossary of concepts</h2>
+<p>The terms this chapter uses, in plain language — with an example of each.</p>
+<table><thead><tr><th>Term</th><th>In plain language</th><th>Practical example</th></tr></thead><tbody><tr><td><strong>Oracle</strong></td><td>How you know the expected result of a test.</td><td>Human-reviewed labels are the oracle for an evaluation set.</td></tr><tr><td><strong>Accuracy / precision / recall</strong></td><td>Different ways to count right and wrong predictions; each hides a different failure.</td><td>High accuracy with terrible recall means the rare important case is missed.</td></tr><tr><td><strong>Adversarial example</strong></td><td>An input crafted to make the model err, often with a tiny change.</td><td>A slightly altered document image classified as a different type.</td></tr><tr><td><strong>Metamorphic relation</strong></td><td>A rule linking outputs of related inputs.</td><td>Translating a request should not change its intent classification.</td></tr><tr><td><strong>Drift</strong></td><td>Gradual change in data or in the relationship between data and answer.</td><td>User language shifts; last year’s classifier slowly degrades.</td></tr><tr><td><strong>Overfitting / underfitting</strong></td><td>Memorizing training data versus learning too little of it.</td><td>Overfit: perfect on training, weak in production.</td></tr><tr><td><strong>Back-to-back testing</strong></td><td>Running old and new model on identical inputs and comparing outputs.</td><td>Every disagreement becomes a review item before release.</td></tr><tr><td><strong>A/B testing</strong></td><td>Splitting real traffic between versions and comparing outcomes.</td><td>Half the users get the new model; conversion and complaints decide.</td></tr><tr><td><strong>Robustness</strong></td><td>Stable behavior under noise, variation and attack.</td><td>Same answer for a photo taken straight or slightly tilted.</td></tr><tr><td><strong>Confidence score</strong></td><td>The model’s own estimate of how sure it is.</td><td>Low-confidence cases routed to a human instead of auto-decided.</td></tr></tbody></table>
+
+<hr>
+<h2>A clear, practical example</h2>
+<p>Imagine a new version of a support-ticket classifier that routes messages to the right team.</p>
+<ol><li><strong>Measure functional performance:</strong> run the labeled evaluation set; report precision and recall per category, not one global accuracy — the rare urgent category matters most.</li><li><strong>Attack it:</strong> adversarial and robustness cases — typos, mixed languages, pasted logs, attempts to game routing — and check the model degrades gracefully, with low confidence instead of confident errors.</li><li><strong>Compare back-to-back:</strong> old and new model on the same production-like inputs; review every disagreement and classify who is right.</li><li><strong>Ship as an experiment:</strong> A/B with a small traffic slice, drift monitoring on inputs and outcomes, and a pre-agreed rollback threshold.</li></ol>
+
+<p><strong>What changes:</strong> “the new model is better” stops being a demo claim and becomes four kinds of evidence: metrics, attacks survived, disagreements reviewed, live results watched.</p>
+<hr>
+<h2>How to study this, step by step</h2>
+<ol><li><strong>Map technique to failure mode:</strong> one line each — what breaks, which technique catches it, what it cannot prove. This table is your exam cheat sheet (in your head).</li><li><strong>Learn the metrics properly:</strong> precision, recall and their trade-off, with a confusion-matrix example you compute by hand once.</li><li><strong>Drill scenario questions:</strong> degradation over time, tiny input change flipping output, no oracle available — name the phenomenon and the technique before looking at options.</li><li><strong>Contrast the comparisons:</strong> back-to-back (same inputs, offline) versus A/B (real traffic, online) versus plain performance testing (against labels).</li><li><strong>Timed sample questions:</strong> this chapter’s official sample items under time, reviewing misses by failure mode.</li></ol>
+
+<hr>
+<h2>Fixation exercise (exam style)</h2>
+<p><strong>A model’s accuracy was strong at launch but declines steadily over the following months as user behavior changes. Which phenomenon is this, and what is the appropriate response?</strong></p>
+<ol><li><strong>A)</strong> Overfitting; reduce model complexity</li><li><strong>B)</strong> Concept drift; monitor performance and retrain with recent data</li><li><strong>C)</strong> Data leakage; rebuild the test set</li><li><strong>D)</strong> Adversarial attack; add input validation only</li></ol>
+
+<blockquote><strong>Commented answer:</strong> <strong>B.</strong> The world moved away from the training data — concept drift. The response is monitoring plus retraining on recent, representative data, with the same model tests re-run. Overfitting (A) shows up immediately on new data, not as slow decay; leakage (C) inflates lab results; nothing in the scenario suggests an attacker (D).</blockquote>
+<hr>
+<h2>How to apply it at work</h2>
+<p>At work, chapter 6 becomes your launch checklist for any model change: performance per segment, adversarial/robustness cases, back-to-back disagreement review, gradual rollout with drift monitoring.</p>
+<p>It also changes the QA conversation with data science: instead of “test the model”, you agree on <strong>acceptance criteria as metrics with thresholds</strong> — which categories, which minimum recall, what confidence routes to a human, what drift level triggers retraining. That agreement, written before training finishes, is the real deliverable.</p>
+
+<hr>
+<h2>How to measure impact</h2>
+<p><em>Hypothetical example — ideas for measuring this theme, not claimed results.</em></p>
+<ul><li><strong>Result:</strong> per-category precision/recall trend after launch, and disagreement rate between model versions.</li><li><strong>Quality / risk:</strong> adversarial cases survived; time between drift starting and being detected.</li><li><strong>Cost / effort:</strong> human review volume from low-confidence routing, versus error cost avoided.</li></ul>
+
+<hr>
+<h2>Trade-offs, honestly</h2>
+<table><thead><tr><th>More model testing</th><th>Less model testing</th></tr></thead><tbody><tr><td>launch decision with four kinds of evidence</td><td>faster release, evidence from a single metric</td></tr><tr><td>risk: evaluation set becomes the new overfitting target</td><td>risk: drift and attacks discovered by users</td></tr><tr><td>rollback thresholds agreed before emotions</td><td>rollback debated during the incident</td></tr></tbody></table>
+
+<p>My split: never skip performance-per-segment and back-to-back review; scale adversarial depth and A/B duration to the harm a wrong answer causes.</p>
+
+<hr>
+<h2>Checklist: before copying this</h2>
+<ul><li>☐ Performance reported per segment and class, with thresholds agreed?</li><li>☐ Adversarial and robustness cases in the suite, not only happy paths?</li><li>☐ Back-to-back disagreements reviewed before release?</li><li>☐ Drift monitoring and retraining trigger defined?</li><li>☐ Rollback threshold written down before rollout?</li></ul>
+
+<hr>
+<h2>The rule I keep</h2>
+<blockquote>A model is perishable.<br>Test it like it expires.</blockquote>
+<hr>
+<h2>Runbook: apply it in your team</h2>
+<p><strong>Prerequisites</strong></p>
+<ul><li>Labeled evaluation set, representative and versioned (chapter 5)</li><li>Previous model version available for back-to-back comparison</li><li>Monitoring for inputs, outputs and outcomes in production</li></ul>
+
+<p><strong>Steps</strong></p>
+<ol><li><strong>Baseline:</strong> functional performance per segment/class against agreed thresholds.</li><li><strong>Attack:</strong> adversarial, robustness and metamorphic cases; record confident errors separately.</li><li><strong>Compare:</strong> back-to-back versus current version; review disagreements with a human oracle.</li><li><strong>Roll out gradually:</strong> A/B or canary slice with drift dashboards open.</li><li><strong>Decide:</strong> expand, hold or roll back by the pre-agreed thresholds — not by vibes.</li></ol>
+
+<p><strong>Verify it works</strong></p>
+<ul><li>Metrics hold per segment, not only globally</li><li>Confident-error rate stays within the agreed bound</li><li>Drift alerts fire in a rehearsal with shifted data</li></ul>
+
+<p><strong>If it goes wrong — rollback</strong></p>
+<ul><li>Roll back to the previous model version when thresholds break; keep collecting the failing inputs.</li><li>Route low-confidence or affected-segment cases to humans while investigating.</li><li>Add escaped cases to the evaluation and adversarial sets before the next attempt.</li></ul>
+
+<hr>
+<h2>Lessons learned</h2>
+<ul><li><strong>One metric is a hiding place:</strong> per-segment, per-class numbers or it did not happen.</li><li><strong>No oracle, still testable:</strong> metamorphic relations and comparisons carry the weight assertions cannot.</li><li><strong>Launch is a test phase:</strong> drift makes production part of the test plan, permanently.</li></ul>
+
+<hr>
+<h2>References</h2>
+<ul><li><a href="https://istqb.org/">ISTQB — official site, certifications and downloads</a></li><li><a href="https://istqb.org/certifications/gen-ai/">ISTQB CT-GenAI — official certification page</a></li></ul>
+<p><em>Official ISTQB references — syllabus, sample exams and exam structure. The study method and conclusions are mine.</em></p>
+<footer>Thiago Alessandro · thiago.alessandro@gmail.com · <a href="https://calendar.app.google/2dbU6kWQRWoRL78C8" target="_blank" rel="noopener">Schedule a chat</a></footer>
+</main></body></html>

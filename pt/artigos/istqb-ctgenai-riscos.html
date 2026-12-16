@@ -1,0 +1,85 @@
+<!DOCTYPE html><html lang="pt-BR"><head><meta charset="utf-8"><meta http-equiv="Cache-Control" content="no-cache, no-store, must-revalidate"><meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Gerenciar os riscos da GenAI em testes (CT-GenAI, Capítulo 3) — Thiago Alessandro</title>
+<meta name="description" content="Alucinação, erros de raciocínio, viés, privacidade e regulação: o capítulo de riscos que mantém a velocidade do prompt honesta.">
+<meta name="category" content="istqb">
+<meta property="og:type" content="article"><meta property="article:published_time" content="2026-05-27"><meta property="article:section" content="istqb"><meta property="og:title" content="Gerenciar os riscos da GenAI em testes (CT-GenAI, Capítulo 3)"><meta property="og:image" content="https://talessandro.github.io/img/istqb-ctgenai-riscos.svg">
+<style>body{margin:0;background:#fff;color:#222;font-family:Georgia,serif;line-height:1.75;font-size:19px}
+main{max-width:680px;margin:0 auto;padding:48px 22px 72px}
+.top{display:flex;justify-content:space-between;font-family:-apple-system,sans-serif;font-size:14px;color:#666;border-bottom:1px solid #e6e6e6;padding-bottom:14px;margin-bottom:36px}
+.top a{color:#222;text-decoration:none}
+h1{font-family:-apple-system,sans-serif;font-weight:650;font-size:40px;line-height:1.15;letter-spacing:-.02em}
+h2{font-family:-apple-system,sans-serif;font-weight:650;font-size:24px;margin:40px 0 12px}
+p{margin:0 0 20px;text-align:justify;text-justify:inter-word}li{text-align:justify}img{width:100%;border-radius:6px;margin:8px 0 28px}
+table{width:100%;border-collapse:collapse;font-family:-apple-system,sans-serif;font-size:15px;margin:20px 0}
+th,td{border-bottom:1px solid #e6e6e6;padding:10px;text-align:left}th{font-weight:650}
+blockquote{border-left:3px solid #222;margin:28px 0;padding:2px 0 2px 18px}
+hr{border:0;border-top:1px solid #e6e6e6;margin:36px 0}
+code{background:#f5f5f5;padding:2px 6px;border-radius:4px;font-size:16px}
+footer{border-top:1px solid #e6e6e6;margin-top:48px;padding-top:20px;font-family:-apple-system,sans-serif;font-size:14px;color:#666}</style></head><body><main data-category="istqb">
+<div class="top"><a href="index.html">← Artigos</a><span><a href="../../artigos/istqb-ctgenai-riscos.html">EN</a> · <strong>PT-BR</strong></span></div>
+<p style="font-family:-apple-system,sans-serif;font-size:14px;color:#666;margin-bottom:8px">Série ISTQB · CT-GenAI Capítulo 3 — Gerenciar riscos</p>
+<h1>Gerenciar os riscos da GenAI em testes (CT-GenAI, Capítulo 3)</h1>
+<p><em>Alucinação, erros de raciocínio, viés, privacidade e regulação: o capítulo de riscos que mantém a velocidade do prompt honesta.</em></p>
+<p><img src="../../img/thiago.svg" alt="Thiago Alessandro" style="width:36px;height:36px;border-radius:50%;object-fit:cover;vertical-align:middle;margin:0 8px 0 0"><strong>Thiago Alessandro · <time datetime="2026-05-27">27 mai 2026</time> · 8 min de leitura</strong></p>
+<p><img src="../../img/istqb-ctgenai-riscos.svg" alt="Cover"></p>
+<blockquote><strong>TL;DR — Pyramid Principle</strong><br><strong>Conclusão:</strong> O Capítulo 3 é o pedal de freio da CT-GenAI: alucinação, erros de raciocínio, viés, exposição de privacidade e deveres regulatórios são riscos gerenciados, não surpresas — cada um recebe identificação, mitigação e um checkpoint humano antes de artefatos gerados tocarem o produto.<br><strong>Por quê:</strong> 1) 10 de 40 questões (25%) e cerca de 160 minutos de treino — o segundo capítulo mais pesado, logo depois de prompt engineering; 2) juntos, os Capítulos 2 e 3 são mais da metade da prova: velocidade e suas proteções; 3) questões de privacidade e regulação recompensam hábitos concretos (minimização de dados, atenção à LGPD), não slogans.</blockquote>
+<hr>
+<p>Quarto artigo da <strong>série ISTQB</strong>: Capítulo 3 da CT-GenAI, gerenciar riscos. Se o Capítulo 2 ensinou a gerar rápido, este ensina o que pode dar errado fazendo isso — e o que um testador faz com cada modo de falha antes de ele chegar ao usuário.</p><p>A postura não é medo nem descaso. IA generativa em testes tem riscos nomeados com mitigações conhecidas; o movimento profissional é um registro de riscos do seu próprio processo de teste, revisado como qualquer outro.</p>
+
+<hr>
+<h2>Onde este capítulo cai na prova</h2>
+<p>O Capítulo 3 carrega <strong>10 questões de 40 (25%)</strong> e cerca de <strong>160 minutos</strong> de treino oficial. Somado ao Capítulo 2, são 21 de 40 questões — estudar bem a dupla é o caminho mais curto para uma margem confortável sobre o corte de 65%.</p><p>Espere questões de cenário: dada uma situação (dado sensível num prompt, resultados esperados inventados, conjuntos de cenários enviesados), escolha a mitigação que o syllabus prescreve.</p>
+<hr>
+<h2>Conceitos explicados</h2>
+<table><thead><tr><th>Conceito</th><th>O que significa</th><th>Por que importa</th></tr></thead><tbody><tr><td><strong>Alucinação</strong></td><td>Saída confiante e fluente sem base nas fontes fornecidas.</td><td>Regras inventadas viram testes inventados; avaliar contra a fonte é a mitigação.</td></tr><tr><td><strong>Erros de raciocínio</strong></td><td>Passos plausíveis, conclusão errada — especialmente com exceções e bordas.</td><td>Cenários de borda derivados pelo modelo precisam de recálculo humano nas extremidades.</td></tr><tr><td><strong>Viés</strong></td><td>Padrões dos dados de treino inclinam cenários para certos usuários, nomes, regiões ou comportamentos.</td><td>Um conjunto de cenários pode ser grande e ainda assim perder uma população sistematicamente.</td></tr><tr><td><strong>Privacidade e proteção de dados</strong></td><td>Prompts podem vazar dados pessoais ou confidenciais para serviços externos.</td><td>Deveres da LGPD não pausam porque a ferramenta é conveniente; minimize e anonimize.</td></tr><tr><td><strong>Regulação e responsabilidade</strong></td><td>Regras sobre uso de IA, transparência e responsabilidade por artefatos gerados.</td><td>Alguém nomeado é dono do artefato — 'o modelo escreveu' não é dono.</td></tr><tr><td><strong>Energia e custo</strong></td><td>Modelos grandes consomem computação significativa por chamada.</td><td>Rotear tarefas pequenas para modelos menores é decisão de risco e custo, não só de orçamento.</td></tr></tbody></table>
+<p>Repare o formato: cada risco pareia um modo de falha com uma mitigação do testador. Alternativas que terceirizam a mitigação para o próprio modelo costumam estar erradas.</p>
+<hr>
+<h2>Glossário de conceitos</h2>
+<p>Os termos deste capítulo em linguagem simples — com um exemplo de cada.</p>
+<table><thead><tr><th>Termo</th><th>Em linguagem simples</th><th>Exemplo prático</th></tr></thead><tbody><tr><td><strong>Alucinação</strong></td><td>Conteúdo inventado apresentado como fato.</td><td>Um cenário citando uma isenção de taxa que o requisito nunca menciona.</td></tr><tr><td><strong>Viés</strong></td><td>Inclinação sistemática no que o modelo produz.</td><td>Personas geradas que nunca incluem usuários idosos ou aparelhos simples.</td></tr><tr><td><strong>Minimização de dados</strong></td><td>Enviar só os dados que a tarefa realmente precisa.</td><td>Colar a regra, não o extrato do banco de produção, no prompt.</td></tr><tr><td><strong>Anonimização</strong></td><td>Remover ou mascarar detalhes identificadores antes do uso.</td><td>Trocar nomes e números de documento reais por sintéticos.</td></tr><tr><td><strong>Guardrail</strong></td><td>Uma checagem ou restrição que contém um modo de falha conhecido.</td><td>'Sinalize ambiguidade, não invente' dentro do prompt, mais revisão humana depois.</td></tr><tr><td><strong>Registro de riscos</strong></td><td>Lista viva de riscos, mitigações e donos do processo.</td><td>Uma linha por risco de GenAI no seu processo de teste, revisada a cada release.</td></tr></tbody></table>
+<hr>
+<h2>Exemplo claro e prático</h2>
+<p>Um testador cola um log de falha de produção — com identificadores reais de clientes — numa ferramenta de GenAI para resumir o padrão do incidente.</p>
+<ol><li>Identificar: o prompt carrega dado pessoal para um serviço externo; isso é risco de privacidade antes de ser conveniência.</li><li>Mitigar: remover identificadores, manter só códigos de erro e horários, ou usar uma rota interna aprovada.</li><li>Verificar: resumir o log higienizado e conferir o padrão contra as contagens brutas em que você já confia.</li><li>Registrar: adicionar o episódio ao registro de riscos com a mitigação como novo padrão para resumo de logs.</li></ol>
+<p><strong>O que muda:</strong> o resumo ainda foi escrito, mas a exposição de dados não aconteceu — e o próximo testador herda uma regra, não uma história de advertência.</p>
+<hr>
+<h2>Passo a passo de estudo deste capítulo</h2>
+<ol><li><strong>Montar a tabela de riscos:</strong> risco, exemplo, mitigação, dono — uma linha por risco do syllabus, com suas palavras.</li><li><strong>Parear com o Capítulo 2:</strong> para cada técnica de prompt, nomeie o risco que ela cria e o checkpoint que o contém.</li><li><strong>Exercício de privacidade:</strong> pegue três prompts reais do seu trabalho e marque o que deveria ter sido minimizado.</li><li><strong>Exercício de viés:</strong> inspecione um conjunto de cenários gerado procurando quem está faltando.</li><li><strong>Questões de cenário:</strong> responda os itens do Capítulo 3 do sample exam e classifique cada erro por tipo de risco.</li></ol>
+<hr>
+<h2>Exercício de fixação (estilo prova)</h2>
+<p>Um time gera dados de teste com um LLM colando registros reais de clientes como exemplos. Qual é o risco principal e a mitigação?</p>
+<ol><li>Alucinação; pedir ao modelo para se conferir</li><li>Exposição de privacidade; minimizar e anonimizar antes do prompt, usando exemplos sintéticos</li><li>Viés; gerar uma amostra maior dos mesmos registros</li><li>Custo de energia; trocar para um modelo maior por precisão</li></ol>
+<p><strong>Resposta comentada:</strong> Opção 2. Registros reais de clientes num prompt são primeiro um problema de proteção de dados — sob deveres no estilo da LGPD, a mitigação é minimização e anonimização, com exemplos sintéticos substituindo os reais. O modelo se conferir não mitiga exposição que já aconteceu.</p>
+<hr>
+<h2>Como aplicar no trabalho</h2>
+<p>Mantenha um registro de riscos de GenAI de uma página para o processo de teste: checkpoint de alucinação, regra de privacidade para prompts, revisão de viés dos conjuntos de cenários, dono nomeado por artefato gerado.</p><p>Torne a regra de privacidade mecânica: um checklist curto pré-prompt (identificadores? segredos? dado de produção?) que leva segundos e evita o erro caro.</p>
+<hr>
+<h2>Como medir impacto</h2>
+<p><em>Exemplo hipotético — ideias para medir este tema, não resultados reivindicados.</em></p>
+<ul><li><strong>Estudo:</strong> acerto nas questões do Capítulo 3 do simulado por tipo de risco.</li><li><strong>Trabalho:</strong> prompts revisados contra o checklist de privacidade por semana; violações pegas antes do envio.</li><li><strong>Qualidade:</strong> artefatos gerados rejeitados na avaliação por alucinação ou viés, acompanhados ao longo do tempo.</li></ul>
+<hr>
+<h2>Trade-offs, com honestidade</h2>
+<table><thead><tr><th>Guardrails rígidos</th><th>Uso leve, sem fricção</th></tr></thead><tbody><tr><td>privacidade e correção protegidas por processo</td><td>velocidade máxima de rascunho</td></tr><tr><td>risco: a fricção empurra o uso para a clandestinidade, sem revisão</td><td>risco: um vazamento ou oráculo inventado chega à produção</td></tr><tr><td>primeiras semanas mais lentas, auditorias mais rápidas</td><td>rápido agora, incidente caro depois</td></tr></tbody></table>
+<p>A posição do syllabus, e a minha: guardrails proporcionais à sensibilidade do dado e à criticidade do artefato. Um prompt de brainstorm e um prompt com dado de produção não são o mesmo risco, e não devem compartilhar o mesmo processo.</p>
+<hr>
+<h2>Checklist antes de avançar</h2>
+<ul><li>☐ Há um dono nomeado para cada artefato gerado?</li><li>☐ O prompt passou na checagem de privacidade (identificadores, segredos, dado de produção)?</li><li>☐ A saída foi avaliada contra as fontes procurando alucinação?</li><li>☐ Alguém checou quem está faltando no conjunto de cenários?</li><li>☐ O registro de riscos foi atualizado com o que aprendemos?</li></ul>
+<hr>
+<h2>Runbook: aplicar no seu time</h2>
+<p><strong>Pré-requisitos</strong></p>
+<ul><li>Um registro de riscos de GenAI para o processo de teste</li><li>Um checklist de privacidade pré-prompt acordado pelo time</li><li>Exemplos de dados sintéticos para substituir registros reais</li></ul>
+<p><strong>Passos</strong></p>
+<ol><li><strong>Identificar:</strong> nomeie o risco antes do prompt, não depois do incidente.</li><li><strong>Minimizar:</strong> remova identificadores e segredos; substitua por exemplos sintéticos.</li><li><strong>Gerar:</strong> com restrições de guardrail dentro do prompt.</li><li><strong>Avaliar:</strong> checagens de alucinação, raciocínio e viés por um humano.</li><li><strong>Registrar:</strong> logue achados e atualize o registro.</li></ol>
+<p><strong>Verificar se funciona</strong></p>
+<ul><li>Nenhum dado pessoal saiu da fronteira aprovada</li><li>Artefatos rejeitados têm motivo registrado</li><li>O registro mudou por causa dos achados deste ciclo</li></ul>
+<p><strong>Se der errado — rollback</strong></p>
+<ul><li>Se dado foi exposto, pare, reporte pelo canal normal de incidentes e rotacione qualquer segredo vazado.</li><li>Se alucinações continuarem passando na revisão, adicione um segundo avaliador para artefatos críticos.</li><li>Se os guardrails estiverem sendo contornados, simplifique-os — processo pesado pulado não protege nada.</li></ul>
+<hr>
+<h2>Lições aprendidas</h2>
+<ul><li><strong>Riscos têm nome, não são vibes:</strong> alucinação, viés, privacidade — cada um com mitigação do testador.</li><li><strong>Privacidade é pré-prompt:</strong> depois do envio, mitigação vira resposta a incidente.</li><li><strong>Velocidade precisa do par:</strong> Capítulos 2 e 3 juntos são a prova — e o trabalho.</li></ul>
+<hr>
+<h2>Referências</h2>
+<ul><li><a href="https://istqb.org/certifications/gen-ai/">ISTQB CT-GenAI — página oficial da certificação (syllabus v1.1, sample exam, downloads)</a></li><li><a href="https://istqb.org/">ISTQB — site oficial (syllabus CT-AI v2.0 e Exam Structures &amp; Rules Tables)</a></li></ul>
+<p><em>Referências oficiais do ISTQB — syllabus e estrutura da prova vivem lá; o método de estudo e as conclusões são meus.</em></p>
+<footer>Thiago Alessandro · thiago.alessandro@gmail.com · <a href="https://calendar.app.google/2dbU6kWQRWoRL78C8" target="_blank" rel="noopener">Agendar papo</a></footer>
+</main></body></html>

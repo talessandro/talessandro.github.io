@@ -1,0 +1,85 @@
+<!DOCTYPE html><html lang="pt-BR"><head><meta charset="utf-8"><meta http-equiv="Cache-Control" content="no-cache, no-store, must-revalidate"><meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Soluções com LLM para testes: RAG, agentes e LLMOps (CT-GenAI, Capítulo 4) — Thiago Alessandro</title>
+<meta name="description" content="Quando um prompt não basta: arquiteturas que ancoram, agem e operam — e como um testador julga cada uma.">
+<meta name="category" content="istqb">
+<meta property="og:type" content="article"><meta property="article:published_time" content="2026-06-03"><meta property="article:section" content="istqb"><meta property="og:title" content="Soluções com LLM para testes: RAG, agentes e LLMOps (CT-GenAI, Capítulo 4)"><meta property="og:image" content="https://talessandro.github.io/img/istqb-ctgenai-solucoes-llm.svg">
+<style>body{margin:0;background:#fff;color:#222;font-family:Georgia,serif;line-height:1.75;font-size:19px}
+main{max-width:680px;margin:0 auto;padding:48px 22px 72px}
+.top{display:flex;justify-content:space-between;font-family:-apple-system,sans-serif;font-size:14px;color:#666;border-bottom:1px solid #e6e6e6;padding-bottom:14px;margin-bottom:36px}
+.top a{color:#222;text-decoration:none}
+h1{font-family:-apple-system,sans-serif;font-weight:650;font-size:40px;line-height:1.15;letter-spacing:-.02em}
+h2{font-family:-apple-system,sans-serif;font-weight:650;font-size:24px;margin:40px 0 12px}
+p{margin:0 0 20px;text-align:justify;text-justify:inter-word}li{text-align:justify}img{width:100%;border-radius:6px;margin:8px 0 28px}
+table{width:100%;border-collapse:collapse;font-family:-apple-system,sans-serif;font-size:15px;margin:20px 0}
+th,td{border-bottom:1px solid #e6e6e6;padding:10px;text-align:left}th{font-weight:650}
+blockquote{border-left:3px solid #222;margin:28px 0;padding:2px 0 2px 18px}
+hr{border:0;border-top:1px solid #e6e6e6;margin:36px 0}
+code{background:#f5f5f5;padding:2px 6px;border-radius:4px;font-size:16px}
+footer{border-top:1px solid #e6e6e6;margin-top:48px;padding-top:20px;font-family:-apple-system,sans-serif;font-size:14px;color:#666}</style></head><body><main data-category="istqb">
+<div class="top"><a href="index.html">← Artigos</a><span><a href="../../artigos/istqb-ctgenai-solucoes-llm.html">EN</a> · <strong>PT-BR</strong></span></div>
+<p style="font-family:-apple-system,sans-serif;font-size:14px;color:#666;margin-bottom:8px">Série ISTQB · CT-GenAI Capítulo 4 — Soluções com LLM</p>
+<h1>Soluções com LLM para testes: RAG, agentes e LLMOps (CT-GenAI, Capítulo 4)</h1>
+<p><em>Quando um prompt não basta: arquiteturas que ancoram, agem e operam — e como um testador julga cada uma.</em></p>
+<p><img src="../../img/thiago.svg" alt="Thiago Alessandro" style="width:36px;height:36px;border-radius:50%;object-fit:cover;vertical-align:middle;margin:0 8px 0 0"><strong>Thiago Alessandro · <time datetime="2026-06-03">3 jun 2026</time> · 8 min de leitura</strong></p>
+<p><img src="../../img/istqb-ctgenai-solucoes-llm.svg" alt="Cover"></p>
+<blockquote><strong>TL;DR — Pyramid Principle</strong><br><strong>Conclusão:</strong> O Capítulo 4 sai de promptar um modelo para construir soluções em volta dele: RAG ancora respostas nos seus documentos, agentes encadeiam ferramentas em loop, fine-tuning adapta comportamento e LLMOps mantém tudo observável. A pergunta do testador muda de 'esta saída está boa?' para 'este sistema é confiável, repetidamente?'<br><strong>Por quê:</strong> 1) 5 de 40 questões e cerca de 110 minutos de treino — peso menor, mas é o capítulo que conecta a CT-GenAI a decisões reais de ferramenta; 2) escolhas de arquitetura são escolhas de risco: cada padrão mitiga um risco do Capítulo 3 e introduz outro; 3) as questões testam casar problema com padrão — recuperação para ancoragem, agentes para trabalho em várias etapas, fine-tuning para comportamento estável.</blockquote>
+<hr>
+<p>Quinto artigo da <strong>série ISTQB</strong>: Capítulo 4 da CT-GenAI, soluções com LLM para testes. Os Capítulos 1–3 cobriram o modelo, o prompt e os riscos; agora o syllabus pergunta o que você constrói quando um prompt único para de bastar.</p><p>Um assistente de testes que responde a partir da sua base de requisitos, um agente que roda checagens e abre defeitos, um pipeline que avalia cenários gerados toda noite — são sistemas, com arquitetura e operação. Testá-los, e confiar neles, é este capítulo.</p>
+
+<hr>
+<h2>Onde este capítulo cai na prova</h2>
+<p>O Capítulo 4 carrega <strong>5 questões de 40</strong> e cerca de <strong>110 minutos</strong> de treino oficial. Não deixe o peso menor te fazer pular: seus conceitos — RAG, agentes, fine-tuning, LLMOps — são o vocabulário de toda proposta de fornecedor e iniciativa interna que um líder de QA vai julgar.</p><p>Estude por casamento: dado um problema de teste, qual arquitetura encaixa, quanto custa operar e como você avaliaria? Esse é o formato da questão.</p>
+<hr>
+<h2>Conceitos explicados</h2>
+<table><thead><tr><th>Conceito</th><th>O que significa</th><th>Por que importa</th></tr></thead><tbody><tr><td><strong>RAG (retrieval-augmented generation)</strong></td><td>Recuperar trechos relevantes dos seus documentos e ancorar a resposta do modelo neles.</td><td>Mitiga diretamente a alucinação em perguntas que sua própria base responde — se a recuperação achar o trecho certo.</td></tr><tr><td><strong>Agentes</strong></td><td>Um LLM em loop com ferramentas: planejar, agir, observar, repetir até concluir ou parar.</td><td>Tarefas de teste em várias etapas viram possíveis; erros em várias etapas sem checkpoint também.</td></tr><tr><td><strong>Fine-tuning</strong></td><td>Treinar mais um modelo nos seus exemplos para estabilizar estilo ou comportamento.</td><td>Vale para comportamento repetido e estreito; desperdício para conhecimento que muda — isso é trabalho do RAG.</td></tr><tr><td><strong>LLMOps</strong></td><td>Operar soluções com LLM: versionar prompts e modelos, avaliar saídas, monitorar custo e qualidade.</td><td>Sem isso, uma atualização de modelo muda silenciosamente o comportamento do seu assistente de testes.</td></tr><tr><td><strong>Avaliação (evals)</strong></td><td>Casos conhecidos com julgamentos esperados, rodados repetidamente para comparar versões.</td><td>O problema do oráculo volta como dataset: casos curados decidem se a solução melhorou.</td></tr></tbody></table>
+<p>Cada padrão responde a uma falha diferente: RAG para 'ele inventou', agentes para 'ele não consegue agir', fine-tuning para 'ele não se comporta de forma consistente', LLMOps para 'ele mudou e ninguém percebeu'.</p>
+<hr>
+<h2>Glossário de conceitos</h2>
+<p>Os termos deste capítulo em linguagem simples — com um exemplo de cada.</p>
+<table><thead><tr><th>Termo</th><th>Em linguagem simples</th><th>Exemplo prático</th></tr></thead><tbody><tr><td><strong>RAG</strong></td><td>Retrieval-augmented generation: buscar primeiro, depois gerar ancorado no que foi buscado.</td><td>Responder 'o que diz a regra de reembolso?' a partir da base de requisitos de verdade.</td></tr><tr><td><strong>Embedding</strong></td><td>Representação numérica do significado do texto, usada para achar trechos parecidos.</td><td>A busca que encontra o parágrafo do reembolso quando você pergunta por 'dinheiro de volta'.</td></tr><tr><td><strong>Agente</strong></td><td>Um loop de modelo com ferramentas e um objetivo, agindo passo a passo.</td><td>Um assistente que roda o teste que falhou, lê o log e rascunha o defeito.</td></tr><tr><td><strong>Fine-tuning</strong></td><td>Treino extra em exemplos curados para moldar comportamento.</td><td>Ensinar ao assistente o seu formato de relatório de defeito até ele parar de desviar.</td></tr><tr><td><strong>LLMOps</strong></td><td>A disciplina de operação de sistemas com LLM: versões, evals, monitoramento.</td><td>Fixar versões de prompt e modelo para resultados reproduzíveis.</td></tr><tr><td><strong>Eval set</strong></td><td>Casos curados com resultados esperados, usados para julgar a solução.</td><td>Cinquenta perguntas de requisito com respostas conhecidas, rodadas a cada mudança.</td></tr></tbody></table>
+<hr>
+<h2>Exemplo claro e prático</h2>
+<p>Um time quer um assistente de testes que responda perguntas sobre requisitos e rascunhe cenários ancorados neles.</p>
+<ol><li>Ancorar: indexar a base de requisitos; respostas precisam citar o trecho recuperado de onde vieram.</li><li>Avaliar: montar um eval set de perguntas com respostas conhecidas; medir com que frequência as citações realmente sustentam a resposta.</li><li>Agir, com cuidado: deixar o assistente rascunhar cenários, mas manter a promoção para a suíte como decisão humana.</li><li>Operar: versionar prompt, modelo e índice juntos; rerodar evals a cada mudança e acompanhar custo por resposta.</li></ol>
+<p><strong>O que muda:</strong> o assistente deixou de ser demo e virou sistema com evidência: respostas ancoradas, qualidade medida e um portão humano onde importa.</p>
+<hr>
+<h2>Passo a passo de estudo deste capítulo</h2>
+<ol><li><strong>Casar problema com padrão:</strong> escreva cinco problemas de teste e atribua RAG, agente, fine-tuning ou prompt simples a cada um.</li><li><strong>Desenhar uma arquitetura:</strong> caixas para recuperação, modelo, ferramentas, eval e portão humano — rotule onde cada risco do Capítulo 3 é contido.</li><li><strong>Contrastar RAG vs fine-tuning</strong> em duas colunas: conhecimento que muda vs comportamento que precisa estabilizar.</li><li><strong>Listar deveres de LLMOps</strong> e anexar uma métrica a cada um (qualidade, custo, latência, drift).</li><li><strong>Responder as questões do Capítulo 4</strong> do sample exam e anotar erros de escolha de padrão.</li></ol>
+<hr>
+<h2>Exercício de fixação (estilo prova)</h2>
+<p>Os requisitos mudam toda semana, e o assistente de testes precisa responder a partir da versão atual. Qual abordagem encaixa melhor?</p>
+<ol><li>Fine-tuning semanal do modelo nos novos requisitos</li><li>RAG sobre a base de requisitos versionada, com citações</li><li>Uma janela de contexto maior com todos os documentos colados</li><li>Um agente que navega e resume o que encontrar</li></ol>
+<p><strong>Resposta comentada:</strong> Opção 2. Conhecimento que muda é trabalho da recuperação: atualize o índice, mantenha citações para verificação. Fine-tuning embute conhecimento nos pesos — lento de atualizar e difícil de auditar — enquanto colar tudo não escala e navegar sem ancoragem reintroduz alucinação.</p>
+<hr>
+<h2>Como aplicar no trabalho</h2>
+<p>Julgue propostas com três perguntas: de onde vem a ancoragem, onde está o portão humano e qual eval prova que funciona? Solução que não responde é demo.</p><p>Comece com recuperação sobre seus próprios ativos de teste — requisitos, histórico de defeitos, casos de teste. É o padrão com retorno mais claro e saída mais verificável: citações.</p>
+<hr>
+<h2>Como medir impacto</h2>
+<p><em>Exemplo hipotético — ideias para medir este tema, não resultados reivindicados.</em></p>
+<ul><li><strong>Estudo:</strong> acerto nas questões do Capítulo 4 do simulado, especialmente casamento de padrão.</li><li><strong>Trabalho:</strong> taxa de aprovação no eval set e precisão das citações do assistente, por versão.</li><li><strong>Qualidade:</strong> custo e latência por pergunta respondida, acompanhados contra a qualidade.</li></ul>
+<hr>
+<h2>Trade-offs, com honestidade</h2>
+<table><thead><tr><th>Construir a solução (RAG / agentes)</th><th>Ficar com prompts e pessoas</th></tr></thead><tbody><tr><td>assistência ancorada, repetível e escalável</td><td>zero carga de operação</td></tr><tr><td>risco: índice desatualizado, loops de agente, mudanças silenciosas de modelo</td><td>risco: inconsistência entre testadores, conhecimento fica nas cabeças</td></tr><tr><td>custo inicial de arquitetura e eval</td><td>custo pago por uso, em tempo de revisão</td></tr></tbody></table>
+<p>O julgamento do Capítulo 4: construa quando a tarefa se repete e ancoragem importa; prompte quando é ocasional. De qualquer forma, o eval set não é opcional — é como você sabe.</p>
+<hr>
+<h2>Checklist antes de avançar</h2>
+<ul><li>☐ Toda resposta cita seu trecho-fonte?</li><li>☐ Existe um eval set que roda a cada mudança?</li><li>☐ Prompt, modelo e índice estão versionados juntos?</li><li>☐ O portão humano está onde artefatos entram na suíte?</li><li>☐ Sabemos custo e latência por uso?</li></ul>
+<hr>
+<h2>Runbook: aplicar no seu time</h2>
+<p><strong>Pré-requisitos</strong></p>
+<ul><li>Uma base de documentos que valha ancorar (requisitos, ativos de teste)</li><li>Um eval set com respostas conhecidas</li><li>Um dono nomeado para versões e monitoramento</li></ul>
+<p><strong>Passos</strong></p>
+<ol><li><strong>Indexar:</strong> divida e gere embeddings da base; mantenha versões dos documentos.</li><li><strong>Ancorar:</strong> exija citações em toda resposta gerada.</li><li><strong>Avaliar:</strong> rode o eval set; registre qualidade, custo, latência.</li><li><strong>Portão:</strong> aprovação humana antes de artefatos gerados entrarem na suíte.</li><li><strong>Operar:</strong> versione tudo; rerode evals em mudanças de modelo, prompt ou índice.</li></ol>
+<p><strong>Verificar se funciona</strong></p>
+<ul><li>Citações sustentam as respostas às quais estão anexadas</li><li>Resultados de eval são comparáveis entre versões</li><li>Índice desatualizado é detectado, não servido em silêncio</li></ul>
+<p><strong>Se der errado — rollback</strong></p>
+<ul><li>Se a qualidade do eval cair após uma mudança, reverta ao pacote de versões anterior.</li><li>Se agentes entrarem em loop ou agirem fora de escopo, corte permissões de ferramenta primeiro, depure depois.</li><li>Se a ancoragem não puder ser verificada, volte a prompts simples com fontes coladas.</li></ul>
+<hr>
+<h2>Lições aprendidas</h2>
+<ul><li><strong>Arquitetura é posicionamento de risco:</strong> cada padrão move a falha para onde você pode observá-la.</li><li><strong>Evals são o oráculo:</strong> casos curados transformam 'parece melhor' em evidência.</li><li><strong>Opere ou apodrece:</strong> assistente sem versão muda de comportamento sem pedir licença.</li></ul>
+<hr>
+<h2>Referências</h2>
+<ul><li><a href="https://istqb.org/certifications/gen-ai/">ISTQB CT-GenAI — página oficial da certificação (syllabus v1.1, sample exam, downloads)</a></li><li><a href="https://istqb.org/">ISTQB — site oficial (syllabus CT-AI v2.0 e Exam Structures &amp; Rules Tables)</a></li></ul>
+<p><em>Referências oficiais do ISTQB — syllabus e estrutura da prova vivem lá; o método de estudo e as conclusões são meus.</em></p>
+<footer>Thiago Alessandro · thiago.alessandro@gmail.com · <a href="https://calendar.app.google/2dbU6kWQRWoRL78C8" target="_blank" rel="noopener">Agendar papo</a></footer>
+</main></body></html>

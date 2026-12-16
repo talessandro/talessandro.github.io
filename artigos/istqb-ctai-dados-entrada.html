@@ -1,0 +1,107 @@
+<!DOCTYPE html><html lang="en"><head><meta charset="utf-8"><meta http-equiv="Cache-Control" content="no-cache, no-store, must-revalidate"><meta name="viewport" content="width=device-width, initial-scale=1">
+<title>ISTQB CT-AI, chapter 5: testing input data before blaming the model — Thiago Alessandro</title>
+<meta name="description" content="A model learns the data you feed it. Chapter 5 of CT-AI teaches how to test that data — risk, bias, pipeline, representativeness and labels.">
+<meta property="og:type" content="article"><meta property="article:published_time" content="2026-07-15"><meta property="og:title" content="ISTQB CT-AI, chapter 5: testing input data before blaming the model"><meta property="og:image" content="https://talessandro.github.io/img/istqb-ctai-dados-entrada.svg">
+<style>body{margin:0;background:#fff;color:#222;font-family:Georgia,serif;line-height:1.75;font-size:19px}
+main{max-width:680px;margin:0 auto;padding:48px 22px 72px}
+.top{display:flex;justify-content:space-between;font-family:-apple-system,sans-serif;font-size:14px;color:#666;border-bottom:1px solid #e6e6e6;padding-bottom:14px;margin-bottom:36px}
+.top a{color:#222;text-decoration:none}
+h1{font-family:-apple-system,sans-serif;font-weight:650;font-size:40px;line-height:1.15;letter-spacing:-.02em}
+h2{font-family:-apple-system,sans-serif;font-weight:650;font-size:24px;margin:40px 0 12px}
+p{margin:0 0 20px;text-align:justify;text-justify:inter-word}li{text-align:justify}img{width:100%;border-radius:6px;margin:8px 0 28px}
+table{width:100%;border-collapse:collapse;font-family:-apple-system,sans-serif;font-size:15px;margin:20px 0}
+th,td{border-bottom:1px solid #e6e6e6;padding:10px;text-align:left}th{font-weight:650}
+blockquote{border-left:3px solid #222;margin:28px 0;padding:2px 0 2px 18px}
+hr{border:0;border-top:1px solid #e6e6e6;margin:36px 0}
+code{background:#f5f5f5;padding:2px 6px;border-radius:4px;font-size:16px}
+footer{border-top:1px solid #e6e6e6;margin-top:48px;padding-top:20px;font-family:-apple-system,sans-serif;font-size:14px;color:#666}</style></head><body><main>
+<div class="top"><a href="index.html">← Articles</a><span><strong>EN</strong> · <a href="../pt/artigos/istqb-ctai-dados-entrada.html">PT-BR</a></span></div>
+<h1>ISTQB CT-AI, chapter 5: testing input data before blaming the model</h1>
+<p><em>A model learns the data you feed it. Chapter 5 of CT-AI teaches how to test that data — risk, bias, pipeline, representativeness and labels.</em></p>
+<p><img src="../img/thiago.svg" alt="Thiago Alessandro" style="width:36px;height:36px;border-radius:50%;object-fit:cover;vertical-align:middle;margin:0 8px 0 0"><strong>Thiago Alessandro · <time datetime="2026-07-15">Jul 15, 2026</time> · 10 min read</strong></p>
+<p><img src="../img/istqb-ctai-dados-entrada.svg" alt="Cover"></p>
+<blockquote><strong>TL;DR — Pyramid Principle</strong><br><strong>Conclusion:</strong> most AI failures are born before training: in biased, unrepresentative or badly labeled data. Testing input data is not preparation work — it is a test level of its own, with its own risks and evidence.<br><strong>Why:</strong> 1) a model reproduces the patterns in its training data, including the wrong ones; 2) data defects are cheap to catch before training and expensive after deployment; 3) the exam gives this chapter 6 of 40 questions, so the vocabulary of data risk pays off twice — in the exam and at work.</blockquote>
+<hr>
+<p>This is part of my chapter-by-chapter study of the ISTQB CT-AI certification (v2.0 syllabus), the track about <strong>testing systems that use AI</strong>. I hold CTFL, the prerequisite, and I am studying in public: each article translates one syllabus chapter into plain language, with a glossary, a practical example and a fixation exercise. No exam promises, no invented experience — study notes with application.</p>
+<p>Chapter 5 is the one many teams skip. The model gets the demo, the data gets a shrug. But when the system behaves badly in production, the first suspect should be what it learned from.</p>
+
+<hr>
+<h2>Where this falls in the exam</h2>
+<table><thead><tr><th>Item</th><th>CT-AI v2.0</th></tr></thead><tbody><tr><td>Chapter</td><td>5 — Input data testing</td></tr><tr><td>Questions</td><td>6 of 40 (15% of the exam)</td></tr><tr><td>Suggested training time</td><td>~180 minutes</td></tr><tr><td>Exam format</td><td>40 questions, 60 minutes, pass mark 65%, CTFL prerequisite</td></tr></tbody></table>
+
+<p>Six questions is a solid block: more than the quality-characteristics and ML-development chapters combined. The questions tend to be scenario-based — given a dataset description, spot the risk — so memorizing definitions is not enough; you need to recognize bias, leakage and labeling problems in a story.</p>
+
+<hr>
+<h2>Concepts, explained</h2>
+<table><thead><tr><th>Concept</th><th>What it means</th><th>Why it matters</th></tr></thead><tbody><tr><td><strong>Data risk</strong></td><td>The chance that data problems (bias, gaps, errors) turn into system behavior problems.</td><td>Risk analysis for AI starts in the data, not in the code.</td></tr><tr><td><strong>Bias in data</strong></td><td>Systematic skew: some groups, regions or cases are over- or under-represented.</td><td>The model performs well on average and badly for whoever was missing.</td></tr><tr><td><strong>Representativeness</strong></td><td>Training and test data mirror the real population and conditions of use.</td><td>A test set that does not look like production proves little.</td></tr><tr><td><strong>Label quality</strong></td><td>The correctness and consistency of the expected answers attached to examples.</td><td>Wrong labels teach wrong behavior — and corrupt your measurement too.</td></tr><tr><td><strong>Data pipeline testing</strong></td><td>Checking collection, cleaning, transformation and versioning steps that produce the dataset.</td><td>A silent transformation bug can poison every training run after it.</td></tr><tr><td><strong>Train/test separation</strong></td><td>Keeping training data apart from test data, with no leakage between them.</td><td>Leakage inflates results: the model is graded on what it already saw.</td></tr></tbody></table>
+
+<p>Notice the shift from conventional testing: the “test object” here is not only software, it is a dataset and the pipeline that built it. Requirements still matter, but the data <em>is</em> part of the specification the model learns.</p>
+
+<hr>
+<h2>Glossary of concepts</h2>
+<p>The terms this chapter uses, in plain language — with an example of each.</p>
+<table><thead><tr><th>Term</th><th>In plain language</th><th>Practical example</th></tr></thead><tbody><tr><td><strong>Dataset</strong></td><td>The collection of examples used to train or test a model.</td><td>Photos with labels saying which ones contain a document.</td></tr><tr><td><strong>Label</strong></td><td>The expected answer attached to an example.</td><td>“This invoice total is 1,250.00” written next to the image.</td></tr><tr><td><strong>Bias</strong></td><td>A systematic tilt in the data, not random noise.</td><td>Only well-lit scans in training; phone photos fail in production.</td></tr><tr><td><strong>Representative sample</strong></td><td>A sample that looks like the real world the system will face.</td><td>Test documents from every region and layout the product serves.</td></tr><tr><td><strong>Data leakage</strong></td><td>Information from the test set sneaking into training.</td><td>The same customer documents in both sets, inflating accuracy.</td></tr><tr><td><strong>Pipeline</strong></td><td>The chain of steps that collects, cleans and transforms raw data.</td><td>Ingest, deduplicate, anonymize, split, version.</td></tr><tr><td><strong>Outlier</strong></td><td>A value far from the rest — error or rare real case.</td><td>An invoice total a thousand times larger than the others.</td></tr><tr><td><strong>Class imbalance</strong></td><td>One category dominates the examples.</td><td>99% “approved”, 1% “fraud” — the model learns to always approve.</td></tr><tr><td><strong>Data versioning</strong></td><td>Knowing exactly which dataset version trained which model.</td><td>Reproducing last month’s model to investigate a complaint.</td></tr><tr><td><strong>Ground truth</strong></td><td>The trusted reference answer used to judge the model.</td><td>Human-reviewed labels for the evaluation set.</td></tr></tbody></table>
+
+<hr>
+<h2>A clear, practical example</h2>
+<p>Imagine a feature that reads fields from a photographed document and fills a form automatically.</p>
+<ol><li><strong>Map the data risk first:</strong> which layouts, lighting conditions, languages and document qualities will users actually send? Write that list before collecting anything.</li><li><strong>Audit the dataset against the list:</strong> count examples per layout and condition; check label quality on a reviewed sample; look for duplicates and leakage between training and test sets.</li><li><strong>Test the pipeline:</strong> feed known inputs through collection and transformation and verify nothing is silently dropped, distorted or de-anonymized.</li><li><strong>Decide with evidence:</strong> where coverage is thin, collect more data or narrow the feature’s promise — do not let the model guess in the dark.</li></ol>
+
+<p><strong>What changes:</strong> the conversation moves from “the model is bad” to “our data does not cover the real world yet” — a problem with an owner, a budget and a test.</p>
+<hr>
+<h2>How to study this, step by step</h2>
+<ol><li><strong>Read the chapter once for the map:</strong> data risk, bias, pipeline, representativeness, labels. Mark every term you could not explain out loud.</li><li><strong>Build your glossary:</strong> rewrite each term in your own words with an example from a system you know. If the example does not come, you do not know the term yet.</li><li><strong>Study by scenarios:</strong> for each concept, invent a dataset story where it goes wrong and say how you would detect it. Exam questions look like these stories.</li><li><strong>Connect to earlier chapters:</strong> link data quality to the quality characteristics (chapter 2) and to the ML workflow (chapter 3) — where in the workflow does each data test live?</li><li><strong>Close with questions:</strong> answer the official sample-exam items for this chapter timed, then review every miss by concept, not by answer letter.</li></ol>
+
+<hr>
+<h2>Fixation exercise (exam style)</h2>
+<p><strong>A team trains a document classifier only on clean, high-resolution scans. In production, users send phone photos and accuracy collapses. Which chapter-5 problem is this, primarily?</strong></p>
+<ol><li><strong>A)</strong> Data leakage between training and test sets</li><li><strong>B)</strong> Lack of representativeness of the training data</li><li><strong>C)</strong> Overfitting caused by too many training epochs</li><li><strong>D)</strong> A defect in the model architecture</li></ol>
+
+<blockquote><strong>Commented answer:</strong> <strong>B.</strong> The training data does not represent the conditions of use, so good test results on scans said nothing about phone photos. Leakage (A) would inflate results, not collapse them in production; overfitting (C) is a model-training issue from chapter 6; architecture (D) is not a data problem. The fix starts in data: collect and test with real-world conditions.</blockquote>
+<hr>
+<h2>How to apply it at work</h2>
+<p>At work, this chapter becomes a habit: <strong>before evaluating any AI feature, ask to see the data</strong>. What population does it cover? Who labeled it, with what agreement? What was excluded, and why? How are training and test sets separated and versioned?</p>
+<p>A practical QA move is a short data review in the same ritual as a test-plan review: coverage by segment, label quality sample, pipeline checks, and known gaps written down as risks with owners. It takes an hour and prevents the most expensive class of AI surprise — discovering after launch that the system never saw people like your users.</p>
+
+<hr>
+<h2>How to measure impact</h2>
+<p><em>Hypothetical example — ideas for measuring this theme, not claimed results.</em></p>
+<ul><li><strong>Result:</strong> model performance reported per segment (layout, region, condition), not only as a global average.</li><li><strong>Quality / risk:</strong> data defects found before training versus after release; label error rate in reviewed samples.</li><li><strong>Cost / effort:</strong> hours spent on data review per release, compared with rework when a data gap escapes.</li></ul>
+
+<hr>
+<h2>Trade-offs, honestly</h2>
+<table><thead><tr><th>More data testing</th><th>Less data testing</th></tr></thead><tbody><tr><td>gaps and bias found while they are cheap</td><td>faster first demo, slower trustworthy release</td></tr><tr><td>risk: analysis paralysis, collecting forever</td><td>risk: silent failure for under-represented users</td></tr><tr><td>evidence per segment for launch decisions</td><td>one global number nobody can defend</td></tr></tbody></table>
+
+<p>My split: test the data in proportion to the harm of being wrong. A suggestion feature can learn in production with monitoring; a decision about money or access cannot.</p>
+
+<hr>
+<h2>Checklist: before copying this</h2>
+<ul><li>☐ Does the dataset cover the real conditions of use, per segment?</li><li>☐ Was label quality sampled and reviewed by a second pair of eyes?</li><li>☐ Are training and test sets separated, with leakage checked?</li><li>☐ Is the pipeline tested and the dataset versioned?</li><li>☐ Are known data gaps written as risks with an owner?</li></ul>
+
+<hr>
+<h2>The rule I keep</h2>
+<blockquote>The model is a mirror.<br>Test what it is reflecting.</blockquote>
+<hr>
+<h2>Runbook: apply it in your team</h2>
+<p><strong>Prerequisites</strong></p>
+<ul><li>Access to the dataset (or a representative sample) and its documentation</li><li>A list of real conditions of use: segments, regions, devices, layouts</li><li>A place to record data risks next to the test plan</li></ul>
+
+<p><strong>Steps</strong></p>
+<ol><li><strong>List the segments:</strong> who and what the system must work for, in production terms.</li><li><strong>Count coverage:</strong> examples per segment in training and test sets; flag thin or missing slices.</li><li><strong>Sample the labels:</strong> review a slice by hand; measure disagreement and fix the labeling guide, not only the labels.</li><li><strong>Check separation:</strong> duplicates and near-duplicates across training/test; verify the split logic.</li><li><strong>Test the pipeline:</strong> known inputs in, expected dataset out; version what you tested.</li></ol>
+
+<p><strong>Verify it works</strong></p>
+<ul><li>Coverage gaps are listed with owners and dates</li><li>Label disagreement is measured, not assumed away</li><li>A rerun of the pipeline reproduces the same dataset version</li></ul>
+
+<p><strong>If it goes wrong — rollback</strong></p>
+<ul><li>If a data defect escapes: freeze the model version, identify affected segments, and roll back to the previous model/dataset pair.</li><li>Quarantine the bad data slice so the next training run does not relearn the defect.</li><li>Add the escaped case to the evaluation set before retraining.</li></ul>
+
+<hr>
+<h2>Lessons learned</h2>
+<ul><li><strong>Average accuracy hides people:</strong> always ask “accurate for whom, under what conditions?”</li><li><strong>Labels are requirements:</strong> a labeling guide deserves the same review as a specification.</li><li><strong>Data defects compound:</strong> every retrain on bad data re-teaches the same mistake.</li></ul>
+
+<hr>
+<h2>References</h2>
+<ul><li><a href="https://istqb.org/">ISTQB — official site, certifications and downloads</a></li><li><a href="https://istqb.org/certifications/gen-ai/">ISTQB CT-GenAI — official certification page</a></li></ul>
+<p><em>Official ISTQB references — syllabus, sample exams and exam structure. The study method and conclusions are mine.</em></p>
+<footer>Thiago Alessandro · thiago.alessandro@gmail.com · <a href="https://calendar.app.google/2dbU6kWQRWoRL78C8" target="_blank" rel="noopener">Schedule a chat</a></footer>
+</main></body></html>
