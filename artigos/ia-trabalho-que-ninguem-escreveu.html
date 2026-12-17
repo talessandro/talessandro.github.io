@@ -1,0 +1,100 @@
+<!DOCTYPE html><html lang="en"><head><meta charset="utf-8"><meta http-equiv="Cache-Control" content="no-cache, no-store, must-revalidate"><meta name="viewport" content="width=device-width, initial-scale=1">
+<title>AI can't do work nobody wrote down — Thiago Alessandro</title>
+<meta name="description" content="If the rule lives in someone's head, the model improvises. Write the work — goal, criteria, examples, exceptions — then delegate it.">
+<meta property="og:type" content="article"><meta property="article:published_time" content="2026-12-17"><meta property="og:title" content="AI can't do work nobody wrote down"><meta property="og:image" content="https://talessandro.github.io/img/ia-trabalho-que-ninguem-escreveu.svg">
+<style>body{margin:0;background:#fff;color:#222;font-family:Georgia,serif;line-height:1.75;font-size:19px}
+main{max-width:680px;margin:0 auto;padding:48px 22px 72px}
+.top{display:flex;justify-content:space-between;font-family:-apple-system,sans-serif;font-size:14px;color:#666;border-bottom:1px solid #e6e6e6;padding-bottom:14px;margin-bottom:36px}
+.top a{color:#222;text-decoration:none}
+h1{font-family:-apple-system,sans-serif;font-weight:650;font-size:40px;line-height:1.15;letter-spacing:-.02em}
+h2{font-family:-apple-system,sans-serif;font-weight:650;font-size:24px;margin:40px 0 12px}
+p{margin:0 0 20px;text-align:justify;text-justify:inter-word}li{text-align:justify}img{width:100%;border-radius:6px;margin:8px 0 28px}
+table{width:100%;border-collapse:collapse;font-family:-apple-system,sans-serif;font-size:15px;margin:20px 0}
+th,td{border-bottom:1px solid #e6e6e6;padding:10px;text-align:left}th{font-weight:650}
+blockquote{border-left:3px solid #222;margin:28px 0;padding:2px 0 2px 18px}
+hr{border:0;border-top:1px solid #e6e6e6;margin:36px 0}
+code{background:#f5f5f5;padding:2px 6px;border-radius:4px;font-size:16px}
+footer{border-top:1px solid #e6e6e6;margin-top:48px;padding-top:20px;font-family:-apple-system,sans-serif;font-size:14px;color:#666}</style></head><body><main>
+<div class="top"><a href="index.html">← Articles</a><span><strong>EN</strong> · <a href="../pt/artigos/ia-trabalho-que-ninguem-escreveu.html">PT-BR</a></span></div>
+<h1>AI can't do work nobody wrote down</h1>
+<p><em>If the rule lives in someone's head, the model improvises. Write the work, then delegate it.</em></p>
+<p><img src="../img/thiago.svg" alt="Thiago Alessandro" style="width:36px;height:36px;border-radius:50%;object-fit:cover;vertical-align:middle;margin:0 8px 0 0"><strong>Thiago Alessandro · <time datetime="2026-12-17">Dec 17, 2026</time> · 5 min read</strong></p>
+<p><img src="../img/ia-trabalho-que-ninguem-escreveu.svg" alt="Cover"></p>
+
+<blockquote><strong>TL;DR — Pyramid Principle</strong><br><strong>Conclusion:</strong> AI does not fail at your process because the model is weak; it fails because the process was never written down — write the work once, with criteria and examples, and the agent can finally do it.<br><strong>Why:</strong> 1) tacit rules live in one person's head, and a model cannot read heads, only text; 2) with no criteria, the model fills the gaps with something plausible, not something right; 3) written work compounds: the same spec feeds the agent, the eval and the next human who joins.</blockquote>
+<hr>
+<p>The demo works.</p>
+<p>Then someone asks the agent to do the real thing — the monthly closing, the support triage, the document review — and the output comes back confident, well formatted and quietly wrong.</p>
+<p>The team blames the model.<br>Almost nobody asks the simpler question: <strong>where is this work written?</strong></p>
+<hr>
+<h2>The common mistake</h2>
+<p>We point AI at work that only exists as habit.</p>
+<p>The rule is in a senior person's head. The exception is in an old chat thread. The criterion for &quot;good&quot; is &quot;you know it when you see it&quot;.</p>
+<p>A human newcomer survives that by asking questions for weeks. A model does not ask — it improvises, fluently.</p>
+<p><img src="../diagramas-visuais/ia-trabalho-que-ninguem-escreveu-01.svg" alt="Unwritten work becomes plausible improvisation"></p>
+<blockquote>The model did not misunderstand your process.<br>It never received it.</blockquote>
+<hr>
+<h2>How it works in practice</h2>
+<p>Writing the work is not bureaucracy. It is the interface between your team and any executor — human or agent. Four pieces are enough to start:</p>
+<table><thead><tr><th>Piece</th><th>What it answers</th><th>Example</th></tr></thead><tbody>
+<tr><td>Goal</td><td>what done means</td><td>&quot;Classify the ticket and draft the reply; never send&quot;</td></tr>
+<tr><td>Criteria</td><td>how to judge the output</td><td>&quot;Right category, cited source, tone checklist&quot;</td></tr>
+<tr><td>Examples</td><td>what good and bad look like</td><td>10 past cases, including 3 that went wrong</td></tr>
+<tr><td>Exceptions</td><td>when to stop and ask</td><td>&quot;Refund above the limit: hand to a human&quot;</td></tr></tbody></table>
+<p><img src="../diagramas-visuais/ia-trabalho-que-ninguem-escreveu-02.svg" alt="Write the work once, reuse it every run"></p>
+<p>Notice what happens next: the same examples become your eval set. The same criteria become the review checklist. The spec you wrote for the agent is the onboarding doc you never had time to write.</p>
+<p>That is the compounding part. Unwritten work pays the explanation cost every single time. Written work pays once and reuses.</p>
+<hr>
+<h2>Practical situations</h2>
+<p><strong>Situation 1 — the expert bottleneck.</strong> Only one person can review a certain document, because only she knows what &quot;wrong&quot; looks like. The agent's first job is not reviewing; it is interviewing her, case by case, until her criteria exist as text and examples. Then automation has something to automate.</p>
+<p><strong>Situation 2 — the prompt that keeps growing.</strong> Every week someone adds a line to the prompt: &quot;also remember that…&quot;. That growing prompt is the unwritten process surfacing, one exception at a time. Move it into a versioned spec with examples, and the prompt shrinks back to a pointer.</p>
+<p><strong>Situation 3 — two teams, two truths.</strong> The agent gives different answers depending on who asks, because each team described the same work differently. The fix is not a bigger model; it is one written source both teams agree on — a decision the organization had been postponing.</p>
+<hr><h2>A clear, practical example</h2><p>Imagine a support team that wants an agent to triage incoming tickets.</p><ol><li>Pick 30 real past tickets, already resolved, including the ugly ones.</li><li>Write, in one page, how a good triage is judged: category, priority, first reply, when to escalate.</li><li>Run the agent against those 30 cases and grade it against the written criteria — not against vibes.</li><li>Every miss becomes either a spec fix or a new example. Only then connect it to live tickets, drafting, never sending.</li></ol><p><strong>What changes:</strong> The conversation moves from &quot;the AI is not ready&quot; to a short, visible list of rules nobody had written — and each rule fixed improves every future run.</p>
+<hr>
+<h2>How to measure impact</h2>
+<p><strong>Hypothetical example:</strong> this is a concept to apply, not a result I am claiming here. Baseline for a few weeks, apply it to one bounded scope, and compare the same measures afterwards. The targets are yours to set; the point is measuring outcome, not activity.</p>
+<ul>
+<li><strong>Outcome:</strong> share of runs accepted without rework, aiming to move it up by tens of percentage points, not by 1–2%.</li>
+<li><strong>Quality / risk:</strong> misses caught by the eval before a human sees them, versus misses found in production.</li>
+<li><strong>Cost / effort:</strong> hours spent re-explaining the same work, before and after it is written once.</li>
+</ul>
+<p>If only prompt length grows and these do not move, impact is not proven yet.</p>
+<hr>
+<h2>Trade-offs, honestly</h2>
+<table><thead><tr><th>Keep it tacit</th><th>Write the work</th></tr></thead><tbody>
+<tr><td>fast today, no writing cost</td><td>costs hours up front, with the expert in the room</td></tr>
+<tr><td>flexible, adapts in conversation</td><td>risk: spec freezes a process that should change</td></tr>
+<tr><td>one person is the bottleneck</td><td>any executor — human or agent — can run it</td></tr>
+<tr><td>AI improvises plausibly</td><td>AI output can be graded against criteria</td></tr></tbody></table>
+<p>My split: if the work happens once, keep it in conversation. If it repeats weekly and someone will ask AI to do it, writing it is not documentation overhead — it is the product work itself.</p>
+<hr>
+<h2>Before you blame the model</h2>
+<p><img src="../diagramas-visuais/ia-trabalho-que-ninguem-escreveu-03.svg" alt="The writing checklist"></p>
+<ul><li>☐ Is the goal written in one sentence, with what &quot;done&quot; means?</li><li>☐ Are there examples of good and bad output, from real cases?</li><li>☐ Are the exceptions written — when the agent must stop and ask?</li><li>☐ Can a newcomer grade the output using only the written criteria?</li><li>☐ Does the spec have an owner who updates it when reality changes?</li></ul>
+<hr>
+<h2>The rule I keep</h2>
+<blockquote>AI cannot do work nobody wrote down.<br>Write the work; then delegate it.</blockquote>
+<hr>
+<h2>Runbook: apply this in your team</h2>
+<p><strong>Prerequisites</strong></p>
+<ul><li>One repeating task with a recognizable result</li><li>Real past cases you can grade against</li><li>The expert who holds the tacit rules, for a few focused hours</li></ul>
+<p><strong>Steps</strong></p>
+<ol><li><strong>Collect cases:</strong> 20–30 real examples, including failures and edge cases.</li><li><strong>Write one page:</strong> goal, criteria, exceptions, escalation — no more.</li><li><strong>Grade the agent:</strong> run it on the cases; score against the criteria, not impressions.</li><li><strong>Fix the text first:</strong> each miss is a spec gap or a missing example before it is a model problem.</li><li><strong>Go live narrow:</strong> draft-only mode, human approves, misses feed back into the spec.</li></ol>
+<p><strong>Verify it works</strong></p>
+<ul><li>A newcomer can judge the output with the written criteria alone</li><li>Eval scores rise when the spec improves — and you can show which line did it</li><li>Re-explaining the same work mostly disappears from the team's week</li></ul>
+<p><strong>If it goes wrong — rollback</strong></p>
+<ul><li>Drop the agent back to draft-only or off; the written spec stays useful for humans.</li><li>Keep the failing cases; they are tomorrow's examples, not embarrassments to delete.</li><li>Re-enable only when the eval on real cases passes the bar you wrote down.</li></ul>
+<hr><h2>Concepts</h2>
+<p><strong>Tacit knowledge.</strong> What an expert knows but has never written: the exceptions, the smell of a wrong document, the &quot;it depends&quot;. It is real knowledge — and invisible to any system that reads text.</p>
+<p><strong>Spec as interface.</strong> The written description of the work — goal, criteria, examples, exceptions — treated like an API contract: versioned, owned, and tested. The agent is just one consumer; new hires and evals are others.</p>
+<p><strong>Context, not magic.</strong> A model works with what is in front of it. Curating that context — the right rules and examples, nothing stale — is engineering work, not prompt decoration.</p>
+<hr><h2>Lessons learned</h2>
+<p><strong>Good practices</strong></p><ul><li>Interview the expert with real cases, not abstract questions</li><li>Examples beat adjectives: show good and bad, do not just describe them</li><li>Version the spec next to the code or the eval, with an owner</li><li>Treat every agent miss as a writing bug first</li></ul>
+<p><strong>Common mistakes when applying</strong></p><ul><li>Writing a 40-page process nobody — human or model — will read</li><li>Documenting the happy path and leaving exceptions tacit</li><li>Freezing the spec while the real process keeps changing</li><li>Blaming the model for gaps in the text it was given</li></ul>
+<hr>
+<h2>References</h2>
+<ul><li><a href="https://www.anthropic.com/research/building-effective-agents">Anthropic — Building effective agents</a></li><li><a href="https://www.anthropic.com/engineering/effective-context-engineering-for-ai-agents">Anthropic — Effective context engineering for AI agents</a></li><li><a href="https://www.anthropic.com/engineering/writing-tools-for-agents">Anthropic — Writing tools for agents</a></li></ul>
+<p><em>Topic references — the experience and conclusions are mine.</em></p>
+
+<footer>Thiago Alessandro · <a href="https://calendar.app.google/2dbU6kWQRWoRL78C8" target="_blank" rel="noopener">Schedule a chat</a></footer>
+</main></body></html>

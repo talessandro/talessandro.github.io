@@ -1,0 +1,100 @@
+<!DOCTYPE html><html lang="pt-BR"><head><meta charset="utf-8"><meta http-equiv="Cache-Control" content="no-cache, no-store, must-revalidate"><meta name="viewport" content="width=device-width, initial-scale=1">
+<title>IA não faz trabalho que ninguém escreveu — Thiago Alessandro</title>
+<meta name="description" content="Se a regra mora na cabeça de alguém, o modelo improvisa. Escreva o trabalho — meta, critério, exemplos, exceções — depois delegue.">
+<meta property="og:type" content="article"><meta property="article:published_time" content="2026-12-17"><meta property="og:title" content="IA não faz trabalho que ninguém escreveu"><meta property="og:image" content="https://talessandro.github.io/img/ia-trabalho-que-ninguem-escreveu-pt.svg">
+<style>body{margin:0;background:#fff;color:#222;font-family:Georgia,serif;line-height:1.75;font-size:19px}
+main{max-width:680px;margin:0 auto;padding:48px 22px 72px}
+.top{display:flex;justify-content:space-between;font-family:-apple-system,sans-serif;font-size:14px;color:#666;border-bottom:1px solid #e6e6e6;padding-bottom:14px;margin-bottom:36px}
+.top a{color:#222;text-decoration:none}
+h1{font-family:-apple-system,sans-serif;font-weight:650;font-size:40px;line-height:1.15;letter-spacing:-.02em}
+h2{font-family:-apple-system,sans-serif;font-weight:650;font-size:24px;margin:40px 0 12px}
+p{margin:0 0 20px;text-align:justify;text-justify:inter-word}li{text-align:justify}img{width:100%;border-radius:6px;margin:8px 0 28px}
+table{width:100%;border-collapse:collapse;font-family:-apple-system,sans-serif;font-size:15px;margin:20px 0}
+th,td{border-bottom:1px solid #e6e6e6;padding:10px;text-align:left}th{font-weight:650}
+blockquote{border-left:3px solid #222;margin:28px 0;padding:2px 0 2px 18px}
+hr{border:0;border-top:1px solid #e6e6e6;margin:36px 0}
+code{background:#f5f5f5;padding:2px 6px;border-radius:4px;font-size:16px}
+footer{border-top:1px solid #e6e6e6;margin-top:48px;padding-top:20px;font-family:-apple-system,sans-serif;font-size:14px;color:#666}</style></head><body><main>
+<div class="top"><a href="index.html">← Artigos</a><span><a href="../../artigos/ia-trabalho-que-ninguem-escreveu.html">EN</a> · <strong>PT-BR</strong></span></div>
+<h1>IA não faz trabalho que ninguém escreveu</h1>
+<p><em>Se a regra mora na cabeça de alguém, o modelo improvisa. Escreva o trabalho, depois delegue.</em></p>
+<p><img src="../../img/thiago.svg" alt="Thiago Alessandro" style="width:36px;height:36px;border-radius:50%;object-fit:cover;vertical-align:middle;margin:0 8px 0 0"><strong>Thiago Alessandro · <time datetime="2026-12-17">17 dez 2026</time> · 5 min de leitura</strong></p>
+<p><img src="../../img/ia-trabalho-que-ninguem-escreveu-pt.svg" alt="Capa"></p>
+
+<blockquote><strong>TL;DR — Pyramid Principle</strong><br><strong>Conclusão:</strong> a IA não falha no seu processo porque o modelo é fraco; falha porque o processo nunca foi escrito — escreva o trabalho uma vez, com critério e exemplos, e o agente finalmente consegue fazê-lo.<br><strong>Por quê:</strong> 1) regra tácita mora na cabeça de uma pessoa, e modelo não lê cabeça, só lê texto; 2) sem critério, o modelo preenche as lacunas com algo plausível, não com algo certo; 3) trabalho escrito compõe: a mesma spec alimenta o agente, o eval e a próxima pessoa que entrar.</blockquote>
+<hr>
+<p>A demo funciona.</p>
+<p>Aí alguém pede para o agente fazer a coisa de verdade — o fechamento do mês, a triagem do suporte, a revisão do documento — e a saída volta confiante, bem formatada e silenciosamente errada.</p>
+<p>O time culpa o modelo.<br>Quase ninguém faz a pergunta mais simples: <strong>onde esse trabalho está escrito?</strong></p>
+<hr>
+<h2>O erro comum</h2>
+<p>A gente aponta a IA para um trabalho que só existe como hábito.</p>
+<p>A regra está na cabeça de uma pessoa sênior. A exceção está numa conversa antiga. O critério de &quot;bom&quot; é &quot;você reconhece quando vê&quot;.</p>
+<p>Uma pessoa nova sobrevive a isso perguntando por semanas. Um modelo não pergunta — ele improvisa, com fluência.</p>
+<p><img src="../../diagramas-visuais/ia-trabalho-que-ninguem-escreveu-01-pt.svg" alt="Trabalho não escrito vira improviso plausível"></p>
+<blockquote>O modelo não entendeu errado o seu processo.<br>Ele nunca recebeu o processo.</blockquote>
+<hr>
+<h2>Como funciona na prática</h2>
+<p>Escrever o trabalho não é burocracia. É a interface entre o seu time e qualquer executor — humano ou agente. Quatro peças bastam para começar:</p>
+<table><thead><tr><th>Peça</th><th>O que ela responde</th><th>Exemplo</th></tr></thead><tbody>
+<tr><td>Meta</td><td>o que significa pronto</td><td>&quot;Classifique o chamado e rascunhe a resposta; nunca envie&quot;</td></tr>
+<tr><td>Critério</td><td>como julgar a saída</td><td>&quot;Categoria certa, fonte citada, checklist de tom&quot;</td></tr>
+<tr><td>Exemplos</td><td>como é o bom e o ruim</td><td>10 casos passados, incluindo 3 que deram errado</td></tr>
+<tr><td>Exceções</td><td>quando parar e perguntar</td><td>&quot;Reembolso acima do limite: passe para uma pessoa&quot;</td></tr></tbody></table>
+<p><img src="../../diagramas-visuais/ia-trabalho-que-ninguem-escreveu-02-pt.svg" alt="Escreva o trabalho uma vez, reuse em toda execução"></p>
+<p>Repare no que acontece depois: os mesmos exemplos viram o seu conjunto de eval. Os mesmos critérios viram o checklist de revisão. A spec que você escreveu para o agente é o documento de onboarding que nunca deu tempo de escrever.</p>
+<p>É aí que compõe. Trabalho não escrito paga o custo de explicar toda vez. Trabalho escrito paga uma vez e reusa.</p>
+<hr>
+<h2>Situações práticas</h2>
+<p><strong>Situação 1 — o gargalo é a especialista.</strong> Só uma pessoa consegue revisar certo documento, porque só ela sabe como é um &quot;errado&quot;. O primeiro trabalho do agente não é revisar; é entrevistá-la, caso a caso, até o critério dela existir como texto e exemplos. Aí a automação tem o que automatizar.</p>
+<p><strong>Situação 2 — o prompt que só cresce.</strong> Toda semana alguém adiciona uma linha ao prompt: &quot;lembre também que…&quot;. Esse prompt crescente é o processo não escrito aparecendo, uma exceção por vez. Mova para uma spec versionada com exemplos, e o prompt volta a ser só um ponteiro.</p>
+<p><strong>Situação 3 — dois times, duas verdades.</strong> O agente responde diferente conforme quem pergunta, porque cada time descreveu o mesmo trabalho de um jeito. A correção não é um modelo maior; é uma fonte escrita única, com a qual os dois times concordam — uma decisão que a organização vinha adiando.</p>
+<hr><h2>Exemplo claro e prático</h2><p>Imagine um time de suporte que quer um agente para triar os chamados que chegam.</p><ol><li>Separe 30 chamados reais já resolvidos, incluindo os feios.</li><li>Escreva, em uma página, como se julga uma boa triagem: categoria, prioridade, primeira resposta, quando escalar.</li><li>Rode o agente nesses 30 casos e avalie contra o critério escrito — não contra impressão.</li><li>Cada erro vira correção na spec ou um exemplo novo. Só então conecte nos chamados de verdade, rascunhando, nunca enviando.</li></ol><p><strong>O que muda:</strong> a conversa sai de &quot;a IA não está pronta&quot; para uma lista curta e visível de regras que ninguém tinha escrito — e cada regra corrigida melhora todas as execuções futuras.</p>
+<hr>
+<h2>Como medir impacto</h2>
+<p><strong>Exemplo hipotético:</strong> isto é um conceito para aplicar, não um resultado que estou afirmando aqui. Meça uma base por algumas semanas, aplique num escopo limitado e compare as mesmas medidas depois. As metas são suas; o ponto é medir resultado, não atividade.</p>
+<ul>
+<li><strong>Resultado:</strong> proporção de execuções aceitas sem retrabalho, buscando subir dezenas de pontos percentuais, não 1–2%.</li>
+<li><strong>Qualidade / risco:</strong> erros pegos pelo eval antes de uma pessoa ver, versus erros achados em produção.</li>
+<li><strong>Custo / esforço:</strong> horas gastas reexplicando o mesmo trabalho, antes e depois de escrevê-lo uma vez.</li>
+</ul>
+<p>Se só o tamanho do prompt cresce e isso não se move, o impacto ainda não está provado.</p>
+<hr>
+<h2>Trade-offs, honestamente</h2>
+<table><thead><tr><th>Manter tácito</th><th>Escrever o trabalho</th></tr></thead><tbody>
+<tr><td>rápido hoje, sem custo de escrever</td><td>custa horas no começo, com a especialista na sala</td></tr>
+<tr><td>flexível, se adapta na conversa</td><td>risco: a spec congela um processo que deveria mudar</td></tr>
+<tr><td>uma pessoa é o gargalo</td><td>qualquer executor — humano ou agente — consegue rodar</td></tr>
+<tr><td>a IA improvisa com plausibilidade</td><td>a saída da IA pode ser avaliada contra critério</td></tr></tbody></table>
+<p>Minha divisão: se o trabalho acontece uma vez, fique na conversa. Se repete toda semana e alguém vai pedir para a IA fazer, escrever não é overhead de documentação — é o próprio trabalho de produto.</p>
+<hr>
+<h2>Antes de culpar o modelo</h2>
+<p><img src="../../diagramas-visuais/ia-trabalho-que-ninguem-escreveu-03-pt.svg" alt="Checklist da escrita"></p>
+<ul><li>☐ A meta está escrita em uma frase, com o que significa &quot;pronto&quot;?</li><li>☐ Existem exemplos de saída boa e ruim, de casos reais?</li><li>☐ As exceções estão escritas — quando o agente deve parar e perguntar?</li><li>☐ Uma pessoa nova consegue avaliar a saída só com o critério escrito?</li><li>☐ A spec tem um dono que atualiza quando a realidade muda?</li></ul>
+<hr>
+<h2>A regra que eu mantenho</h2>
+<blockquote>IA não faz trabalho que ninguém escreveu.<br>Escreva o trabalho; depois delegue.</blockquote>
+<hr>
+<h2>Runbook: aplique no seu time</h2>
+<p><strong>Pré-requisitos</strong></p>
+<ul><li>Uma tarefa que se repete, com resultado reconhecível</li><li>Casos reais passados para avaliar contra</li><li>A especialista que guarda as regras tácitas, por algumas horas focadas</li></ul>
+<p><strong>Passos</strong></p>
+<ol><li><strong>Colete casos:</strong> 20–30 exemplos reais, incluindo falhas e casos de borda.</li><li><strong>Escreva uma página:</strong> meta, critério, exceções, escalação — nada além disso.</li><li><strong>Avalie o agente:</strong> rode nos casos; pontue contra o critério, não contra impressão.</li><li><strong>Corrija o texto primeiro:</strong> cada erro é lacuna na spec ou exemplo faltando, antes de ser problema do modelo.</li><li><strong>Entre no ar estreito:</strong> modo rascunho, pessoa aprova, erros voltam para a spec.</li></ol>
+<p><strong>Verifique se funciona</strong></p>
+<ul><li>Uma pessoa nova julga a saída só com o critério escrito</li><li>A nota do eval sobe quando a spec melhora — e dá para mostrar qual linha fez isso</li><li>Reexplicar o mesmo trabalho praticamente some da semana do time</li></ul>
+<p><strong>Se der errado — rollback</strong></p>
+<ul><li>Volte o agente para só rascunho ou desligue; a spec escrita continua útil para pessoas.</li><li>Guarde os casos que falharam; são os exemplos de amanhã, não vergonha para apagar.</li><li>Religue só quando o eval em casos reais passar a régua que você escreveu.</li></ul>
+<hr><h2>Conceitos</h2>
+<p><strong>Conhecimento tácito.</strong> O que a especialista sabe mas nunca escreveu: as exceções, o cheiro de documento errado, o &quot;depende&quot;. É conhecimento de verdade — e invisível para qualquer sistema que lê texto.</p>
+<p><strong>Spec como interface.</strong> A descrição escrita do trabalho — meta, critério, exemplos, exceções — tratada como contrato de API: versionada, com dono e testada. O agente é só um consumidor; gente nova e evals são outros.</p>
+<p><strong>Contexto, não mágica.</strong> Um modelo trabalha com o que está na frente dele. Curar esse contexto — regras e exemplos certos, nada vencido — é trabalho de engenharia, não enfeite de prompt.</p>
+<hr><h2>Lições aprendidas</h2>
+<p><strong>Boas práticas</strong></p><ul><li>Entreviste a especialista com casos reais, não perguntas abstratas</li><li>Exemplo ganha de adjetivo: mostre o bom e o ruim, não só descreva</li><li>Versione a spec junto do código ou do eval, com um dono</li><li>Trate cada erro do agente como bug de escrita, primeiro</li></ul>
+<p><strong>Erros comuns ao aplicar</strong></p><ul><li>Escrever um processo de 40 páginas que ninguém — humano ou modelo — vai ler</li><li>Documentar o caminho feliz e deixar as exceções tácitas</li><li>Congelar a spec enquanto o processo real continua mudando</li><li>Culpar o modelo por lacunas no texto que ele recebeu</li></ul>
+<hr>
+<h2>Referências</h2>
+<ul><li><a href="https://www.anthropic.com/research/building-effective-agents">Anthropic — Building effective agents</a></li><li><a href="https://www.anthropic.com/engineering/effective-context-engineering-for-ai-agents">Anthropic — Effective context engineering for AI agents</a></li><li><a href="https://www.anthropic.com/engineering/writing-tools-for-agents">Anthropic — Writing tools for agents</a></li></ul>
+<p><em>Referências do tema — a experiência e as conclusões são minhas.</em></p>
+
+<footer>Thiago Alessandro · <a href="https://calendar.app.google/2dbU6kWQRWoRL78C8" target="_blank" rel="noopener">Agendar papo</a></footer>
+</main></body></html>
