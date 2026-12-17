@@ -1,0 +1,179 @@
+<!DOCTYPE html><html lang="pt-BR"><head><meta charset="utf-8"><meta http-equiv="Cache-Control" content="no-cache, no-store, must-revalidate"><meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Robô de conversa responde. Agente faz. — Thiago Alessandro</title>
+<meta name="description" content="Artigo 2 da série Agentes na vida real: a diferença entre robô de conversa e agente, sem jargão, com o caso de uma viagem curta, passo a passo e exemplos para copiar e colar.">
+<meta property="og:type" content="article"><meta property="article:published_time" content="2026-12-17"><meta property="og:title" content="Robô de conversa responde. Agente faz."><meta property="og:image" content="https://talessandro.github.io/img/robo-conversa-responde-agente-faz-capa.jpg">
+<style>body{margin:0;background:#fff;color:#222;font-family:Georgia,serif;line-height:1.75;font-size:19px}
+main{max-width:680px;margin:0 auto;padding:48px 22px 72px}
+.top{display:flex;justify-content:space-between;font-family:-apple-system,sans-serif;font-size:14px;color:#666;border-bottom:1px solid #e6e6e6;padding-bottom:14px;margin-bottom:36px}
+.top a{color:#222;text-decoration:none}
+h1{font-family:-apple-system,sans-serif;font-weight:650;font-size:40px;line-height:1.15;letter-spacing:-.02em}
+h2{font-family:-apple-system,sans-serif;font-weight:650;font-size:24px;margin:40px 0 12px}
+h3{font-family:-apple-system,sans-serif;font-weight:650;font-size:20px;margin:28px 0 8px}
+p{margin:0 0 20px;text-align:justify;text-justify:inter-word}li{text-align:justify}img{width:100%;border-radius:6px;margin:8px 0 28px}
+table{width:100%;border-collapse:collapse;font-family:-apple-system,sans-serif;font-size:15px;margin:20px 0}
+th,td{border-bottom:1px solid #e6e6e6;padding:10px;text-align:left;vertical-align:top}th{font-weight:650}
+blockquote{border-left:3px solid #222;margin:28px 0;padding:2px 0 2px 18px}
+.yt{position:relative;aspect-ratio:16/9;margin:28px 0}.yt iframe{position:absolute;inset:0;width:100%;height:100%;border:0;border-radius:8px}
+.copy{background:#f7f7f7;border:1px solid #e6e6e6;border-radius:8px;padding:16px 18px;font-family:-apple-system,sans-serif;font-size:16px;line-height:1.6;margin:16px 0 24px}
+hr{border:0;border-top:1px solid #e6e6e6;margin:36px 0}
+code{background:#f5f5f5;padding:2px 6px;border-radius:4px;font-size:16px}
+figure{margin:28px 0}figure img{margin:0}figcaption{font-family:-apple-system,sans-serif;font-size:14px;color:#666;text-align:center;margin-top:8px}video{width:100%;border-radius:8px;border:1px solid #e6e6e6;background:#fff}
+footer{border-top:1px solid #e6e6e6;margin-top:48px;padding-top:20px;font-family:-apple-system,sans-serif;font-size:14px;color:#666}</style></head><body><main>
+<div class="top"><a href="index.html">← Artigos</a><span><a href="../../artigos/robo-conversa-responde-agente-faz.html">EN</a> · <strong>PT-BR</strong></span></div>
+<h1>Robô de conversa responde. Agente faz.</h1>
+<p><em>Artigo 2 da série Agentes na vida real: a diferença entre os dois, sem jargão, com o caso de uma viagem curta e exemplos para copiar e colar.</em></p>
+<p><img src="../../img/thiago.svg" alt="Thiago Alessandro" style="width:36px;height:36px;border-radius:50%;object-fit:cover;vertical-align:middle;margin:0 8px 0 0"><strong>Thiago Alessandro · <time datetime="2026-12-17">17 dez 2026</time> · 6 min de leitura</strong></p>
+<p><img src="../../img/robo-conversa-responde-agente-faz-capa.jpg" alt="Capa"></p>
+
+<blockquote><strong>TL;DR — Pyramid Principle</strong><br><strong>Conclusão:</strong> robô de conversa entrega uma resposta e para. Agente recebe um objetivo, faz os passos, acompanha ao longo dos dias — e para na hora de gastar seu dinheiro, para você decidir.<br><strong>Por quê:</strong> 1) a diferença não é inteligência, é o que acontece depois da conversa: lista criada, lembrete marcado, opção comparada; 2) no caso deste artigo, uma viagem curta, a dica genérica vira lista com prazos, lembrete de contas e documentos, e reserva só com aprovação; 3) você continua no controle com um limite claro: "pesquise, mas não compre ainda". Se você tem receio ou é "do contra", as objeções estão respondidas sem torcida.</blockquote>
+<hr>
+<p>Este é o segundo artigo da série <strong>Agentes na vida real</strong>, para quem está começando, tem receio de usar ou quer testar antes de acreditar. No <a href="agentes-vida-real-muse.html">primeiro artigo</a> eu contei o que é um agente, começando pelo <strong>Muse</strong>, o agente pessoal da Meta. Agora a pergunta que mais ouço: <em>"mas isso não é só um robô de conversa com nome novo?"</em> Não é — e dá para ver a diferença em uma tarefa bem comum: preparar uma viagem curta.</p>
+
+<h2>Veja em desenho: sexta eu viajo…</h2>
+<figure><video controls preload="metadata" poster="../../img/robo-conversa-responde-agente-faz-infografico-pt.jpg" src="../../img/robo-conversa-responde-agente-faz-video-pt.mp4"></video><figcaption>Animação curtinha em 3D (46 segundos, com vozes em português brasileiro, trilha e legenda): o caso da viagem contado como historinha — sem repetir o texto.</figcaption></figure>
+<h2>Prefere ver gente de verdade explicando?</h2>
+<p>Separei um vídeo em português que explica a diferença entre conversa e agente mostrando a tela, peça por peça, com exemplo prático:</p>
+<div class="yt"><iframe src="https://www.youtube-nocookie.com/embed/IbzxBpFLO1U?rel=0" title="Agente de IA — o que é e como funciona (YouTube, em português)" loading="lazy" allowfullscreen></iframe></div>
+<p><em>“Agente de IA — o que é e como funciona”, vídeo em português no YouTube: o que um agente tem que uma conversa não tem, com demonstração na tela. <a href="https://www.youtube.com/watch?v=IbzxBpFLO1U">Assistir no YouTube</a>.</em></p>
+
+<h2>A ideia em uma frase</h2>
+<p>Pense na diferença entre <strong>perguntar a receita</strong> e <strong>ter alguém cozinhando com você</strong>. O robô de conversa explica a receita — e quem compra, corta, cozinha e lava a louça é você. O agente entra na cozinha: monta a lista do mercado, lembra o que falta, acompanha o tempo do forno. Mas quem escolhe o cardápio, e quem prova e diz "pode servir", continua sendo você.</p>
+
+<h2>O artigo em um infográfico</h2>
+<figure><img src="../../img/robo-conversa-responde-agente-faz-infografico-pt.jpg" alt="Infográfico: robô de conversa x agente"><figcaption>Salve ou compartilhe: a diferença, o teste rápido, o caso da viagem, a aprovação e por onde começar.</figcaption></figure>
+
+<h2>O que muda na prática</h2>
+<figure><img src="../../img/robo-conversa-responde-agente-faz-card1-pt.jpg" alt="Resposta não é tarefa feita"><figcaption>Robô de conversa explica e você faz tudo. Agente faz os passos, lembra e acompanha — você confere e decide.</figcaption></figure>
+<table><tr><th>Situação</th><th>Robô de conversa</th><th>Agente</th></tr>
+<tr><td>"Vou viajar sexta, me ajuda?"</td><td>Lista dicas genéricas de viagem</td><td>Monta a lista com prazos, lembra de contas e documentos, acompanha todo dia</td></tr>
+<tr><td>"Acha um voo e um hotel bons"</td><td>Explica onde procurar</td><td>Pesquisa opções reais, compara o preço total e só reserva com a sua aprovação</td></tr>
+<tr><td>"Não deixa eu esquecer a conta"</td><td>Esquece quando a conversa acaba</td><td>Lembra antes do vencimento e cobra se você não confirmar</td></tr>
+<tr><td>"Resume esse documento"</td><td>Resume o texto colado</td><td>Abre o arquivo, resume, guarda os prazos e te avisa quando chegarem</td></tr></table>
+<p>Repare: os dois podem ser igualmente "inteligentes" na resposta. A diferença está no <strong>depois</strong>: o agente usa ferramentas (navegador, agenda, arquivos, lembretes), guarda o contexto e continua trabalhando quando você sai da conversa. É a palavra do primeiro artigo: <strong>continuidade</strong>.</p>
+
+<h2>O teste rápido: é agente ou só conversa?</h2>
+<p>Muita coisa vendida como "agente" é só conversa com nome bonito. Três perguntas resolvem:</p>
+<ol>
+<li><strong>Depois da conversa, mudou alguma coisa?</strong> Uma lista foi criada, um lembrete foi marcado, uma opção foi comparada de verdade? Se a única mudança foi você receber um texto, era só resposta.</li>
+<li><strong>Ele lembra amanhã?</strong> Agente acompanha: volta no dia combinado, cobra o que ficou pendente, avisa se algo mudou. Conversa boa não é memória.</li>
+<li><strong>Ele para antes de gastar ou falar por você?</strong> Comprar, reservar, mandar mensagem para alguém e apagar coisas pedem a sua aprovação. Agente que faz isso sem perguntar não é vantagem — é risco.</li>
+</ol>
+
+<h2>Glossário sem jargão</h2>
+<table><tr><th>Termo</th><th>Em linguagem simples</th><th>Exemplo</th></tr>
+<tr><td><strong>Robô de conversa</strong></td><td>Responde perguntas dentro da conversa; o trabalho termina na resposta</td><td>"Leve documento, chegue cedo, faça check-in online"</td></tr>
+<tr><td><strong>Agente</strong></td><td>Recebe um objetivo e executa os passos até entregar — ou parar e pedir sua decisão</td><td>Lista da viagem pronta, lembretes marcados, opções comparadas</td></tr>
+<tr><td><strong>Objetivo</strong></td><td>O resultado que você quer, não a pergunta solta</td><td>"Quero viajar sexta sem esquecer nada importante"</td></tr>
+<tr><td><strong>Ferramenta</strong></td><td>O que ele usa para agir: navegador, agenda, e-mail, arquivos</td><td>Ele só usa o que você conectar ou autorizar</td></tr>
+<tr><td><strong>Aprovação</strong></td><td>O momento em que ele para e pede o seu "pode fazer"</td><td>Antes de reservar o hotel ou comprar a passagem</td></tr>
+<tr><td><strong>Continuidade</strong></td><td>Ele lembra do contexto e acompanha ao longo dos dias</td><td>Lembrete toda manhã até o dia da viagem</td></tr></table>
+
+<h2>Passo a passo: como usar, do zero</h2>
+<p>Você não precisa saber escrever pedido perfeito. Precisa de quatro coisas, nesta ordem — objetivo, contexto, limite e formato:</p>
+<ol>
+<li><strong>Abra o Muse</strong> no app ou em muse.ai e comece uma conversa. Não conecte conta nenhuma ainda.</li>
+<li><strong>Diga o objetivo em uma frase</strong>, como você falaria com uma pessoa: "viajo sexta e volto domingo; quero me organizar sem esquecer nada".</li>
+<li><strong>Dê o contexto que importa</strong>: datas, quem vai, o que já está resolvido, o que te preocupa (conta vencendo, documento, quem cuida da casa).</li>
+<li><strong>Diga o limite</strong>: "monte a lista e pesquise opções, mas não compre nem reserve nada ainda". Limite claro é o que mantém você no controle.</li>
+<li><strong>Peça um formato fácil de conferir</strong>: "uma lista curta por prazo: hoje, amanhã, véspera, dia da viagem".</li>
+<li><strong>Confira, corrija e só então autorize</strong> o próximo passo: criar os lembretes, reservar a opção escolhida. Um passo de cada vez.</li>
+</ol>
+<div class="copy"><strong>Objetivo</strong> (o que eu quero) + <strong>contexto</strong> (datas, quem vai, preocupações) + <strong>limite</strong> (o que não fazer ainda) + <strong>formato</strong> (lista por prazo, tabela, passos).</div>
+
+<h2>Um caso prático: a viagem curta</h2>
+<p>Situação comum, contada sem nomes: uma viagem curta chegando, cabeça cheia, mala nem começada. Perguntar para um robô de conversa rende a lista de sempre — "leve documento, chegue cedo, confira o clima" — correta e inútil, porque não sabe nada da sua vida e não acompanha nada depois.</p>
+<p>Com o agente, o roteiro foi outro:</p>
+<ol>
+<li><strong>Objetivo e limite primeiro:</strong> "viajo sexta, volto domingo. Monta o que preciso resolver antes, com prazos. Não compre nem reserve nada ainda."</li>
+<li><strong>A lista veio com a vida real dentro:</strong> documento que precisava separar, conta vencendo durante a viagem, mala, quem ficaria com a chave de casa — organizada por prazo, não por assunto.</li>
+<li><strong>Ele perguntou o que faltava</strong> em vez de inventar: horário de saída, se já havia hospedagem, o que era inegociável.</li>
+<li><strong>Acompanhamento todo dia de manhã:</strong> lembrete curto no Zap com o item do dia, até a véspera — e cobrança gentil do que não foi confirmado.</li>
+<li><strong>Opções pesquisadas, decisão da pessoa:</strong> voo e hospedagem comparados pelo preço total, em lista curta. A reserva só aconteceu depois do "pode fazer" — nem um minuto antes.</li>
+<li><strong>Depois de reservar:</strong> tudo na agenda, com lembrete, e a lista final conferida item a item.</li>
+</ol>
+<figure><img src="../../img/robo-conversa-responde-agente-faz-card2-pt.jpg" alt="A viagem, passo a passo"><figcaption>Cinco passos: você conta, lista com prazos, ele acompanha, você aprova — só então reserva — e vai para a agenda com lembrete.</figcaption></figure>
+<p>Repare no que <em>não</em> aconteceu: nada foi comprado sem aprovação, nenhuma senha foi compartilhada no chat, e cada data e valor foi conferido antes de virar compromisso. O ganho não foi "a IA viajou por mim" — foi a parte chata (lembrar, comparar, acompanhar) sair da cabeça da pessoa.</p>
+
+<h2>Exemplos bem fáceis para copiar e colar</h2>
+<p>Todos sem risco: nada é comprado, nenhuma mensagem é enviada, nenhuma conta é conectada. Troque os trechos entre colchetes.</p>
+
+<h3>1. A viagem completa</h3>
+<div class="copy">"Viajo [dia] e volto [dia], para [lugar], com [quem]. Monta uma lista do que preciso resolver antes, organizada por prazo: documento, contas que vencem no período, mala e casa. <strong>Não compre nem reserve nada ainda.</strong> Me pergunta o que você não sabe em vez de inventar."</div>
+<p><strong>O que ele faz:</strong> lista com a sua vida dentro, por prazo. <strong>O que conferir:</strong> datas, documentos e o que só você sabe.</p>
+
+<h3>2. Comparar opções sem comprar</h3>
+<div class="copy">"Pesquisa [voo/hospedagem] para [datas e lugar], para [número] pessoas, até [valor]. Me mostra uma lista curta com preço total, horário e o que está incluído. <strong>Não reserve nada</strong> — eu escolho primeiro."</div>
+<p><strong>O que ele faz:</strong> compara de verdade, pelo preço total. <strong>O que conferir:</strong> taxas escondidas, horário e política de cancelamento.</p>
+
+<h3>3. Não esquecer conta nem documento</h3>
+<div class="copy">"Tenho que resolver [conta/documento] até [data]. Cria um lembrete para [quando] e me cobra no Zap se eu não confirmar que fiz. Se eu confirmar, para de lembrar."</div>
+<p><strong>O que ele faz:</strong> lembra e acompanha — a continuidade que a conversa não tem. <strong>O que conferir:</strong> se o lembrete chegou no dia certo.</p>
+
+<h3>4. Organizar a semana da viagem</h3>
+<div class="copy">"Minha semana está assim: [conte em 3 ou 4 frases]. Monta um plano curto por dia até a viagem, com o próximo passo de cada coisa. Não mande mensagem para ninguém."</div>
+<p><strong>O que ele faz:</strong> transforma a bagunça em plano. <strong>O que conferir:</strong> prioridades — quem conhece a sua vida é você.</p>
+
+<h3>5. Resumo que vira lembrete</h3>
+<div class="copy">"Vou te mandar um documento. Resume em linguagem simples e lista os prazos e valores que aparecem nele. Para cada prazo, sugere um lembrete. Se algo não estiver no documento, diga que não está — não invente."</div>
+<p><strong>O que ele faz:</strong> traduz e já deixa os prazos vigiados. <strong>O que conferir:</strong> valores e datas, sempre no original.</p>
+
+<figure><img src="../../img/robo-conversa-responde-agente-faz-card3-pt.jpg" alt="O semáforo da aprovação"><figcaption>Verde: pode fazer. Amarelo: só com seu ok. Vermelho: nunca.</figcaption></figure>
+
+<h2>"Mas eu tenho receio…" — objeções legítimas</h2>
+<p><strong>"Se ele faz, ele pode fazer errado sem eu ver?"</strong> Pode errar, sim — por isso o limite vem antes da tarefa: pesquisar e montar lista, pode; reservar e comprar, só depois do seu "pode fazer". Você confere a lista curta antes de qualquer gasto.</p>
+<p><strong>"Isso não é só um robô de conversa mais esperto?"</strong> A esperteza da resposta pode ser parecida. A diferença é o que acontece fora da conversa: ferramentas, memória e acompanhamento. Use o teste rápido acima em qualquer produto que se chame agente.</p>
+<p><strong>"Ele vai inventar preço e horário?"</strong> Pode acontecer. A defesa é simples: peça a fonte, confira preço total, data e horário antes de aprovar, e trate a primeira lista como rascunho. Quem usa bem não é quem confia mais; é quem confere melhor.</p>
+<p><strong>"Vou ficar dependente?"</strong> É um risco real se você delegar também o julgamento. A regra que uso: delegue a execução, nunca a decisão. Ele prepara e acompanha; escolher continua sendo seu.</p>
+<p><strong>"E a minha privacidade?"</strong> Comece compartilhando pouco e sem conectar conta nenhuma, como nos exemplos. Nunca passe senha no chat. Conecte uma conta de cada vez, só quando houver benefício concreto.</p>
+
+<h2>E se der errado?</h2>
+<ul>
+<li><strong>Lista genérica demais:</strong> faltou contexto. Conte datas, quem vai e o que te preocupa — e peça de novo. "Genérico" quase sempre é pedido sem contexto.</li>
+<li><strong>Ele entendeu outra coisa:</strong> reformule com objetivo, limite e formato — a fórmula do passo a passo.</li>
+<li><strong>Opção errada ou preço que não bate:</strong> peça a fonte e a comparação pelo preço total antes de aprovar qualquer reserva.</li>
+<li><strong>Você autorizou algo e se arrependeu:</strong> cancele a reserva ou o lembrete, desconecte a conta e peça para esquecer o contexto. Começar pequeno torna qualquer erro pequeno também.</li>
+</ul>
+
+<h2>Trade-offs, sem torcida</h2>
+<ul>
+<li><strong>Ganha:</strong> a parte chata sai da sua cabeça (lembrar, comparar, acompanhar), lista com prazo em vez de dica genérica, rascunho rápido para você revisar.</li>
+<li><strong>Perde:</strong> precisa conferir preço, data e documento; pode errar com cara de certo; conectar contas pede cuidado com privacidade.</li>
+<li><strong>Não resolve:</strong> decisão que é sua (para onde ir, quanto gastar), imprevisto que exige presença humana, tarefa sem critério claro de "pronto".</li>
+</ul>
+
+<h2>Checklist do primeiro uso</h2>
+<ul>
+<li>Escolhi uma tarefa pequena e sem risco (lista, comparação, lembrete).</li>
+<li>Disse objetivo, contexto, limite e formato.</li>
+<li>Escrevi o limite com todas as letras: "não compre nem reserve nada ainda".</li>
+<li>Conferi datas, valores, horários e documentos antes de aprovar.</li>
+<li>Só conecto uma conta quando houver um benefício claro — e nunca passo senha no chat.</li>
+</ul>
+
+<h2>Runbook — seus primeiros 15 minutos</h2>
+<p><strong>Pré-requisitos:</strong> uma conta no Muse (app ou muse.ai). Nenhuma conta conectada, nenhum pagamento.</p>
+<ol>
+<li>Abra uma conversa e escolha um dos cinco exemplos acima — o da viagem, se você tem uma chegando.</li>
+<li>Cole o texto, trocando os trechos entre colchetes pelos seus dados.</li>
+<li>Leia a lista, corrija uma ou duas coisas e peça a versão final.</li>
+<li>Peça um lembrete para amanhã de manhã com o próximo passo.</li>
+</ol>
+<p><strong>Verificação:</strong> a lista faz sentido para a sua vida, com prazos reais? O lembrete chegou? Se sim, você já sentiu a diferença entre resposta e tarefa feita. <strong>Rollback:</strong> apague a conversa, cancele o lembrete e peça para esquecer o contexto. Nada fica pendurado.</p>
+
+<h2>A regra que fica</h2>
+<p>Robô de conversa responde. Agente faz — a parte chata, com a sua permissão, parando na hora de decidir. Porque decidir continua sendo seu.</p>
+
+<hr>
+<h2>Referências e vídeos para continuar</h2>
+<ul>
+<li><a href="agentes-vida-real-muse.html">Artigo 1 da série: O que é um agente, afinal? Começando pelo Muse</a></li>
+<li><a href="https://muse.ai">Muse — página oficial do produto</a></li>
+<li><a href="https://www.youtube.com/watch?v=IbzxBpFLO1U">Agente de IA — o que é e como funciona (YouTube, em português, com a tela sendo mostrada)</a></li>
+<li><a href="https://www.youtube.com/watch?v=Hun6LWWoYeY">Agente de IA x robô de conversa em 8 minutos (YouTube, em inglês)</a></li>
+<li><a href="https://about.fb.com/news/2026/12/meet-muse-your-personal-ai-agent-now-in-the-eu/">Meet Muse: Your Personal AI Agent — anúncio oficial da Meta</a></li>
+<li>Próximos artigos da série: seu primeiro pedido em 15 minutos, o que ele só faz com a sua permissão, e os medos reais um por um.</li>
+</ul>
+<p><em>Agentes na vida real — a experiência e as conclusões são minhas.</em></p>
+
+<footer>Thiago Alessandro · thiago.alessandro@gmail.com · <a href="https://calendar.app.google/2dbU6kWQRWoRL78C8" target="_blank" rel="noopener">Agendar papo</a></footer>
+</main></body></html>
