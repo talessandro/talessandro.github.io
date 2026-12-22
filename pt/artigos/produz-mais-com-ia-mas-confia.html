@@ -1,0 +1,99 @@
+<!DOCTYPE html><html lang="pt-BR"><head><meta charset="utf-8"><meta http-equiv="Cache-Control" content="no-cache, no-store, must-revalidate"><meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Produz mais com IA, mas confia? — Thiago Alessandro</title>
+<meta name="description" content="A produção subiu. A confiança, não. Confiança não é sensação sobre o modelo — é um sistema de verificação: fontes, evals, amostragem e ações reversíveis, calibrado por risco.">
+<meta property="og:type" content="article"><meta property="article:published_time" content="2026-12-22"><meta property="og:title" content="Produz mais com IA, mas confia?"><meta property="og:image" content="https://talessandro.github.io/img/produz-mais-com-ia-mas-confia-pt.svg">
+<style>body{margin:0;background:#fff;color:#222;font-family:Georgia,serif;line-height:1.75;font-size:19px}
+main{max-width:680px;margin:0 auto;padding:48px 22px 72px}
+.top{display:flex;justify-content:space-between;font-family:-apple-system,sans-serif;font-size:14px;color:#666;border-bottom:1px solid #e6e6e6;padding-bottom:14px;margin-bottom:36px}
+.top a{color:#222;text-decoration:none}
+h1{font-family:-apple-system,sans-serif;font-weight:650;font-size:40px;line-height:1.15;letter-spacing:-.02em}
+h2{font-family:-apple-system,sans-serif;font-weight:650;font-size:24px;margin:40px 0 12px}
+p{margin:0 0 20px;text-align:justify;text-justify:inter-word}li{text-align:justify}img{width:100%;border-radius:6px;margin:8px 0 28px}
+table{width:100%;border-collapse:collapse;font-family:-apple-system,sans-serif;font-size:15px;margin:20px 0}
+th,td{border-bottom:1px solid #e6e6e6;padding:10px;text-align:left}th{font-weight:650}
+blockquote{border-left:3px solid #222;margin:28px 0;padding:2px 0 2px 18px}
+hr{border:0;border-top:1px solid #e6e6e6;margin:36px 0}
+code{background:#f5f5f5;padding:2px 6px;border-radius:4px;font-size:16px}
+footer{border-top:1px solid #e6e6e6;margin-top:48px;padding-top:20px;font-family:-apple-system,sans-serif;font-size:14px;color:#666}</style></head><body><main>
+<div class="top"><a href="index.html">← Artigos</a><span><a href="../../artigos/produz-mais-com-ia-mas-confia.html">EN</a> · <strong>PT-BR</strong></span></div>
+<h1>Produz mais com IA, mas confia?</h1>
+<p><em>A produção subiu. A confiança, não — porque confiança não é sensação sobre o modelo. É um sistema que você constrói em volta dele.</em></p>
+<p><img src="../../img/thiago.svg" alt="Thiago Alessandro" style="width:36px;height:36px;border-radius:50%;object-fit:cover;vertical-align:middle;margin:0 8px 0 0"><strong>Thiago Alessandro · <time datetime="2026-12-22">22 dez 2026</time> · 5 min de leitura</strong></p>
+<p><img src="../../img/produz-mais-com-ia-mas-confia-pt.svg" alt="Capa"></p>
+
+<blockquote><strong>TL;DR — Pyramid Principle</strong><br><strong>Conclusão:</strong> produzir mais com IA é fácil de ver; confiar é decisão de desenho — a confiança cresce quando cada saída traz evidência, recebe nota em casos reais e pode ser desfeita, com autonomia calibrada por risco.<br><strong>Por quê:</strong> 1) volume sem verificação só move o gargalo para a revisão, e o erro escala junto com a produção; 2) tom confiante não é evidência — fonte, amostra e eval são; 3) confiança calibrada vence tanto a confiança cega quanto a desconfiança total, porque cada nível de risco recebe a conferência de que realmente precisa.</blockquote>
+<hr>
+<p>Os rascunhos chegam mais rápido do que nunca.</p>
+<p>Código, resumos, respostas, casos de teste — a fila do &quot;produzido&quot; cresce toda semana. Aí alguém faz a pergunta incômoda na sala: <strong>quanto disso você realmente confia?</strong></p>
+<p>Silêncio. Porque produção é um número que todo mundo acompanha, e confiança é uma sensação para a qual ninguém construiu um sistema.</p>
+<hr>
+<h2>O erro comum</h2>
+<p>A gente trata confiança como propriedade do modelo: &quot;esse é bom, aquele alucina&quot;.</p>
+<p>Mas o mesmo modelo produz trabalho que pode ir ao ar e trabalho que não pode — dependendo da tarefa, do impacto e da conferência em volta. Confiança não mora no modelo. Mora no sistema: que evidência a saída carrega, quem confere por amostragem e o que acontece quando ela está errada.</p>
+<p>O outro erro é o oposto: revisar tudo, linha a linha, para sempre. Isso também não é confiança — é pagar o custo humano inteiro e ficar só com a economia da digitação.</p>
+<p><img src="../../diagramas-visuais/produz-mais-com-ia-mas-confia-01-pt.svg" alt="Mais produção não é mais confiança"></p>
+<blockquote>Produtividade sem verificação não elimina trabalho.<br>Ela move o trabalho para a revisão — e esconde ele lá.</blockquote>
+<hr>
+<h2>Como funciona na prática</h2>
+<p>Confiança calibrada tem quatro camadas. Cada uma é barata sozinha; juntas, elas deixam a autonomia crescer onde foi merecida e ficar pequena onde não foi.</p>
+<table><thead><tr><th>Camada</th><th>O que ela responde</th><th>Exemplo</th></tr></thead><tbody>
+<tr><td>Evidência</td><td>de onde isso veio?</td><td>&quot;Toda afirmação cita a fonte; sem fonte, sem afirmação&quot;</td></tr>
+<tr><td>Eval</td><td>quão bom é em casos reais?</td><td>&quot;Amostra com nota de trabalhos passados, rodada a cada mudança&quot;</td></tr>
+<tr><td>Amostragem</td><td>quem ainda olha, e com que frequência?</td><td>&quot;Humano revisa 100% do risco alto e uma amostra do risco baixo&quot;</td></tr>
+<tr><td>Reversibilidade</td><td>e se estiver errado?</td><td>&quot;Rascunho primeiro, envio depois; desfazer antes de automatizar&quot;</td></tr></tbody></table>
+<p><img src="../../diagramas-visuais/produz-mais-com-ia-mas-confia-02-pt.svg" alt="Confiança se constrói em camadas"></p>
+<p>Repare na direção: você não começa confiando mais. Começa tornando o erro mais barato e mais visível — depois, confiança é só o histórico do que o sistema pegou e do que escapou.</p>
+<hr>
+<h2>Situações práticas</h2>
+<p><strong>Situação 1 — o gargalo da revisão.</strong> O time produz o dobro, e os revisores seniores afogam. A produção subiu; a entrega, não. A correção não é &quot;revisar mais rápido&quot;: é separar por nível — revisão completa só onde o erro é caro, revisão por amostra onde é barato, e evals vigiando os dois.</p>
+<p><strong>Situação 2 — o erro confiante.</strong> Um resumo parece perfeito e inventa um número. O tom não carregava sinal nenhum; a evidência carregaria. Exigir fonte citada para cada afirmação factual transforma uma mentira fluente em uma lacuna óbvia.</p>
+<p><strong>Situação 3 — a confiança que nunca cresce.</strong> Seis meses depois, todo mundo ainda confere tudo, porque ninguém registrou o que foi conferido e o que escapou. Sem esse registro, autonomia não se defende — vira opinião, e opinião, por padrão, é medo.</p>
+<hr><h2>Um exemplo claro e prático</h2><p>Imagine um time usando um agente para rascunhar respostas a perguntas de clientes.</p><ol><li>Classifique o trabalho por risco: respostas informativas são risco baixo; qualquer coisa com dinheiro, prazo ou compromisso é risco alto.</li><li>Exija evidência: cada rascunho precisa citar a fonte que usou — uma política, um chamado, um documento. Sem citação, sem rascunho.</li><li>Dê nota a uma amostra: pegue casos reais passados, avalie os rascunhos contra eles toda semana e acompanhe dois números — aceito sem alteração e erros que escaparam para o cliente.</li><li>Ajuste a autonomia ao histórico: rascunho de risco baixo com bom histórico sai com revisão por amostra; risco alto continua só rascunho, quem envia é humano.</li></ol><p><strong>O que muda:</strong> a conversa sai de &quot;você confia na IA?&quot; para &quot;em qual nível, com qual taxa de escape?&quot; — uma pergunta que tem resposta.</p>
+<hr>
+<h2>Como medir impacto</h2>
+<p><strong>Exemplo hipotético:</strong> isto é um conceito para aplicar, não um resultado que estou reivindicando aqui. Meça a base por algumas semanas, aplique em um escopo delimitado e compare as mesmas medidas depois. As metas são suas; o ponto é medir resultado, não atividade.</p>
+<ul>
+<li><strong>Resultado:</strong> percentual de saídas aceitas sem retrabalho, por nível de risco — buscando subir dezenas de pontos percentuais primeiro no nível baixo.</li>
+<li><strong>Qualidade / risco:</strong> taxa de escape — erros encontrados pelo cliente ou em produção versus erros pegos por eval, amostragem ou revisão.</li>
+<li><strong>Custo / esforço:</strong> minutos de revisão por saída aceita, antes e depois da separação por nível. Se a produção dobra e os minutos por saída não caem, a confiança nunca foi construída — só o volume.</li>
+</ul>
+<p>Se só o volume cresce e essas medidas não se movem, o impacto ainda não está provado.</p>
+<hr>
+<h2>Trade-offs, com honestidade</h2>
+<table><thead><tr><th>Confiar cegamente</th><th>Verificar tudo para sempre</th></tr></thead><tbody>
+<tr><td>rápido hoje, erro chega ao cliente</td><td>seguro, mas a revisão come o ganho de produtividade</td></tr>
+<tr><td>nenhum sistema para construir</td><td>sem registro, a autonomia nunca cresce</td></tr>
+<tr><td>uma falha visível destrói toda a confiança</td><td>a desconfiança também vira hábito permanente</td></tr>
+<tr><td>risco invisível até explodir</td><td>risco com o mesmo preço para toda tarefa</td></tr></tbody></table>
+<p>Minha divisão: calibrar. Trabalho de risco baixo e reversível ganha autonomia rápido, vigiado por amostra e eval. Trabalho de risco alto ou irreversível mantém humano no circuito — não por medo, mas porque é isso que o custo do erro dele exige.</p>
+<hr>
+<h2>Antes de dizer que confia</h2>
+<p><img src="../../diagramas-visuais/produz-mais-com-ia-mas-confia-03-pt.svg" alt="O checklist da confiança"></p>
+<ul><li>☐ Cada tipo de saída está classificado por nível de risco — e o nível está escrito?</li><li>☐ Toda saída factual carrega a fonte, para a afirmação ser conferida em segundos?</li><li>☐ Existe eval em casos reais, rodada quando modelo, prompt ou dados mudam?</li><li>☐ Você sabe sua taxa de escape — erros encontrados fora versus pegos dentro?</li><li>☐ A ação pode ser desfeita, e a autonomia só cresce onde o histórico merece?</li></ul>
+<hr>
+<h2>A regra que eu guardo</h2>
+<blockquote>Não pergunte se você confia na IA.<br>Pergunte que evidência cada saída carrega, e quanto custa o erro dela.</blockquote>
+<hr>
+<h2>Runbook: aplique no seu time</h2>
+<p><strong>Pré-requisitos</strong></p>
+<ul><li>Um fluxo com IA já produzindo saída real</li><li>Casos passados reais para avaliar rascunhos</li><li>Alguém dono dos níveis de risco e do registro de escapes</li></ul>
+<p><strong>Passos</strong></p>
+<ol><li><strong>Separe o trabalho por nível:</strong> divida as saídas por custo do erro — baixo, médio, alto — em uma página.</li><li><strong>Exija evidência:</strong> fonte citada para afirmação factual; saída sem citação não vai ao ar.</li><li><strong>Monte o eval por amostra:</strong> avalie casos reais toda semana; registre aceitação e escapes por nível.</li><li><strong>Torne reversível:</strong> só rascunho e caminho de desfazer antes de qualquer envio ou aplicação automática.</li><li><strong>Ajuste a autonomia todo mês:</strong> amplie onde o histórico está limpo, aperte onde escape apareceu.</li></ol>
+<p><strong>Verificação de que funciona</strong></p>
+<ul><li>Minutos de revisão por saída aceita caem no nível baixo sem os escapes subirem</li><li>Qualquer um responde &quot;qual é nossa taxa de escape?&quot; com um número, não com opinião</li><li>Mudanças de autonomia são justificadas pelo registro, nível a nível</li></ul>
+<p><strong>Se der errado — rollback</strong></p>
+<ul><li>Volte o nível afetado para só rascunho ou revisão completa; mantenha os outros níveis rodando.</li><li>Transforme cada erro que escapou em caso de eval e, se preciso, em nova regra de evidência.</li><li>Só restaure a autonomia quando o eval em casos reais passar na régua de novo.</li></ul>
+<hr><h2>Conceitos</h2>
+<p><strong>Confiança calibrada.</strong> Confiança combinada com evidência e impacto: alta onde o histórico é forte e o erro é barato, baixa onde o erro é caro — em vez de uma sensação global sobre &quot;a IA&quot;.</p>
+<p><strong>Taxa de escape.</strong> O percentual de erros que passa por todas as conferências internas e é encontrado pelo cliente, pelo usuário ou em produção. É o número que diz se o seu sistema de verificação funciona, não se o modelo é inteligente.</p>
+<p><strong>Viés de automação.</strong> A tendência humana de aceitar a saída da máquina porque ela parece confiante e conferir dá trabalho. Níveis de risco, amostragem e evidência obrigatória existem justamente para combater isso.</p>
+<hr><h2>Lições aprendidas</h2>
+<p><strong>Boas práticas</strong></p><ul><li>Confie no registro, não na demo: avalie em casos reais, passados e bagunçados</li><li>Faça da evidência parte do formato da saída, não um pedido extra</li><li>Comece reversível: rascunho e desfazer compram os dados para confiar depois</li><li>Revise os níveis, não só as saídas — o sistema é o produto</li></ul>
+<p><strong>Erros comuns ao aplicar</strong></p><ul><li>Contar volume produzido como produtividade enquanto a fila de revisão cresce</li><li>Revisar tudo para sempre e chamar isso de cautela</li><li>Confiar em tom confiante em vez de fonte citada</li><li>Deixar uma falha visível zerar a confiança de todos os níveis</li></ul>
+<hr>
+<h2>Referências</h2>
+<ul><li><a href="https://www.anthropic.com/research/building-effective-agents">Anthropic — Building effective agents</a></li><li><a href="https://www.anthropic.com/engineering/demystifying-evals-for-ai-agents">Anthropic — Demystifying evals for AI agents</a></li><li><a href="https://www.nngroup.com/articles/automation-bias/">Nielsen Norman Group — Automation bias in AI</a></li></ul>
+<p><em>Referências do tema — a experiência e as conclusões são minhas.</em></p>
+
+<footer>Thiago Alessandro · <a href="https://calendar.app.google/2dbU6kWQRWoRL78C8" target="_blank" rel="noopener">Agendar papo</a></footer>
+</main></body></html>
