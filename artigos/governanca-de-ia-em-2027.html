@@ -1,0 +1,98 @@
+<!DOCTYPE html><html lang="en"><head><meta charset="utf-8"><meta http-equiv="Cache-Control" content="no-cache, no-store, must-revalidate"><meta name="viewport" content="width=device-width, initial-scale=1">
+<title>AI governance in 2027 — Thiago Alessandro</title>
+<meta name="description" content="In 2027, AI governance stops being a committee and becomes runtime: inventory, risk tiers, controls matched to the tier, evidence and a kill switch — per use case.">
+<meta property="og:type" content="article"><meta property="article:published_time" content="2026-12-31"><meta property="og:title" content="AI governance in 2027"><meta property="og:image" content="https://talessandro.github.io/img/governanca-de-ia-em-2027.svg">
+<style>body{margin:0;background:#fff;color:#222;font-family:Georgia,serif;line-height:1.75;font-size:19px}
+main{max-width:680px;margin:0 auto;padding:48px 22px 72px}
+.top{display:flex;justify-content:space-between;font-family:-apple-system,sans-serif;font-size:14px;color:#666;border-bottom:1px solid #e6e6e6;padding-bottom:14px;margin-bottom:36px}
+.top a{color:#222;text-decoration:none}
+h1{font-family:-apple-system,sans-serif;font-weight:650;font-size:40px;line-height:1.15;letter-spacing:-.02em}
+h2{font-family:-apple-system,sans-serif;font-weight:650;font-size:24px;margin:40px 0 12px}
+p{margin:0 0 20px;text-align:justify;text-justify:inter-word}li{text-align:justify}img{width:100%;border-radius:6px;margin:8px 0 28px}
+table{width:100%;border-collapse:collapse;font-family:-apple-system,sans-serif;font-size:15px;margin:20px 0}
+th,td{border-bottom:1px solid #e6e6e6;padding:10px;text-align:left}th{font-weight:650}
+blockquote{border-left:3px solid #222;margin:28px 0;padding:2px 0 2px 18px}
+hr{border:0;border-top:1px solid #e6e6e6;margin:36px 0}
+code{background:#f5f5f5;padding:2px 6px;border-radius:4px;font-size:16px}
+footer{border-top:1px solid #e6e6e6;margin-top:48px;padding-top:20px;font-family:-apple-system,sans-serif;font-size:14px;color:#666}</style></head><body><main>
+<div class="top"><a href="index.html">← Articles</a><span><strong>EN</strong> · <a href="../pt/artigos/governanca-de-ia-em-2027.html">PT-BR</a></span></div>
+<h1>AI governance in 2027</h1>
+<p><em>Governance that lives in a document governs nothing. In 2027 it has to live in the runtime — or it is decoration with a legal department.</em></p>
+<p><img src="../img/thiago.svg" alt="Thiago Alessandro" style="width:36px;height:36px;border-radius:50%;object-fit:cover;vertical-align:middle;margin:0 8px 0 0"><strong>Thiago Alessandro · <time datetime="2026-12-31">Dec 31, 2026</time> · 5 min read</strong></p>
+<p><img src="../img/governanca-de-ia-em-2027.svg" alt="Cover"></p>
+<blockquote><strong>TL;DR — Pyramid Principle</strong><br><strong>Conclusion:</strong> govern AI per use case, by risk tier — inventory, controls matched to the tier, logged evidence and a working kill switch — reviewed every quarter, not approved once and forgotten.<br><strong>Why:</strong> 1) the same model is harmless drafting an internal summary and dangerous approving a payment, so the unit of governance is the use case, not the tool; 2) rules without runtime controls depend on memory and goodwill, and both fail under deadline pressure; 3) regulation and incidents in 2027 will ask for evidence — what ran, on what data, approved by whom — and evidence is either produced automatically or it does not exist.</blockquote>
+<hr>
+<p>Ask a company which AI tools its teams use and you get a short, confident list.</p>
+<p>Then you look at the browsers, the plug-ins, the agents wired into tickets and spreadsheets — and the real list is three times longer.</p>
+<p>That gap is where governance actually starts. Not in the policy PDF. In the inventory nobody finished.</p>
+<hr>
+<h2>The common mistake</h2>
+<p>Governance gets built as a gate: a committee, a form, an approval before launch. The team passes the gate once, celebrates, and then changes the prompt, the model and the data every week — while the approval quietly describes a system that no longer exists.</p>
+<p>The opposite mistake is governing everything the same way. A summarizer of internal meeting notes and an agent that touches customer money get the same form, the same wait, the same signatures. The result is predictable: low-risk work drowns in process, and teams route around governance entirely — which is how the real inventory goes invisible.</p>
+<p><img src="../diagramas-visuais/governanca-de-ia-em-2027-01.svg" alt="Govern by risk tier, not by fear"></p>
+<blockquote>Govern the use case, by its risk.<br>One rule for everything protects nothing and slows everything.</blockquote>
+<hr>
+<h2>How it works in practice</h2>
+<p>Every AI use case that stays in production answers five questions, in writing, and keeps the answers current.</p>
+<table><thead><tr><th>Question</th><th>What it fixes</th><th>Example</th></tr></thead><tbody>
+<tr><td>What is in the inventory?</td><td>what actually runs, not what was approved once</td><td>&quot;One entry per use case, owner named, reviewed quarterly&quot;</td></tr>
+<tr><td>What is its risk tier?</td><td>how much control this case earns</td><td>&quot;Touches payments — high tier&quot;</td></tr>
+<tr><td>What data may enter — and what never may?</td><td>the privacy and leakage boundary</td><td>&quot;No personal data outside the approved store&quot;</td></tr>
+<tr><td>Which controls run automatically?</td><td>evals, guardrails, logs — not intentions</td><td>&quot;Eval gate on every prompt or model change&quot;</td></tr>
+<tr><td>How do we stop it?</td><td>the kill switch, tested</td><td>&quot;One flag disables the agent in minutes&quot;</td></tr></tbody></table>
+<p><img src="../diagramas-visuais/governanca-de-ia-em-2027-02.svg" alt="The governance loop, every quarter"></p>
+<p>Notice the shift: governance stops being an event before launch and becomes a loop — inventory, classify, control, review, retire. The use cases that no longer earn their risk get retired in the review, not discovered in an incident.</p>
+<hr>
+<h2>Practical situations</h2>
+<p><strong>Situation 1 — the shadow agent.</strong> A team wires an agent into support tickets to draft replies. Nobody registered it because &quot;it only drafts&quot;. Then someone enables auto-send on a Friday. Governance by tier would have caught the change that mattered: drafting is medium risk, sending is high — and the tier change needs approval, not the tool.</p>
+<p><strong>Situation 2 — the silent model swap.</strong> A provider updates the default model and answers get ~20% cheaper — and noticeably worse on edge cases. Without an eval gate tied to model changes, quality regresses silently for weeks. With one, the swap is a pull request, not a surprise.</p>
+<p><strong>Situation 3 — the audit question.</strong> A customer or regulator asks: &quot;Which data trained or touched this decision, and who approved it?&quot; If logs, data lineage and approvals were produced as a by-product of running, the answer takes an afternoon. If not, it takes a task force — and the honest answer may be &quot;we don't know&quot;.</p>
+<hr><h2>A clear, practical example</h2><p>Imagine an agent that extracts data from invoices and posts entries for payment.</p><ol><li>Register it in the inventory with one named owner — the person who answers when it misbehaves at 2 a.m.</li><li>Classify it honestly: it touches money, so it is high tier, however good the demo looked.</li><li>Set the data boundary: invoices only, from the approved source; anything else is rejected before the model sees it.</li><li>Attach the controls the tier demands: eval on a golden set before any prompt or model change, deterministic checks on totals and tax IDs, and human approval above a value threshold.</li><li>Log evidence by default: input, model version, output, who approved. Then test the kill switch — actually turn it off once, in a drill, before you need it.</li></ol><p><strong>What changes:</strong> an incident stops being an investigation into what the system even was, and becomes a short read of its own evidence.</p>
+<hr>
+<h2>How to measure impact</h2>
+<p><strong>Hypothetical example:</strong> this is a concept to apply, not a result I am claiming here. Baseline for a few weeks, apply it to one bounded scope, and compare the same measures afterwards. The targets are yours to set; the point is measuring outcome, not activity.</p>
+<ul>
+<li><strong>Outcome:</strong> share of AI use cases in production that are inventoried, tiered and owned — aiming for all of them, because the unknown ones carry the risk.</li>
+<li><strong>Quality / risk:</strong> changes of prompt, model or data source shipped without the eval gate the tier requires; and time to answer an audit question from evidence.</li>
+<li><strong>Cost / effort:</strong> approval lead time for low-risk cases. Good governance makes the safe path faster — if low-risk approval still takes weeks, teams will keep routing around it.</li>
+</ul>
+<p>If the policy document grows and the inventory does not, impact is not proven yet.</p>
+<hr>
+<h2>Trade-offs, honestly</h2>
+<table><thead><tr><th>Gate everything equally</th><th>Govern by risk tier</th></tr></thead><tbody>
+<tr><td>one form, one queue, simple to explain</td><td>classification takes judgment, case by case</td></tr>
+<tr><td>low-risk work waits behind high-risk reviews</td><td>low-risk work ships with light, automatic controls</td></tr>
+<tr><td>teams route around it — shadow AI grows</td><td>the governed path is the easiest path</td></tr>
+<tr><td>approval describes launch day, then decays</td><td>quarterly review keeps the record true</td></tr></tbody></table>
+<p>My split: heavy human review only where the tier demands it — money, rights, safety, customer-facing commitments — and automatic controls everywhere else. Governance effort should be proportional to the cost of being wrong.</p>
+<hr>
+<h2>Before any AI use case ships</h2>
+<p><img src="../diagramas-visuais/governanca-de-ia-em-2027-03.svg" alt="Before any AI use case ships"></p>
+<ul><li>☐ Is the use case in the inventory, with one named owner?</li><li>☐ Is its risk tier written down — and does the tier reflect what it can do, not what it usually does?</li><li>☐ Is the data boundary explicit: what may enter, what never may?</li><li>☐ Do the tier's controls run automatically — evals, guardrails, logs — without depending on someone remembering?</li><li>☐ Has the kill switch been tested, not just documented?</li></ul>
+<hr>
+<h2>The rule I keep</h2>
+<blockquote>Do not ask &quot;is AI allowed here?&quot;<br>Ask &quot;what tier is this use case, and what evidence will it leave?&quot;</blockquote>
+<hr>
+<h2>Runbook: apply this in your team</h2>
+<p><strong>Prerequisites</strong></p>
+<ul><li>Permission to inventory honestly — including the tools nobody approved</li><li>One owner per use case, named</li><li>A simple tier model: low, medium, high, blocked</li></ul>
+<p><strong>Steps</strong></p>
+<ol><li><strong>Inventory everything</strong> that runs today: tools, agents, automations, plug-ins. One line each, owner named.</li><li><strong>Classify by risk tier</strong> using impact — money, rights, safety, customer commitment — not by how impressive the demo is.</li><li><strong>Attach controls per tier:</strong> eval gates, data boundaries, human approval where the tier demands it, logs by default.</li><li><strong>Test the kill switch</strong> for every high-tier case, in a drill.</li><li><strong>Review quarterly:</strong> new cases, tier changes, incidents, and retire what no longer earns its risk.</li></ol>
+<p><strong>Verify it works</strong></p>
+<ul><li>Anyone can list what AI runs, who owns it, and its tier — without a survey</li><li>A prompt or model change on a high-tier case visibly passes the eval gate</li><li>An audit question is answered from logs in hours, not reconstructed in weeks</li></ul>
+<p><strong>If it goes wrong — rollback</strong></p>
+<ul><li>If a case was under-tiered, raise the tier and add controls before the next release — and check its siblings.</li><li>If teams route around governance, do not add punishment first: make the governed path faster for low risk.</li><li>If the kill switch fails in a drill, treat it as a production incident: the case does not ship until stopping works.</li></ul>
+<hr><h2>Concepts</h2>
+<p><strong>Risk tier.</strong> A classification of an AI use case by the impact of it being wrong — money, rights, safety, customer commitment. The tier decides which controls are mandatory; the same model can sit in different tiers in different use cases.</p>
+<p><strong>Evidence by default.</strong> Logs, data lineage and approval records produced automatically as the system runs, so an audit or incident review reads evidence instead of reconstructing history from memory.</p>
+<p><strong>Kill switch.</strong> A tested, fast way to disable an AI use case — a flag, a revoked key, a routing change — owned by a named person who can use it without a meeting.</p>
+<p><strong>Shadow AI.</strong> AI use that exists in production without inventory, owner or controls — usually not from malice, but because the governed path was slower than the problem.</p>
+<hr><h2>Lessons learned</h2>
+<p><strong>Good practices</strong></p><ul><li>Govern the use case, not the tool — the tier follows the impact, not the brand</li><li>Make the governed path the easiest path, especially for low risk</li><li>Produce evidence as a by-product of running, never as a separate chore</li><li>Review and retire quarterly; governance that only adds is governance that decays</li></ul>
+<p><strong>Common mistakes when applying</strong></p><ul><li>A policy PDF with no runtime control behind it</li><li>One approval at launch for a system that changes every week</li><li>The same heavy process for a summarizer and for a payments agent</li><li>A kill switch that exists in the document and has never been pressed</li></ul>
+<hr>
+<h2>References</h2>
+<ul><li><a href="https://www.nist.gov/itl/ai-risk-management-framework">NIST — AI Risk Management Framework (AI RMF)</a></li><li><a href="https://digital-strategy.ec.europa.eu/en/policies/regulatory-framework-ai">European Commission — EU AI Act, regulatory framework for AI</a></li><li><a href="https://www.iso.org/standard/81230.html">ISO/IEC 42001 — AI management systems</a></li></ul>
+<p><em>Topic references — the experience and conclusions are mine.</em></p>
+<footer>Thiago Alessandro · <a href="https://calendar.app.google/2dbU6kWQRWoRL78C8" target="_blank" rel="noopener">Schedule a chat</a></footer>
+</main></body></html>

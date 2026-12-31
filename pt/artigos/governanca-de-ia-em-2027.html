@@ -1,0 +1,98 @@
+<!DOCTYPE html><html lang="pt-BR"><head><meta charset="utf-8"><meta http-equiv="Cache-Control" content="no-cache, no-store, must-revalidate"><meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Governança de IA em 2027 — Thiago Alessandro</title>
+<meta name="description" content="Em 2027, governança de IA deixa de ser comitê e vira runtime: inventário, níveis de risco, controles conforme o nível, evidência e botão de parar — por caso de uso.">
+<meta property="og:type" content="article"><meta property="article:published_time" content="2026-12-31"><meta property="og:title" content="Governança de IA em 2027"><meta property="og:image" content="https://talessandro.github.io/img/governanca-de-ia-em-2027-pt.svg">
+<style>body{margin:0;background:#fff;color:#222;font-family:Georgia,serif;line-height:1.75;font-size:19px}
+main{max-width:680px;margin:0 auto;padding:48px 22px 72px}
+.top{display:flex;justify-content:space-between;font-family:-apple-system,sans-serif;font-size:14px;color:#666;border-bottom:1px solid #e6e6e6;padding-bottom:14px;margin-bottom:36px}
+.top a{color:#222;text-decoration:none}
+h1{font-family:-apple-system,sans-serif;font-weight:650;font-size:40px;line-height:1.15;letter-spacing:-.02em}
+h2{font-family:-apple-system,sans-serif;font-weight:650;font-size:24px;margin:40px 0 12px}
+p{margin:0 0 20px;text-align:justify;text-justify:inter-word}li{text-align:justify}img{width:100%;border-radius:6px;margin:8px 0 28px}
+table{width:100%;border-collapse:collapse;font-family:-apple-system,sans-serif;font-size:15px;margin:20px 0}
+th,td{border-bottom:1px solid #e6e6e6;padding:10px;text-align:left}th{font-weight:650}
+blockquote{border-left:3px solid #222;margin:28px 0;padding:2px 0 2px 18px}
+hr{border:0;border-top:1px solid #e6e6e6;margin:36px 0}
+code{background:#f5f5f5;padding:2px 6px;border-radius:4px;font-size:16px}
+footer{border-top:1px solid #e6e6e6;margin-top:48px;padding-top:20px;font-family:-apple-system,sans-serif;font-size:14px;color:#666}</style></head><body><main>
+<div class="top"><a href="index.html">← Artigos</a><span><a href="../../artigos/governanca-de-ia-em-2027.html">EN</a> · <strong>PT-BR</strong></span></div>
+<h1>Governança de IA em 2027</h1>
+<p><em>Governança que mora num documento não governa nada. Em 2027 ela precisa morar no runtime — ou é decoração com departamento jurídico.</em></p>
+<p><img src="../../img/thiago.svg" alt="Thiago Alessandro" style="width:36px;height:36px;border-radius:50%;object-fit:cover;vertical-align:middle;margin:0 8px 0 0"><strong>Thiago Alessandro · <time datetime="2026-12-31">31 dez 2026</time> · 5 min de leitura</strong></p>
+<p><img src="../../img/governanca-de-ia-em-2027-pt.svg" alt="Capa"></p>
+<blockquote><strong>TL;DR — Pyramid Principle</strong><br><strong>Conclusão:</strong> governe IA por caso de uso, por nível de risco — inventário, controles conforme o nível, evidência registrada e um botão de parar que funciona — revisado todo trimestre, não aprovado uma vez e esquecido.<br><strong>Por quê:</strong> 1) o mesmo modelo é inofensivo resumindo uma ata interna e perigoso aprovando um pagamento, então a unidade da governança é o caso de uso, não a ferramenta; 2) regra sem controle em runtime depende de memória e boa vontade, e as duas falham sob pressão de prazo; 3) regulação e incidentes em 2027 vão pedir evidência — o que rodou, com que dados, aprovado por quem — e evidência ou é produzida automaticamente ou não existe.</blockquote>
+<hr>
+<p>Pergunte a uma empresa quais ferramentas de IA seus times usam e você recebe uma lista curta e confiante.</p>
+<p>Aí você olha os navegadores, os plug-ins, os agentes ligados a tickets e planilhas — e a lista real é três vezes maior.</p>
+<p>É nesse vão que a governança de verdade começa. Não no PDF da política. No inventário que ninguém terminou.</p>
+<hr>
+<h2>O erro comum</h2>
+<p>A governança é construída como portão: um comitê, um formulário, uma aprovação antes do lançamento. O time passa pelo portão uma vez, comemora, e depois muda prompt, modelo e dados toda semana — enquanto a aprovação descreve, em silêncio, um sistema que não existe mais.</p>
+<p>O erro oposto é governar tudo do mesmo jeito. Um resumidor de atas internas e um agente que mexe no dinheiro do cliente ganham o mesmo formulário, a mesma espera, as mesmas assinaturas. O resultado é previsível: trabalho de baixo risco afoga em processo, e os times desviam da governança por completo — e é assim que o inventário real fica invisível.</p>
+<p><img src="../../diagramas-visuais/governanca-de-ia-em-2027-01-pt.svg" alt="Governe por nível de risco, não por medo"></p>
+<blockquote>Governe o caso de uso, pelo risco dele.<br>Uma regra para tudo não protege nada e atrasa tudo.</blockquote>
+<hr>
+<h2>Como funciona na prática</h2>
+<p>Todo caso de uso de IA que fica em produção responde a cinco perguntas, por escrito, e mantém as respostas atuais.</p>
+<table><thead><tr><th>Pergunta</th><th>O que ela resolve</th><th>Exemplo</th></tr></thead><tbody>
+<tr><td>O que está no inventário?</td><td>o que realmente roda, não o que foi aprovado uma vez</td><td>&quot;Uma entrada por caso de uso, dono nomeado, revisão trimestral&quot;</td></tr>
+<tr><td>Qual é o nível de risco dele?</td><td>quanto controle este caso merece</td><td>&quot;Mexe em pagamentos — nível alto&quot;</td></tr>
+<tr><td>Que dados podem entrar — e quais nunca?</td><td>a fronteira de privacidade e vazamento</td><td>&quot;Nenhum dado pessoal fora da base aprovada&quot;</td></tr>
+<tr><td>Quais controles rodam automaticamente?</td><td>evals, guardrails, logs — não intenções</td><td>&quot;Portão de eval a cada mudança de prompt ou modelo&quot;</td></tr>
+<tr><td>Como a gente para?</td><td>o botão de parar, testado</td><td>&quot;Uma flag desliga o agente em minutos&quot;</td></tr></tbody></table>
+<p><img src="../../diagramas-visuais/governanca-de-ia-em-2027-02-pt.svg" alt="O ciclo de governança, todo trimestre"></p>
+<p>Repare na virada: governança deixa de ser um evento antes do lançamento e vira um ciclo — inventariar, classificar, controlar, revisar, aposentar. Os casos que não merecem mais o próprio risco são aposentados na revisão, não descobertos num incidente.</p>
+<hr>
+<h2>Situações práticas</h2>
+<p><strong>Situação 1 — o agente sombra.</strong> Um time liga um agente aos tickets de suporte para rascunhar respostas. Ninguém registrou porque &quot;ele só rascunha&quot;. Aí alguém ativa o envio automático numa sexta-feira. Governança por nível teria pego a mudança que importava: rascunhar é risco médio, enviar é alto — e quem precisa de aprovação é a mudança de nível, não a ferramenta.</p>
+<p><strong>Situação 2 — a troca silenciosa de modelo.</strong> Um provedor atualiza o modelo padrão e as respostas ficam ~20% mais baratas — e visivelmente piores nos casos de borda. Sem um portão de eval ligado a mudanças de modelo, a qualidade regride em silêncio por semanas. Com ele, a troca vira um pull request, não uma surpresa.</p>
+<p><strong>Situação 3 — a pergunta da auditoria.</strong> Um cliente ou regulador pergunta: &quot;Quais dados treinaram ou tocaram esta decisão, e quem aprovou?&quot; Se logs, linhagem de dados e aprovações foram produzidos como subproduto da operação, a resposta leva uma tarde. Se não, leva uma força-tarefa — e a resposta honesta pode ser &quot;não sabemos&quot;.</p>
+<hr><h2>Um exemplo claro e prático</h2><p>Imagine um agente que extrai dados de notas fiscais e lança entradas para pagamento.</p><ol><li>Registre-o no inventário com um dono nomeado — a pessoa que responde quando ele se comporta mal às 2h da manhã.</li><li>Classifique com honestidade: ele mexe em dinheiro, então é nível alto, por melhor que o demo tenha parecido.</li><li>Defina a fronteira de dados: só notas, da fonte aprovada; qualquer outra coisa é rejeitada antes de o modelo ver.</li><li>Acople os controles que o nível exige: eval num conjunto de ouro antes de qualquer mudança de prompt ou modelo, checagens determinísticas de totais e documentos, e aprovação humana acima de um valor-limite.</li><li>Registre evidência por padrão: entrada, versão do modelo, saída, quem aprovou. Depois teste o botão de parar — desligue de verdade uma vez, num simulado, antes de precisar.</li></ol><p><strong>O que muda:</strong> um incidente deixa de ser uma investigação sobre o que o sistema sequer era, e vira uma leitura curta da própria evidência dele.</p>
+<hr>
+<h2>Como medir impacto</h2>
+<p><strong>Exemplo hipotético:</strong> isto é um conceito para aplicar, não um resultado que estou reivindicando aqui. Meça a base por algumas semanas, aplique em um escopo delimitado e compare as mesmas medidas depois. As metas são suas; o ponto é medir resultado, não atividade.</p>
+<ul>
+<li><strong>Resultado:</strong> parcela dos casos de uso de IA em produção que estão inventariados, classificados e com dono — buscando todos, porque os desconhecidos carregam o risco.</li>
+<li><strong>Qualidade / risco:</strong> mudanças de prompt, modelo ou fonte de dados publicadas sem o portão de eval que o nível exige; e tempo para responder a uma pergunta de auditoria a partir da evidência.</li>
+<li><strong>Custo / esforço:</strong> tempo de aprovação para casos de baixo risco. Governança boa torna o caminho seguro mais rápido — se aprovar baixo risco ainda leva semanas, os times vão continuar desviando.</li>
+</ul>
+<p>Se o documento da política cresce e o inventário não, o impacto ainda não está provado.</p>
+<hr>
+<h2>Trade-offs, com honestidade</h2>
+<table><thead><tr><th>Portão igual para tudo</th><th>Governar por nível de risco</th></tr></thead><tbody>
+<tr><td>um formulário, uma fila, simples de explicar</td><td>classificar exige julgamento, caso a caso</td></tr>
+<tr><td>trabalho de baixo risco espera atrás de revisões de alto risco</td><td>trabalho de baixo risco vai ao ar com controles leves e automáticos</td></tr>
+<tr><td>times desviam — a IA sombra cresce</td><td>o caminho governado é o caminho mais fácil</td></tr>
+<tr><td>a aprovação descreve o dia do lançamento, depois apodrece</td><td>a revisão trimestral mantém o registro verdadeiro</td></tr></tbody></table>
+<p>Minha divisão: revisão humana pesada só onde o nível exige — dinheiro, direitos, segurança, compromissos com o cliente — e controles automáticos em todo o resto. Esforço de governança deve ser proporcional ao custo de estar errado.</p>
+<hr>
+<h2>Antes de qualquer caso de IA ir ao ar</h2>
+<p><img src="../../diagramas-visuais/governanca-de-ia-em-2027-03-pt.svg" alt="Antes de qualquer caso de IA ir ao ar"></p>
+<ul><li>☐ O caso de uso está no inventário, com um dono nomeado?</li><li>☐ O nível de risco está escrito — e reflete o que ele pode fazer, não o que ele costuma fazer?</li><li>☐ A fronteira de dados é explícita: o que pode entrar, o que nunca pode?</li><li>☐ Os controles do nível rodam automaticamente — evals, guardrails, logs — sem depender de alguém lembrar?</li><li>☐ O botão de parar foi testado, não só documentado?</li></ul>
+<hr>
+<h2>A regra que eu mantenho</h2>
+<blockquote>Não pergunte &quot;IA é permitida aqui?&quot;<br>Pergunte &quot;qual é o nível deste caso de uso, e que evidência ele vai deixar?&quot;</blockquote>
+<hr>
+<h2>Runbook: aplique no seu time</h2>
+<p><strong>Pré-requisitos</strong></p>
+<ul><li>Permissão para inventariar com honestidade — incluindo as ferramentas que ninguém aprovou</li><li>Um dono por caso de uso, nomeado</li><li>Um modelo de níveis simples: baixo, médio, alto, bloqueado</li></ul>
+<p><strong>Passos</strong></p>
+<ol><li><strong>Inventarie tudo</strong> o que roda hoje: ferramentas, agentes, automações, plug-ins. Uma linha cada, dono nomeado.</li><li><strong>Classifique por nível de risco</strong> usando impacto — dinheiro, direitos, segurança, compromisso com o cliente — não o quanto o demo impressiona.</li><li><strong>Acople controles por nível:</strong> portões de eval, fronteiras de dados, aprovação humana onde o nível exige, logs por padrão.</li><li><strong>Teste o botão de parar</strong> de todo caso de nível alto, num simulado.</li><li><strong>Revise todo trimestre:</strong> casos novos, mudanças de nível, incidentes, e aposente o que não merece mais o próprio risco.</li></ol>
+<p><strong>Verifique se funciona</strong></p>
+<ul><li>Qualquer pessoa lista o que de IA roda, quem é o dono e o nível — sem pesquisa</li><li>Uma mudança de prompt ou modelo num caso de nível alto passa visivelmente pelo portão de eval</li><li>Uma pergunta de auditoria é respondida dos logs em horas, não reconstruída em semanas</li></ul>
+<p><strong>Se der errado — rollback</strong></p>
+<ul><li>Se um caso estava subestimado, suba o nível e adicione controles antes da próxima versão — e cheque os irmãos dele.</li><li>Se os times desviam da governança, não adicione punição primeiro: torne o caminho governado mais rápido para baixo risco.</li><li>Se o botão de parar falhar num simulado, trate como incidente de produção: o caso não vai ao ar até parar funcionar.</li></ul>
+<hr><h2>Conceitos</h2>
+<p><strong>Nível de risco.</strong> Classificação de um caso de uso de IA pelo impacto de ele estar errado — dinheiro, direitos, segurança, compromisso com o cliente. O nível decide quais controles são obrigatórios; o mesmo modelo pode estar em níveis diferentes em casos diferentes.</p>
+<p><strong>Evidência por padrão.</strong> Logs, linhagem de dados e registros de aprovação produzidos automaticamente enquanto o sistema roda, para que uma auditoria ou revisão de incidente leia evidência em vez de reconstruir a história de memória.</p>
+<p><strong>Botão de parar (kill switch).</strong> Um jeito testado e rápido de desligar um caso de uso de IA — uma flag, uma chave revogada, uma mudança de rota — com um dono nomeado que pode usá-lo sem reunião.</p>
+<p><strong>IA sombra.</strong> Uso de IA que existe em produção sem inventário, dono ou controles — normalmente não por má-fé, mas porque o caminho governado era mais lento que o problema.</p>
+<hr><h2>Lições aprendidas</h2>
+<p><strong>Boas práticas</strong></p><ul><li>Governe o caso de uso, não a ferramenta — o nível segue o impacto, não a marca</li><li>Torne o caminho governado o caminho mais fácil, principalmente para baixo risco</li><li>Produza evidência como subproduto da operação, nunca como tarefa separada</li><li>Revise e aposente todo trimestre; governança que só adiciona é governança que apodrece</li></ul>
+<p><strong>Erros comuns ao aplicar</strong></p><ul><li>Um PDF de política sem nenhum controle em runtime atrás dele</li><li>Uma aprovação no lançamento para um sistema que muda toda semana</li><li>O mesmo processo pesado para um resumidor e para um agente de pagamentos</li><li>Um botão de parar que existe no documento e nunca foi apertado</li></ul>
+<hr>
+<h2>Referências</h2>
+<ul><li><a href="https://www.nist.gov/itl/ai-risk-management-framework">NIST — AI Risk Management Framework (AI RMF)</a></li><li><a href="https://digital-strategy.ec.europa.eu/en/policies/regulatory-framework-ai">Comissão Europeia — EU AI Act, marco regulatório de IA</a></li><li><a href="https://www.iso.org/standard/81230.html">ISO/IEC 42001 — Sistemas de gestão de IA</a></li></ul>
+<p><em>Referências do tema — a experiência e as conclusões são minhas.</em></p>
+<footer>Thiago Alessandro · <a href="https://calendar.app.google/2dbU6kWQRWoRL78C8" target="_blank" rel="noopener">Agendar papo</a></footer>
+</main></body></html>
